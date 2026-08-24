@@ -1,0 +1,14 @@
+// Vuetify base styles only (no component CSS).
+// Component CSS is injected per-component by vite-plugin-vuetify (autoImport),
+// which keeps the entry/main CSS bundle small. These @use blocks provide the
+// global reset, element styles, and the generated utility classes
+// (d-flex, text-h4, mt-2, etc.) that the template relies on.
+//
+// The template's configured variables MUST be loaded first: they configure
+// vuetify/settings (font family -> Public Sans, typography map, shadows,
+// etc.). Without them the generic styles fall back to Vuetify's defaults
+// (html { font-family: Roboto }) and the app renders in the wrong font.
+@use '@core-scss/template/libs/vuetify/variables';
+@use 'vuetify/styles/generic/_index' as generic;
+@use 'vuetify/styles/elements/_index' as elements;
+@use 'vuetify/styles/utilities/_index' as utilities;

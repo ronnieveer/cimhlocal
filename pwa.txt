@@ -1,0 +1,688 @@
+You are working on an existing production-oriented Vue.js + Laravel application called CIMH.
+
+TASK:
+Convert the existing Vue.js frontend into a professional, production-ready Progressive Web App (PWA) that can be installed on Windows, Android, and supported browsers.
+
+IMPORTANT:
+This is an EXISTING APPLICATION.
+
+Your primary objective is:
+ADD PWA CAPABILITIES WITHOUT BREAKING, REMOVING, REFACTORING, OR CHANGING ANY EXISTING BUSINESS FUNCTIONALITY.
+
+Do NOT rewrite the application.
+Do NOT migrate frameworks.
+Do NOT replace Vue.js.
+Do NOT replace Laravel.
+Do NOT change the database architecture.
+Do NOT change API contracts unless absolutely required for PWA functionality.
+Do NOT change authentication behavior unless required for PWA compatibility.
+Do NOT change existing routes unnecessarily.
+Do NOT remove existing dependencies unless you prove they are obsolete and safe to remove.
+Do NOT make unrelated improvements.
+
+==================================================
+1. FIRST: ANALYZE THE EXISTING PROJECT
+==================================================
+
+Before making ANY changes:
+
+1. Identify the frontend framework and version.
+2. Identify the build tool (Vite/Webpack/etc.).
+3. Identify the Laravel version.
+4. Identify how Vue is integrated with Laravel.
+5. Inspect:
+   - package.json
+   - vite.config.*
+   - Laravel configuration
+   - routes
+   - authentication
+   - API configuration
+   - .env usage
+   - public/
+   - resources/
+   - service providers
+   - existing manifest/service-worker files if any
+6. Determine whether a PWA plugin already exists.
+7. Determine whether a service worker already exists.
+8. Determine whether there are existing browser caching mechanisms.
+9. Determine how static assets are currently built and served.
+10. Determine whether the application uses:
+    - Vue Router
+    - Pinia/Vuex
+    - Axios/fetch
+    - WebSockets
+    - Laravel Echo
+    - Redis
+    - queues
+    - file uploads
+    - notifications
+    - authentication cookies/session
+    - CSRF
+    - localStorage/sessionStorage
+    - IndexedDB
+    - third-party APIs
+
+Do NOT modify anything during this analysis phase.
+
+First produce a concise implementation plan based on the actual repository structure.
+
+==================================================
+2. PWA OBJECTIVE
+==================================================
+
+The final application should be installable from supported browsers.
+
+Expected user experience:
+
+User opens:
+
+https://cimh.yourdomain.com
+
+The browser should recognize CIMH as an installable PWA.
+
+The user should be able to install it.
+
+After installation:
+
+- CIMH gets its own application icon.
+- CIMH opens in an app-like standalone window.
+- Browser UI should not normally be visible when launched as an installed PWA.
+- Existing application functionality should behave exactly as before.
+- Existing URLs/routes must continue working.
+- Existing authentication must continue working.
+- Existing API calls must continue working.
+- Existing permissions must continue working.
+- Existing dashboards and modules must continue working.
+
+The PWA should NOT create a separate application architecture.
+
+The PWA is simply an additional delivery/install mechanism for the existing Vue application.
+
+==================================================
+3. TECHNOLOGY REQUIREMENT
+==================================================
+
+Use the existing technology stack.
+
+Do NOT migrate to:
+
+- React
+- Angular
+- Flutter
+- Electron
+- Tauri
+- .NET
+- another backend framework
+- another frontend framework
+
+Use the appropriate PWA solution for the EXISTING Vue/Vite setup.
+
+If the project uses Vite and Vue, prefer a well-maintained Vite PWA solution such as:
+
+vite-plugin-pwa
+
+BUT:
+
+Before installing it, inspect the current package.json and existing dependency versions.
+
+Choose versions compatible with the current project.
+
+Do not blindly install the latest version if it causes dependency conflicts.
+
+==================================================
+4. WEB APP MANIFEST
+==================================================
+
+Create/configure a proper Web App Manifest.
+
+The manifest should contain appropriate values such as:
+
+name:
+CIMH
+
+short_name:
+CIMH
+
+description:
+Use an appropriate description based on the existing application.
+
+start_url:
+Use the application's actual authenticated/public entry point.
+
+scope:
+Use the application's actual scope.
+
+display:
+standalone
+
+orientation:
+Only specify if appropriate for the existing application.
+
+theme_color:
+Use an appropriate professional color based on the existing CIMH branding.
+
+background_color:
+Use an appropriate color.
+
+icons:
+Provide proper PWA icons.
+
+IMPORTANT:
+
+Do NOT invent branding if the repository already contains CIMH logos/icons.
+
+Search the existing project for:
+
+- logo
+- favicon
+- app icons
+- branding assets
+
+Reuse existing branding where possible.
+
+Generate/add the required PWA icon sizes without replacing existing favicon functionality.
+
+At minimum, support appropriate icons for:
+
+- 192x192
+- 512x512
+- maskable icon if appropriate
+
+Also configure Apple/mobile metadata if useful.
+
+==================================================
+5. SERVICE WORKER
+==================================================
+
+Add a production-ready service worker using the chosen PWA solution.
+
+The service worker MUST be designed carefully.
+
+DO NOT blindly cache the entire application.
+
+The primary goal is:
+
+SAFE caching without causing stale application behavior.
+
+Static assets such as:
+
+- JS
+- CSS
+- fonts
+- images
+- icons
+
+may be cached appropriately.
+
+API responses should NOT automatically be cached unless there is a clear existing requirement.
+
+Dynamic authenticated data must NOT accidentally become stale.
+
+NEVER cache sensitive authenticated API responses without an explicit strategy.
+
+NEVER cache:
+
+- passwords
+- authentication credentials
+- sensitive patient data
+- sensitive employee data
+- financial information
+- private API responses
+
+unless there is an explicit, carefully designed offline requirement.
+
+==================================================
+6. AUTHENTICATION AND SECURITY
+==================================================
+
+This application contains potentially sensitive business data.
+
+PWA implementation must NOT weaken security.
+
+Preserve the existing:
+
+- authentication
+- session handling
+- cookies
+- CSRF protection
+- authorization
+- permissions
+- logout
+- token handling
+
+Do not move credentials into localStorage merely to make the PWA work.
+
+Do not expose authentication tokens through the service worker cache.
+
+Do not cache authenticated API responses by default.
+
+Ensure logout still works correctly.
+
+If the application uses Laravel session cookies, verify that the PWA works correctly with the existing authentication mechanism.
+
+==================================================
+7. API / BACKEND
+==================================================
+
+The Laravel backend should remain the source of truth.
+
+Do NOT rewrite Laravel APIs.
+
+Do NOT change API response formats.
+
+Do NOT modify controllers unnecessarily.
+
+Do NOT modify database migrations unnecessarily.
+
+Do NOT modify business logic.
+
+The PWA should communicate with Laravel exactly as the existing Vue application does.
+
+Verify:
+
+- GET requests
+- POST requests
+- PUT/PATCH requests
+- DELETE requests
+- file uploads
+- downloads
+- authentication
+- CSRF
+- validation errors
+- API errors
+- pagination
+- search/filtering
+- WebSocket functionality if present
+
+==================================================
+8. OFFLINE BEHAVIOR
+==================================================
+
+IMPORTANT:
+
+This phase is NOT intended to turn CIMH into a fully offline hospital application.
+
+Do NOT implement offline database synchronization.
+
+Do NOT introduce IndexedDB synchronization.
+
+Do NOT introduce offline CRUD unless the existing project already has such functionality.
+
+When the user is offline:
+
+- previously cached static application resources may continue loading where safe
+- the application should gracefully indicate that network connectivity is unavailable
+- API-dependent operations should fail gracefully
+- users should not be shown misleading stale patient/business data
+
+Do not fake successful API operations while offline.
+
+==================================================
+9. INSTALL EXPERIENCE
+==================================================
+
+Implement a professional install experience.
+
+If appropriate, provide an unobtrusive:
+
+"Install CIMH"
+
+option/button.
+
+Do not display the install prompt on every page unnecessarily.
+
+Handle:
+
+- beforeinstallprompt
+- installation
+- already-installed state
+- standalone mode
+- browser compatibility
+
+The application should detect when it is already running as an installed PWA.
+
+Do not break normal browser usage.
+
+Users should still be able to use:
+
+https://cimh.yourdomain.com
+
+normally in a browser.
+
+==================================================
+10. UPDATE STRATEGY
+==================================================
+
+This is VERY IMPORTANT.
+
+The application must have a safe PWA update mechanism.
+
+When a new version of the Vue application is deployed:
+
+- old cached assets must not permanently remain active
+- users should eventually receive the latest version
+- avoid broken combinations of old HTML + new JS/CSS
+- service worker updates must be handled safely
+
+Prefer an update strategy appropriate for a production SPA.
+
+If a new version is available, provide a professional mechanism such as:
+
+"New version available. Reload to update."
+
+Do not automatically force reload during an active user operation.
+
+Avoid interrupting users in the middle of:
+
+- form submission
+- patient registration
+- billing
+- data entry
+- file upload
+- other important operations
+
+==================================================
+11. ROUTING
+==================================================
+
+The existing application has routes such as:
+
+/dashboards/crm
+
+Do NOT change existing application URLs just because PWA is being added.
+
+All existing routes must continue working.
+
+Verify:
+
+- direct navigation
+- page refresh
+- browser back
+- browser forward
+- deep links
+- authenticated routes
+- unauthorized routes
+- 404 behavior
+
+If Vue Router is used, ensure the service worker and Laravel web server do not interfere with SPA fallback behavior.
+
+==================================================
+12. LOCAL DEVELOPMENT
+==================================================
+
+The application currently uses a local development environment.
+
+Ensure PWA development behavior does not interfere with local development.
+
+Do NOT force production service-worker caching during normal development unless explicitly required.
+
+Prevent stale service workers from making development debugging difficult.
+
+Provide a clean development configuration.
+
+For example:
+
+Development:
+PWA disabled or appropriately configured.
+
+Production:
+PWA enabled.
+
+Use the actual project's existing build commands.
+
+Do NOT assume npm scripts.
+
+Inspect package.json and use the project's actual scripts.
+
+==================================================
+13. HTTPS
+==================================================
+
+PWA installation normally requires a secure context.
+
+The production application already uses HTTPS.
+
+The local project currently uses:
+
+https://cimh.test
+
+Ensure the PWA setup works correctly with the existing local HTTPS environment if possible.
+
+Do not disable HTTPS requirements as a workaround.
+
+==================================================
+14. BROWSER COMPATIBILITY
+==================================================
+
+Target modern:
+
+- Google Chrome
+- Microsoft Edge
+- Android Chrome
+- supported Chromium browsers
+- Safari/iOS where practical
+
+Do not introduce unnecessary browser-specific hacks.
+
+==================================================
+15. DO NOT BREAK EXISTING FUNCTIONALITY
+==================================================
+
+Before making changes, create a mental checklist of important existing functionality.
+
+After implementation, verify:
+
+Authentication
+Authorization
+Dashboard
+Navigation
+Forms
+Validation
+CRUD
+Search
+Filtering
+Pagination
+File upload
+File download
+Notifications
+Modals
+Tables
+Charts
+Reports
+Printing
+PDF generation
+Excel export
+API requests
+Session timeout
+Logout
+Permissions
+WebSockets
+Real-time updates
+Any existing third-party integrations
+
+If any functionality fails because of PWA changes, fix the PWA implementation instead of changing application behavior.
+
+==================================================
+16. BUILD AND TEST
+==================================================
+
+After implementation:
+
+1. Install dependencies.
+2. Run the project's existing lint/build commands where available.
+3. Run production build.
+4. Verify there are no build errors.
+5. Verify there are no dependency conflicts.
+6. Verify Laravel is still working.
+7. Verify the Vue production build.
+8. Verify PWA manifest.
+9. Verify service worker registration.
+10. Verify icons.
+11. Verify installability.
+12. Verify standalone mode.
+13. Verify authentication.
+14. Verify API communication.
+15. Verify deep links.
+16. Verify logout.
+17. Verify update behavior.
+
+If automated tests exist, run them.
+
+Do NOT delete failing tests.
+
+If tests fail because of an existing unrelated issue, clearly identify it.
+
+==================================================
+17. LIGHTHOUSE / PWA AUDIT
+==================================================
+
+Where possible, verify the PWA against Lighthouse/PWA requirements.
+
+Check:
+
+- manifest
+- service worker
+- HTTPS
+- icons
+- start_url
+- display mode
+- installability
+- offline fallback behavior
+- security
+
+Do not chase an arbitrary 100 score by compromising application behavior.
+
+Correctness and security are more important than Lighthouse score.
+
+==================================================
+18. CODE QUALITY
+==================================================
+
+Implementation must be:
+
+- clean
+- maintainable
+- minimal
+- production-ready
+- documented
+- compatible with the existing architecture
+
+Do not add unnecessary abstractions.
+
+Do not duplicate configuration.
+
+Do not create unnecessary files.
+
+Follow the project's existing coding conventions.
+
+==================================================
+19. GIT SAFETY
+==================================================
+
+Before modifying files:
+
+Inspect git status.
+
+Do not overwrite unrelated uncommitted user changes.
+
+Do not reset the repository.
+
+Do not run destructive git commands.
+
+Do not delete files unless clearly required.
+
+At the end, show:
+
+- files created
+- files modified
+- dependencies added
+- configuration changes
+- any files that were intentionally NOT changed
+- tests/builds performed
+- any remaining issues
+
+==================================================
+20. IMPORTANT: WORK IN PHASES
+==================================================
+
+Follow this sequence:
+
+PHASE 1:
+Analyze the repository.
+
+PHASE 2:
+Explain the proposed PWA architecture and exact files that need modification.
+
+PHASE 3:
+Implement the minimum required PWA changes.
+
+PHASE 4:
+Build and test.
+
+PHASE 5:
+Fix any PWA-related problems.
+
+PHASE 6:
+Perform a final regression review.
+
+Do not make unrelated refactoring changes.
+
+==================================================
+21. FINAL ACCEPTANCE CRITERIA
+==================================================
+
+The task is considered successful ONLY if:
+
+1. Existing CIMH functionality continues working.
+2. Vue application builds successfully.
+3. Laravel application continues working.
+4. Existing URLs continue working.
+5. Existing authentication continues working.
+6. PWA manifest is valid.
+7. PWA icons are valid.
+8. Service worker registers successfully in production.
+9. Browser recognizes CIMH as installable.
+10. CIMH can be installed on supported browsers.
+11. Installed CIMH opens in standalone/app mode.
+12. API calls continue working.
+13. Sensitive API data is not improperly cached.
+14. Logout continues working.
+15. Deep links continue working.
+16. Development workflow is not negatively affected.
+17. Production updates can be delivered safely.
+18. No unrelated functionality was changed.
+
+==================================================
+FINAL RESPONSE REQUIRED
+==================================================
+
+After completing the work, provide a concise report with:
+
+A. Existing architecture discovered
+B. PWA approach selected
+C. Files changed
+D. Dependencies added/updated
+E. PWA manifest configuration
+F. Service-worker caching strategy
+G. Authentication/security considerations
+H. Offline behavior
+I. Install behavior
+J. Update behavior
+K. Commands executed
+L. Tests performed
+M. Any issues found
+N. Any manual steps I need to perform
+O. Exact URL/path to test installation
+P. How to uninstall/clear the PWA during testing
+
+MOST IMPORTANT RULE:
+
+DO NOT BREAK EXISTING FUNCTIONALITY.
+
+If you encounter uncertainty, STOP and inspect the existing implementation before making assumptions.
+
+Do not "improve" unrelated code.
+
+Do not rewrite working functionality.
+
+Make the smallest safe changes necessary to add PWA support.

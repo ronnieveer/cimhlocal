@@ -1,0 +1,1479 @@
+You are working on an existing production Laravel + Vue.js application.
+
+TASK:
+Migrate externally hosted frontend assets to local/self-hosted assets WITHOUT
+breaking any existing functionality.
+
+This is an asset-localization task, NOT a dependency-upgrade,
+framework-upgrade, modernization, refactoring, or redesign task.
+
+============================================================
+0. ABSOLUTE RULES
+============================================================
+
+IMPORTANT:
+
+DO NOT break existing functionality.
+
+DO NOT upgrade dependencies.
+
+DO NOT upgrade Laravel.
+
+DO NOT upgrade Vue.
+
+DO NOT upgrade Vite.
+
+DO NOT upgrade Node.
+
+DO NOT upgrade PHP.
+
+DO NOT upgrade frontend libraries.
+
+DO NOT refactor unrelated application code.
+
+DO NOT change business logic.
+
+DO NOT change database schema.
+
+DO NOT change API behavior.
+
+DO NOT change authentication or authorization.
+
+DO NOT change UI behavior intentionally.
+
+DO NOT remove external URLs blindly.
+
+DO NOT guess library versions.
+
+DO NOT guess licenses.
+
+DO NOT expose secrets.
+
+DO NOT modify generated build output directly.
+
+DO NOT modify node_modules directly.
+
+DO NOT modify binary files to add comments.
+
+DO NOT commit .env files or secrets.
+
+The objective is:
+
+EXTERNAL FRONTEND ASSET
+        ↓
+LOCAL / SELF-HOSTED ASSET
+
+while preserving the exact existing functionality and versions.
+
+============================================================
+1. GIT SAFETY CHECKPOINT
+============================================================
+
+BEFORE TOUCHING ANY APPLICATION FILE:
+
+Run:
+
+git status
+
+Inspect the working tree.
+
+IMPORTANT:
+Do NOT blindly execute:
+
+git add .
+
+if unrelated user changes exist.
+
+First identify existing user changes.
+
+If the working tree contains unrelated changes:
+
+STOP and report them.
+
+Do not overwrite, revert, reset, stash, or commit unrelated work
+without explicit approval.
+
+Do NOT commit:
+
+.env
+.env.*
+credentials
+secrets
+private keys
+certificates
+API keys
+password files
+database dumps
+uploads
+user-generated files
+
+Create a Git checkpoint only after verifying that the files being
+committed are safe.
+
+Preferred checkpoint:
+
+git add <only intended files>
+git commit -m "Before localizing external frontend assets"
+
+If the repository is already clean:
+
+create the checkpoint commit only if there are relevant changes
+that need to be preserved.
+
+Also record the current commit hash:
+
+git rev-parse HEAD
+
+Save it in the migration report.
+
+DO NOT use git reset --hard.
+
+DO NOT delete existing work.
+
+============================================================
+2. READ THE EXISTING PROJECT ARCHITECTURE FIRST
+============================================================
+
+Before making changes, inspect:
+
+- Laravel version
+- Vue version
+- Vite version
+- Node version
+- npm version
+- package.json
+- package-lock.json
+- vite.config.*
+- resources/
+- public/
+- app/
+- routes/
+- Blade templates
+- existing frontend entry points
+- existing asset-loading mechanism
+- existing build commands
+- CSP configuration
+- service worker configuration
+- PWA configuration if present
+
+Determine whether the project uses:
+
+- Vite
+- Vue
+- Blade
+- npm
+- CDN assets
+- mixed asset loading
+- dynamically loaded assets
+
+DO NOT introduce another frontend build system.
+
+Use the architecture already present.
+
+============================================================
+3. OBJECTIVE
+============================================================
+
+Find EVERY externally loaded frontend asset in the entire project.
+
+Search for:
+
+- <script src="https://...">
+- <script type="module" src="https://...">
+- <link href="https://...">
+- <link rel="stylesheet" href="https://...">
+- <link rel="modulepreload" href="https://...">
+- <link rel="preload" href="https://...">
+- <link rel="prefetch" href="https://...">
+- <link rel="icon" href="https://...">
+- <link rel="manifest" href="https://...">
+- @import url(...)
+- CSS url(...)
+- @font-face
+- JavaScript dynamic imports
+- import maps
+- document.createElement('script')
+- dynamically created link elements
+- dynamic stylesheet loading
+- worker scripts
+- service worker scripts
+- Web Workers
+- Shared Workers
+- WASM files
+- JSON assets
+- SVG assets
+- external images used as application dependencies
+- external fonts
+- external icons
+- CDN libraries
+- CDN plugins
+- external source maps
+- external CSS frameworks
+- external JS frameworks
+- external UI libraries
+- external chart libraries
+- external editor libraries
+- external date/time libraries
+- external DataTables libraries
+- external Select2 libraries
+- external jQuery plugins
+- external Bootstrap plugins
+
+Search the ENTIRE repository.
+
+============================================================
+4. FILES AND LOCATIONS TO SCAN
+============================================================
+
+Inspect at minimum:
+
+- Blade files
+- Vue files
+- JS files
+- TypeScript files
+- CSS
+- SCSS
+- LESS
+- HTML
+- PHP
+- PHP-generated HTML
+- Vite configuration
+- package.json
+- package-lock.json
+- npm configuration
+- public/
+- resources/
+- config/
+- routes/
+- app/
+- database/seeders/
+- database/migrations/
+- database/
+- .env.example
+- relevant .env configuration WITHOUT exposing secrets
+- service workers
+- PWA manifest
+- worker files
+- vendor integrations
+- configuration files
+- settings tables
+- seed data
+- JSON configuration files
+
+DO NOT expose .env values in reports.
+
+When scanning .env:
+only report the existence of an external asset URL if applicable.
+Never print credentials or secret values.
+
+============================================================
+5. COMPILED / GENERATED FILES
+============================================================
+
+Inspect build output only to identify whether unexpected external
+dependencies remain.
+
+Examples:
+
+public/build/
+dist/
+build/
+
+DO NOT directly edit generated files.
+
+The source files and Vite configuration must be fixed instead.
+
+After changes, regenerate build output using the existing build process.
+
+If build output is tracked by Git, preserve the project's existing
+Git policy.
+
+============================================================
+6. FIRST CREATE AN INVENTORY
+============================================================
+
+Before modifying application code, perform a READ-ONLY scan.
+
+Create:
+
+docs/external-assets-inventory.md
+
+For every external asset record:
+
+- Asset name
+- Asset type
+- Exact original URL
+- Version
+- Source domain
+- Where it is used
+- File and line/reference if available
+- Number of references
+- Loading mechanism
+- Runtime criticality
+- Global/page/module/component scope
+- Whether it is conditionally loaded
+- Whether an npm package exists
+- Exact npm package/version if applicable
+- Proposed local path
+- License
+- License source
+- SRI hash if currently present
+- Safe to localize
+- Migration strategy
+- Dependencies
+- Notes
+
+Example:
+
+| Asset | Type | Version | Original URL | Used In | Package | Strategy |
+|------|------|---------|--------------|---------|---------|----------|
+| jQuery | JS | 3.7.1 | https://... | layout.blade.php | jquery@3.7.1 | npm |
+| Bootstrap | CSS | 5.3.3 | https://... | layout.blade.php | bootstrap@5.3.3 | npm |
+
+DO NOT modify application files until this inventory has been:
+
+1. generated
+2. checked for completeness
+3. presented to me
+4. explicitly approved
+
+STOP after the inventory.
+
+============================================================
+7. DETERMINE THE ACTUAL VERSION
+============================================================
+
+NEVER guess versions.
+
+Determine version from:
+
+- URL
+- package.json
+- package-lock.json
+- filename
+- source comments
+- package metadata
+- library metadata
+- official repository
+- downloaded asset metadata
+
+If version cannot be confidently determined:
+
+Version: UNKNOWN
+
+Do not silently upgrade.
+
+Do not replace UNKNOWN with latest.
+
+============================================================
+8. CLASSIFY EVERY ASSET
+============================================================
+
+Classify each asset as:
+
+A. npm-managed dependency
+B. local vendor asset
+C. local font
+D. local image/icon
+E. local WASM/worker/JSON asset
+F. legitimate external runtime dependency
+G. requires manual review
+
+For each classification explain why.
+
+============================================================
+9. PREFER OFFICIAL PACKAGE MANAGERS
+============================================================
+
+If an external JavaScript/CSS library has a compatible official npm
+package:
+
+prefer npm.
+
+Example:
+
+CDN:
+
+https://cdn.jsdelivr.net/npm/jquery@3.7.1/dist/jquery.min.js
+
+Use:
+
+npm install jquery@3.7.1
+
+or the appropriate package installation method.
+
+IMPORTANT:
+
+Preserve the EXACT currently used version.
+
+Pin exact versions.
+
+Do NOT use:
+
+npm install jquery
+
+if it would resolve to a different version.
+
+Do NOT use:
+
+npm update
+
+Do NOT upgrade unrelated dependencies.
+
+============================================================
+10. PACKAGE-LOCK SAFETY
+============================================================
+
+Before modifying package.json/package-lock.json:
+
+record the existing:
+
+- package.json
+- package-lock.json
+- dependency versions
+
+After installation:
+
+verify that ONLY intended dependencies changed.
+
+Do not allow npm to perform unrelated dependency upgrades.
+
+Report all package-lock changes.
+
+If installing a package causes unexpected dependency upgrades:
+
+STOP and report the issue.
+
+============================================================
+11. NODE_MODULES
+============================================================
+
+DO NOT modify files inside node_modules manually.
+
+DO NOT add custom provenance headers to node_modules files.
+
+node_modules must remain reproducible from:
+
+package.json
+package-lock.json
+
+Use the manifest to document:
+
+package
+version
+original CDN URL
+license
+local usage
+
+============================================================
+12. DIRECT LOCAL VENDOR FILES
+============================================================
+
+If npm is not suitable:
+
+place local vendor assets under an appropriate existing project structure.
+
+Preferred examples:
+
+resources/js/vendor/[library]/
+resources/css/vendor/[library]/
+resources/fonts/vendor/[library]/
+resources/images/vendor/[library]/
+
+Do not create random directories.
+
+Follow existing Laravel/Vite conventions.
+
+============================================================
+13. PROVENANCE ARCHITECTURE
+============================================================
+
+Maintain provenance using THREE SYSTEMS:
+
+1. FILE HEADER
+2. MACHINE-READABLE MANIFEST
+3. GIT HISTORY
+
+------------------------------------------------------------
+13.1 FILE HEADERS
+------------------------------------------------------------
+
+Only text-based source/vendor files that are actually stored in the
+repository may receive a provenance header.
+
+DO NOT add comments to:
+
+- .woff
+- .woff2
+- .ttf
+- .otf
+- .png
+- .jpg
+- .jpeg
+- .gif
+- .webp
+- .ico
+- .wasm
+- other binary files
+
+Their provenance must be stored in the manifest.
+
+Every manually localized TEXT vendor file should use:
+
+/**
+ * CIMH Vendor Asset
+ *
+ * Library: [name]
+ * Version: [version]
+ *
+ * Original URL:
+ * [exact URL]
+ *
+ * Package:
+ * [package/version or N/A]
+ *
+ * License:
+ * [license]
+ *
+ * Origin:
+ * Originally loaded from an external source.
+ * Localized for CIMH to eliminate runtime dependency
+ * on third-party CDN resources.
+ *
+ * DO NOT EDIT THIS FILE DIRECTLY.
+ */
+
+Do not include:
+
+- dynamic updated timestamps
+- author
+- fake version numbers
+- change history
+
+Git handles those.
+
+------------------------------------------------------------
+13.2 MANIFEST
+------------------------------------------------------------
+
+Create:
+
+docs/vendor-assets-manifest.json
+
+The manifest is the authoritative machine-readable provenance record.
+
+Each asset must contain:
+
+- library
+- type
+- version
+- original_url
+- source_domain
+- package
+- package_version
+- local_path
+- sha256
+- license
+- license_url
+- localized_at
+- source_type
+- status
+- notes
+
+Do not include secrets.
+
+============================================================
+14. SHA-256
+============================================================
+
+Calculate SHA-256 for every localized repository asset.
+
+IMPORTANT:
+
+SHA-256 is an integrity/checksum mechanism.
+
+SHA-256 is NOT encryption.
+
+Do not describe SHA-256 as encryption.
+
+============================================================
+15. VERIFICATION SCRIPT
+============================================================
+
+Create:
+
+scripts/verify-vendor-assets.py
+
+or an equivalent Node.js implementation if more appropriate.
+
+It must:
+
+1. Read docs/vendor-assets-manifest.json.
+2. Check whether each local file exists.
+3. Calculate its SHA-256.
+4. Compare it with the manifest.
+5. Report:
+   - OK
+   - MODIFIED
+   - MISSING
+   - INVALID MANIFEST ENTRY
+
+Example:
+
+✓ jquery 3.7.1
+✓ bootstrap 5.3.3
+⚠ library-x MODIFIED
+✗ library-y MISSING
+
+The script must exit with a non-zero exit code if integrity verification
+fails so it can later be used in CI.
+
+============================================================
+16. LICENSES
+============================================================
+
+Do not invent licenses.
+
+Determine license from:
+
+- npm package metadata
+- official repository
+- official documentation
+- LICENSE file
+
+If unknown:
+
+License: UNKNOWN
+
+Create:
+
+docs/third-party-licenses.md
+
+Include:
+
+- Library
+- Version
+- License
+- License source
+- Original URL
+- Package
+- Local path
+
+IMPORTANT:
+
+Before redistributing a manually downloaded asset, check whether its
+license permits local redistribution.
+
+Do not assume that every CDN-hosted asset can legally be copied.
+
+If licensing is unclear:
+
+mark:
+
+REQUIRES MANUAL LICENSE REVIEW
+
+and do not silently proceed.
+
+============================================================
+17. REPLACE EXTERNAL REFERENCES
+============================================================
+
+Replace external runtime frontend asset references with local/Vite
+references.
+
+Do NOT blindly replace every URL.
+
+Distinguish:
+
+- frontend assets
+- API endpoints
+- external hyperlinks
+- user-provided URLs
+- OAuth endpoints
+- payment gateways
+- webhooks
+- maps
+- legitimate external services
+
+Only migrate frontend assets covered by this task.
+
+============================================================
+18. VITE
+============================================================
+
+Inspect the current Vite configuration.
+
+Use the existing Vite architecture.
+
+Prefer:
+
+resources/js/
+resources/css/
+
+Do not introduce another bundler.
+
+Do not replace Vite.
+
+Do not change Vite version.
+
+Ensure localized assets are included in the final build.
+
+============================================================
+19. GLOBAL JAVASCRIPT VARIABLES
+============================================================
+
+When migrating CDN script tags to npm imports, determine whether existing
+application code depends on globals.
+
+Search for:
+
+window.$
+window.jQuery
+window.Swal
+window.Chart
+window.bootstrap
+window.DataTable
+window.Select2
+window.SomeLibrary
+
+Also inspect inline Blade scripts.
+
+If a library must remain globally accessible:
+
+explicitly expose it where appropriate.
+
+Example:
+
+import jQuery from 'jquery';
+
+window.$ = window.jQuery = jQuery;
+
+Do not assume npm imports automatically create global variables.
+
+Preserve existing behavior.
+
+============================================================
+20. SCRIPT LOAD ORDER
+============================================================
+
+Preserve existing dependency order.
+
+Example:
+
+jQuery
+ ↓
+jQuery plugin
+ ↓
+DataTables
+ ↓
+DataTables extension
+
+Check:
+
+- deferred scripts
+- async scripts
+- module scripts
+- normal scripts
+- inline scripts
+- DOMContentLoaded handlers
+- initialization order
+
+Do not reorder scripts unless verified.
+
+============================================================
+21. CSS LOAD ORDER
+============================================================
+
+Preserve existing CSS order.
+
+Check:
+
+- Bootstrap
+- application CSS
+- plugin CSS
+- theme CSS
+- component CSS
+
+Do not accidentally change CSS specificity/cascade behavior.
+
+============================================================
+22. CSS URL DEPENDENCIES
+============================================================
+
+Search all CSS/SCSS/LESS for:
+
+url(...)
+@import
+@font-face
+
+Localize dependencies such as:
+
+- fonts
+- SVGs
+- images
+- icons
+- background images
+
+Do not leave:
+
+LOCAL CSS
+    ↓
+EXTERNAL FONT/CDN
+
+unless explicitly documented as an approved external dependency.
+
+============================================================
+23. GOOGLE FONTS
+============================================================
+
+For Google Fonts:
+
+determine:
+
+- family
+- weight
+- style
+- subset
+- original CSS URL
+- font file URLs
+- license
+
+Prefer a compatible official @fontsource package when appropriate.
+
+Otherwise download the required font files locally.
+
+Use .woff2 where appropriate.
+
+Update CSS font-face declarations to local assets.
+
+Do not download unnecessary weights/subsets.
+
+Do not modify binary font files.
+
+Record their provenance in the manifest.
+
+============================================================
+24. SRI / INTEGRITY ATTRIBUTES
+============================================================
+
+Search for:
+
+integrity=
+crossorigin=
+
+If the original CDN resource uses Subresource Integrity:
+
+record the original SRI value.
+
+When the asset becomes locally bundled/self-hosted:
+
+determine whether the existing SRI attribute is still applicable.
+
+DO NOT blindly retain an SRI hash that was calculated for the original
+external file if the served file has changed.
+
+Remove/update SRI only when technically appropriate.
+
+Document the decision.
+
+============================================================
+25. SOURCE MAPS
+============================================================
+
+Inspect:
+
+sourceMappingURL
+
+If a localized vendor file references a source map:
+
+determine whether the map should also be localized.
+
+Do not leave broken source-map URLs that cause unnecessary browser
+console errors.
+
+If the source map is intentionally omitted:
+
+remove the sourceMappingURL reference safely.
+
+Do not alter runtime behavior.
+
+============================================================
+26. DYNAMIC ASSET LOADING
+============================================================
+
+Search for runtime-created assets:
+
+document.createElement('script')
+document.createElement('link')
+import(...)
+dynamic import
+fetch(...)
+XMLHttpRequest
+axios requests
+worker creation
+new Worker(...)
+new SharedWorker(...)
+service worker registration
+
+Also inspect:
+
+- Alpine/Vue plugins
+- lazy loaders
+- route-based dynamic imports
+- editor loaders
+- chart loaders
+
+Ensure CDN assets loaded dynamically are also considered.
+
+============================================================
+27. IMPORT MAPS
+============================================================
+
+Search for:
+
+<script type="importmap">
+
+and import maps.
+
+If an import map points to external URLs:
+
+include them in the inventory.
+
+Localize them where appropriate while preserving module resolution.
+
+============================================================
+28. WORKERS / WASM
+============================================================
+
+Inspect:
+
+- Web Workers
+- Shared Workers
+- Service Workers
+- WASM modules
+- worker scripts
+- worker dependencies
+
+Ensure local versions remain functional.
+
+Do not modify binary WASM files.
+
+Record provenance and SHA-256 in the manifest.
+
+============================================================
+29. PWA / SERVICE WORKER
+============================================================
+
+If the application has PWA/service-worker functionality:
+
+inspect:
+
+- manifest.json
+- service worker
+- precache configuration
+- Workbox
+- runtime caching
+- offline assets
+
+Ensure localization does not break:
+
+- service worker registration
+- cache versioning
+- precaching
+- offline mode
+- update behavior
+
+Do not modify generated service worker output directly.
+
+============================================================
+30. DATABASE / CONFIGURATION DRIVEN ASSETS
+============================================================
+
+Search for URLs stored outside source code.
+
+Inspect:
+
+- config/*.php
+- database seeders
+- migrations
+- settings tables
+- JSON configuration
+- CMS/settings data
+- environment configuration
+- application settings
+
+Do not expose secrets.
+
+If an asset URL comes from the database dynamically:
+
+document:
+
+- source
+- table/setting
+- code path
+- runtime behavior
+
+Do not blindly replace user-configurable URLs.
+
+============================================================
+31. EXTERNAL IMAGES
+============================================================
+
+Distinguish between:
+
+A. application dependency images
+B. user-generated images
+C. external content intentionally supplied by users
+D. normal hyperlinks
+
+Only localize application dependency images.
+
+Do not download or mirror arbitrary user content.
+
+============================================================
+32. CDN / EXTERNAL URL FINAL SCAN
+============================================================
+
+After migration search again for at least:
+
+https://cdn.
+https://unpkg.com
+https://cdnjs.cloudflare.com
+https://ajax.googleapis.com
+https://fonts.googleapis.com
+https://fonts.gstatic.com
+https://stackpath.bootstrapcdn.com
+https://code.jquery.com
+https://cdn.jsdelivr.net
+
+Also discover other CDN domains dynamically.
+
+Do not rely only on the above list.
+
+Categorize every remaining external URL:
+
+1. frontend asset that should have been localized
+2. legitimate external service
+3. API endpoint
+4. normal hyperlink
+5. user-provided URL
+6. requires manual review
+
+============================================================
+33. CSP
+============================================================
+
+Inspect:
+
+- Laravel CSP middleware
+- CSP configuration
+- HTTP headers
+- Blade meta CSP
+- nginx/Apache configuration where applicable
+
+If CDN domains were previously whitelisted only for assets that are
+now local:
+
+remove obsolete CDN permissions where safe.
+
+Ensure local assets are allowed through:
+
+'self'
+
+Do not weaken CSP.
+
+Do not use:
+
+*
+
+or broad unsafe policies
+
+unless they already exist and are explicitly required.
+
+Report CSP changes.
+
+============================================================
+34. CACHE / VITE HASHING
+============================================================
+
+Use existing Laravel/Vite asset hashing.
+
+Do not manually add random cache-busting query parameters.
+
+Verify that production build output uses the expected hashed assets.
+
+============================================================
+35. SECURITY
+============================================================
+
+Do not introduce:
+
+- remote JavaScript execution
+- remote CSS dependencies
+- tracking
+- hidden telemetry
+- unauthorized analytics
+- malicious package dependencies
+- suspicious npm packages
+
+Before adding any npm package:
+
+verify:
+
+- package name
+- exact version
+- package source
+- whether it is the expected official package
+- dependency impact
+
+Do not install packages with suspicious names.
+
+Never expose:
+
+- .env
+- API keys
+- passwords
+- tokens
+- credentials
+- private keys
+- internal server paths
+
+============================================================
+36. TESTING
+============================================================
+
+After migration:
+
+1. npm install
+2. npm run build
+3. php artisan optimize:clear
+4. run existing Laravel tests
+5. run existing frontend tests if present
+6. run lint/build checks if already configured
+
+Do not introduce unrelated test framework changes.
+
+Verify important application areas:
+
+- Login
+- Dashboard
+- Patients
+- Patient registration
+- Billing
+- Payroll
+- Reports
+- DataTables
+- Forms
+- Modals
+- Date pickers
+- Charts
+- Editors
+- Select2
+- Vue components
+- exports
+- file uploads
+- authentication
+- authorization
+
+Verify:
+
+- no JavaScript errors
+- no CSS errors
+- no missing fonts
+- no missing images
+- no broken plugins
+- no broken Vue components
+- no broken modal/dropdown behavior
+- no broken AJAX requests
+- no broken exports
+
+============================================================
+37. NETWORK VERIFICATION
+============================================================
+
+Verify using browser DevTools.
+
+Check:
+
+F12
+→ Network
+→ JS
+→ CSS
+→ Font
+→ Img
+→ Fetch/XHR
+
+Expected:
+
+Browser
+ ↓
+CIMH server
+ ↓
+local /build/assets/...
+
+NOT:
+
+Browser
+ ↓
+third-party CDN
+ ↓
+asset
+
+Do not classify API calls as asset dependencies.
+
+Document remaining third-party network requests.
+
+============================================================
+38. PERFORMANCE
+============================================================
+
+Do not assume localization automatically improves performance.
+
+Verify:
+
+- number of requests
+- bundle size
+- font size
+- duplicated dependencies
+- page load behavior
+- lazy loading
+- caching
+
+Do not accidentally turn page-specific assets into globally loaded assets.
+
+Preserve existing lazy-loading behavior.
+
+============================================================
+39. GLOBAL VS PAGE/MODULE LOADING
+============================================================
+
+Determine whether each asset is:
+
+- global
+- layout-level
+- page-specific
+- component-specific
+- dynamically loaded
+
+Preserve existing loading scope.
+
+Do not globally load large libraries that were previously page-specific
+unless required.
+
+============================================================
+40. DO NOT MODIFY GENERATED FILES
+============================================================
+
+Never manually edit:
+
+- public/build/*
+- dist/*
+- generated manifests
+- generated service workers
+- generated bundles
+
+Modify the source and build configuration instead.
+
+Then regenerate the output.
+
+============================================================
+41. VENDOR FILE POLICY
+============================================================
+
+Vendor assets are considered immutable.
+
+If a vendor version needs to change:
+
+1. explicitly choose the new version
+2. install/download it
+3. update provenance
+4. update manifest
+5. calculate new SHA-256
+6. update license information
+7. test
+8. commit as a separate dependency-change commit
+
+Do not manually patch minified third-party code.
+
+If application-specific modifications are necessary:
+
+prefer a wrapper/adapter/custom file instead of modifying vendor code.
+
+============================================================
+42. DOCUMENTATION
+============================================================
+
+Create/update:
+
+docs/external-assets-inventory.md
+docs/vendor-assets.md
+docs/vendor-assets-manifest.json
+docs/third-party-licenses.md
+
+Document:
+
+- original URL
+- library
+- version
+- package
+- local path
+- license
+- SHA-256
+- migration date
+- migration strategy
+- remaining external dependencies
+- known exceptions
+- verification procedure
+
+============================================================
+43. ROLLBACK
+============================================================
+
+Create:
+
+docs/external-assets-migration-report.md
+
+Include:
+
+- pre-migration Git commit hash
+- files modified
+- packages changed
+- assets localized
+- assets not localized
+- remaining external dependencies
+- test results
+- build result
+- known risks
+- rollback procedure
+
+Rollback must be possible using Git.
+
+Do NOT use destructive commands such as:
+
+git reset --hard
+
+unless explicitly instructed.
+
+============================================================
+44. FINAL AUDIT
+============================================================
+
+Perform a complete final scan.
+
+Report:
+
+TOTAL EXTERNAL ASSETS FOUND
+TOTAL LOCALIZED
+TOTAL NPM-MANAGED
+TOTAL DIRECT-VENDOR
+TOTAL LEGITIMATE EXTERNAL
+TOTAL FAILED
+TOTAL REQUIRING MANUAL REVIEW
+
+Also report:
+
+- package.json changes
+- package-lock.json changes
+- files added
+- files modified
+- files deleted
+- CSP changes
+- service worker changes
+- PWA changes
+- remaining CDN references
+- remaining external network requests
+
+============================================================
+45. FINAL OUTPUT
+============================================================
+
+Provide:
+
+1. Original external asset inventory
+2. Classification of every asset
+3. Localized assets
+4. Original URLs
+5. Versions
+6. NPM packages added
+7. Direct vendor files downloaded
+8. Local paths
+9. Licenses
+10. SHA-256 hashes
+11. Files modified
+12. Files added
+13. Files deleted
+14. package.json changes
+15. package-lock.json changes
+16. CSP changes
+17. Service worker/PWA changes
+18. Remaining external dependencies
+19. Remaining external network requests
+20. Tests performed
+21. Build result
+22. Browser/network verification
+23. Potential compatibility issues
+24. Rollback procedure
+
+============================================================
+46. STOP CONDITIONS
+============================================================
+
+STOP and ask for approval if:
+
+- exact library version cannot be determined
+- license is unclear for a manually redistributed asset
+- localization requires a dependency upgrade
+- localization requires changing Laravel/Vue/Vite/Node/PHP versions
+- an npm package appears suspicious or ambiguous
+- an asset is dynamically generated and its behavior is unclear
+- an external service is required at runtime
+- CSP changes would weaken security
+- a package installation changes unrelated dependencies
+- existing user changes would be overwritten
+- a migration would require changing business logic
+- an asset cannot be localized without changing functionality
+
+Do NOT silently make assumptions.
+
+============================================================
+47. MOST IMPORTANT PRINCIPLE
+============================================================
+
+This migration is:
+
+CDN / EXTERNAL ASSET
+        ↓
+LOCAL / SELF-HOSTED ASSET
+
+NOT:
+
+OLD VERSION
+        ↓
+NEW VERSION
+
+NOT:
+
+OLD CODE
+        ↓
+REFACTORED CODE
+
+NOT:
+
+CURRENT ARCHITECTURE
+        ↓
+NEW ARCHITECTURE
+
+Preserve:
+
+- exact versions
+- functionality
+- load order
+- global variables
+- CSS cascade
+- page/module loading behavior
+- security
+- licensing requirements
+- application behavior
+
+Only change the asset delivery mechanism unless an explicit issue
+requires otherwise.

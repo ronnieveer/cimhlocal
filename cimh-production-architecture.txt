@@ -1,0 +1,391 @@
+=============================================================================
+CIMH - PRODUCTION ARCHITECTURE GUIDE (WINDOWS SERVER + LARAGON + CLOUDFLARE)
+=============================================================================
+What this file is about
+-----------------------
+This is the TARGET production architecture for CIMH. It documents the
+desired stack, the role of every component, how a request flows through
+the system, what already exists in the repo, and a step-by-step plan to
+reach this architecture. It is a DOCUMENT ONLY - nothing here changes
+code. Implementation ("decode" phase) happens later, using this guide.
+
+Scope decision (user, 2026-08-20):
+  - NO Docker, NO Linux servers. Production runs on a Windows Server
+    using Laragon (same style as the current dev setup).
+  - Document only for now; actual setup is decided later.
+
+=============================================================================
+1. TARGET ARCHITECTURE
+=============================================================================
+                     Users
+                       │
+                       │ VPN
+                       ▼
+                    Cloudflare
+                 ┌──────┼──────┐
+                 │      │      │
+                CDN    WAF   DDoS
+                 │
+                 │ Tunnel (no open ports)
+                 ▼
+              Windows Server
+                 │
+          ┌──────┴────────┐
+          │               │
+       Laragon         Services
+     ┌────┼────┐          │
+     │    │    │     ┌────┴────┐
+   Nginx/ PHP   │     │         │
+   Apache       │    MySQL    Valkey/Redis
+     │    │     │     │         │
+     │    │     │  Persistent  Cache/Queue/
+     │    │     │  data        Sessions
+     │    └─────┼──────────────┤
+     │          │              │
+└───────── Laravel app    │
+                        │        │
+                        ▼        ▼
+                     Browser cache
+
+=============================================================================
+1.1 CURRENT DEV ARCHITECTURE (as-is today, on the dev PC)
+=============================================================================
+                   Developer PC (Windows + Laragon)
+
+   ┌──────────────────────────────────────────────────────────────┐
+   │                                                              │
+   │   Browser ──► https://cimh.test                              │
+   │                   │                                          │
+   │                   ▼                                          │
+   │   Laragon: Apache (port 80) ──► PHP-FPM ──► Laravel 13       │
+   │                   │                                          │
+   │                   ├──────────► storage/ on disk:             │
+   │                   │             cache / queue / sessions     │
+   │                   ▼             ("database" drivers)         │
+   │   MySQL (Laragon bundle) ◄── persistent data ─────────────── │
+   │                                                              │
+   └──────────────────────────────────────────────────────────────┘
+   (No Cloudflare / tunnel / Valkey yet - everything on the dev PC)
+
+   Target change: the dev-PC parts (Laragon + MySQL) move unchanged
+   to the Windows Server; Cloudflare edge + Valkey are ADDED around
+   them (section 1). The app code itself does not change.
+
+=============================================================================
+2. COMPONENT ROLES (who does what)
+=============================================================================
+2.1 Users
+    - Office LAN users  : inside the office network.
+    - Remote users      : outside, connect over VPN into the office LAN,
+                          then reach CIMH through the same path.
+    - Every user's browser caches static assets locally (browser cache
+      layer at the bottom of the diagram) - repeat visits load JS/CSS/
+      fonts/images from the local cache, not from the server.
+
+2.2 Cloudflare (edge layer - front door of the system)
+    - CDN        : caches static assets (JS/CSS/woff2/images built by
+                   Vite into public/build, plus /videos) at Cloudflare
+                   edge locations world-wide -> faster loads, far less
+                   traffic hitting the Windows Server.
+                   IMPORTANT: this project is now FULLY LOCAL (no CDN
+                   dependencies - localization task) so every asset is
+                   cacheable first-party content.
+    - WAF        : Web Application Firewall - filters malicious requests
+                   (SQLi/XSS/bots) BEFORE they reach the server.
+    - DDoS       : absorbs distributed denial-of-service floods at the
+                   edge - the origin (Windows Server) never sees them.
+    - Tunnel     : cloudflared - an outbound-only connection from the
+                   Windows Server to Cloudflare. NO ports need to be
+                   opened on the firewall/router; there is no public IP
+                   to attack. This is the recommended ingress method.
+
+2.3 Windows Server (origin layer)
+    - Runs Laragon (the same stack used in dev today).
+    - Laragon provides:
+        Nginx OR Apache  -> web server, serves static assets directly
+                            and proxies PHP requests.
+        PHP (PHP-FPM)    -> executes the Laravel application.
+        Laravel app      -> the CIMH application itself (routes,
+                            controllers, models, views, queue workers).
+    - The web server serves public/ as document root. public/build
+      holds the compiled Vite assets; the PWA service worker + manifest
+      live here too.
+
+2.4 MySQL (persistent data)
+    - The system of record: users, patients, billing, payroll, reports,
+      sessions table (if DB sessions), all durable data.
+    - Runs as a Windows service under/alongside Laragon.
+
+2.5 Valkey / Redis (in-memory layer)
+    - Valkey (recommended - open-source Redis fork) or Redis.
+    - Used for:
+        CACHE   -> config cache, route cache, view cache, app cache
+                   (Cache::put / cache()), rate limiting (throttle).
+        QUEUE   -> background jobs (queue workers process them).
+        SESSIONS-> shared session store so all requests/workers see the
+                   same session.
+    - Data here is VOLATILE - can be lost/cleared any time, it is not
+      persistent storage. Only MySQL stores durable data.
+    - Laravel connects to it via the phpredis extension (REDIS_CLIENT
+      =phpredis already set) - Valkey is drop-in compatible with the
+      Redis protocol, no code changes needed.
+
+  Data ownership map (what lives where):
+
+    MySQL (persistent)                  Valkey/Redis (volatile)
+    ───────────────────────             ─────────────────────────────
+    users, patients,                    config / route / view caches
+    billing, payroll,                   Cache::put() application data
+    reports, all durable                queue jobs
+    records                             sessions, rate-limit counters
+    (system of record)                  (rebuildable - never the truth)
+    -> backup, protect                  -> clear freely, never backup
+
+=============================================================================
+3. REQUEST LIFECYCLE (what happens on every click)
+=============================================================================
+ 1. Browser requests https://cimh.example.com/myapp/dashboards/analytics
+ 2. Request hits Cloudflare (nearest edge):
+    - WAF rules inspect it (block/allow).
+    - If it is a static asset (e.g. /build/assets/app-*.js) and cached
+      at the edge -> served straight from Cloudflare, server untouched.
+    - DDoS protection silently absorbs any flood.
+ 3. Not cached / dynamic request -> Cloudflare forwards it through the
+    Tunnel (encrypted, outbound from the server) to Nginx/Apache.
+ 4. Nginx/Apache:
+    - static file matches (/build/..., /videos/..., /storage/...) ->
+      served directly, never hits PHP.
+    - everything else -> PHP-FPM executes Laravel.
+ 5. Laravel:
+    - reads/writes config/route/view caches, sessions, queue, app cache
+      in Valkey/Redis (in-memory, fast).
+    - reads/writes durable data in MySQL.
+ 6. Response travels back through the Tunnel + Cloudflare (edge cache
+    may store it if cacheable) to the browser.
+ 7. Browser stores cacheable responses (hashed Vite assets = immutable,
+    long max-age) - next visit may not even hit the network.
+
+  Sequence view (time flows down):
+
+   1. Browser ─────────────────────────────► Cloudflare
+   2. Cloudflare: WAF check + CDN lookup
+      (cached static asset? -> serve straight from edge, STOP)
+   3. Cloudflare ──(tunnel)──► Nginx/Apache on Windows Server
+   4. Nginx/Apache: /build/*, /videos/*, /storage/* -> serve, STOP
+   5. Nginx/Apache ──► PHP-FPM ──► Laravel (routes/controllers/views)
+   6. Laravel ──► Valkey/Redis   (config cache, sessions, queue,
+                                  Cache::put, rate limits)
+   7. Laravel ──► MySQL          (durable reads/writes)
+   8. Response back: Laravel ──► Nginx ──► tunnel ──► Cloudflare
+      ──► Browser (edge may cache it if cacheable)
+   9. Browser caches static: immutable hashed /build/assets/* + PWA
+      precache -> next visit may skip steps 1-8 entirely.
+
+=============================================================================
+4. CURRENT STATE vs TARGET (gap analysis - what already exists)
+=============================================================================
+ ALREADY DONE in the repo:
+ [x] Laravel 13.25.0 / PHP 8.4 app, single codebase.
+ [x] Localized assets - ZERO third-party/CDN runtime dependencies, all
+     built into public/build (Vite) -> 100% Cloudflare-CDN-cacheable.
+ [x] PWA support (manifest + pwa-sw.js service worker) - offline cache
+     layer already in the browser (works with any of the above).
+ [x] Vite built assets versioned with content hashes (immutable
+     filenames = safe long browser/CDN caching).
+ [x] Application works behind any root URL (/myapp and /build paths
+     resolved at runtime).
+ [x] Mapbox API is the only legitimate external SERVICE (maps on fleet
+     pages) - must be allowlisted in CSP/firewall, NOT localized.
+
+ STILL TO DO (implementation phase, later):
+ [ ] Cloudflare account + zone for the domain (DNS proxied mode).
+ [ ] cloudflared tunnel from the Windows Server to Cloudflare.
+ [ ] Windows Server + Laragon production setup (same as dev).
+ [ ] Install/configure Valkey (or Redis) as a Windows service.
+ [ ] Switch .env from database drivers to valkey/redis (section 5).
+ [ ] Enable PHP extensions: phpredis (already planned: REDIS_CLIENT
+     =phpredis).
+ [ ] Move sessions off DB: SESSION_DRIVER=valkey (recommended) or redis.
+ [ ] Run queue workers as persistent background process.
+ [ ] Server-side caching strategy (section 6).
+ [ ] HTTPS certificates (Cloudflare origin + browser).
+ [ ] Security hardening (section 7).
+
+  Asset delivery - BEFORE vs AFTER localization:
+
+   BEFORE (template as shipped)                AFTER (current state)
+   ───────────────────────────────             ─────────────────────────
+   Browser ─► fonts.googleapis.com CSS         Browser ─► own server ONLY:
+   Browser ─► fonts.gstatic.com woff2            └► /build/assets/publicsans-*-<hash>.woff2
+   Browser ─► cdn.plyr.io demo mp4               └► /build/assets/main-*.css, app-*.js
+   + page makes 3rd-party network calls          └► /videos/*.mp4 (local copy)
+   + fonts can fail / be slow / get blocked      + zero external asset calls
+   + nothing cacheable behind our own CDN        + every byte cacheable via Cloudflare
+
+=============================================================================
+5. PRODUCTION .env VALUES (target - apply during implementation)
+=============================================================================
+ Current (.env.example)                    Target (production)
+ ----------------                          ---------------------
+ SESSION_DRIVER=database                   SESSION_DRIVER=valkey
+ QUEUE_CONNECTION=database                 QUEUE_CONNECTION=valkey
+ CACHE_STORE=database                      CACHE_STORE=valkey
+ REDIS_CLIENT=phpredis                     REDIS_CLIENT=phpredis  (keep)
+
+ (If the installed Laravel 13 config files expose only a "redis"
+  driver - as in this repo - use CACHE_STORE=redis / QUEUE_CONNECTION
+  =redis / SESSION_DRIVER=redis instead. Valkey speaks the Redis
+  protocol, so "redis" and "valkey" driver names both work against a
+  Valkey server; do not invent a driver name that the installed
+  config/cache.php does not ship. Verify with `php artisan config:show
+  cache` before choosing.)
+
+ Other production keys:
+ APP_ENV=production
+ APP_DEBUG=false
+ APP_URL=https://<public-domain>   (the Cloudflare-facing domain)
+ SESSION_SECURE_COOKIE=true        (HTTPS everywhere via Cloudflare)
+ TRUSTED_PROXIES / TRUSTED_HOSTS   (trust Cloudflare tunnel/proxy IPs
+                                    so Laravel sees real client IPs)
+ VITE_API_BASE_URL=<real backend URL>
+ VITE_MAPBOX_ACCESS_TOKEN=<real token>   (Mapbox = allowed external)
+
+ NOTE: any .env change to VITE_* or SERVE_SAME_PAGES requires
+       `npm run build` before it takes effect (Vite values are baked
+       into the bundle at build time).
+
+=============================================================================
+6. CACHING STRATEGY (three layers)
+=============================================================================
+ L1 - Browser cache: Vite hashed assets (public/build/assets/*) are
+      immutable -> serve with Cache-Control: public, max-age=31536000,
+      immutable. PWA service worker precaches app shell for offline.
+ L2 - Cloudflare CDN: cache /build/assets/* and /videos/* at the edge
+      (Cache Rules: extension list js/css/woff2/mp4 + /build/* path).
+      Dynamic pages: standard caching or CF Cache Everything only if
+      responses are truly cacheable (careful with authenticated pages).
+ L3 - Laravel app cache: config/route/view cache via `php artisan
+      optimize` (stored in valkey/redis once enabled), plus Cache::put
+      for expensive queries/results. Queue for slow/background work.
+
+  The three layers stacked:
+
+   ┌───────────────────────────────────────────────────────────────┐
+   │ L1  BROWSER CACHE  (every user's device)                       │
+   │     /build/assets/* -> immutable, Cache-Control 1 year         │
+   │     PWA service worker precaches app shell (offline support)   │
+   └───────────────────────────────┬───────────────────────────────┘
+                                   │ cache miss / first visit
+   ┌───────────────────────────────▼───────────────────────────────┐
+   │ L2  CLOUDFLARE CDN  (300+ edge locations)                      │
+   │     /build/* + /videos/* cached at the edge; WAF in front      │
+   └───────────────────────────────┬───────────────────────────────┘
+                                   │ tunnel
+   ┌───────────────────────────────▼───────────────────────────────┐
+   │ L3  LARAVEL APP CACHE  (Valkey/Redis, in-memory)               │
+   │     config / route / view caches, Cache::put, sessions,        │
+   │     rate limits, queue jobs                                    │
+   └───────────────────────────────┬───────────────────────────────┘
+                                   │ only uncached work reaches
+   ┌───────────────────────────────▼───────────────────────────────┐
+   │     MySQL  (durable system of record)                          │
+   └───────────────────────────────────────────────────────────────┘
+
+=============================================================================
+7. SECURITY CHECKLIST (when implementing)
+=============================================================================
+ [ ] Cloudflare WAF rules: block SQLi/XSS, country/geo allowlist to
+     office+VPN regions, challenge unknown bots.
+ [ ] Zero open inbound ports: everything through the Tunnel; no 80/443
+     exposed, no RDP port exposed to internet (VPN for admin).
+ [ ] VPN only for office/remote staff - Cloudflare Access as an
+     alternative/extra layer for /myapp admin paths.
+ [ ] HTTPS: Cloudflare full(strict) mode + origin certificate on the
+     server; SESSION_SECURE_COOKIE=true.
+ [ ] Trust Cloudflare/Tunnel proxy headers (TRUSTED_PROXIES) so logs
+     and throttle see real IPs - do NOT trust blindly.
+ [ ] Keep CSP absent-or-minimal-risk: with all assets local, a strict
+     Content-Security-Policy is now possible - allow only 'self',
+     ws (dev), and maps.mapbox.com for the fleet map.
+ [ ] Rotate/pin: APP_KEY unique per server, Mapbox token scoped,
+     Cloudflare API tokens least-privilege.
+ [ ] MySQL: non-root app user, remote bind disabled (localhost only),
+     nightly/offsite backups (mysqldump + storage/ backup).
+ [ ] Windows Server: keep updated, Laragon processes run as a service
+     under a least-privilege account, antivirus + firewall.
+ [ ] License review: the localized demo video (public/videos/
+     view-from-a-blue-moon-trailer-576p.mp4) is flagged REQUIRES
+     MANUAL LICENSE REVIEW - do NOT ship in production until cleared.
+
+=============================================================================
+8. IMPLEMENTATION PLAN (phases - do this later, not now)
+=============================================================================
+   ┌────────────────┬──────────────────┬──────────────────┬──────────────────┐
+   │ PHASE 1        │ PHASE 2          │ PHASE 3          │ PHASE 4          │
+   │ CLOUDFLARE     │ WINDOWS SERVER   │ DATA LAYER       │ OPS              │
+   ├────────────────┼──────────────────┼──────────────────┼──────────────────┤
+   │ DNS proxy      │ Laragon install  │ MySQL setup      │ queue workers    │
+   │ tunnel create  │ code deploy      │ Valkey service   │ (NSSM /          │
+   │ WAF + CDN      │ .env + optimize  │ switch .env      │  scheduled task) │
+   │ rules          │                  │ drivers          │ backups          │
+   │                │                  │                  │ full-path test   │
+   └────────────────┴──────────────────┴──────────────────┴──────────────────┘
+   (edge first)     (origin)           (data + drivers)   (run & verify)
+
+ PHASE 1 - Edge (Cloudflare)
+   1. Add domain to Cloudflare, proxy DNS records.
+   2. Create tunnel: install cloudflared on the Windows Server, run
+      `cloudflared tunnel create cimh`, point it at localhost:80.
+   3. Set WAF + CDN cache rules (section 6/7).
+
+ PHASE 2 - Origin (Windows Server + Laragon)
+   4. Install Laragon on the Windows Server, create a production site
+      config (Nginx or Apache - match what is decided later).
+   5. Deploy the CIMH code (git clone / pull), composer install
+      --no-dev, npm run build on the server (or upload public/build).
+   6. Create the production .env (section 5), php artisan key:generate,
+      php artisan migrate --force, php artisan optimize.
+
+ PHASE 3 - Data layer
+   7. Install MySQL (Laragon bundle) + create app database/user.
+   8. Install Valkey as a Windows service (official Windows build of
+      Valkey, or Memurai/Redis for Windows as alternatives), configure
+      password + bind 127.0.0.1.
+   9. Switch .env to valkey/redis drivers (section 5), clear+rebuild
+      caches: php artisan config:clear && php artisan optimize.
+
+ PHASE 4 - Ops
+  10. Start queue worker permanently (php artisan queue:work - daemon
+      style / scheduled task / Supervisor is Linux-only -> on Windows
+      use NSSM or a scheduled task).
+  11. Backups: MySQL dump + storage/ + .env, scheduled.
+  12. Test full path: browser -> Cloudflare -> tunnel -> Laragon ->
+      MySQL/Valkey. Verify zero external asset requests (all /build).
+
+=============================================================================
+9. OPEN DECISIONS (defer - noted for later)
+=============================================================================
+ [ ] Nginx vs Apache under Laragon on the production server.
+ [ ] Valkey official Windows build vs Memurai vs Redis for Windows.
+ [ ] Session driver final choice (valkey/redis vs database fallback).
+ [ ] VPN provider/mode (SSTP/OpenVPN/WireGuard) for office + remote.
+ [ ] Whether Cloudflare Access protects admin routes in addition to VPN.
+ [ ] Domain + subdomain layout (cimh.example.com, /myapp vs /build).
+ [ ] Queue: same server workers vs separate worker host.
+
+=============================================================================
+10. RELATED FILES IN THIS REPO
+=============================================================================
+ vendor-assets-maintenance-guide.txt   - how localized assets are tracked
+                                          and upgraded (feed the CDN).
+ PROJECT-NOTES.txt                     - dev stack notes (Laragon, /myapp
+                                          vs /build, SERVE_SAME_PAGES).
+ docs/external-assets-inventory.md     - what was external / remains
+                                          external (Mapbox, /up page).
+ docs/external-assets-migration-report.md - proof all assets are local.
+ .env.example                          - current dev values (section 5).
+ config/{cache,queue,session,database}.php - driver options available.
+ compose.yaml                          - Laravel Sail dev-only file with
+                                          redis:alpine; NOT used in this
+                                          production plan (no Docker).
+=============================================================================

@@ -1,0 +1,266 @@
+=====================================================================
+CIMH - ASSET LOCALIZATION TRACKER (feature/localizeeveryrss)
+=====================================================================
+Spec  : localization-prompt.txt (project base)
+Task  : Migrate EVERY externally hosted frontend asset to local /
+        self-hosted assets WITHOUT breaking existing functionality.
+        Asset-localization ONLY - no upgrades, no refactoring, no
+        redesign. Preserve exact versions, load order, globals,
+        CSS cascade, page/module loading behavior, security.
+Rules : Follow the spec's ABSOLUTE RULES and STOP CONDITIONS. When in
+        doubt -> STOP and ask. Never expose secrets in reports.
+
+>>> OVERRIDING PROJECT RULE (from user):
+>>> WORK ON /myapp ONLY. DO NOT touch or change anything related to the
+>>> /build path (build pages, build-specific config, build resources).
+>>> If any change would affect /build behavior, STOP and ask first.
+>>> (Note: /myapp and /build share the same JS bundle/origin - if a
+>>> shared file MUST change for myapp, verify /build stays untouched
+>>> behaviorally and mention it explicitly before committing.)
+
+STATUS LEGEND: [ ] pending   [x] done   [~] in progress   [!] blocked/waiting
+
+=====================================================================
+TODO LIST
+=====================================================================
+
+[x] 0. GIT SAFETY CHECKPOINT (spec sec.1)
+    [x] git status - inspect working tree, identify any existing user changes
+    [x] Record pre-migration commit hash: git rev-parse HEAD  (-> 7b148c6)
+    [x] No unrelated user changes found (only untracked localization-prompt.txt
+        + localization-todo.txt, which are ours)
+    [x] No git reset --hard / stash / overwrite without approval
+    [x] Checkpoint commit already exists (7b148c6 "pwa and fake api sorted...")
+
+[x] 1. READ THE PROJECT ARCHITECTURE (spec sec.2)
+    [x] Laravel 13 (^13.0), PHP 8.4.12 / 8.3+ required
+    [x] Vue 3.5.22 / Vite 7.1.12 / Node 22.15.0 / npm 10.8.2
+    [x] package.json + package-lock.json - versions snapshotted
+    [x] vite.config.* - VitePWA, copy-pwa-sw-to-root hook, build to public/build
+    [x] resources/ js+css+fonts, public/, app/ (Http/Controllers, Models,
+        Providers only - no Middleware dir), routes/
+    [x] Blade: single application.blade.php, @vite directive only, no CDN tags
+    [x] CSP: none configured (bootstrap/app.php empty withMiddleware)
+    [x] Service worker: pwa-sw.js stub + MSW mockServiceWorker on scope '/' -
+        workbox precache all-local
+    [x] Findings recorded in docs/external-assets-inventory.md
+
+[x] 2. READ-ONLY INVENTORY SCAN - FIND EVERY EXTERNAL ASSET (spec sec.3-8, 27-31)
+    [x] Blade/vue/js/scss/html/php source scan - see inventory doc
+    [x] config/ routes/ database/ .env.example scanned (no asset URLs; only
+        VITE_API_BASE_URL + VITE_MAPBOX_ACCESS_TOKEN exist as env keys)
+    [x] SW / PWA manifest / workbox / worker files checked - all local
+    [x] Build output (public/build) inspected for unexpected externals:
+        found webfontloader chunk -> traced to plugins/webfontloader.js
+    [x] Live network scan of /myapp (CDP): fonts.googleapis.com CSS +
+        fonts.gstatic.com woff2 (Public Sans) = the only runtime externals
+    [x] Other pages scanned (academy, maps, cards, dashboards...): found
+        cdn.plyr.io demo mp4 (academy) + Mapbox API (fleet) - see inventory
+    [x] Exact versions: Public Sans v21 (from gstatic URL + captured CSS);
+        webfontloader 1.6.28; mapbox-gl 3.5.2
+    [x] Classified every asset (A-G) - inventory doc sec.1-5
+    [x] docs/external-assets-inventory.md written
+    >>> STOP: inventory created - PRESENTED to user for approval (spec sec.6)
+        APPROVED 2026-08-20: (1) localize Public Sans; (2) download demo
+        video locally too (user decision; video flagged REQUIRES MANUAL
+        LICENSE REVIEW in manifest). EXECUTION STARTED.
+
+[x] 3. LOCALIZATION STRATEGY PER ASSET (spec sec.9-12, 18-25, 39)
+    [x] Public Sans v21: download 6 exact woff2 (2 styles x 3 subsets) ->
+        resources/fonts/vendor/public-sans/ (binary, unmodified)
+    [x] Mirror EXACT Google @font-face CSS -> resources/css/vendor/
+        public-sans/_public-sans.scss (provenance header, no edits to fonts)
+        NOTE: relative url() needed THREE ../ (../../../fonts/...) -
+        reproduced in isolated vite 7.1.12 repro; ../../ left urls
+        unresolved at build time. Fixed + verified.
+    [x] webfontloader.js: import local SCSS via Vite + remove
+        webfontloader.load({google...}) call; package stays installed
+    [x] Demo video: download mp4 -> public/videos/; update the 3 myapp
+        refs (pages/apps/academy/*.vue); DO NOT touch pages-build twins
+    [x] Mapbox + /up health page: documented exceptions, unchanged
+
+[x] 4. PROVENANCE + MANIFEST (spec sec.13-16)
+    [x] docs/vendor-assets-manifest.json - 7 assets, sha256 all verified
+    [x] docs/third-party-licenses.md - OFL-1.1 + video REQUIRES MANUAL
+        LICENSE REVIEW
+    [x] scripts/verify-vendor-assets.py - run: ALL OK (exit 0)
+    [x] docs/external-assets-migration-report.md - files changed,
+        verification table, rollback steps
+
+[x] 5. VERIFICATION (spec sec.17-25, 33-46)
+    [x] npm run build - success (1m30s); fonts emitted as hashed assets
+    [x] CDP live scan /myapp/login + /myapp/dashboards/analytics:
+        EXTERNAL REQUESTS: NONE (no googleapis/gstatic/cdn.plyr)
+        local font /build/assets/publicsans-*-<hash>.woff2 -> 200
+    [x] CDP live scan /build/login: same - NONE external, font 200
+    [x] Build chunks: myapp academy pages -> /videos/... local; build
+        twins -> cdn.plyr.io UNCHANGED (flagged per myapp-only rule)
+    [x] Video HEAD via browser fetch: 200 video/mp4 49,900,386 B
+    [x] Login page renders, fake-api works, install text present
+    [x] Pre-existing broken ref (section-title-icon.png) documented,
+        NOT introduced by this task
+    [x] No dependency changes (package.json/lock untouched)
+
+[x] 6. COMMIT + PUSH (spec sec.32, 39, 46)
+    [x] Only intended files staged (no .env/secrets, no localization
+        prompt/todo user files)
+    [x] Commit + push to origin/feature/localizeeveryrss
+
+[ ] 3. LOCALIZATION STRATEGY PER ASSET (spec sec.9-12, 18-25, 39)
+    [ ] If official npm package exists -> prefer npm, pin EXACT version
+        (e.g. npm install <pkg>@<exact-version> - never bare/latest)
+    [ ] Google Fonts (spec sec.23): prefer compatible official @fontsource
+        package; otherwise download woff2 files locally; update @font-face;
+        do not download unnecessary weights/subsets; never modify binaries
+    [ ] Otherwise direct local vendor files under:
+        resources/js/vendor/<lib>/  resources/css/vendor/<lib>/
+        resources/fonts/vendor/<lib>/  resources/images/vendor/<lib>/
+    [ ] Preserve global JS variables (window.$ etc.) if code depends on them
+        (spec sec.19) and script load order (spec sec.20), CSS order (sec.21)
+    [ ] SRI: record original integrity= values; remove/update only when the
+        served file changed (spec sec.24) - document decision
+    [ ] Source maps: localize or safely remove sourceMappingURL (spec sec.25)
+    [ ] Do NOT change loading scope (global vs page/module) (spec sec.39)
+
+[ ] 4. PROVENANCE (spec sec.13-14, 16, 41)
+    [ ] File headers on every manually localized TEXT vendor file
+        (CIMH Vendor Asset: library/version/original URL/package/license/
+        origin/DO NOT EDIT) - never on binary files
+    [ ] docs/vendor-assets-manifest.json - authoritative machine-readable
+        record: library, type, version, original_url, source_domain, package,
+        package_version, local_path, sha256, license, license_url,
+        localized_at, source_type, status, notes (no secrets)
+    [ ] docs/third-party-licenses.md - library/version/license/license source/
+        original URL/package/local path; UNKNOWN if unknown; mark
+        "REQUIRES MANUAL LICENSE REVIEW" if unclear - do not proceed silently
+    [ ] scripts/verify-vendor-assets.py (or .js) - reads manifest, checks
+        existence + sha256, reports OK/MODIFIED/MISSING/INVALID, non-zero
+        exit on failure (spec sec.15)
+    [ ] Vendor files immutable: no manual patches to minified third-party code
+
+[ ] 5. REPLACE EXTERNAL REFERENCES (spec sec.17, 22, 32)
+    [ ] Replace each external runtime asset reference with local/Vite reference
+    [ ] Do NOT touch: API endpoints, hyperlinks, user-provided URLs, OAuth,
+        payment/webhook endpoints, maps, legitimate external services
+    [ ] Ensure localized assets are included in the final build (Vite)
+
+[ ] 6. CSP CHECK (spec sec.33)
+    [ ] Inspect CSP middleware/headers/Apache config
+    [ ] Remove obsolete CDN permissions ONLY for domains no longer needed
+    [ ] Ensure 'self' allows local assets; do NOT weaken CSP, no '*'
+
+[ ] 7. PACKAGE-LOCK SAFETY (spec sec.10, 35)
+    [ ] Snapshot package.json/package-lock.json BEFORE any install
+    [ ] After install: verify ONLY intended deps changed; report all changes
+    [ ] STOP if unrelated upgrades occur; no suspicious/malicious packages
+
+[ ] 8. BUILD + REGENERATE (spec sec.34, 40)
+    [ ] npm run build (existing process only; never hand-edit public/build)
+    [ ] Verify hashed asset output + existing Laravel/Vite caching intact
+
+[ ] 9. TESTING (spec sec.36)
+    [ ] npm install (verify lock changes), npm run build, php artisan
+        optimize:clear
+    [ ] Run existing Laravel tests + frontend tests + lint if present
+    [ ] Manually verify: login, dashboard, patients, registration, billing,
+        payroll, reports, DataTables, forms, modals, date pickers, charts,
+        editors, exports, uploads, auth/authorization
+    [ ] No JS/CSS errors, no missing fonts/images, no broken plugins/modals/
+
+[ ] 10. NETWORK VERIFICATION (spec sec.37)
+    [ ] Browser DevTools/Network scan (headless CDP): all asset requests must
+        be cimh.test -> local /build/assets/... - zero third-party asset calls
+    [ ] Final CDN scan (spec sec.32): fonts.googleapis.com, fonts.gstatic.com,
+        cdn.*, unpkg.com, cdnjs.cloudflare.com, ajax.googleapis.com,
+        stackpath.bootstrapcdn.com, code.jquery.com, cdn.jsdelivr.net + others
+    [ ] Categorize every remaining external URL (asset vs service vs API vs
+        hyperlink vs user URL vs manual review)
+
+[ ] 11. DOCUMENTATION + REPORT (spec sec.42-43, 45)
+    [ ] docs/vendor-assets.md
+    [ ] docs/external-assets-migration-report.md: pre-migration commit hash,
+        files modified/added/deleted, packages changed, assets localized/not,
+        remaining external deps, test + build results, known risks,
+        rollback procedure (Git-based, no destructive commands)
+
+[ ] 12. FINAL AUDIT + OUTPUT (spec sec.44-45)
+    [ ] Totals: external assets found / localized / npm-managed /
+        direct-vendor / legitimate external / failed / manual review
+    [ ] Report: package.json + lock changes, files added/modified/deleted,
+        CSP changes, SW/PWA changes, remaining CDN refs + network requests
+    [ ] 24-point final output list from spec sec.45
+
+=====================================================================
+WORK LOG (append entries as work happens - date, step, what was done,
+result, next action)
+=====================================================================
+2026-08-20 | branch feature/localizeeveryrss created from feature/pwa
+            | (pushed). Live network scan of /myapp identified the only
+            | runtime external assets: Public Sans via fonts.googleapis.com
+            | CSS + fonts.gstatic.com woff2. Rest of app is already local.
+            | User paused localization work; tracker file created.
+2026-08-20 | USER RULE ADDED: myapp-only policy - never change /build
+            | resources/config; shared-file changes must be verified
+            | against /build behavior and flagged before committing.
+2026-08-20 | Steps 0-2 DONE: git checkpoint (HEAD 7b148c6, tree clean),
+            | architecture read (Laravel 13 / Vue 3.5.22 / Vite 7.1.12 /
+            | Node 22 / npm 10.8.2), full read-only scan completed.
+            | INVENTORY CREATED: docs/external-assets-inventory.md
+            | Findings: (1) Public Sans v21 via webfontloader -> Google
+            | Fonts (the only real external frontend asset, 6 woff2
+            | files, OFL-1.1, plan = local woff2 + mirrored @font-face);
+            | (2) cdn.plyr.io demo mp4 ~46MB (REQUIRES MANUAL LICENSE
+            | REVIEW / user decision - recommend keep external);
+            | (3) Mapbox tiles API = legitimate external service;
+            | (4) Laravel /up health page vendor refs = exception.
+            | No CSP present. No SRI/importmaps/workers/WASM.
+            | PRESENTED INVENTORY - WAITING FOR USER APPROVAL (spec
+            | sec.6: no app file may change before explicit approval).
+2026-08-20 | APPROVED (user): localize Public Sans + download demo video.
+            | IMPLEMENTED: 6 woff2 downloaded (exact Google binaries,
+            | sha256 in manifest), 30-block @font-face mirror in
+            | resources/css/vendor/public-sans/_public-sans.scss, Vite
+            | bundles fonts (hashed). FIXED build-time url resolution
+            | bug (../../../ needed - verified in isolated vite repro).
+            | webfontloader.js v2.0.0 imports local SCSS (no google call).
+            | Video -> public/videos/ (byte-identical, flagged REQUIRES
+            | MANUAL LICENSE REVIEW); 3 myapp academy refs updated;
+            | /build twins UNCHANGED (rule).
+            | VERIFIED live (CDP): /myapp + /build = ZERO external
+            | requests; local woff2 + video 200. Manifest + licenses +
+            | verify script + migration report written (verify: ALL OK).
+            | COMMITTED + pushed to origin/feature/localizeeveryrss.
+2026-08-20 | USER REQUEST (post-localization robustness): app must render
+            | without errors when public/build is missing AND when it is
+            | present (and when dev server runs). Fix: application.blade.php
+            | v2.0.0 - gate @vite() behind public/hot OR
+            | public/build/manifest.json existence (else console.warn),
+            | gate the PWA manifest link behind build existence. SHARED
+            | FILE (serves both /myapp and /build) - flagged per rule;
+            | behavior identical for both bases.
+            | VERIFIED via CDP, 3 states:
+            |  1) build present        : 200, /build/assets tags, manifest  OK
+            |  2) build missing        : 200, no tags, warn script, NO 500  OK
+            |  3) hot file (dev server): 200, localhost:5173 tags          OK
+            | (build folder temporarily moved + restored after test)
+
+=====================================================================
+CHANGES / COMMITS (log every commit made for this task)
+=====================================================================
+- (none yet)
+
+=====================================================================
+STOP CONDITIONS CHECKLIST (spec sec.46 - STOP + ask before these)
+=====================================================================
+[ ] Exact library version cannot be determined
+[ ] License unclear for a manually redistributed asset
+[ ] Localization requires a dependency upgrade or changing
+    Laravel/Vue/Vite/Node/PHP versions
+[ ] npm package appears suspicious or ambiguous
+[ ] Asset is dynamically generated and its behavior is unclear
+[ ] External service is required at runtime
+[ ] CSP changes would weaken security
+[ ] Package installation changes unrelated dependencies
+[ ] Existing user changes would be overwritten
+[ ] Migration would require changing business logic
+[ ] Asset cannot be localized without changing functionality

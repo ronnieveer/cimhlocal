@@ -1,0 +1,1 @@
+import{Z as a,bz as r,cv as y}from"./main-B_pb99zg.js";const m=(e,t)=>a(()=>{if(!t?.query)return r(e);const s=r(e),u=r(t?.query),c=Object.fromEntries(Object.entries(u).map(([n,o])=>[n,r(o)]));return`${s}${c?`?${y(c)}`:""}`});export{m as c};

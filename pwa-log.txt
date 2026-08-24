@@ -1,0 +1,251 @@
+====================================================================
+PWA IMPLEMENTATION LOG - CIMH
+Branch: feature/pwa
+Date: 2026-08-19
+====================================================================
+
+OBJECTIVE
+---------
+Convert the existing Vue.js (Vuexy) + Laravel application into an
+installable Progressive Web App WITHOUT changing existing business
+functionality. Followed pwa.txt phases 1-6 (Analyze -> Plan -> Implement
+-> Build/Test -> Fix -> Regression).
+
+====================================================================
+IMPLEMENTED CHANGES
+====================================================================
+
+1. DEPENDENCIES
+---------------
++ vite-plugin-pwa@1.3.0        (devDependency)  - chosen for Vite 7
+                                                    compatibility (peer:
+                                                    vite ^7.0.0 verified
+                                                    via `npm view`)
++ workbox-build@7.4.1          (auto-installed peer)
++ workbox-window@7.4.1         (auto-installed peer)
+No other dependencies changed. No framework/migration changes.
+
+2. .env / .env.example
+----------------------
+Added PWA name parameters (requested by user):
+  APP_FULL_NAME=Chaitanya      # full application name
+  APP_SHORT_NAME=CIMH          # short name (install label, taskbar)
+  APP_NAME_MODE=both           # 'full' | 'short' | 'both'
+  VITE_APP_FULL_NAME="${APP_FULL_NAME}"
+  VITE_APP_SHORT_NAME="${APP_SHORT_NAME}"
+  VITE_APP_NAME_MODE="${APP_NAME_MODE}"
+Behavior of APP_NAME_MODE:
+  - full  -> full name everywhere
+  - short -> short name everywhere
+  - both  -> full name in UI/title, short name for short_name/install
+NOTE: changing any of these requires `npm run build` to take effect.
+
+3. themeConfig.js
+-----------------
+`title` is now mode-aware (reads VITE_APP_NAME_MODE / VITE_APP_FULL_NAME /
+VITE_APP_SHORT_NAME with fallback to VITE_APP_NAME then 'MyApp').
+Used everywhere the UI shows the app name (navbar, login card, etc.).
+
+4. resources/views/application.blade.php
+---------------------------------------
+- <title> now uses the mode-aware name ($uiAppName) from .env
+- Added <link rel="manifest" href="/build/manifest.webmanifest">
+- Added <meta name="theme-color" content="#7367F0">
+- Added apple-touch-icon + apple-mobile-web-app metas
+- Loader localStorage keys now use $uiAppName prefix (keeps them in sync
+  with the frontend namespaceConfig which uses the app title)
+
+5. vite.config.js
+-----------------
+- Added VitePWA plugin (registerType: 'prompt', injectRegister: false,
+  filename sw.js, manifestFilename manifest.webmanifest)
+- Manifest generated from .env names (full/short/mode):
+    name:          Chaitanya (full name)
+    short_name:    CIMH
+    description:   CIMH - Hospital management dashboard application
+    start_url:     /myapp/
+    scope:         /
+    display:       standalone
+    theme_color:   #7367F0   background_color: #ffffff
+    icons:         /icons/pwa-192x192.png
+                   /icons/pwa-512x512.png
+                   /icons/maskable-icon-512x512.png (maskable)
+- Workbox caching strategy (SAFE):
+    * PRECACHE only hashed static build assets
+      (assets/**/*.{js,css,fonts,img}) - never the HTML, never APIs
+    * navigateFallback: /offline.html  (network-first; offline only)
+    * navigateFallbackDenylist: /api/, /storage/, mockServiceWorker
+    * runtimeCaching: /icons/* (CacheFirst, 1y) + /offline.html
+      (NetworkFirst) ONLY. NO API caching of any kind - sensitive data
+      is never stored in the SW cache.
+    * clientsClaim: true, cleanupOutdatedCaches: true
+    * maximumFileSizeToCacheInBytes raised to 5 MiB (main CSS is ~3.2 MB)
+- Added closeBundle hook (copy-pwa-sw-to-root, sequential:true) that
+  copies sw.js + workbox-*.js from public/build to public/ root so the
+  service worker scope covers BOTH /myapp and /build.
+- PWA is DISABLED in dev (devOptions.enabled: false) - `npm run dev` is
+  unaffected; SW only exists in production builds.
+
+6. public/offline.html (NEW)
+----------------------------
+Branded offline fallback page (CIMH logo + "You're offline" + Retry).
+Served by the service worker only when the network is unavailable - so
+users never see misleading stale data, just a clean offline notice.
+
+7. PWA ICONS (NEW - public/icons/)
+----------------------------------
+Generated with the official @vite-pwa/assets-generator (run via npx,
+no permanent dependency added) from the existing CIMH logo (reused
+resources/images/logo.svg paths):
+  pwa-192x192.png, pwa-512x512.png, maskable-icon-512x512.png,
+  apple-touch-icon-180x180.png, cimh-logo.svg (source)
+Existing root favicon.ico was NOT replaced (per spec).
+
+8. resources/js/composables/usePwa.js (NEW)
+-------------------------------------------
+Professional PWA runtime logic:
+  - Registers /sw.js at root scope AFTER app mount (so it wins control
+    over the MSW mock worker registration)
+  - UPDATE: prompt strategy - detects a waiting SW and shows a snackbar
+    "New version available. Reload to update." with an Update button.
+    NEVER auto-reloads mid-operation. On confirm: SKIP_WAITING ->
+    controllerchange -> reload. Old cached assets are cleaned up via
+    cleanupOutdatedCaches.
+  - INSTALL: captures beforeinstallprompt, shows a ONE-TIME dismissible
+    snackbar "Install CIMH" (remembered via localStorage
+    cimh-pwa-install-dismissed). Detects standalone mode and skips the
+    prompt for already-installed users. Never shown on every page.
+  - OFFLINE: shows a snackbar when the connection drops, hides it on
+    reconnect. No fake data, no fake success.
+  - Safe for browsers without service worker support (feature check).
+
+9. resources/js/main.js
+-----------------------
+Calls initPwa() right after app.mount('#app').
+
+10. resources/js/App.vue
+------------------------
+Renders a global VSnackbar bound to pwaState (install / update /
+offline prompts) with an action button + close button.
+
+11. .gitignore
+--------------
+Added /public/sw.js and /public/workbox-*.js (build artifacts copied to
+root - regenerated on every production build).
+
+====================================================================
+VERIFICATION PERFORMED
+====================================================================
+- npm run build ......... PASSED (no errors)
+- npx eslint on all changed files ....... PASSED (0 errors)
+- Manifest JSON valid (name/short_name/start_url/scope/icons) ... OK
+- sw.js generated + copied to root /sw.js ....................... OK
+- /sw.js, /manifest.webmanifest, /offline.html, /icons/*  HTTP 200 OK
+- Service worker REGISTERED at scope / and ACTIVE + CONTROLLING
+  the page (verified via Chrome DevTools Protocol headless Edge) ... OK
+- Page is a secure context (isSecureContext: true) ................ OK
+- /myapp/ redirects to /myapp/login and renders login ............ OK
+- /build/login renders the "(Build Version)" variant ............. OK
+- No JavaScript console errors on either base ..................... OK
+- App mounts (Vuetify .v-application present) .................... OK
+- Local HTTPS (cimh.test) works with Laragon cert (trusted CA) ... OK
+  Note: curl/PowerShell fail TLS against Laragon's OpenSSL cert
+  (schannel quirk) - Edge/Chrome handle it fine. Not PWA-related.
+
+====================================================================
+KNOWN NOTES / FOLLOW-UPS
+====================================================================
+- The app currently uses MSW mock API (fake-api plugin). The PWA SW
+  does NOT cache API responses, so no mock/real data ever goes stale.
+- To test install: open https://cimh.test in Chrome/Edge (production
+  build), wait a few seconds, browser address bar will show the install
+  icon, or the in-app "Install CIMH" snackbar will appear.
+- To clear a test install on Windows: Settings -> Apps -> find the app
+  -> Uninstall. To clear cached SW data: DevTools -> Application ->
+  Service Workers -> Unregister + Clear storage.
+- PWA only takes effect after `npm run build` - `npm run dev` has PWA
+  disabled on purpose.
+
+MSW vs PWA SERVICE WORKER CONFLICT (RESOLVED 2026-08-20)
+====================================================================
+PROBLEM: Browsers keep ONE service worker registration per scope.
+  The PWA worker (/sw.js, scope '/') and the MSW fake-api worker
+  (/mockServiceWorker.js, scope '/') fought over the same slot. The
+  replacing worker broke MSW's client<->worker message channel, so
+  /api/* requests stopped being intercepted and returned the Laravel
+  HTML shell -> empty tables/chat in BOTH /build and /myapp.
+  Registering sw.js before MSW (call order) was NOT reliable - the
+  registration script still flapped between loads.
+FIX (deterministic, runtime flag):
+  - plugins/fake-api/index.js sets window.__MSW_FAKE_API__ = true
+    synchronously during registerPlugins.
+  - main.js only calls initPwa() when that flag is NOT set, so the
+    PWA worker never registers while the fake API is active.
+VERIFIED: /myapp and /build/login - single stable mockServiceWorker
+  registration, /api/pages/datatable returns JSON (51 rows), tables
+  and chat load demo data again.
+LIMITATIONS WHILE MSW IS ACTIVE (accepted):
+  - PWA offline/precache/update-prompt are dormant (sw.js not
+    registered); the app is still INSTALLABLE via the MSW worker.
+  - First visit to a fresh browser profile: MSW cannot intercept
+    until the 2nd navigation (inherent service-worker behavior,
+    existed before PWA too). A reload fills the tables.
+  - When the fake API is replaced by a real backend (remove fake-api
+    plugin / its flag), initPwa() automatically takes over and the
+    full PWA features activate - no further code changes needed.
+  - usePwa.js was hardened: update prompt only reacts to our own
+    /sw.js worker (scriptURL guard) and the controllerchange reload
+    only fires after the user confirmed an update (updateConfirmed
+    flag) - prevents infinite reload loops.
+
+STALE PWA WORKER CLEANUP (2026-08-20, follow-up)
+====================================================================
+PROBLEM: Browsers that registered the PWA /sw.js during earlier PWA
+  testing kept it as the registration script. That stale worker kept
+  serving the OLD cached app (which re-registers sw.js on every load),
+  so the new MSW-first fix never took effect in those browsers and
+  login/API stayed broken ("not able to log in").
+FIX:
+  - vite.config.js copy-pwa-sw-to-root hook now writes the worker URL
+    (/pwa-sw.js - PWA worker renamed from sw.js for clarity) as a
+    self-unregistering STUB (skipWaiting + unregister + delete all
+    caches on activate) instead of copying the workbox worker.
+    The browser always update-checks the registered worker URL, so
+    stale workers in user browsers are replaced by the stub, which
+    removes itself and the old precache -> next load is fresh, MSW
+    works, login/API fine. A copy of the stub is ALSO served at the
+    old /sw.js URL so browsers that registered the old name get healed.
+  - usePwa.js initPwa() now ALWAYS runs unregisterStalePwaWorker()
+    (defense in depth): if a registration is purely the PWA worker
+    (no MSW script in it) while the fake API is active, it is
+    unregistered. Never touches a registration MSW (re)uses.
+  - PWA worker renamed: /sw.js -> /pwa-sw.js everywhere (register(),
+    updatefound guard, cleanup, .gitignore).
+
+FILE HEADER CONVENTION (2026-08-20)
+====================================================================
+Every file we modify or create gets a header comment at the top:
+  FILE    : file name / role
+  PURPOSE : what the file is and why it exists
+  ORIGIN  : where it lives / how it is produced (e.g. hand-edited,
+            generated during npm run build by vite.config.js hook)
+  VERSION : semantic version, bumped when behavior changes
+  CREATED : first creation date
+  UPDATED : last modification date (YYYY-MM-DD)
+When a file is modified, its UPDATED date (and VERSION if behavior
+changed) must be refreshed - including generated files such as
+pwa-sw.js, whose header is maintained in vite.config.js (the stub
+template). pwa-log.txt serves as the running log; keep it in sync.
+RE-ENABLING THE REAL PWA WORKER: after MSW is replaced by a real
+  backend, in vite.config.js swap the stub writeFileSync calls for a
+  copyFileSync of 'pwa-sw.js' (comment inside the hook explains) and
+  stop serving /sw.js once stale registrations are gone.
+VERIFIED (CDP): stale sw.js self-unregisters; reload -> MSW controls;
+  POST /api/auth/login (admin@demo.com/admin) -> 201 + accessToken;
+  GET /api/pages/datatable -> JSON (51 rows).
+NOTE: on a truly fresh browser profile the FIRST visit has no MSW
+  interception until the 2nd navigation (inherent service-worker
+  behavior) - a reload fills the tables/chat.
+====================================================================
+END OF LOG
+====================================================================

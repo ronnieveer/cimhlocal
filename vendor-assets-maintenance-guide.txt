@@ -1,0 +1,217 @@
+=============================================================================
+CIMH - VENDOR ASSETS MAINTENANCE & UPGRADE GUIDE
+=============================================================================
+What this file is about
+-----------------------
+After the asset localization task (branch feature/localizeeveryrss), every
+CDN-hosted JS/CSS/font/third-party resource was moved to local self-hosted
+files. This guide explains HOW we track those assets, HOW to upgrade them
+in the future, HOW to add a new localized asset, and how to verify nothing
+is broken. Read this file BEFORE touching any vendor asset.
+
+=============================================================================
+1. SUMMARY OF WHAT WAS LOCALIZED (background)
+=============================================================================
+Previously the app loaded external resources from:
+  - fonts.googleapis.com / fonts.gstatic.com  (Public Sans v21 font)
+  - cdn.plyr.io                               (academy demo video mp4)
+
+Both are now served from our own origin:
+  - 6 Public Sans woff2 files    -> resources/fonts/vendor/public-sans/
+  - Mirrored @font-face CSS      -> resources/css/vendor/public-sans/_public-sans.scss
+  - Demo video mp4 (49.9 MB)     -> public/videos/view-from-a-blue-moon-trailer-576p.mp4
+
+Everything else (Vue, Vite, DataTables, tiptap, etc.) is npm-managed and
+already local (bundled by Vite into public/build).
+
+=============================================================================
+2. THE TRACKING FILES (where versions are recorded)
+=============================================================================
+All version/provenance info is kept in these files - keep them in sync:
+
+  docs/vendor-assets-manifest.json
+      AUTHORITATIVE version tracker. One entry per localized asset with:
+      library, type, version, original_url, source_domain, package,
+      package_version, local_path, size_bytes, sha256, license,
+      license_url, localized_at, source_type, status, notes.
+      Currently holds 7 entries (6 fonts + 1 video).
+
+  scripts/verify-vendor-assets.py
+      Integrity checker. Reads the manifest, checks every file exists and
+      its sha256 matches. Exit code 0 = ALL OK.
+      Usage:  python scripts/verify-vendor-assets.py
+              python scripts/verify-vendor-assets.py --json
+
+  docs/third-party-licenses.md
+      License record for every localized library (e.g. OFL-1.1 for
+      Public Sans). The demo video is flagged "REQUIRES MANUAL LICENSE
+      REVIEW" - do NOT use in production until confirmed.
+
+  docs/external-assets-inventory.md
+      Full read-only scan result: what was found external, what was
+      localized, what remains external by design (Mapbox API, Laravel
+      /up health page).
+
+  docs/external-assets-migration-report.md
+      Record of the original migration: files added/modified, verification
+      table, rollback steps, pre-migration commit hash.
+
+  File headers on localized vendor text files
+      Every manually localized TEXT vendor file starts with a header:
+        CIMH Vendor Asset: library / version / original URL / package /
+        license / origin / DO NOT EDIT
+      Example: resources/css/vendor/public-sans/_public-sans.scss
+      (Binary files never get headers.)
+
+  package.json / package-lock.json
+      Version tracker for all npm-managed libraries (see section 4).
+
+=============================================================================
+3. TWO TYPES OF LOCALIZED ASSETS (know which one you are touching)
+=============================================================================
+TYPE A - npm-managed libraries (Vue, Vite, DataTables, tiptap, ...)
+    Live in package.json / package-lock.json, bundled by Vite.
+    Upgrade = change version in package.json + npm install + rebuild.
+    No manifest entry needed (npm + lock file track them).
+
+TYPE B - direct vendor files (Public Sans fonts, demo video)
+    Hand-downloaded files under resources/{fonts,css,js}/vendor/... or
+    public/videos/...
+    MUST be registered in docs/vendor-assets-manifest.json.
+    Upgrade = download new files + update manifest + verify.
+
+=============================================================================
+4. HOW TO UPGRADE (step by step)
+=============================================================================
+4.1 Upgrade an npm-managed library (TYPE A)
+    ------------------------------------------------------------------
+    1. Check current version:  npm list <package-name>
+    2. Install the EXACT new version (never bare "latest"):
+         npm install <package-name>@<exact-version>
+       For a major upgrade, first read the library's release notes /
+       migration guide - major versions can break code or CSS.
+    3. Verify ONLY intended changes appeared in package.json /
+       package-lock.json (git diff). If unrelated packages changed,
+       investigate before proceeding.
+    4. Rebuild:  npm run build   (output -> public/build)
+    5. Manually test the affected screens (section 6).
+    6. Update this guide / docs only if the upgrade changed something
+       structurally (e.g. dropped an asset type, new plugin).
+
+4.2 Upgrade Public Sans font (TYPE B example)
+    ------------------------------------------------------------------
+    1. Get the new version CSS + woff2 files from
+       https://fonts.google.com/specimen/Public+Sans (or the official
+       @fontsource package - preferred: npm install @fontsource/public-sans).
+    2. Replace the 6 woff2 files in resources/fonts/vendor/public-sans/
+       (keep exact Google-served binaries; NEVER modify them).
+    3. Update resources/css/vendor/public-sans/_public-sans.scss:
+       - update the header comment (new version + new original URL)
+       - replace the @font-face blocks with the new CSS (all subsets/
+         weights/styles; keep url() as relative ../../../fonts/...)
+    4. Rebuild:  npm run build
+    5. Update the manifest entry(ies):
+       - docs/vendor-assets-manifest.json
+         (version, original_url, size_bytes, sha256, localized_at)
+    6. Verify:   python scripts/verify-vendor-assets.py   -> ALL OK
+
+4.3 Upgrade/replace the demo video (TYPE B example)
+    ------------------------------------------------------------------
+    1. Copy the new file to public/videos/ (keep or rename carefully -
+       the path is referenced from the academy vue files).
+    2. Update references if the filename changed:
+       resources/js/pages/apps/academy/course-details.vue
+       resources/js/pages/apps/academy/my-course.vue
+    3. Update docs/vendor-assets-manifest.json (size, sha256, version,
+       notes).
+    4. Verify:   python scripts/verify-vendor-assets.py
+    5. REMINDER: the video is demo content from plyr.io - the license is
+       UNCONFIRMED. Any redistribution/swap must pass a license review.
+
+=============================================================================
+5. HOW TO ADD A NEW LOCALIZED ASSET
+=============================================================================
+Whenever a future CDN/external reference appears, follow this checklist:
+
+  1. PREFER the official npm package pinned to an EXACT version:
+       npm install <pkg>@<exact-version>
+     (Never bare "latest", never "^" ranges unless required.)
+  2. No npm package? Download the file(s) and place under:
+       resources/js/vendor/<lib>/      (JS)
+       resources/css/vendor/<lib>/     (CSS/SCSS)
+       resources/fonts/vendor/<lib>/   (fonts)
+       resources/images/vendor/<lib>/  (images)
+       public/videos/                  (videos)
+  3. Preserve exact versions, load order, globals (window.*), CSS order
+     and page/module loading scope - no behavior changes.
+  4. Add a CIMH Vendor Asset header to every TEXT file (never binaries):
+       CIMH Vendor Asset: <library> v<version>
+       Original URL : <url>
+       Package      : <name>@<version>   (if npm)
+       License      : <SPDX id or "UNKNOWN" / "REQUIRES MANUAL LICENSE REVIEW">
+       Origin       : <domain downloaded from>
+       DO NOT EDIT  : <notes - e.g. mirrors upstream exactly>
+  5. Register it in docs/vendor-assets-manifest.json (all fields, exact
+     sha256 of the downloaded file).
+  6. Record the license in docs/third-party-licenses.md. If the license
+     is unclear, write "UNKNOWN" / "REQUIRES MANUAL LICENSE REVIEW" and
+     DO NOT ship silently - ask first.
+  7. Verify:   python scripts/verify-vendor-assets.py   -> ALL OK
+  8. Rebuild + test (section 6).
+
+=============================================================================
+6. VERIFICATION AFTER ANY CHANGE
+=============================================================================
+  1. python scripts/verify-vendor-assets.py    (exit 0 = ALL OK)
+  2. npm run build                             (success = no build errors)
+  3. Browser test affected pages - no JS/CSS errors, fonts render,
+     no missing images, plugins/modals work.
+  4. Network check (DevTools / CDP): every asset request must come from
+     cimh.test (local /build/assets/...) - ZERO third-party asset calls.
+     Watch for: fonts.googleapis.com, fonts.gstatic.com, cdn.*,
+     unpkg.com, cdnjs.cloudflare.com, ajax.googleapis.com,
+     stackpath.bootstrapcdn.com, code.jquery.com, cdn.jsdelivr.net.
+  5. If the change touched a shared file (application.blade.php, the JS
+     bundle), also re-test /build pages - /build must stay untouched
+     behaviorally (see section 8).
+
+=============================================================================
+7. ROLLBACK (if an upgrade breaks something)
+=============================================================================
+  - Git-based, no destructive commands:
+      git stash / git checkout -- <changed files>
+  - Or revert to the last known-good commit and rebuild:
+      git log --oneline          (find the good commit)
+      git revert <commit>        (or checkout specific files)
+  - Remember to rebuild:  npm run build
+  - Confirm with:  python scripts/verify-vendor-assets.py
+
+=============================================================================
+8. RULES / DO-NOT-BREAK LIST
+=============================================================================
+  [ ] WORK ON /myapp ONLY. NEVER touch /build resources (pages-build/,
+      build-specific config). If a shared file MUST change, verify /build
+      stays behaviorally identical and flag it before committing.
+  [ ] Always pin EXACT versions - never bare "latest" or unresolvable
+      ranges for vendor assets.
+  [ ] NEVER modify downloaded vendor binaries (fonts, videos, minified
+      third-party JS). They must mirror upstream byte-for-byte.
+  [ ] Keep docs/vendor-assets-manifest.json in sync on EVERY vendor
+      change - it is the single source of truth for version/sha256.
+  [ ] License review first - if a license is unclear, mark it
+      "REQUIRES MANUAL LICENSE REVIEW" and ask, do not proceed silently.
+  [ ] Do not weaken CSP / security when localizing; do not allow '*'.
+  [ ] Do not hand-edit public/build - always regenerate via npm run build.
+
+=============================================================================
+9. CURRENT VENDOR ASSET STATUS (as of 2026-08-20)
+=============================================================================
+  Public Sans v21 font  - 6 woff2, self-hosted, OFL-1.1, LOCALIZED
+  Demo trailer mp4      - self-hosted in public/videos/, license
+                          UNCONFIRMED (manual review needed), LOCALIZED
+  Mapbox tiles API      - external service, legitimate, NOT localized
+  Laravel /up page      - vendor page, exception, NOT localized
+  /build twin pages     - keep their original CDN refs (myapp-only rule)
+
+  Verify with:  python scripts/verify-vendor-assets.py
+=============================================================================
