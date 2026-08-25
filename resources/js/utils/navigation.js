@@ -59,7 +59,10 @@ export const buildNavigationItems = menus => {
     if (!node.menuName)
       continue
 
-    sections.push({ heading: node.menuName })
+    // Section heading is opt-in per menu (headingName from the Menus master) -
+    // when empty the items render without a title above them.
+    if (node.headingName)
+      sections.push({ heading: node.headingName })
 
     if (node.hrefAction) {
       sections.push({

@@ -8,18 +8,30 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Menu extends Model
 {
+    // Soft-delete lifecycle: rows are never removed, only re-flagged
+    public const STATUS_INACTIVE = 0;
+
+    public const STATUS_ACTIVE = 1;
+
+    public const STATUS_DELETED = 2;
+
     public const CREATED_AT = 'createdDateTime';
+
     public const UPDATED_AT = 'modifiedDateTime';
 
     protected $table = 'menu_master';
+
     protected $primaryKey = 'menuID';
+
     public $incrementing = true;
 
     protected $fillable = [
         'menuName',
+        'headingName',
         'parentMenuID',
         'iconClass',
         'hrefAction',
+        'description',
         'indexNo',
         'status',
         'createdUser',

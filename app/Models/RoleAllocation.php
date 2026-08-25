@@ -8,9 +8,11 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 class RoleAllocation extends Model
 {
     public const CREATED_AT = 'createdDateTime';
+
     public const UPDATED_AT = 'modifiedDateTime';
 
     protected $table = 'user_role_details';
+
     protected $primaryKey = 'userRoleDetailID';
 
     protected $fillable = [

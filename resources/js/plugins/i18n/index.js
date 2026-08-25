@@ -13,9 +13,16 @@ export const getI18n = () => {
       locale: cookieRef('language', themeConfig.app.i18n.defaultLocale).value,
       fallbackLocale: 'en',
       messages,
+
+      // ℹ️ DB-driven menu titles (e.g. 'Menus', 'Patients') are passed through
+      // <i18n-t> by the nav components and are not translation keys - without
+      // this they log a "[intlify] Not found key" warning per title on every
+      // render. Missing keys still render as-is, so nothing else changes.
+      missingWarn: false,
+      fallbackWarn: false,
     })
   }
-  
+
   return _i18n
 }
 export default function (app) {

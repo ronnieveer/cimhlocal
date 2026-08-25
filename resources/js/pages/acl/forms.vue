@@ -1,4 +1,6 @@
 <script setup>
+import { menuInfo } from '@/utils/menuInfo'
+
 definePage({
   meta: {
     action: 'read',
@@ -28,6 +30,7 @@ const fetchForms = async () => {
   loading.value = true
   try {
     const res = await $api('/forms')
+
     forms.value = res.forms
   }
   catch {
@@ -41,6 +44,7 @@ const fetchForms = async () => {
 const fetchMenus = async () => {
   try {
     const res = await $api('/menus')
+
     menus.value = res.menus
   }
   catch {
@@ -87,6 +91,7 @@ const save = async () => {
   }
   catch (err) {
     const data = err?.response?._data
+
     showToast(data?.message || data?.errors?.formName?.[0] || 'Failed to save form.', 'error')
   }
   finally {
@@ -124,24 +129,21 @@ fetchForms()
 <template>
   <VRow>
     <VCol cols="12">
-      <div class="d-flex align-center justify-space-between flex-wrap gap-3">
-        <div>
-          <h4 class="text-h4 mb-1">
-            Forms
-          </h4>
-          <p class="text-body-1 mb-0">
-            A form is a screen (route). Each form gets 5 button allocations
-            (List, Add, View, Edit, Delete) granted to the default role.
-          </p>
-        </div>
-        <VBtn
-          v-if="$can('create', 'acl-forms')"
-          prepend-icon="tabler-plus"
-          @click="openCreate"
-        >
-          Add Form
-        </VBtn>
-      </div>
+      <PageTitle
+        title="Forms"
+        :breadcrumbs="['Access Control', 'Forms']"
+        :info="menuInfo('acl-forms')"
+      >
+        <template #actions>
+          <VBtn
+            v-if="$can('create', 'acl-forms')"
+            prepend-icon="tabler-plus"
+            @click="openCreate"
+          >
+            Add Form
+          </VBtn>
+        </template>
+      </PageTitle>
     </VCol>
 
     <VCol cols="12">

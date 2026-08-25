@@ -1,4 +1,6 @@
-﻿<script setup>
+<script setup>
+import { menuInfo } from '@/utils/menuInfo'
+
 definePage({
   meta: {
     action: 'read',
@@ -8,8 +10,13 @@ definePage({
 </script>
 
 <template>
-  <ModulePlaceholder
-    title="Reports"
-    icon="tabler-report-analytics"
-  />
+  <div>
+    <PageTitle
+      title="Reports"
+      :info="menuInfo('reports')"
+      :breadcrumbs="['Reports', 'Reports']"
+    />
+
+    <ModulePlaceholder />
+  </div>
 </template>

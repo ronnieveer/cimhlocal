@@ -1,4 +1,6 @@
-﻿<script setup>
+<script setup>
+import { menuInfo } from '@/utils/menuInfo'
+
 definePage({
   meta: {
     action: 'read',
@@ -8,8 +10,13 @@ definePage({
 </script>
 
 <template>
-  <ModulePlaceholder
-    title="Document Type Master"
-    icon="tabler-file-text"
-  />
+  <div>
+    <PageTitle
+      title="Document Type Master"
+      :info="menuInfo('masters-doctype')"
+      :breadcrumbs="['Masters', 'Document Type Master']"
+    />
+
+    <ModulePlaceholder />
+  </div>
 </template>

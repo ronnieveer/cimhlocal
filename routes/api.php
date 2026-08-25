@@ -5,6 +5,7 @@ use App\Http\Controllers\Api\ButtonController;
 use App\Http\Controllers\Api\FormController;
 use App\Http\Controllers\Api\MenuController;
 use App\Http\Controllers\Api\RoleController;
+use App\Http\Controllers\Api\ShortcutController;
 use App\Http\Controllers\Api\UserController;
 use Illuminate\Support\Facades\Route;
 
@@ -67,4 +68,8 @@ Route::middleware(['web', 'auth', 'auth.active'])->group(function () {
     Route::post('buttons', [ButtonController::class, 'store'])->middleware('can:create,acl-buttons');
     Route::put('buttons/{button}', [ButtonController::class, 'update'])->middleware('can:update,acl-buttons');
     Route::delete('buttons/{button}', [ButtonController::class, 'destroy'])->middleware('can:delete,acl-buttons');
+
+    // Personalized navbar shortcuts (per-user UI preference, no ACL subject)
+    Route::get('shortcuts', [ShortcutController::class, 'index']);
+    Route::put('shortcuts', [ShortcutController::class, 'update']);
 });

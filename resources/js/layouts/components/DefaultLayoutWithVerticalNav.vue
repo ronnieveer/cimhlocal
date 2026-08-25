@@ -24,12 +24,20 @@ const navItems = computed(() => route.path.startsWith('/build/')
 // definePage({ meta: { navbar: false } }). When hidden, layout-navbar-hidden
 // collapses the reserved header space entirely.
 const showNavbar = computed(() => route.meta.navbar !== false)
+
+// The footer (separate Footer.vue component) follows the same pattern:
+// present on every default-layout page unless a page opts out via
+// definePage({ meta: { footer: false } }).
+const showFooter = computed(() => route.meta.footer !== false)
 </script>
 
 <template>
   <VerticalNavLayout
     :nav-items="navItems"
-    :class="{ 'layout-navbar-hidden': !showNavbar }"
+    :class="{
+      'layout-navbar-hidden': !showNavbar,
+      'layout-footer-hidden': !showFooter,
+    }"
   >
     <!-- 👉 navbar -->
     <template #navbar="{ toggleVerticalOverlayNavActive }">
@@ -44,7 +52,7 @@ const showNavbar = computed(() => route.meta.navbar !== false)
 
     <!-- 👉 Footer -->
     <template #footer>
-      <Footer />
+      <Footer v-if="showFooter" />
     </template>
 
     <!-- 👉 Customizer -->

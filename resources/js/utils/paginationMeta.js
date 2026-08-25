@@ -1,4 +1,8 @@
 export const paginationMeta = (options, total) => {
+  // "All" rows per page (-1): everything is on one page
+  if (options.itemsPerPage === -1)
+    return `Showing ${total} entries`
+  
   const start = (options.page - 1) * options.itemsPerPage + 1
   const end = Math.min(options.page * options.itemsPerPage, total)
   

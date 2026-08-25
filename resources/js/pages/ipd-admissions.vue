@@ -1,4 +1,6 @@
-﻿<script setup>
+<script setup>
+import { menuInfo } from '@/utils/menuInfo'
+
 definePage({
   meta: {
     action: 'read',
@@ -8,8 +10,13 @@ definePage({
 </script>
 
 <template>
-  <ModulePlaceholder
-    title="IPD Admissions"
-    icon="tabler-bed"
-  />
+  <div>
+    <PageTitle
+      title="IPD Admissions"
+      :info="menuInfo('ipd-admissions')"
+      :breadcrumbs="['Clinical', 'IPD Admissions']"
+    />
+
+    <ModulePlaceholder />
+  </div>
 </template>

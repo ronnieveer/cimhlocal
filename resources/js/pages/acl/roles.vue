@@ -1,4 +1,6 @@
 <script setup>
+import { menuInfo } from '@/utils/menuInfo'
+
 definePage({
   meta: {
     action: 'read',
@@ -35,6 +37,7 @@ const fetchRoles = async () => {
   loading.value = true
   try {
     const res = await $api('/roles')
+
     roles.value = res.roles
   }
   catch {
@@ -78,6 +81,7 @@ const save = async () => {
   }
   catch (err) {
     const data = err?.response?._data
+
     showToast(data?.message || data?.errors?.userRoleName?.[0] || 'Failed to save role.', 'error')
   }
   finally {
@@ -168,9 +172,9 @@ const copyRole = async role => {
   }
 }
 
-const isCellChecked = (allocationId) => allocationId != null && matrixChecked.value.includes(allocationId)
+const isCellChecked = allocationId => allocationId != null && matrixChecked.value.includes(allocationId)
 
-const toggleCell = (allocationId) => {
+const toggleCell = allocationId => {
   if (allocationId == null)
     return
   const idx = matrixChecked.value.indexOf(allocationId)
@@ -186,23 +190,21 @@ fetchRoles()
 <template>
   <VRow>
     <VCol cols="12">
-      <div class="d-flex align-center justify-space-between flex-wrap gap-3">
-        <div>
-          <h4 class="text-h4 mb-1">
-            Roles
-          </h4>
-          <p class="text-body-1 mb-0">
-            Roles control which menus, forms and buttons each user can access.
-          </p>
-        </div>
-        <VBtn
-          v-if="$can('create', 'acl-roles')"
-          prepend-icon="tabler-plus"
-          @click="openCreate"
-        >
-          Add Role
-        </VBtn>
-      </div>
+      <PageTitle
+        title="Roles"
+        :breadcrumbs="['Access Control', 'Roles']"
+        :info="menuInfo('acl-roles')"
+      >
+        <template #actions>
+          <VBtn
+            v-if="$can('create', 'acl-roles')"
+            prepend-icon="tabler-plus"
+            @click="openCreate"
+          >
+            Add Role
+          </VBtn>
+        </template>
+      </PageTitle>
     </VCol>
 
     <VCol cols="12">
@@ -238,7 +240,7 @@ fetchRoles()
               >
                 Default
               </VChip>
-              <span v-else>—</span>
+              <span v-else>&mdash;</span>
             </template>
 
             <template #item.status="{ item }">

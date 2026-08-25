@@ -22,76 +22,83 @@ const statsCards = [
 </script>
 
 <template>
-  <VRow class="match-height">
-    <!-- 👉 Welcome card -->
-    <VCol cols="12">
-      <VCard>
-        <VCardText class="d-flex align-center flex-wrap gap-4 py-6">
-          <VAvatar
-            color="primary"
-            variant="tonal"
-            size="52"
-            rounded
-          >
-            <VIcon
-              icon="tabler-layout-dashboard"
-              size="28"
-            />
-          </VAvatar>
+  <div>
+    <PageTitle
+      title="Dashboard"
+      :breadcrumbs="['Home', 'Dashboard']"
+    />
 
-          <div>
-            <h5 class="text-h5 mb-1">
-              Welcome back, {{ userName }}! 👋
-            </h5>
-            <p class="text-body-2 text-disabled mb-0">
-              Here is an overview of today's hospital activity.
-            </p>
-          </div>
-        </VCardText>
-      </VCard>
-    </VCol>
+    <VRow class="match-height">
+      <!-- 👉 Welcome card -->
+      <VCol cols="12">
+        <VCard>
+          <VCardText class="d-flex align-center flex-wrap gap-4 py-6">
+            <VAvatar
+              color="primary"
+              variant="tonal"
+              size="52"
+              rounded
+            >
+              <VIcon
+                icon="tabler-layout-dashboard"
+                size="28"
+              />
+            </VAvatar>
 
-    <!-- 👉 Stats cards -->
-    <VCol
-      v-for="card in statsCards"
-      :key="card.title"
-      cols="12"
-      sm="6"
-      lg="3"
-    >
-      <VCard>
-        <VCardText class="d-flex align-center gap-4 py-6">
-          <VAvatar
-            :color="card.color"
-            variant="tonal"
-            size="48"
-            rounded
-          >
-            <VIcon
-              :icon="card.icon"
-              size="26"
-            />
-          </VAvatar>
+            <div>
+              <h5 class="text-h5 mb-1">
+                Welcome back, {{ userName }}! 👋
+              </h5>
+              <p class="text-body-2 text-disabled mb-0">
+                Here is an overview of today's hospital activity.
+              </p>
+            </div>
+          </VCardText>
+        </VCard>
+      </VCol>
 
-          <div>
-            <p class="text-body-2 text-disabled mb-1">
-              {{ card.title }}
-            </p>
-            <h6 class="text-h6 mb-0">
-              {{ card.value }}
-            </h6>
-          </div>
-        </VCardText>
-      </VCard>
-    </VCol>
+      <!-- 👉 Stats cards -->
+      <VCol
+        v-for="card in statsCards"
+        :key="card.title"
+        cols="12"
+        sm="6"
+        lg="3"
+      >
+        <VCard>
+          <VCardText class="d-flex align-center gap-4 py-6">
+            <VAvatar
+              :color="card.color"
+              variant="tonal"
+              size="48"
+              rounded
+            >
+              <VIcon
+                :icon="card.icon"
+                size="26"
+              />
+            </VAvatar>
 
-    <!-- 👉 Modules under construction -->
-    <VCol cols="12">
-      <ModulePlaceholder
-        title="Hospital Dashboard Widgets"
-        description="Live statistics, charts and quick actions for each module will appear here as the modules are built out."
-        icon="tabler-chart-area-line-filled"
-      />
-    </VCol>
-  </VRow>
+            <div>
+              <p class="text-body-2 text-disabled mb-1">
+                {{ card.title }}
+              </p>
+              <h6 class="text-h6 mb-0">
+                {{ card.value }}
+              </h6>
+            </div>
+          </VCardText>
+        </VCard>
+      </VCol>
+
+      <!-- 👉 Modules under construction -->
+      <VCol cols="12">
+        <ModulePlaceholder
+          title="Hospital Dashboard Widgets"
+          description="Live statistics, charts and quick actions for each module will appear here as the modules are built out."
+          icon="tabler-chart-area-line-filled"
+        />
+      </VCol>
+    </VRow>
+  </div>
 </template>

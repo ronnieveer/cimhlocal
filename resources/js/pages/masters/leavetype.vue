@@ -1,4 +1,6 @@
-﻿<script setup>
+<script setup>
+import { menuInfo } from '@/utils/menuInfo'
+
 definePage({
   meta: {
     action: 'read',
@@ -8,8 +10,13 @@ definePage({
 </script>
 
 <template>
-  <ModulePlaceholder
-    title="Leave Type Master"
-    icon="tabler-calendar-minus"
-  />
+  <div>
+    <PageTitle
+      title="Leave Type Master"
+      :info="menuInfo('masters-leavetype')"
+      :breadcrumbs="['Masters', 'Leave Type Master']"
+    />
+
+    <ModulePlaceholder />
+  </div>
 </template>

@@ -8,9 +8,11 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 class UserCenterAccess extends Model
 {
     public const CREATED_AT = 'createdDateTime';
+
     public const UPDATED_AT = 'modifiedDateTime';
 
     protected $table = 'user_center_access_details';
+
     protected $primaryKey = 'CenterAccessID';
 
     protected $fillable = [

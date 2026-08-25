@@ -1,4 +1,6 @@
-﻿<script setup>
+<script setup>
+import { menuInfo } from '@/utils/menuInfo'
+
 definePage({
   meta: {
     action: 'read',
@@ -8,8 +10,13 @@ definePage({
 </script>
 
 <template>
-  <ModulePlaceholder
-    title="State Master"
-    icon="tabler-map-pin"
-  />
+  <div>
+    <PageTitle
+      title="State Master"
+      :info="menuInfo('masters-state')"
+      :breadcrumbs="['Masters', 'State Master']"
+    />
+
+    <ModulePlaceholder />
+  </div>
 </template>

@@ -46,6 +46,8 @@ class RoleController extends Controller
         $roles = Role::query()
             ->withCount('users')
             ->withCount('allocations')
+            // Soft-deleted roles stay in the database but never come back
+            ->where('status', '!=', Role::STATUS_DELETED)
             ->when(
                 ! $this->permissions->isAdmin($request->user()),
                 fn ($query) => $query->where(fn ($q) => $q
@@ -122,9 +124,14 @@ class RoleController extends Controller
             return response()->json(['message' => 'The default role cannot be deleted.'], 422);
         }
 
-        ActivityLogger::record('DELETE', 'ACL_ROLE', $request->user()->id, 'role', $role->userRoleID, 'Role deleted: '.$role->userRoleName);
+        ActivityLogger::record('DELETE', 'ACL_ROLE', $request->user()->id, 'role', $role->userRoleID, 'Role soft-deleted: '.$role->userRoleName);
 
-        $role->delete();
+        // Soft delete: flag only - no row is ever removed from the database
+        $role->update([
+            'status' => Role::STATUS_DELETED,
+            'modifiedUser' => $request->user()->id,
+            'modifiedDateTime' => now(),
+        ]);
 
         return response()->json(['message' => 'Role deleted.']);
     }

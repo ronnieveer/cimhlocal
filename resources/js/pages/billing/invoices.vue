@@ -1,4 +1,6 @@
-﻿<script setup>
+<script setup>
+import { menuInfo } from '@/utils/menuInfo'
+
 definePage({
   meta: {
     action: 'read',
@@ -8,8 +10,13 @@ definePage({
 </script>
 
 <template>
-  <ModulePlaceholder
-    title="Invoices"
-    icon="tabler-receipt-2"
-  />
+  <div>
+    <PageTitle
+      title="Invoices"
+      :info="menuInfo('billing-invoices')"
+      :breadcrumbs="['Billing & Finance', 'Invoices']"
+    />
+
+    <ModulePlaceholder />
+  </div>
 </template>

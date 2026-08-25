@@ -24,12 +24,18 @@ const navItems = computed(() => route.path.startsWith('/build/')
 
 // Navbar is rendered dynamically per page (see DefaultLayoutWithVerticalNav)
 const showNavbar = computed(() => route.meta.navbar !== false)
+
+// Footer follows the same dynamic pattern (opt out via meta: { footer: false })
+const showFooter = computed(() => route.meta.footer !== false)
 </script>
 
 <template>
   <HorizontalNavLayout
     :nav-items="navItems"
-    :class="{ 'layout-navbar-hidden horizontal-nav-hidden': !showNavbar }"
+    :class="{
+      'layout-navbar-hidden horizontal-nav-hidden': !showNavbar,
+      'layout-footer-hidden': !showFooter,
+    }"
   >
     <!-- 👉 navbar -->
     <template #navbar>
@@ -54,7 +60,7 @@ const showNavbar = computed(() => route.meta.navbar !== false)
 
     <!-- 👉 Footer -->
     <template #footer>
-      <Footer />
+      <Footer v-if="showFooter" />
     </template>
 
     <!-- 👉 Customizer -->

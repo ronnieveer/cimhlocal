@@ -1,4 +1,6 @@
 <script setup>
+import { menuInfo } from '@/utils/menuInfo'
+
 definePage({
   meta: {
     action: 'read',
@@ -27,6 +29,7 @@ const fetchButtons = async () => {
   loading.value = true
   try {
     const res = await $api('/buttons')
+
     buttons.value = res.buttons
   }
   catch {
@@ -95,23 +98,21 @@ fetchButtons()
 <template>
   <VRow>
     <VCol cols="12">
-      <div class="d-flex align-center justify-space-between flex-wrap gap-3">
-        <div>
-          <h4 class="text-h4 mb-1">
-            Buttons
-          </h4>
-          <p class="text-body-1 mb-0">
-            The 5 button types that can be allocated per form.
-          </p>
-        </div>
-        <VBtn
-          v-if="$can('create', 'acl-buttons')"
-          prepend-icon="tabler-plus"
-          @click="openCreate"
-        >
-          Add Button
-        </VBtn>
-      </div>
+      <PageTitle
+        title="Buttons"
+        :breadcrumbs="['Access Control', 'Buttons']"
+        :info="menuInfo('acl-buttons')"
+      >
+        <template #actions>
+          <VBtn
+            v-if="$can('create', 'acl-buttons')"
+            prepend-icon="tabler-plus"
+            @click="openCreate"
+          >
+            Add Button
+          </VBtn>
+        </template>
+      </PageTitle>
     </VCol>
 
     <VCol cols="12">

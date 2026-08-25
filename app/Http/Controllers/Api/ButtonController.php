@@ -12,7 +12,11 @@ class ButtonController extends Controller
 {
     public function index(): JsonResponse
     {
-        return response()->json(['buttons' => FormButton::query()->orderBy('formButtonID')->get()]);
+        // Soft-deleted buttons stay in the database but never come back
+        return response()->json(['buttons' => FormButton::query()
+            ->where('status', '!=', FormButton::STATUS_DELETED)
+            ->orderBy('formButtonID')
+            ->get()]);
     }
 
     public function store(Request $request): JsonResponse
@@ -54,9 +58,14 @@ class ButtonController extends Controller
 
     public function destroy(Request $request, FormButton $button): JsonResponse
     {
-        ActivityLogger::record('DELETE', 'ACL_BUTTON', $request->user()->id, 'button', $button->formButtonID, 'Button deleted: '.$button->formButtonName);
+        ActivityLogger::record('DELETE', 'ACL_BUTTON', $request->user()->id, 'button', $button->formButtonID, 'Button soft-deleted: '.$button->formButtonName);
 
-        $button->delete();
+        // Soft delete: flag only - no row is ever removed from the database
+        $button->update([
+            'status' => FormButton::STATUS_DELETED,
+            'modifiedUser' => $request->user()->id,
+            'modifiedDateTime' => now(),
+        ]);
 
         return response()->json(['message' => 'Button deleted.']);
     }

@@ -1,4 +1,6 @@
-﻿<script setup>
+<script setup>
+import { menuInfo } from '@/utils/menuInfo'
+
 definePage({
   meta: {
     action: 'read',
@@ -8,8 +10,13 @@ definePage({
 </script>
 
 <template>
-  <ModulePlaceholder
-    title="Laboratory"
-    icon="tabler-flask"
-  />
+  <div>
+    <PageTitle
+      title="Laboratory"
+      :info="menuInfo('laboratory')"
+      :breadcrumbs="['Clinical', 'Laboratory']"
+    />
+
+    <ModulePlaceholder />
+  </div>
 </template>

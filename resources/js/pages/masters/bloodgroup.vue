@@ -1,4 +1,6 @@
-﻿<script setup>
+<script setup>
+import { menuInfo } from '@/utils/menuInfo'
+
 definePage({
   meta: {
     action: 'read',
@@ -8,8 +10,13 @@ definePage({
 </script>
 
 <template>
-  <ModulePlaceholder
-    title="Blood Group Master"
-    icon="tabler-droplet"
-  />
+  <div>
+    <PageTitle
+      title="Blood Group Master"
+      :info="menuInfo('masters-bloodgroup')"
+      :breadcrumbs="['Masters', 'Blood Group Master']"
+    />
+
+    <ModulePlaceholder />
+  </div>
 </template>

@@ -1,4 +1,6 @@
-﻿<script setup>
+<script setup>
+import { menuInfo } from '@/utils/menuInfo'
+
 definePage({
   meta: {
     action: 'read',
@@ -8,8 +10,13 @@ definePage({
 </script>
 
 <template>
-  <ModulePlaceholder
-    title="Payroll"
-    icon="tabler-cash-banknote"
-  />
+  <div>
+    <PageTitle
+      title="Payroll"
+      :info="menuInfo('hr-payroll')"
+      :breadcrumbs="['HR & Payroll', 'Payroll']"
+    />
+
+    <ModulePlaceholder />
+  </div>
 </template>

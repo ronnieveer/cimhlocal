@@ -7,9 +7,11 @@ use Illuminate\Database\Eloquent\Model;
 class Center extends Model
 {
     public const CREATED_AT = 'createdDateTime';
+
     public const UPDATED_AT = 'modifiedDateTime';
 
     protected $table = 'center_master';
+
     protected $primaryKey = 'centerID';
 
     protected $fillable = [

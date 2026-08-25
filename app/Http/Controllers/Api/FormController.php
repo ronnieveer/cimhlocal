@@ -19,6 +19,8 @@ class FormController extends Controller
         $forms = Form::query()
             ->with('menu:menuID,menuName')
             ->withCount('allocations')
+            // Soft-deleted forms stay in the database but never come back
+            ->where('status', '!=', Form::STATUS_DELETED)
             ->orderBy('formName')
             ->get();
 
@@ -75,9 +77,14 @@ class FormController extends Controller
 
     public function destroy(Request $request, Form $form): JsonResponse
     {
-        ActivityLogger::record('DELETE', 'ACL_FORM', $request->user()->id, 'form', $form->formID, 'Form deleted: '.$form->formName);
+        ActivityLogger::record('DELETE', 'ACL_FORM', $request->user()->id, 'form', $form->formID, 'Form soft-deleted: '.$form->formName);
 
-        $form->delete();
+        // Soft delete: flag only - no row is ever removed from the database
+        $form->update([
+            'status' => Form::STATUS_DELETED,
+            'modifiedUser' => $request->user()->id,
+            'modifiedDateTime' => now(),
+        ]);
 
         return response()->json(['message' => 'Form deleted.']);
     }

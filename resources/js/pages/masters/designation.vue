@@ -1,4 +1,6 @@
-﻿<script setup>
+<script setup>
+import { menuInfo } from '@/utils/menuInfo'
+
 definePage({
   meta: {
     action: 'read',
@@ -8,8 +10,13 @@ definePage({
 </script>
 
 <template>
-  <ModulePlaceholder
-    title="Designation Master"
-    icon="tabler-id-badge"
-  />
+  <div>
+    <PageTitle
+      title="Designation Master"
+      :info="menuInfo('masters-designation')"
+      :breadcrumbs="['Masters', 'Designation Master']"
+    />
+
+    <ModulePlaceholder />
+  </div>
 </template>

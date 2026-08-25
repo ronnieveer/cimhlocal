@@ -1,4 +1,4 @@
-import { useAbility } from '@casl/vue'
+import { ability } from '@/plugins/0.casl/ability'
 
 /**
  * Returns ability result if ACL is configured or else just return true
@@ -15,7 +15,7 @@ export const can = (action, subject) => {
   if (!vm)
     return false
   const localCan = vm.proxy && '$can' in vm.proxy
-    
+
   return localCan ? vm.proxy?.$can(action, subject) : true
 }
 
@@ -31,13 +31,15 @@ export const canViewNavMenuGroup = item => {
   // Else check for ability using provided subject and action along with checking if has any visible child
   if (!(item.action && item.subject))
     return hasAnyVisibleChild
-  
+
   return can(item.action, item.subject) && hasAnyVisibleChild
 }
 export const canNavigate = to => {
-  const ability = useAbility()
-
-  // Get the most specific route (last one in the matched array)
+  // ℹ️ Router guards run OUTSIDE any component/app context, so @casl/vue's
+  // inject()-based useAbility() throws here on the initial page load ("Cannot
+  // inject Ability instance"). The app provides this exact singleton instance
+  // to components (abilitiesPlugin) and mutates it via authStore, so checking
+  // against it directly is equivalent - and context-independent.
   const targetRoute = to.matched[to.matched.length - 1]
 
   // If the target route has specific permissions, check those first

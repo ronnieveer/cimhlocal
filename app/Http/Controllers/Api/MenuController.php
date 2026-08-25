@@ -15,6 +15,8 @@ class MenuController extends Controller
         $menus = Menu::query()
             ->withCount('children')
             ->with('parent:menuID,menuName')
+            // Soft-deleted menus stay in the database but never come back to the UI
+            ->where('status', '!=', Menu::STATUS_DELETED)
             ->orderBy('parentMenuID')
             ->orderBy('indexNo')
             ->get();
@@ -60,9 +62,18 @@ class MenuController extends Controller
 
     public function destroy(Request $request, Menu $menu): JsonResponse
     {
-        ActivityLogger::record('DELETE', 'ACL_MENU', $request->user()->id, 'menu', $menu->menuID, 'Menu deleted: '.$menu->menuName);
+        // Soft delete: flag the menu and its whole subtree as deleted - no row
+        // is ever removed from the database.
+        $ids = $this->descendantIds($menu->menuID);
+        $ids[] = $menu->menuID;
 
-        $menu->delete();
+        Menu::query()->whereIn('menuID', $ids)->update([
+            'status' => Menu::STATUS_DELETED,
+            'modifiedUser' => $request->user()->id,
+            'modifiedDateTime' => now(),
+        ]);
+
+        ActivityLogger::record('DELETE', 'ACL_MENU', $request->user()->id, 'menu', $menu->menuID, 'Menu soft-deleted: '.$menu->menuName);
 
         return response()->json(['message' => 'Menu deleted.']);
     }
@@ -166,13 +177,38 @@ class MenuController extends Controller
 
     private function validated(Request $request): array
     {
-        return $request->validate([
+        $data = $request->validate([
             'menuName' => ['required', 'string', 'max:60'],
+            // Section heading shown above a top-level menu group (optional)
+            'headingName' => ['nullable', 'string', 'max:60'],
             'parentMenuID' => ['nullable', 'integer', 'exists:menu_master,menuID'],
             'iconClass' => ['nullable', 'string', 'max:60'],
-            'hrefAction' => ['nullable', 'string', 'max:100'],
+            // Route / action: mandatory for child menus; optional for
+            // top-level menus since some of them are real pages (Dashboard,
+            // Reports). DB triggers enforce the same rule - see the
+            // menu_parent_href migrations.
+            'hrefAction' => [
+                'nullable',
+                'string',
+                'max:100',
+                function (string $attribute, mixed $value, \Closure $fail) use ($request) {
+                    $isChild = filled($request->input('parentMenuID'));
+
+                    if ($isChild && trim((string) $value) === '') {
+                        $fail('Route / action is required for a child menu.');
+                    }
+                },
+            ],
+            'description' => ['nullable', 'string', 'max:1000'],
             'indexNo' => ['nullable', 'integer'],
             'status' => ['nullable', 'integer', 'in:0,1'],
         ]);
+
+        // Normalise: trim, and store NULL when blank
+        $data['hrefAction'] = filled(trim($data['hrefAction'] ?? ''))
+            ? trim($data['hrefAction'])
+            : null;
+
+        return $data;
     }
 }

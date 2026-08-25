@@ -1,10 +1,15 @@
 <script setup>
+import { menuInfo } from '@/utils/menuInfo'
+
 definePage({
   meta: {
     action: 'read',
     subject: 'acl-users',
   },
 })
+
+// Payload keys mirror the backend API (snake_case) - camelcase N/A here.
+/* eslint-disable camelcase */
 
 const users = ref([])
 const roles = ref([])
@@ -14,7 +19,8 @@ const loading = ref(false)
 const dialog = ref(false)
 const saving = ref(false)
 const editing = ref(null)
-const form = ref({ name: '', email: '', user_name: '', password: '', role_id: null, status: 1, center_ids: [] })
+const emptyForm = () => ({ name: '', email: '', user_name: '', password: '', role_id: null, status: 1, center_ids: [], main_center_id: null })
+const form = ref(emptyForm())
 
 const snackbar = ref({ show: false, text: '', color: 'success' })
 
@@ -29,6 +35,7 @@ const fetchUsers = async () => {
   loading.value = true
   try {
     const res = await $api('/users')
+
     users.value = res.users
   }
   catch {
@@ -44,13 +51,14 @@ const fetchMeta = async () => {
     $api('/roles'),
     $api('/centers'),
   ])
+
   roles.value = rolesRes.roles
   centers.value = centersRes.centers
 }
 
 const openCreate = () => {
   editing.value = null
-  form.value = { name: '', email: '', user_name: '', password: '', role_id: null, status: 1, center_ids: [] }
+  form.value = emptyForm()
   dialog.value = true
 }
 
@@ -64,9 +72,35 @@ const openEdit = user => {
     role_id: user.role_id,
     status: user.status,
     center_ids: user.center_ids || [],
+    main_center_id: user.main_center_id ?? null,
   }
   dialog.value = true
 }
+
+// ðŸ‘‰ Main center <-> center access sync
+// - Picking a main center auto-adds it to center access.
+// - First selected center becomes the main one when none is chosen yet.
+// - Removing the current main center falls back to the first remaining one.
+
+// Centers available as "main" - only the ones currently in center access.
+const selectableMainCenters = computed(() =>
+  centers.value.filter(c => (form.value.center_ids || []).includes(c.centerID)))
+
+watch(() => form.value.main_center_id, val => {
+  if (val && !form.value.center_ids.includes(val))
+    form.value.center_ids.push(val)
+})
+
+watch(() => form.value.center_ids, ids => {
+  if (!ids.length) {
+    form.value.main_center_id = null
+
+    return
+  }
+
+  if (!ids.includes(form.value.main_center_id))
+    form.value.main_center_id = ids[0]
+}, { deep: true })
 
 const save = async () => {
   if (!form.value.name.trim() || !form.value.email.trim())
@@ -89,6 +123,7 @@ const save = async () => {
   }
   catch (err) {
     const data = err?.response?._data
+
     showToast(data?.message || data?.errors?.email?.[0] || 'Failed to save user.', 'error')
   }
   finally {
@@ -106,9 +141,20 @@ const toggleStatus = async user => {
   }
 }
 
-const centerName = (user) => {
+const centerName = user => {
   const ids = user.center_ids || []
-  return ids.map(id => centers.value.find(c => c.centerID === id)?.centerName).filter(Boolean).join(', ') || '—'
+
+  return ids
+    .map(id => {
+      const name = centers.value.find(c => c.centerID === id)?.centerName
+
+      if (!name)
+        return null
+
+      return user.main_center_id === id ? `â˜… ${name} (Main)` : name
+    })
+    .filter(Boolean)
+    .join(', ') || '—'
 }
 
 fetchMeta()
@@ -118,23 +164,21 @@ fetchUsers()
 <template>
   <VRow>
     <VCol cols="12">
-      <div class="d-flex align-center justify-space-between flex-wrap gap-3">
-        <div>
-          <h4 class="text-h4 mb-1">
-            Users
-          </h4>
-          <p class="text-body-1 mb-0">
-            Manage users, their role and center access.
-          </p>
-        </div>
-        <VBtn
-          v-if="$can('create', 'acl-users')"
-          prepend-icon="tabler-plus"
-          @click="openCreate"
-        >
-          Add User
-        </VBtn>
-      </div>
+      <PageTitle
+        title="Users"
+        :breadcrumbs="['Access Control', 'Users']"
+        :info="menuInfo('acl-users')"
+      >
+        <template #actions>
+          <VBtn
+            v-if="$can('create', 'acl-users')"
+            prepend-icon="tabler-plus"
+            @click="openCreate"
+          >
+            Add User
+          </VBtn>
+        </template>
+      </PageTitle>
     </VCol>
 
     <VCol cols="12">
@@ -165,12 +209,24 @@ fetchUsers()
             </template>
 
             <template #item.status="{ item }">
+              <!--
+                Admin-role holders and the demo account must always stay
+                active - no switch is rendered for them. 
+              -->
               <VSwitch
+                v-if="!item.is_protected"
                 :model-value="item.status === 1"
                 color="success"
                 hide-details
                 :disabled="!$can('update', 'acl-users')"
                 @update:model-value="toggleStatus(item)"
+              />
+              <VIcon
+                v-else
+                icon="tabler-lock"
+                size="18"
+                color="disabled"
+                title="This account must always stay active"
               />
             </template>
 
@@ -227,7 +283,7 @@ fetchUsers()
                 <VTextField
                   v-model="form.password"
                   :label="editing ? 'New password (leave blank to keep)' : 'Password'"
-                  :type="'password'"
+                  type="password"
                 />
               </VCol>
               <VCol
@@ -251,7 +307,22 @@ fetchUsers()
                 />
               </VCol>
               <VCol cols="12">
+                <VSelect
+                  v-model="form.main_center_id"
+                  label="Main Center"
+                  :items="selectableMainCenters.map(c => ({ title: c.centerName, value: c.centerID }))"
+                  clearable
+                  hint="Must be one of the selected centers - it is added automatically if missing"
+                  persistent-hint
+                />
+              </VCol>
+              <VCol cols="12">
+                <!--
+                  Protected accounts (admin role holders / demo user) have
+                  no status control - they must always stay active. 
+                -->
                 <VSwitch
+                  v-if="!editing?.is_protected"
                   v-model="form.status"
                   label="Active"
                   :true-value="1"

@@ -1,6 +1,4 @@
 <script setup>
-import { themeConfig } from '@themeConfig'
-import NavBarI18n from '@core/components/I18n.vue'
 import NavBarNotifications from '@/layouts/components/NavBarNotifications.vue'
 import NavSearchBar from '@/layouts/components/NavSearchBar.vue'
 import NavbarShortcuts from '@/layouts/components/NavbarShortcuts.vue'
@@ -16,6 +14,12 @@ defineProps({
     default: undefined,
   },
 })
+
+// When the layout injects leading content (e.g. the app logo in the
+// horizontal navbar) the search bar must keep a positive gap instead of the
+// negative margin used to tuck it against the hamburger button.
+const slots = useSlots()
+const hasPrepend = computed(() => !!slots.prepend)
 </script>
 
 <template>
@@ -37,14 +41,10 @@ defineProps({
 
     <!-- 👉 Standard navbar content -->
     <slot>
-      <NavSearchBar class="ms-lg-n3" />
+      <NavSearchBar :class="hasPrepend ? 'ms-2 ms-lg-3' : 'ms-lg-n3'" />
 
       <VSpacer />
 
-      <NavBarI18n
-        v-if="themeConfig.app.i18n.enable && themeConfig.app.i18n.langConfig?.length"
-        :languages="themeConfig.app.i18n.langConfig"
-      />
       <NavbarThemeSwitcher />
       <NavbarShortcuts />
       <NavBarNotifications class="me-1" />

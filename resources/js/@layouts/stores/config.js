@@ -13,7 +13,10 @@ export const useLayoutConfigStore = defineStore('layoutConfig', () => {
   const route = useRoute()
 
   // 👉 Navbar Type
-  const navbarType = ref(layoutConfig.navbar.type)
+  // ℹ️ User preferences are cookie-backed (like isNavbarBlurEnabled below) so
+  // they survive page refreshes and only change when the user changes them
+  // again or resets the customizer.
+  const navbarType = cookieRef('navbarType', layoutConfig.navbar.type)
 
   // 👉 Navbar Type
   const isNavbarBlurEnabled = cookieRef('isNavbarBlurEnabled', layoutConfig.navbar.navbarBlur)
@@ -24,8 +27,8 @@ export const useLayoutConfigStore = defineStore('layoutConfig', () => {
   // 👉 App Content Width
   const appContentWidth = cookieRef('appContentWidth', layoutConfig.app.contentWidth)
 
-  // 👉 App Content Layout Nav
-  const appContentLayoutNav = ref(layoutConfig.app.contentLayoutNav)
+  // 👉 App Content Layout Nav (vertical / horizontal)
+  const appContentLayoutNav = cookieRef('appContentLayoutNav', layoutConfig.app.contentLayoutNav)
 
   watch(appContentLayoutNav, val => {
     // If Navbar type is hidden while switching to horizontal nav => Reset it to sticky
@@ -38,13 +41,13 @@ export const useLayoutConfigStore = defineStore('layoutConfig', () => {
 
 
   // 👉 Horizontal Nav Type
-  const horizontalNavType = ref(layoutConfig.horizontalNav.type)
+  const horizontalNavType = cookieRef('horizontalNavType', layoutConfig.horizontalNav.type)
 
   //  👉 Horizontal Nav Popover Offset
   const horizontalNavPopoverOffset = ref(layoutConfig.horizontalNav.popoverOffset)
 
   // 👉 Footer Type
-  const footerType = ref(layoutConfig.footer.type)
+  const footerType = cookieRef('footerType', layoutConfig.footer.type)
 
   // 👉 Misc
   const breakpointRef = ref(false)

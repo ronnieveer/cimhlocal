@@ -251,7 +251,10 @@ const resetCustomizer = async () => {
     vuetifyTheme.themes.value.dark.colors.primary = staticPrimaryColor
     vuetifyTheme.themes.value.light.colors['primary-darken-1'] = staticPrimaryDarkenColor
     vuetifyTheme.themes.value.dark.colors['primary-darken-1'] = staticPrimaryDarkenColor
-    configStore.theme = themeConfig.app.theme
+
+    // Reset always falls back to the LIGHT theme regardless of the
+    // themeConfig default (which may be 'dark' or 'system').
+    configStore.theme = 'light'
     configStore.skin = themeConfig.app.skin
     configStore.isVerticalNavSemiDark = themeConfig.verticalNav.isVerticalNavSemiDark
     configStore.appContentLayoutNav = themeConfig.app.contentLayoutNav

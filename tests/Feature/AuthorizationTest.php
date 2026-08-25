@@ -2,6 +2,7 @@
 
 namespace Tests\Feature;
 
+use App\Models\Center;
 use App\Models\Form;
 use App\Models\FormButtonAllocation;
 use App\Models\Menu;
@@ -338,6 +339,78 @@ class AuthorizationTest extends TestCase
             'password' => 'secret123',
             'role_id' => $adminRoleID,
         ])->assertStatus(201);
+    }
+
+    public function test_admin_role_holders_and_demo_user_cannot_be_deactivated(): void
+    {
+        $this->loginAs($this->admin());
+
+        // Any holder of the admin role - even by the admin themselves
+        $secondAdmin = $this->user('admin2@demo.com', 'Admin');
+        $this->postJson("/api/users/{$secondAdmin->id}/status", ['status' => 0])
+            ->assertStatus(403);
+        $this->assertSame(1, $secondAdmin->fresh()->status);
+
+        // The demo (doctor) account via the toggle endpoint...
+        $doctor = $this->user('doctor@demo.com', 'Doctor');
+        $this->postJson("/api/users/{$doctor->id}/status", ['status' => 0])
+            ->assertStatus(403);
+        $this->assertSame(1, $doctor->fresh()->status);
+
+        // ...and via the full update endpoint
+        $this->putJson("/api/users/{$doctor->id}", [
+            'name' => 'Demo Doctor',
+            'email' => 'doctor@demo.com',
+            'password' => 'secret123',
+            'status' => 0,
+        ])->assertStatus(403);
+        $this->assertSame(1, $doctor->fresh()->status);
+
+        // Regular accounts can still be deactivated
+        $plain = $this->user('plain@demo.com', 'Doctor');
+        $this->postJson("/api/users/{$plain->id}/status", ['status' => 0])->assertOk();
+        $this->assertSame(0, $plain->fresh()->status);
+    }
+
+    public function test_main_center_is_enforced_and_auto_grants_access(): void
+    {
+        $this->loginAs($this->admin());
+
+        $centerIds = Center::query()->where('status', 1)
+            ->orderBy('centerID')->limit(3)->pluck('centerID')->all();
+
+        // Creating a user: first selected center becomes the main center
+        $created = $this->postJson('/api/users', [
+            'name' => 'Centered User',
+            'email' => 'centered@demo.com',
+            'password' => 'secret123',
+            'center_ids' => [$centerIds[0], $centerIds[1]],
+        ])->assertStatus(201)->json('user');
+
+        $this->assertSame($centerIds[0], $created['main_center_id']);
+
+        // Choosing a main center NOT in the access list auto-grants access
+        $updated = $this->putJson("/api/users/{$created['id']}", [
+            'name' => 'Centered User',
+            'email' => 'centered@demo.com',
+            'center_ids' => [$centerIds[0], $centerIds[1]],
+            'main_center_id' => $centerIds[2],
+        ])->assertOk()->json('user');
+
+        $this->assertSame($centerIds[2], $updated['main_center_id']);
+        $this->assertContains($centerIds[2], $updated['center_ids']);
+        $this->assertCount(3, $updated['center_ids']);
+
+        // Removing centers down to none clears the main center
+        $cleared = $this->putJson("/api/users/{$created['id']}", [
+            'name' => 'Centered User',
+            'email' => 'centered@demo.com',
+            'center_ids' => [],
+            'main_center_id' => null,
+        ])->assertOk()->json('user');
+
+        $this->assertNull($cleared['main_center_id']);
+        $this->assertSame([], $cleared['center_ids']);
     }
 
     public function test_guest_cannot_access_masters(): void

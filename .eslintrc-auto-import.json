@@ -368,6 +368,7 @@
     "buildNavigationItems": true,
     "prodFetch": true,
     "resolveDemoApi": true,
-    "buildHorizontalNavigationItems": true
+    "buildHorizontalNavigationItems": true,
+    "menuInfo": true
   }
 }

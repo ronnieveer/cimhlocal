@@ -2,7 +2,7 @@
 defineProps({
   title: {
     type: String,
-    required: true,
+    default: '',
   },
   description: {
     type: String,
@@ -33,7 +33,10 @@ defineProps({
             />
           </VAvatar>
 
-          <h5 class="text-h5 mb-2">
+          <h5
+            v-if="title"
+            class="text-h5 mb-2"
+          >
             {{ title }}
           </h5>
           <p class="text-body-1 text-disabled mb-0">

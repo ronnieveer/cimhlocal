@@ -3,7 +3,6 @@
 namespace App\Services;
 
 use App\Models\Form;
-use App\Models\FormButtonAllocation;
 use App\Models\Menu;
 use App\Models\RoleAllocation;
 use App\Models\User;
@@ -56,6 +55,7 @@ class PermissionService
             ->get([
                 'c.menuID',
                 'c.menuName',
+                'c.headingName',
                 'c.parentMenuID',
                 'c.iconClass',
                 'c.hrefAction',
@@ -156,8 +156,10 @@ class PermissionService
                 $menusById[$row->menuID] = [
                     'menuID' => $row->menuID,
                     'menuName' => $row->menuName,
+                    'headingName' => $row->headingName,
                     'parentMenuID' => $row->parentMenuID,
                     'iconClass' => $row->iconClass,
+                    'description' => $row->description,
                     'hrefAction' => $row->hrefAction,
                     'indexNo' => $row->indexNo,
                 ];
@@ -210,7 +212,7 @@ class PermissionService
     private function resolveVisibleMenus(array $menuIds): array
     {
         $all = Menu::query()
-            ->get(['menuID', 'menuName', 'parentMenuID', 'iconClass', 'hrefAction', 'indexNo', 'status']);
+            ->get(['menuID', 'menuName', 'headingName', 'parentMenuID', 'iconClass', 'hrefAction', 'description', 'indexNo', 'status']);
 
         $parents = [];
         $rows = [];
@@ -220,8 +222,10 @@ class PermissionService
             $rows[$menu->menuID] = [
                 'menuID' => $menu->menuID,
                 'menuName' => $menu->menuName,
+                'headingName' => $menu->headingName,
                 'parentMenuID' => $menu->parentMenuID ? (int) $menu->parentMenuID : null,
                 'iconClass' => $menu->iconClass,
+                'description' => $menu->description,
                 'hrefAction' => $menu->hrefAction,
                 'indexNo' => $menu->indexNo,
                 'status' => (int) $menu->status,
@@ -278,8 +282,8 @@ class PermissionService
      * group = menu with parentMenuID null/0, children = leaves; missing
      * parents are synthesized so children never dangle.
      *
-     * @param  \Illuminate\Support\Collection<int, \App\Models\Menu|object>  $menus
-     * @param  \Illuminate\Support\Collection<int, \App\Models\Form|object>  $forms
+     * @param  Collection<int, Menu|object>  $menus
+     * @param  Collection<int, Form|object>  $forms
      */
     private function buildTree(Collection $menus, Collection $forms): array
     {
@@ -291,8 +295,10 @@ class PermissionService
             $nodes[$menu->menuID] = [
                 'menuID' => $menu->menuID,
                 'menuName' => $menu->menuName,
+                'headingName' => $menu->headingName,
                 'parentMenuID' => $menu->parentMenuID ? (int) $menu->parentMenuID : null,
                 'iconClass' => $menu->iconClass,
+                'description' => $menu->description,
                 'hrefAction' => $menu->hrefAction,
                 'indexNo' => $menu->indexNo,
                 'children' => [],

@@ -8,9 +8,11 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 class FormButtonAllocation extends Model
 {
     public const CREATED_AT = 'createdDateTime';
+
     public const UPDATED_AT = 'modifiedDateTime';
 
     protected $table = 'form_button_allocation';
+
     protected $primaryKey = 'formButtonAllocationID';
 
     protected $fillable = [

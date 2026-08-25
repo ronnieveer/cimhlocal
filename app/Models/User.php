@@ -3,6 +3,7 @@
 namespace App\Models;
 
 // use Illuminate\Contracts\Auth\MustVerifyEmail;
+use Database\Factories\UserFactory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
@@ -11,7 +12,7 @@ use Illuminate\Notifications\Notifiable;
 
 class User extends Authenticatable
 {
-    /** @use HasFactory<\Database\Factories\UserFactory> */
+    /** @use HasFactory<UserFactory> */
     use HasFactory, Notifiable;
 
     /**
@@ -26,6 +27,7 @@ class User extends Authenticatable
         'user_name',
         'status',
         'role_id',
+        'main_center_id',
         'last_login_at',
     ];
 
@@ -72,5 +74,10 @@ class User extends Authenticatable
     public function centerAccesses(): HasMany
     {
         return $this->hasMany(UserCenterAccess::class, 'userID', 'id');
+    }
+
+    public function mainCenter(): BelongsTo
+    {
+        return $this->belongsTo(Center::class, 'main_center_id', 'centerID');
     }
 }

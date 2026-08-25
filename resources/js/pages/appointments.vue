@@ -1,4 +1,6 @@
-﻿<script setup>
+<script setup>
+import { menuInfo } from '@/utils/menuInfo'
+
 definePage({
   meta: {
     action: 'read',
@@ -8,8 +10,13 @@ definePage({
 </script>
 
 <template>
-  <ModulePlaceholder
-    title="Appointments"
-    icon="tabler-calendar-event"
-  />
+  <div>
+    <PageTitle
+      title="Appointments"
+      :info="menuInfo('appointments')"
+      :breadcrumbs="['Clinical', 'Appointments']"
+    />
+
+    <ModulePlaceholder />
+  </div>
 </template>

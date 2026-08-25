@@ -1,4 +1,6 @@
-﻿<script setup>
+<script setup>
+import { menuInfo } from '@/utils/menuInfo'
+
 definePage({
   meta: {
     action: 'read',
@@ -8,8 +10,13 @@ definePage({
 </script>
 
 <template>
-  <ModulePlaceholder
-    title="Relation Master"
-    icon="tabler-users-group"
-  />
+  <div>
+    <PageTitle
+      title="Relation Master"
+      :info="menuInfo('masters-relation')"
+      :breadcrumbs="['Masters', 'Relation Master']"
+    />
+
+    <ModulePlaceholder />
+  </div>
 </template>

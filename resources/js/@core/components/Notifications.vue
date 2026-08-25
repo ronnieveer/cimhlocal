@@ -41,6 +41,10 @@ const totalUnseenNotifications = computed(() => {
   return props.notifications.filter(item => item.isSeen === false).length
 })
 
+// Drives the bell vibration: animates while any notification is unviewed,
+// stops automatically once everything has been seen.
+const hasUnseenNotifications = computed(() => totalUnseenNotifications.value > 0)
+
 const toggleReadUnread = (isSeen, Id) => {
   if (isSeen)
     emit('unread', [Id])
@@ -53,14 +57,25 @@ const toggleReadUnread = (isSeen, Id) => {
   <IconBtn id="notification-btn">
     <VBadge
       v-bind="props.badgeProps"
-      :model-value="props.notifications.some(n => !n.isSeen)"
+      :model-value="hasUnseenNotifications"
       color="error"
       dot
       offset-x="2"
       offset-y="3"
     >
-      <VIcon icon="tabler-bell" />
+      <VIcon
+        icon="tabler-bell"
+        :class="{ 'notification-bell-vibrate': hasUnseenNotifications }"
+      />
     </VBadge>
+
+    <VTooltip
+      activator="parent"
+      location="bottom"
+      open-delay="0"
+    >
+      <span>Notifications</span>
+    </VTooltip>
 
     <VMenu
       activator="parent"
@@ -217,6 +232,51 @@ const toggleReadUnread = (isSeen, Id) => {
 .notification-section {
   padding-block: 0.75rem;
   padding-inline: 1rem;
+}
+
+// Bell vibration while there are unviewed notifications: rings for a moment,
+// pauses, repeats - stops as soon as every notification is seen.
+@keyframes notification-bell-vibrate {
+  0% {
+    transform: rotate(0deg);
+  }
+
+  5% {
+    transform: rotate(14deg);
+  }
+
+  10% {
+    transform: rotate(-14deg);
+  }
+
+  15% {
+    transform: rotate(10deg);
+  }
+
+  20% {
+    transform: rotate(-10deg);
+  }
+
+  25% {
+    transform: rotate(4deg);
+  }
+
+  30% {
+    transform: rotate(0deg);
+  }
+
+  100% {
+    transform: rotate(0deg);
+  }
+}
+
+.notification-bell-vibrate {
+  animation: notification-bell-vibrate 2.5s ease-in-out infinite;
+  transform-origin: top center;
+
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
 }
 
 .list-item-hover-class {
