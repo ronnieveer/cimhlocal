@@ -12,3 +12,14 @@
 @use 'vuetify/styles/generic/_index' as generic;
 @use 'vuetify/styles/elements/_index' as elements;
 @use 'vuetify/styles/utilities/_index' as utilities;
+
+// Vuetify does not always surface the `--v-global-*` theme variables (used by
+// the app logo, `.bg-global-primary`, active nav states, etc.). Bind the
+// global primary to the active theme primary so those stay themed on :root,
+// the body, and the Vue mount root regardless of dark/light mode.
+:root,
+body,
+#app,
+.v-application {
+  --v-global-theme-primary: var(--v-theme-primary);
+}

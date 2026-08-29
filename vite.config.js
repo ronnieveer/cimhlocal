@@ -160,7 +160,7 @@ export default defineConfig(({ mode }) => {
         },
       }),
       laravel({
-        input: ['resources/js/main.js'],
+        input: ['resources/js/main.js', 'resources/js/auth.js'],
         refresh: true,
       }),
       vueJsx(), // Docs: https://github.com/vuetifyjs/vuetify-loader/tree/master/packages/vite-plugin

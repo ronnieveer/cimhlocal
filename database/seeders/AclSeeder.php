@@ -338,11 +338,19 @@ class AclSeeder extends Seeder
     {
         $isGroup = isset($node['children']);
 
+        // DB rule (menu_parent_href triggers): every CHILD row must carry a
+        // non-empty route/action. Demo-tree nodes that are intentionally
+        // inert (nested groups, nav levels) get a harmless router-path link
+        // so they satisfy the rule without creating fake forms.
+        $hrefAction = filled($node['hrefAction'] ?? null)
+            ? $node['hrefAction']
+            : ($parentMenuID !== null ? '/'.\Illuminate\Support\Str::slug($node['menuName']) : '');
+
         $menu = Menu::firstOrCreate(
             ['menuName' => $node['menuName'], 'parentMenuID' => $parentMenuID],
             [
                 'iconClass' => $node['iconClass'] ?? null,
-                'hrefAction' => $node['hrefAction'] ?? '',
+                'hrefAction' => $parentMenuID !== null ? $hrefAction : ($node['hrefAction'] ?? ''),
                 'indexNo' => $index,
                 'status' => 1,
             ],

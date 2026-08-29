@@ -11,8 +11,10 @@
  * For Iconify Tools documentation visit https://docs.iconify.design/tools/tools2/
  */
 import { promises as fs } from 'node:fs';
+import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 // Installation: npm install --save-dev @iconify/tools @iconify/utils @iconify/json @iconify/iconify
 import { cleanupSVG, importDirectory, isEmptyColor, parseColors, runSVGO } from '@iconify/tools';
 import { getIcons, getIconsCSS, stringToIcon } from '@iconify/utils';
@@ -43,7 +45,11 @@ const sources = {
         // Custom JSON file
         // 'json/gg.json',
         // Iconify JSON file (@iconify/json is a package name, /json/ is directory where files are, then filename)
-        require.resolve('@iconify-json/tabler/icons.json'),
+        // Tabler set: bundle only the icons actually referenced in source (see getUsedTablerIcons below)
+        {
+            filename: require.resolve('@iconify-json/tabler/icons.json'),
+            icons: getUsedTablerIcons(),
+        },
         {
             filename: require.resolve('@iconify-json/mdi/icons.json'),
             icons: [
@@ -193,6 +199,39 @@ const target = join(__dirname, 'icons.css');
 })().catch(err => {
     console.error(err);
 });
+/**
+ * Scan the application source for every tabler icon name referenced, so only
+ * the icons actually used are bundled into icons.css (instead of the entire
+ * ~12,000 icon Tabler set). Keeps the bundle lean and self-syncing: adding a
+ * new tabler-* icon to source automatically includes it on the next build.
+ */
+function getUsedTablerIcons() {
+    const iconifyDir = dirname(fileURLToPath(import.meta.url));
+    const srcDir = dirname(dirname(iconifyDir));
+    const extensions = ['.vue', '.js', '.ts', '.json', '.scss', '.tsx', '.jsx'];
+    const names = [];
+    function walk(dir) {
+        for (const entry of readdirSync(dir)) {
+            const full = join(dir, entry);
+            const stat = statSync(full);
+            if (stat.isDirectory()) {
+                walk(full);
+            }
+            else if (extensions.includes(extname(entry))) {
+                const content = readFileSync(full, 'utf8');
+                const matches = content.match(/\btabler-[a-z0-9-]+/g);
+                if (matches)
+                    names.push(...matches.map(name => name.slice(7)));
+            }
+        }
+    }
+    walk(srcDir);
+    return [...new Set(names)];
+}
+function extname(file) {
+    const i = file.lastIndexOf('.');
+    return i === -1 ? '' : file.slice(i);
+}
 /**
  * Sort icon names by prefix
  */

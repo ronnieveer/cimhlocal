@@ -1,0 +1,48 @@
+// ============================================================================
+// FILE    : auth.scss
+// PURPOSE : Style entry for the standalone lightweight authentication entry
+//           (auth.js) that serves /myapp/login, /myapp/forgot-password, etc.
+//           Loads the Vuetify foundation (reset, element styles, generated
+//           utilities) plus the auth-page styles and ONLY the component
+//           overrides the auth pages use. This deliberately avoids
+//           `@core-scss/template/libs/vuetify/index.scss` (all 25 component
+//           overrides, aggregated for the whole SPA by vite-plugin-vuetify into
+//           the ~2.7MB `vuetify-*.css` / ~315KB `plugins-*.css` chunks) so the
+//           auth pages stay fast while rendering with the same look as the SPA.
+// ORIGIN  : SPA login performance work.
+// VERSION : 1.0.0
+// CREATED : 2026-08-29
+// UPDATED : 2026-08-29
+// ============================================================================
+
+// Template-configured variables (font, typography map, shadows, colour vars)
+@use '@core-scss/template/libs/vuetify/variables';
+
+// Vuetify foundation
+@use 'vuetify/styles/generic/_index' as generic;
+@use 'vuetify/styles/elements/_index' as elements;
+@use 'vuetify/styles/utilities/_index' as utilities;
+
+// Global CIMH overrides that apply to bodies/type/elements
+@use '@core-scss/template/libs/vuetify/overrides';
+
+// Auth page styles
+@use '@core-scss/template/pages/page-auth';
+
+// Auth-relevant Vuetify component overrides (kept minimal - only what the
+// auth templates render) so they still match the SPA look without the full
+// 25-file bundle.
+@use '@core-scss/template/libs/vuetify/components/field';
+@use '@core-scss/template/libs/vuetify/components/button';
+@use '@core-scss/template/libs/vuetify/components/cards';
+@use '@core-scss/template/libs/vuetify/components/checkbox';
+@use '@core-scss/template/libs/vuetify/components/avatar';
+
+// Vuetify does not always surface `--v-global-*` vars (used by the app logo).
+// Bind global primary to the active theme primary so the logo stays themed.
+:root,
+body,
+#app,
+.v-application {
+  --v-global-theme-primary: var(--v-theme-primary);
+}

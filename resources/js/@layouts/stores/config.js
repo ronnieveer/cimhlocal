@@ -1,4 +1,4 @@
-import { AppContentLayoutNav, NavbarType } from '@layouts/enums'
+import { AppContentLayoutNav, ContentWidth, NavbarType } from '@layouts/enums'
 import { injectionKeyIsVerticalNavHovered } from '@layouts/symbols'
 import { _setDirAttr } from '@layouts/utils'
 
@@ -26,6 +26,18 @@ export const useLayoutConfigStore = defineStore('layoutConfig', () => {
 
   // 👉 App Content Width
   const appContentWidth = cookieRef('appContentWidth', layoutConfig.app.contentWidth)
+
+  // 👉 Effective App Content Width
+  // Auto-switches to Fluid (wide) when the vertical nav is collapsed or the
+  // layout is horizontal (so content fills the freed space); otherwise it
+  // falls back to the user's content width preference (default Boxed).
+  const effectiveContentWidth = computed(() => {
+    if (appContentLayoutNav.value === AppContentLayoutNav.Horizontal)
+      return ContentWidth.Fluid
+    if (isVerticalNavCollapsed.value)
+      return ContentWidth.Fluid
+    return appContentWidth.value
+  })
 
   // 👉 App Content Layout Nav (vertical / horizontal)
   const appContentLayoutNav = cookieRef('appContentLayoutNav', layoutConfig.app.contentLayoutNav)
@@ -82,7 +94,7 @@ export const useLayoutConfigStore = defineStore('layoutConfig', () => {
                     && !isLessThanOverlayNavBreakpoint.value,
       },
       { [`horizontal-nav-${horizontalNavType.value}`]: appContentLayoutNav.value === 'horizontal' },
-      `layout-content-width-${appContentWidth.value}`,
+      `layout-content-width-${effectiveContentWidth.value}`,
       { 'layout-overlay-nav': isLessThanOverlayNavBreakpoint.value },
       { 'window-scrolled': unref(windowScrollY) },
       route.meta.layoutWrapperClasses ? route.meta.layoutWrapperClasses : null,
@@ -118,6 +130,7 @@ export const useLayoutConfigStore = defineStore('layoutConfig', () => {
 
   return {
     appContentWidth,
+    effectiveContentWidth,
     appContentLayoutNav,
     navbarType,
     isNavbarBlurEnabled,

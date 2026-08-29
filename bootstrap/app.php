@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Middleware\CanAction;
+use App\Http\Middleware\CanonicalizeWebUrl;
 use App\Http\Middleware\DatabaseReachability;
 use App\Http\Middleware\EnsureUserIsActive;
 use App\Support\DatabaseFailure;
@@ -21,6 +22,10 @@ return Application::configure(basePath: dirname(__DIR__))
         // (session read/write/gc) attempt a MySQL connection that takes
         // seconds to fail per request.
         $middleware->prepend(DatabaseReachability::class);
+
+        // Global (runs before routing, so unmatched/legacy paths still get
+        // canonicalized): trailing-slash + legacy-path redirects
+        $middleware->prepend(CanonicalizeWebUrl::class);
 
         $middleware->alias([
             'auth.active' => EnsureUserIsActive::class,
