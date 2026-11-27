@@ -18,23 +18,23 @@ const authThemeMask = useGenerateImageVariant(miscMaskLight, miscMaskDark)
 <template>
   <div class="misc-wrapper">
     <ErrorHeader
-      status-code="401"
-      title="You are not authorized! 🔐"
-      description="You don’t have permission to access this page. Go Home!."
+      status-code="403"
+      title="Access Denied"
+      description="You don’t have permission to access this page or resource."
     />
 
     <VBtn
       class="mb-11"
       to="/"
     >
-      Back To Home
+      Back to Home
     </VBtn>
 
     <!-- 👉 Image -->
     <div class="misc-avatar w-100 text-center">
       <VImg
         :src="pages401"
-        alt="not autorized"
+        alt="Access denied"
         :max-height="$vuetify.display.smAndDown ? 350 : 500"
         class="mx-auto"
       />

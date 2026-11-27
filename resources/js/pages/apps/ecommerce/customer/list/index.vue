@@ -61,7 +61,7 @@ const totalCustomers = computed(() => customerData.value.total)
           <AppTextField
             v-model="searchQuery"
             style="max-inline-size: 280px; min-inline-size: 280px;"
-            placeholder="Search Name"
+            placeholder="Enter min 3 characters"
           />
           <div class="d-flex flex-row gap-4 align-center flex-wrap">
             <AppSelect

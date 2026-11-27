@@ -12,6 +12,8 @@ use Symfony\Component\HttpFoundation\Response;
  * frontend). Usage: ->middleware('can:read,acl-menus')
  *
  * action = read|create|update|delete, subject = formName (route name).
+ * A pipe-separated action list (e.g. 'create|update') grants access when
+ * the user holds any of the listed actions.
  */
 class CanAction
 {
@@ -19,7 +21,16 @@ class CanAction
     {
         $user = $request->user();
 
-        if ($user === null || ! app(PermissionService::class)->can($user, $action, $subject)) {
+        if ($user === null) {
+            return response()->json(['message' => 'Forbidden.'], 403);
+        }
+
+        $permission = app(PermissionService::class);
+        $allowed = collect(explode('|', $action))
+            ->filter()
+            ->contains(fn (string $single) => $permission->can($user, $single, $subject));
+
+        if (! $allowed) {
             return response()->json(['message' => 'Forbidden.'], 403);
         }
 

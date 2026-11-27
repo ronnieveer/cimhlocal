@@ -16,6 +16,15 @@ const props = defineProps({
 
 const { width: windowWidth } = useWindowSize()
 const configStore = useLayoutConfigStore()
+const route = useRoute()
+
+// Route-specific wrapper classes live here (component context) rather than in
+// the store computed, where `useRoute()` is unavailable during plugin init.
+const layoutClasses = computed(() => [
+  configStore._layoutClasses,
+  route.meta.layoutWrapperClasses,
+])
+
 const isOverlayNavActive = ref(false)
 const isLayoutOverlayVisible = ref(false)
 const toggleIsOverlayNavActive = useToggle(isOverlayNavActive)
@@ -55,7 +64,7 @@ const verticalNavAttrs = computed(() => {
   <div
     class="layout-wrapper"
     data-allow-mismatch
-    :class="configStore._layoutClasses"
+    :class="layoutClasses"
   >
     <component
       :is="verticalNavAttrs.verticalNavWrapper ? verticalNavAttrs.verticalNavWrapper : 'div'"
@@ -88,7 +97,10 @@ const verticalNavAttrs = computed(() => {
           />
         </div>
       </header>
-      <main class="layout-page-content">
+      <main
+        id="layout-page-content"
+        class="layout-page-content"
+      >
         <div class="page-content-container">
           <slot />
         </div>

@@ -1,11 +1,11 @@
 <!--
   FILE    : my-course.vue (academy page)
   PURPOSE : My courses demo page. Demo trailer video refs (2) are
-            SELF-HOSTED: /videos/view-from-a-blue-moon-trailer-576p.mp4
-            (localized from cdn.plyr.io on 2026-08-20 - see
-            docs/external-assets-migration-report.md).
+  SELF-HOSTED: /videos/view-from-a-blue-moon-trailer-576p.mp4
+  (localized from cdn.plyr.io on 2026-08-20 - see
+  docs/external-assets-migration-report.md).
   ORIGIN  : Vuexy-style template page (myapp only; /build twin page is
-            intentionally untouched).
+  intentionally untouched).
   VERSION : 1.1.0
   CREATED : (template)
   UPDATED : 2026-08-20

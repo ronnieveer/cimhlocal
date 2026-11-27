@@ -14,7 +14,6 @@ definePage({
     <PageTitle
       title="Laboratory"
       :info="menuInfo('laboratory')"
-      :breadcrumbs="['Clinical', 'Laboratory']"
     />
 
     <ModulePlaceholder />

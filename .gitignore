@@ -85,3 +85,9 @@ public/mockServiceWorker.js
 /PROJECT-NOTES.txt
 /CIMH PRIVATE AI ASSISTANT.txt
 /CIMH PRIVATE DOCUMENT & FILE INTELLIGENCE SERVICE.txt
+
+# Local AI binaries & vector data (Ollama/Qdrant are machine-local services)
+/storage/app/ai
+# Playwright CLI output (may contain credentials)
+.playwright-cli/
+opencode.json

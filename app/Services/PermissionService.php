@@ -26,7 +26,11 @@ class PermissionService
         3 => 'read',    // View
         4 => 'update',  // Edit
         5 => 'delete',  // Delete
+        7 => 'export',  // Export
     ];
+
+    /** Exports are reserved for the default (Admin) role. */
+    public const ADMIN_ONLY_ACTIONS = ['export'];
 
     /**
      * @return array{menus: array, rules: array}
@@ -70,6 +74,10 @@ class PermissionService
 
     public function can(User $user, string $action, ?string $subject = null): bool
     {
+        if (in_array($action, self::ADMIN_ONLY_ACTIONS, true)) {
+            return $this->isAdmin($user);
+        }
+
         if ($subject === null || $subject === 'all') {
             return $this->isAdmin($user);
         }
@@ -168,6 +176,9 @@ class PermissionService
             $formsByMenu[$row->menuID][$row->formID] = $row->formName;
 
             $action = self::ACTION_BY_BUTTON[$row->formButtonID] ?? null;
+            if ($action !== null && in_array($action, self::ADMIN_ONLY_ACTIONS, true)) {
+                continue;
+            }
             if ($action !== null && ! in_array($action, ['read'], true) && ! $this->ruleExists($rules, $action, $row->formName)) {
                 $rules[] = ['action' => $action, 'subject' => $row->formName];
             }

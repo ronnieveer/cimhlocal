@@ -192,7 +192,7 @@ watch(() => route.params, () => {
             v-model="q"
             density="default"
             class="email-search px-sm-2 flex-grow-1 py-1"
-            placeholder="Search mail"
+            placeholder="Enter min 3 characters"
           >
             <template #prepend-inner>
               <VIcon

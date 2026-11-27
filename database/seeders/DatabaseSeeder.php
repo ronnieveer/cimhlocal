@@ -21,6 +21,9 @@ class DatabaseSeeder extends Seeder
             AclSeeder::class,
             AdminUserSeeder::class,
             DemoUserSeeder::class,
+            AiAssistantSeeder::class,
+            ApplicationSettingsSeeder::class,
+            ApplicationRulesSeeder::class,
         ]);
     }
 }

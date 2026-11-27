@@ -93,6 +93,24 @@ class PrecognitionTest extends TestCase
         ])->assertOk();
     }
 
+    public function test_inline_validation_endpoint_supports_precognition_without_form_request(): void
+    {
+        $this->loginAs($this->user('precog-inline@demo.com', 'Admin'));
+        $headers = [
+            'Precognition' => 'true',
+            'Precognition-Validate-Only' => 'bloodGroupName',
+        ];
+
+        $this->postJson('/api/bloodgroups', ['bloodGroupName' => 'A+'], $headers)
+            ->assertSuccessfulPrecognition();
+
+        $this->assertDatabaseMissing('bloodgroup_master', ['bloodGroupName' => 'A+']);
+
+        $this->postJson('/api/bloodgroups', ['bloodGroupName' => str_repeat('A', 10)], $headers)
+            ->assertStatus(422)
+            ->assertJsonValidationErrors(['bloodGroupName']);
+    }
+
     public function test_validation_helper_endpoint_supports_precognition_without_menu_write(): void
     {
         $this->loginAs($this->user('precog-menu@demo.com', 'Admin'));
@@ -116,6 +134,31 @@ class PrecognitionTest extends TestCase
         ], $headers)
             ->assertStatus(422)
             ->assertJsonValidationErrors(['menuName']);
+    }
+
+    public function test_validation_helper_endpoint_supports_precognition_without_rule_write(): void
+    {
+        $this->loginAs($this->user('precog-rules@demo.com', 'Admin'));
+        $headers = [
+            'Precognition' => 'true',
+            'Precognition-Validate-Only' => 'ruleTitle',
+        ];
+
+        $this->postJson('/api/application-rules', [
+            'ruleTitle' => 'Precog Rule',
+            'pageKey' => 'precog-rule',
+            'ruleContent' => 'Read this first.',
+        ], $headers)->assertSuccessfulPrecognition();
+
+        $this->assertDatabaseMissing('application_rules', ['ruleTitle' => 'Precog Rule']);
+
+        $this->postJson('/api/application-rules', [
+            'ruleTitle' => '',
+            'pageKey' => 'precog-rule',
+            'ruleContent' => 'Read this first.',
+        ], $headers)
+            ->assertStatus(422)
+            ->assertJsonValidationErrors(['ruleTitle']);
     }
 
     public function test_user_store_precognitive_request_validates_without_creating_user(): void

@@ -271,7 +271,7 @@ const deleteInvoice = async id => {
           <div class="invoice-list-filter">
             <AppTextField
               v-model="searchQuery"
-              placeholder="Search Invoice"
+              placeholder="Enter min 3 characters"
             />
           </div>
 

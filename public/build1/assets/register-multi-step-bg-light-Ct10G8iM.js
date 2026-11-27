@@ -1,1 +1,0 @@
-const t="/build/assets/register-multi-step-illustration-dark-B0cUv-Vq.png",s="/build/assets/register-multi-step-illustration-light-D7O_4FbS.png",i="/build/assets/register-multi-step-bg-dark-wwtxZARs.png",e="/build/assets/register-multi-step-bg-light-CubKVsEa.png";export{e as a,t as b,s as c,i as r};

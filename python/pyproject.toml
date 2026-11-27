@@ -1,0 +1,11 @@
+[project]
+name = "document-worker"
+version = "0.1.0"
+description = "Optional specialist document worker for Laravel (DEFAULT OFF). Only enabled explicitly via AI_PYTHON_ENABLED=true."
+requires-python = ">=3.11"
+dependencies = [
+    "PyMuPDF",  # PDF text extraction (approved library)
+]
+
+[tool.uv]
+package = false

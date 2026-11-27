@@ -51,5 +51,27 @@
     <p>It looks like your connection is unavailable. Check your internet connection and try again.</p>
     <button onclick="location.reload()">Retry</button>
   </div>
+  <script>
+    // Auto-retry: as soon as the app comes back online this page reloads itself,
+    // so it self-heals without manual action.
+    let attempts = 0
+    const tryReload = async () => {
+      attempts++
+      if (navigator.onLine) {
+        location.reload()
+        return
+      }
+      try {
+        const res = await fetch('/up', { cache: 'no-store' })
+        if (res.ok)
+          location.reload()
+      } catch {
+        // backend not reachable yet - keep waiting
+      }
+      if (attempts > 6)
+        document.title = "You're offline - retrying..."
+    }
+    setInterval(tryReload, 5000)
+  </script>
 </body>
 </html>

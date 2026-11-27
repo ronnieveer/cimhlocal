@@ -3,9 +3,9 @@ import dayGridPlugin from '@fullcalendar/daygrid'
 import interactionPlugin from '@fullcalendar/interaction'
 import listPlugin from '@fullcalendar/list'
 import timeGridPlugin from '@fullcalendar/timegrid'
-import type { Event, NewEvent } from './types'
 import { useConfigStore } from '@core/stores/config'
 import { useCalendarStore } from '@/views/apps/calendar/useCalendarStore'
+import type { Event, NewEvent } from './types'
 
 export const blankEvent: Event | NewEvent = {
   title: '',

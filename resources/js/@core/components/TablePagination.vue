@@ -12,6 +12,10 @@ const props = defineProps({
     type: Number,
     required: true,
   },
+  compact: {
+    type: Boolean,
+    default: false,
+  },
 })
 
 const emit = defineEmits(['update:page'])
@@ -29,7 +33,10 @@ const updatePage = value => {
   <div>
     <VDivider />
 
-    <div class="d-flex align-center justify-sm-space-between justify-center flex-wrap gap-3 px-6 py-3">
+    <div
+      class="d-flex align-center justify-sm-space-between justify-center flex-wrap gap-3"
+      :class="compact ? 'px-4 py-2' : 'px-6 py-3'"
+    >
       <p class="text-disabled mb-0">
         {{ paginationMeta({ page, itemsPerPage }, totalItems) }}
       </p>
@@ -38,6 +45,8 @@ const updatePage = value => {
         :model-value="page"
         active-color="primary"
         :length="pageCount"
+        :size="compact ? 'small' : undefined"
+        :compact="compact"
         :total-visible="$vuetify.display.xs ? 1 : Math.min(pageCount, 5)"
         @update:model-value="updatePage"
       />

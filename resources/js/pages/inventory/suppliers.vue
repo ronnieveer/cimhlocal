@@ -14,7 +14,6 @@ definePage({
     <PageTitle
       title="Suppliers"
       :info="menuInfo('inventory-suppliers')"
-      :breadcrumbs="['Inventory', 'Suppliers']"
     />
 
     <ModulePlaceholder />

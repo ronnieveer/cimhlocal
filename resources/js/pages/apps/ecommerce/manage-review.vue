@@ -424,7 +424,7 @@ const reviewStatChartConfig = {
               <AppTextField
                 v-model="searchQuery"
                 style="max-inline-size: 200px; min-inline-size: 200px;"
-                placeholder="Search Review"
+                placeholder="Enter min 3 characters"
               />
             </div>
             <div class="d-flex flex-row gap-4 align-center flex-wrap">

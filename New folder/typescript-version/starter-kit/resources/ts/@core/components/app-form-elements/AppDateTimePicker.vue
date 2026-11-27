@@ -128,7 +128,7 @@ watch(() => props, () => {
 })
 
 const elementId = computed (() => {
-  const _elementIdToken = fieldProps.id || fieldProps.label || inputProps.value.id
+  const _elementIdToken = fieldProps.value.id || fieldProps.value.label || inputProps.value.id
 
   const _id = useId()
 

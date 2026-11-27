@@ -1,0 +1,5 @@
+# Pin the interpreter used to create the isolated python/ .venv.
+# Create the venv and install the runtime for THIS script only when the
+# optional Python worker is explicitly enabled (AI_PYTHON_ENABLED=true).
+# Nothing is installed globally.
+3.13.5

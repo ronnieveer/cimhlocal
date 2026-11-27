@@ -3,10 +3,14 @@
 namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
+use App\Models\FormButtonAllocation;
 use App\Models\Menu;
+use App\Models\Role;
+use App\Models\RoleAllocation;
 use App\Services\ActivityLogger;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 
 class MenuController extends Controller
 {
@@ -28,10 +32,16 @@ class MenuController extends Controller
     {
         $data = $this->validated($request);
 
-        $menu = Menu::create($data + [
-            'createdUser' => $request->user()->id,
-            'createdDateTime' => now(),
-        ]);
+        $menu = DB::transaction(function () use ($data, $request) {
+            $menu = Menu::create($data + [
+                'createdUser' => $request->user()->id,
+                'createdDateTime' => now(),
+            ]);
+
+            $this->grantAllButtons($menu, $request->user()->id);
+
+            return $menu;
+        });
 
         if ((int) $menu->status === 1) {
             $this->enableAncestors($menu->menuID, $request->user()->id);
@@ -173,6 +183,29 @@ class MenuController extends Controller
         }
 
         return $ids;
+    }
+
+    private function grantAllButtons(Menu $menu, int $userId): void
+    {
+        foreach ($menu->forms as $form) {
+            foreach ([1, 2, 3, 4, 5] as $buttonId) {
+                $allocation = FormButtonAllocation::create([
+                    'formID' => $form->formID,
+                    'formButtonID' => $buttonId,
+                    'status' => 1,
+                    'createdUser' => $userId,
+                    'createdDateTime' => now(),
+                ]);
+
+                $defaultRole = Role::query()->where('ISDefault', 'Y')->first();
+                if ($defaultRole !== null) {
+                    RoleAllocation::firstOrCreate(
+                        ['userRoleID' => $defaultRole->userRoleID, 'formButtonAllocationID' => $allocation->formButtonAllocationID],
+                        ['status' => 1],
+                    );
+                }
+            }
+        }
     }
 
     private function validated(Request $request): array

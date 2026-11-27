@@ -1,6 +1,7 @@
 <script setup>
 import { useTheme } from 'vuetify'
 import ScrollToTop from '@core/components/ScrollToTop.vue'
+import ToastHost from '@core/components/ToastHost.vue'
 import initCore from '@core/initCore'
 import {
   initConfigStore,
@@ -8,6 +9,7 @@ import {
 } from '@core/stores/config'
 import { hexToRgb } from '@core/utils/colorConverter'
 import { closePwaSnackbar, pwaState, triggerPwaAction } from '@/composables/usePwa'
+import { useAuthStore } from '@/stores/auth'
 
 const { global } = useTheme()
 
@@ -16,6 +18,43 @@ initCore()
 initConfigStore()
 
 const configStore = useConfigStore()
+const authStore = useAuthStore()
+
+// Global "wrap long cell text" preference: the class on <html> is the single
+// switch every native CIMH table reads, so no per-page wiring is needed.
+watch(
+  () => authStore.wrapTableText,
+  wrap => {
+    document.documentElement.classList.toggle('cimh-wrap-cell-text', !!wrap)
+  },
+  { immediate: true },
+)
+
+// The user's personal row density also lives on <html>, so every table picks
+// it up automatically without keeping a separate per-table setting.
+const DENSITY_CLASSES = ['default', 'compact', 'comfortable'].map(value => `cimh-table-density-${value}`)
+
+watch(
+  () => authStore.tableRowDensity,
+  density => {
+    document.documentElement.classList.remove(...DENSITY_CLASSES)
+    document.documentElement.classList.add(`cimh-table-density-${density}`)
+  },
+  { immediate: true },
+)
+
+// Personal form layout also lives on <html>: every input, select, textarea and
+// label picks it up without any per-page wiring. Independent of row density.
+const FORM_LAYOUT_CLASSES = ['default', 'compact', 'medium'].map(value => `cimh-form-layout-${value}`)
+
+watch(
+  () => authStore.formLayout,
+  layout => {
+    document.documentElement.classList.remove(...FORM_LAYOUT_CLASSES)
+    document.documentElement.classList.add(`cimh-form-layout-${layout}`)
+  },
+  { immediate: true },
+)
 </script>
 
 <template>
@@ -47,6 +86,7 @@ const configStore = useConfigStore()
         </template>
       </VSnackbar>
       <ScrollToTop />
+      <ToastHost />
     </VApp>
   </VLocaleProvider>
 </template>

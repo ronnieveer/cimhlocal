@@ -29,23 +29,10 @@ import vuetify from 'vite-plugin-vuetify'
 import svgLoader from 'vite-svg-loader'
 
 const pagesDir = 'resources/js/pages'
-const buildPagesDir = 'resources/js/pages-build'
-
-// Add a `build` view component to every route that has a duplicate page in `pages-build`
-// so the router can serve different pages for the `/build` base when `SERVE_SAME_PAGES=false`
-function addBuildPageTwins(node) {
-  const defaultFile = node.components.get('default')
-  if (defaultFile && defaultFile.includes(pagesDir)) {
-    const twin = defaultFile.replace(pagesDir, buildPagesDir)
-    if (fs.existsSync(path.resolve(process.cwd(), twin.replace(/^[/\\]+/, ''))))
-      node.components.set('build', twin)
-  }
-}
 
 // https://vitejs.dev/config/
 export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, process.cwd(), '')
-  const serveSamePages = env.SERVE_SAME_PAGES !== 'false' && env.SERVE_SAME_PAGES !== '0'
 
   // PWA name configuration (see .env: APP_FULL_NAME / APP_SHORT_NAME / APP_NAME_MODE)
   const appNameMode = env.VITE_APP_NAME_MODE || 'both'
@@ -54,7 +41,171 @@ export default defineConfig(({ mode }) => {
   const manifestName = appNameMode === 'short' ? appShortName : appFullName
   const manifestShortName = appNameMode === 'full' ? appFullName : appShortName
 
-  // Copy generated PWA service worker to the site root so its scope covers both /myapp and /build
+  // Generate the PWA service worker that lives at the site root (scope '/',
+  // covering both /myapp and /build), written on every build. Two variants:
+  //   - production: the real standalone offline worker. The workbox worker that
+  //     vite-plugin-pwa generates into /assets/pwa-sw.js cannot live at the
+  //     root - its precache URLs are relative to /assets/ and would 404 - so a
+  //     purpose-built worker is written instead. It caches the branded offline
+  //     page + icons and falls back to /offline.html for failed navigations,
+  //     so an installed app never shows the browser's default "you are not
+  //     connected to the internet" page when the connection drops.
+  //   - dev-mode build (vite build --mode development): keep the
+  //     self-unregistering stub. While the MSW fake-api is active it owns the
+  //     root service worker scope and stale PWA workers keep serving the old
+  //     cached app / break demo API interception (login/tables/chat). The stub
+  //     deletes all caches and unregisters itself so the next load is fresh.
+  // A copy is ALSO written to the old /sw.js URL so browsers that registered
+  // the worker under the old name still update-check it.
+  // NOTE: bump the stub version + updated date below whenever this stub
+  // logic is modified, per the file-header convention in pwa-log.txt.
+  const stubSw = [
+    `// ============================================================================`,
+    `// FILE    : pwa-sw.js  (also served as sw.js for old registrations)`,
+    `// PURPOSE : Temporary self-unregistering stub service worker. While the MSW`,
+    `//           fake-api demo API is active, it owns the root service worker`,
+    `//           scope '/'. Browsers keep ONE service worker registration per`,
+    `//           scope, so any stale PWA worker left from earlier builds must be`,
+    `//           removed - otherwise it keeps serving the old cached app and`,
+    `//           breaks demo API interception (login, tables, chat).`,
+    `//           On install it activates immediately (skipWaiting); on activate`,
+    `//           it deletes all caches and unregisters itself, so the next page`,
+    `//           load is fresh and the MSW worker (/mockServiceWorker.js)`,
+    `//           regains control.`,
+    `// ORIGIN  : GENERATED FILE - do not edit by hand. Written by the`,
+    `//           'copy-pwa-sw-to-root' closeBundle hook in vite.config.js`,
+    `//           during 'npm run build'. To re-enable the real PWA worker`,
+    `//           (after replacing MSW with a real backend), see the comment`,
+    `//           in that hook.`,
+    `// VERSION : 1.0.0`,
+    `// CREATED : 2026-08-20`,
+    `// UPDATED : 2026-08-20`,
+    `// ============================================================================`,
+    "self.addEventListener('install', () => {",
+    '  self.skipWaiting()',
+    '})',
+    "self.addEventListener('activate', event => {",
+    '  event.waitUntil((async () => {',
+    '    const keys = await caches.keys()',
+    "    await Promise.all(keys.map(key => caches.delete(key)))",
+    "    await self.registration.unregister()",
+    '  })())',
+    '})',
+  ].join('\n')
+
+  // Production PWA worker - hand-rolled (no workbox dependency) so the precache
+  // URLs always resolve against root regardless of the Vite base path.
+  const offlineSw = [
+    `// ============================================================================`,
+    `// FILE    : pwa-sw.js  (also served as sw.js for old registrations)`,
+    `// PURPOSE : Production PWA service worker with root scope '/'. Keeps the`,
+    `//           installed app usable offline: it caches the app shell (each`,
+    `//           successfully loaded HTML page), the loader and icons, and any`,
+    `//           navigation that fails falls back to the last cached app page so`,
+    `//           the app keeps working with no internet instead of showing a`,
+    `//           blocking screen. /offline.html is used only when the app has`,
+    `//           never been opened while online. API requests (non-navigations)`,
+    `//           always pass through untouched.`,
+    `// ORIGIN  : GENERATED FILE - do not edit by hand. Written by the`,
+    `//           'copy-pwa-sw-to-root' closeBundle hook in vite.config.js`,
+    `//           (production mode).`,
+    `// VERSION : 2.1.0`,
+    `// CREATED : 2026-09-22`,
+    `// UPDATED : 2026-09-22`,
+    `// ============================================================================`,
+    "const OFFLINE_URL = '/offline.html'",
+    "const APP_SHELL = ['/offline.html', '/favicon.ico', '/loader.css']",
+    "const ICON_URLS = ['/icons/pwa-64x64.png', '/icons/pwa-192x192.png', '/icons/pwa-512x512.png', '/icons/maskable-icon-512x512.png', '/icons/apple-touch-icon-180x180.png']",
+    "const CACHE_NAME = 'cimh-app-shell-v2'",
+    '',
+    "self.addEventListener('install', event => {",
+    '  event.waitUntil((async () => {',
+    "    const cache = await caches.open(CACHE_NAME)",
+    '    await cache.addAll([...APP_SHELL, ...ICON_URLS])',
+    '    await self.skipWaiting()',
+    '  })())',
+    '})',
+    '',
+    "self.addEventListener('activate', event => {",
+    '  event.waitUntil((async () => {',
+    '    const keys = await caches.keys()',
+    "    await Promise.all(keys.map(key => key !== CACHE_NAME ? caches.delete(key) : undefined))",
+    '    await self.clients.claim()',
+    '  })())',
+    '})',
+    '',
+    "self.addEventListener('fetch', event => {",
+    "  const { request } = event",
+    "  const url = new URL(request.url)",
+    '',
+    '  // Icons: cache first, fill from the network on a miss',
+    "  if (url.pathname.startsWith('/icons/')) {",
+    '    event.respondWith((async () => {',
+    "      const cache = await caches.open(CACHE_NAME)",
+    '      const cached = await cache.match(request)',
+    '      if (cached) return cached',
+    '',
+    '      try {',
+    '        const response = await fetch(request)',
+    "        if (response.ok) cache.put(request, response.clone())",
+    '        return response',
+    "      } catch {",
+    '        return Response.error()',
+    '      }',
+    '    })())',
+    '',
+    '    return',
+    '  }',
+    '',
+    '  // App navigations: network first. The live response on the wire is ALWAYS',
+    '  // passed straight through - caching happens opportunistically and a',
+    '  // caching hiccup (browsers refuse to cache no-cache/no-store responses,',
+    '  // which is common for app pages) or a non-ok server reply must never',
+    '  // switch a user who is ONLINE on to a stale cached page or the offline',
+    '  // screen. Only a genuine network failure falls back to the last cached',
+    '  // app page, and /offline.html only when nothing was ever cached.',
+    "  if (request.mode === 'navigate') {",
+    '    event.respondWith((async () => {',
+    '      let response',
+    '      try {',
+    '        response = await fetch(request)',
+    '      } catch {',
+    '        // Genuine network failure - surface the last cached page if any.',
+    "        const cache = await caches.open(CACHE_NAME)",
+    '        const cachedPage = await cache.match(request)',
+    "        if (cachedPage) return cachedPage",
+    "        const indexShell = (await cache.match('/myapp/')) || (await cache.match('/'))",
+    '        if (indexShell) return indexShell',
+    '        return (await cache.match(OFFLINE_URL)) || Response.error()',
+    '      }',
+    '      if (response && response.ok) {',
+    '        // Best-effort shell caching for future offline use. A failure here',
+    '        // must never affect the live navigation result.',
+    '        try {',
+    "          const cache = await caches.open(CACHE_NAME)",
+    '          await cache.put(request, response.clone())',
+    '          const keys = await cache.keys()',
+    '          await Promise.all(keys.map(async key => {',
+    "            const path = new URL(key.url).pathname",
+    '            const keep = key.url === request.url',
+    '              || path === \'/\'',
+    "              || path === '/myapp/'",
+    "              || path === '/offline.html'",
+    "              || path === '/favicon.ico'",
+    "              || path === '/loader.css'",
+    "              || path.startsWith('/icons/')",
+    '            if (!keep) await cache.delete(key)',
+    '          }))',
+    '        } catch {',
+    '          // caching is optional, never block the user',
+    '        }',
+    '      }',
+    '      return response',
+    '    })())',
+    '  }',
+    '})',
+  ].join('\n')
+
   const copyPwaSwToRoot = () => ({
     name: 'copy-pwa-sw-to-root',
     apply: 'build',
@@ -62,65 +213,12 @@ export default defineConfig(({ mode }) => {
       // Run after vite-plugin-pwa has generated the service worker into public/assets
       sequential: true,
       handler() {
-        const outDir = path.resolve(process.cwd(), 'public/assets')
         const rootDir = path.resolve(process.cwd(), 'public')
-        if (!fs.existsSync(outDir))
-          return
+        const sw = mode === 'production' ? offlineSw : stubSw
 
-        for (const file of fs.readdirSync(outDir)) {
-          if (file.startsWith('workbox-'))
-            fs.copyFileSync(path.join(outDir, file), path.join(rootDir, file))
-        }
-
-        // TEMPORARY (while the MSW fake-api demo API is active):
-        // serve the PWA worker URL (/pwa-sw.js) as an unregister stub instead of
-        // the real PWA worker. Browsers keep ONE service worker registration per
-        // scope, and stale PWA workers left in user browsers keep serving the old
-        // cached app and break demo API interception (login/tables/chat). The stub
-        // replaces itself and removes all caches so the next load is fresh.
-        // A copy is ALSO written to the old /sw.js URL so browsers that registered
-        // the worker under the old name still update-check it and get healed.
-        // To re-enable the real PWA service worker (after replacing MSW with a real
-        // backend): replace the writeFileSync calls below with copyFileSync of
-        // 'pwa-sw.js' (and stop serving /sw.js once stale registrations are gone).
-        // NOTE: bump the stub version + updated date below whenever this stub
-        // logic is modified, per the file-header convention in pwa-log.txt.
-        const stubSw = [
-          `// ============================================================================`,
-          `// FILE    : pwa-sw.js  (also served as sw.js for old registrations)`,
-          `// PURPOSE : Temporary self-unregistering stub service worker. While the MSW`,
-          `//           fake-api demo API is active, it owns the root service worker`,
-          `//           scope '/'. Browsers keep ONE service worker registration per`,
-          `//           scope, so any stale PWA worker left from earlier builds must be`,
-          `//           removed - otherwise it keeps serving the old cached app and`,
-          `//           breaks demo API interception (login, tables, chat).`,
-          `//           On install it activates immediately (skipWaiting); on activate`,
-          `//           it deletes all caches and unregisters itself, so the next page`,
-          `//           load is fresh and the MSW worker (/mockServiceWorker.js)`,
-          `//           regains control.`,
-          `// ORIGIN  : GENERATED FILE - do not edit by hand. Written by the`,
-          `//           'copy-pwa-sw-to-root' closeBundle hook in vite.config.js`,
-          `//           during 'npm run build'. To re-enable the real PWA worker`,
-          `//           (after replacing MSW with a real backend), see the comment`,
-          `//           in that hook.`,
-          `// VERSION : 1.0.0`,
-          `// CREATED : 2026-08-20`,
-          `// UPDATED : 2026-08-20`,
-          `// ============================================================================`,
-          "self.addEventListener('install', () => {",
-          '  self.skipWaiting()',
-          '})',
-          "self.addEventListener('activate', event => {",
-          '  event.waitUntil((async () => {',
-          '    const keys = await caches.keys()',
-          "    await Promise.all(keys.map(key => caches.delete(key)))",
-          "    await self.registration.unregister()",
-          '  })())',
-          '})',
-        ].join('\n')
-
-        fs.writeFileSync(path.join(rootDir, 'pwa-sw.js'), stubSw)
-        fs.writeFileSync(path.join(rootDir, 'sw.js'), stubSw)
+        fs.writeFileSync(path.join(rootDir, 'pwa-sw.js'), sw)
+        fs.writeFileSync(path.join(rootDir, 'sw.js'), sw)
+        console.log('[copy-pwa-sw-to-root] root /pwa-sw.js + /sw.js updated')
       },
     },
   })
@@ -139,10 +237,6 @@ export default defineConfig(({ mode }) => {
         beforeWriteFiles: root => {
           root.insert('/apps/email/:filter', '/resources/js/pages/apps/email/index.vue')
           root.insert('/apps/email/:label', '/resources/js/pages/apps/email/index.vue')
-
-          if (!serveSamePages) {
-            for (const node of root) addBuildPageTwins(node)
-          }
         },
 
         routesFolder: 'resources/js/pages',
@@ -211,6 +305,11 @@ export default defineConfig(({ mode }) => {
       }),
       svgLoader(),
       VitePWA({
+        // NOTE: registerType only shapes the workbox worker vite-plugin-pwa emits
+        // into /assets/pwa-sw.js, which this app never registers - the worker that
+        // is actually registered at '/pwa-sw.js' is the hand-rolled one written by
+        // copyPwaSwToRoot() below, and it already calls skipWaiting() on install.
+        // Switching this to 'autoUpdate' has no effect on what serves the app.
         registerType: 'prompt',
         injectRegister: false,
         filename: 'pwa-sw.js',
@@ -268,6 +367,9 @@ export default defineConfig(({ mode }) => {
     ],
     define: { 'process.env': {} },
     base: '/assets/',
+    server: {
+      host: 'cimhlocal.test',
+    },
     resolve: {
       alias: {
         '@core-scss': fileURLToPath(new URL('./resources/styles/@core', import.meta.url)),

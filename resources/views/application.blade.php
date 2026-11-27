@@ -18,6 +18,9 @@
   <link rel="icon" href="{{ asset('favicon.ico') }}" />
   <meta name="robots" content="noindex, nofollow" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+  <meta http-equiv="Pragma" content="no-cache" />
+  <meta http-equiv="Expires" content="0" />
   @php
     $appNameMode = env('VITE_APP_NAME_MODE', 'both');
     $appFullName = env('APP_FULL_NAME', config('app.name'));
@@ -43,7 +46,7 @@
       $fontFile = $manifest[$fontKey]['file'] ?? null;
     }
   @endphp
-  <title>{{ $uiAppName }} - Vuejs Admin Dashboard Template</title>
+  <title>{{ $uiAppName }}</title>
   <meta name="theme-color" content="#7367F0" />
   @if ($fontFile)
     <link
@@ -55,7 +58,7 @@
     />
   @endif
   @if ($viteBuildExists)
-    <link rel="manifest" href="{{ asset('assets/manifest.webmanifest') }}" />
+    <link rel="manifest" href="{{ url('manifest.webmanifest') }}" />
   @endif
   <link rel="apple-touch-icon" href="{{ asset('icons/apple-touch-icon-180x180.png') }}" />
   <meta name="mobile-web-app-capable" content="yes" />

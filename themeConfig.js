@@ -41,6 +41,9 @@ export const { themeConfig, layoutConfig } = defineThemeConfig({
     theme: 'system',
     skin: Skins.Default,
     iconRenderer: VIcon,
+
+    // Show/hide the 1px light-gray cell borders of CIMH data tables
+    table: { showBorders: true },
   },
   navbar: {
     type: NavbarType.Sticky,

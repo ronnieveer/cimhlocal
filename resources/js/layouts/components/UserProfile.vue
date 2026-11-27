@@ -6,20 +6,15 @@ const router = useRouter()
 const ability = useAbility()
 const authStore = useAuthStore()
 
-// TODO: Get type from backend
-const userData = useCookie('userData')
+const userData = computed(() => authStore.user)
 
-const logout = async () => {
-  // Logout on the backend, clear local auth state (cookies + store)
-  await authStore.logout()
-
-  // Redirect to login page
-  await router.push('/login')
-
-  // ℹ️ We had to remove abilities in then block because if we don't nav menu items mutation is visible while redirecting user to login page
-
-  // Reset ability to initial ability
+const logout = () => {
+  // Clear local state + fire backend logout (non-blocking), then redirect
+  // immediately so the login screen appears without waiting on the API.
+  authStore.logout().catch(() => {})
   ability.update([])
+
+  router.push('/login')
 }
 
 const userProfileList = [

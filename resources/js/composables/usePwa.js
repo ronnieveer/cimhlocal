@@ -7,9 +7,9 @@
 //           interception (login/tables/chat) keeps working.
 // ORIGIN  : App source (bundled into the main JS by Vite). Consumed by
 //           resources/js/main.js and App.vue via pwaState.
-// VERSION : 1.0.0
+// VERSION : 1.1.0
 // CREATED : 2026-08-20
-// UPDATED : 2026-08-20
+// UPDATED : 2026-09-22
 // ============================================================================
 import { reactive } from 'vue'
 
@@ -25,6 +25,17 @@ export const pwaState = reactive({
 let deferredInstallPrompt = null
 let waitingWorker = null
 let updateConfirmed = false
+let reloaded = false
+
+// Both the confirmed update and the button's own fallback land here, so a reload
+// can never fire twice and wipe a half-typed form.
+const reloadOnce = () => {
+  if (reloaded)
+    return
+
+  reloaded = true
+  window.location.reload()
+}
 
 const isStandalone = () => window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone
 
@@ -52,11 +63,15 @@ export const triggerPwaAction = () => {
 
 const promptUpdate = () => {
   showSnackbar('update', 'New version available. Reload to update.', 'Update', () => {
-    if (!waitingWorker)
-      return
-
     updateConfirmed = true
-    waitingWorker.postMessage({ type: 'SKIP_WAITING' })
+
+    if (waitingWorker)
+      waitingWorker.postMessage({ type: 'SKIP_WAITING' })
+
+    // registerType is autoUpdate, so the worker has usually already activated and
+    // controllerchange fired before this click - meaning the guarded reload below
+    // never runs. Reload anyway shortly after, or the button does nothing.
+    setTimeout(reloadOnce, 500)
   })
 }
 
@@ -127,7 +142,7 @@ const registerServiceWorker = () => {
   // never react to unrelated controller changes (first install, MSW worker, etc.)
   navigator.serviceWorker.addEventListener('controllerchange', () => {
     if (updateConfirmed)
-      window.location.reload()
+      reloadOnce()
   })
 }
 
@@ -151,7 +166,27 @@ export const initPwa = () => {
   })
 
   window.addEventListener('offline', () => {
-    showSnackbar('offline', 'You are offline. Some features may be unavailable.')
+    // navigator.onLine only means "some internet link exists" - the app itself
+    // is served from the same host and keeps working offline. Probe the backend
+    // (retrying once to skip transient blips) and only then show a friendly,
+    // non-blocking info message about the PC's internet connection.
+    const probe = () => fetch('/up', { cache: 'no-store' })
+
+    const warnOffline = async () => {
+      for (let attempt = 0; attempt < 2; attempt++) {
+        try {
+          if ((await probe()).ok)
+            return
+        } catch {
+          // retry, then warn on the last attempt
+        }
+        if (attempt === 0)
+          await new Promise(resolve => setTimeout(resolve, 1500))
+      }
+      showSnackbar('offline', 'Your PC is not connected to the internet. You can continue using the app.')
+    }
+
+    warnOffline()
   })
 
   window.addEventListener('online', () => {

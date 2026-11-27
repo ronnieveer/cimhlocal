@@ -14,7 +14,6 @@ definePage({
     <PageTitle
       title="IPD Admissions"
       :info="menuInfo('ipd-admissions')"
-      :breadcrumbs="['Clinical', 'IPD Admissions']"
     />
 
     <ModulePlaceholder />

@@ -42,11 +42,13 @@ export const canNavigate = to => {
   // against it directly is equivalent - and context-independent.
   const targetRoute = to.matched[to.matched.length - 1]
 
-  // If the target route has specific permissions, check those first
-  if (targetRoute?.meta?.action && targetRoute?.meta?.subject)
-    return ability.can(targetRoute.meta.action, targetRoute.meta.subject)
+  const meta = targetRoute?.meta ?? {}
 
-  // If no specific permissions, fall back to the route name as the subject
-  // (formName) and to any parent route's explicit permissions.
-  return ability.can('read', to.name) || to.matched.some(route => ability.can(route.meta.action, route.meta.subject))
+  // Fail-closed: every non-public page MUST have explicit ACL meta
+  // (definePage({ meta: { action, subject } })). If either is missing,
+  // access is denied - no page is reachable by URL just because it exists.
+  if (!meta.action || !meta.subject)
+    return false
+
+  return ability.can(meta.action, meta.subject)
 }

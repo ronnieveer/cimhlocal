@@ -37,7 +37,7 @@ const contactUs = [
       title="Hello, how can we help?"
       subtitle="or choose a category to quickly find the help you need"
       custom-class="mb-6"
-      placeholder="Search Articles..."
+      placeholder="Enter min 3 characters"
       density="comfortable"
       is-reverse
     />

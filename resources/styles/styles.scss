@@ -1,1 +1,166 @@
 // Write your overrides
+@use './cimh-table';
+@use './cimh-form-layout';
+
+.v-card-text {
+  font-weight: 500;
+  padding: 12px !important;
+}
+
+.v-table--density-default {
+  --v-table-header-height: 40px;
+  --v-table-row-height: 40px;
+}
+
+// SweetAlert2 renders inside <body>; force it above Vuetify overlays so
+// confirmations never appear underneath an open dialog/menu.
+.swal2-container {
+  z-index: 100000 !important;
+}
+
+.swal2-container .swal2-styled {
+  background-color: #fff !important;
+  color: rgb(var(--v-theme-primary)) !important;
+  border: 1px solid rgba(var(--v-theme-primary), 0.35) !important;
+}
+
+// Contract date boxes only: drop the calendar glyph and the blank strip it
+// leaves behind, so the six date fields in the contract grid read as plain date
+// values. Hiding the indicator alone is not enough - Chrome still reserves room
+// for the picker inside the editable area, which is the gap that was showing.
+//
+// Scoped to .cimh-table--borderless (the contract grid). Date fields elsewhere in
+// the app keep the glyph and the space it occupies.
+.cimh-table--borderless input[type='date'] {
+  padding-inline-end: 0;
+}
+
+.cimh-table--borderless input[type='date']::-webkit-calendar-picker-indicator {
+  display: none;
+}
+
+.cimh-table--borderless input[type='date']::-webkit-datetime-edit {
+  padding: 0;
+  margin: 0;
+}
+
+.cimh-table--borderless input[type='date']::-webkit-datetime-edit-fields-wrapper {
+  padding: 0;
+}
+
+// The contract grid holds six date boxes on one row, and every one of them is
+// always exactly 7.5rem (120px). Both min- and max- are pinned so the table layout
+// can never squeeze a date box on a narrow card - the grid gives up its remark width
+// first instead.
+//
+// 120px is well clear of the ~74px dd/mm/yyyy value in the app font, and it scales
+// with the font because it is rem-based. Rem-based, so the box scales with the font
+// the same way the text does.
+//
+// The overridable cap in emp-details.vue keeps the same value.
+.cimh-table--borderless .v-text-field:has(input[type='date']) {
+  min-inline-size: 7.5rem;
+  max-inline-size: 7.5rem;
+}
+
+// ---------------------------------------------------------------------------
+// Contract grid column widths, gutters and row states.
+//
+// These live here rather than in a scoped block because they are grid layout, and
+// because a scoped rule depends on the scope attribute reaching AppTextField's root
+// element - which it does not reliably, so the widths silently stopped applying.
+// Scoping them to the borderless grid (the contract grid, and only it) keeps them
+// out of every other table in the app.
+// ---------------------------------------------------------------------------
+
+// Year dropdown: the value plus the select chevron. min- AND max- are both set so
+// the table layout can neither squeeze it nor let it claim the surplus width.
+.cimh-table--borderless .contract-year-field {
+  min-inline-size: 5rem;
+  max-inline-size: 5rem;
+}
+
+// Is Incr and Is Cnt switches: 2px of breathing room from the left edge of the
+// column. The padding sits on the cell rather than a margin on the switch because
+// VSwitch's root is a display:grid box whose inner .v-selection-control is
+// flex:1 0, so a margin on the element does not reliably move the visible track.
+// Cell padding shifts whatever is in the cell by exactly 2px. These cells are
+// sized to max-content so they hug the switch, which is why they no longer need
+// text-align:center - centring would cancel the padding back out again.
+.cimh-table--borderless > tbody > tr > td.contract-switch-cell {
+  padding-inline-start: 2px;
+}
+
+// Remark: the only flexible column, and the last data column before Actions.
+.cimh-table--borderless .contract-remark-cell {
+  min-inline-size: 5rem;
+  inline-size: 100%;
+}
+
+.cimh-table--borderless .contract-remark-field {
+  min-inline-size: 5rem;
+  inline-size: 100%;
+  cursor: pointer;
+}
+
+// An <input> carries an intrinsic width from its default size attribute (~190px
+// here). Left alone it stops the column shrinking when the card is narrower than
+// that, which is what forces a horizontal scrollbar.
+.cimh-table--borderless .contract-remark-field input {
+  min-inline-size: 0;
+}
+
+// Actions: the shared .cimh-table__actions-cell reserves 120px for the usual two
+// buttons and pins itself to the right edge, which in this grid just paints the
+// buttons over the remark box mid-scroll (measured: 120px covered). The column
+// scrolls with the rest of the grid instead.
+.cimh-table--borderless .contract-actions-cell {
+  position: static;
+  inline-size: 4.5rem;
+  min-inline-size: 4.5rem;
+}
+
+// 3px gutter between the contract row's fields. The borderless grid zeroes the
+// shared table's cell padding, which otherwise leaves the boxes edge to edge. The
+// last cell is left alone so the row still ends flush against its container.
+.cimh-table--borderless > thead > tr > th:not(:last-child),
+.cimh-table--borderless > tbody > tr > td:not(:last-child) {
+  padding-inline-end: 3px;
+}
+
+// Every column except Remark and Actions is sized to its own content. Without
+// this, auto layout spreads the surplus across all of them and the fixed date
+// boxes end up floating in much wider cells - the gap between fields measured
+// ~24px instead of the 3px above. max-content takes each fixed column out of the
+// surplus calculation, leaving all of it to Remark.
+.cimh-table--borderless > thead > tr > th:not(.contract-remark-cell):not(.contract-actions-cell),
+.cimh-table--borderless > tbody > tr > td:not(.contract-remark-cell):not(.contract-actions-cell) {
+  inline-size: max-content;
+}
+
+// Read-only / editing state of a contract row, driven by explicit row classes so
+// what is shown always matches what isContractLocked() actually returned.
+.cimh-table--borderless .contract-row--locked .contract-date-field,
+.cimh-table--borderless .contract-row--locked .contract-remark-field {
+  opacity: 0.6;
+}
+
+.cimh-table--borderless .contract-row--editing {
+  background-color: rgba(var(--v-theme-primary), 0.05);
+}
+
+// A date field only ever shows dd/mm/yyyy, but Vuetify stretches the field to
+// fill its grid column - which leaves a wide empty box. Cap the field at the
+// width the value needs and let the input fill it, instead of letting the column
+// width drive it.
+//
+// :has() keeps this to date fields only; the app already relies on it elsewhere
+// (Vuetify ships 90+ :has() rules of its own).
+.v-text-field:has(input[type='date']) {
+  max-inline-size: 11rem;
+}
+
+.v-text-field input[type='date'] {
+  inline-size: 100%;
+  min-inline-size: 0;
+}

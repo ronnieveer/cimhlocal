@@ -80,4 +80,19 @@ class User extends Authenticatable
     {
         return $this->belongsTo(Center::class, 'main_center_id', 'centerID');
     }
+
+    public function aiConversations(): HasMany
+    {
+        return $this->hasMany(AiConversation::class);
+    }
+
+    public function aiMessages(): HasMany
+    {
+        return $this->hasMany(AiMessage::class);
+    }
+
+    public function aiDownloads(): HasMany
+    {
+        return $this->hasMany(AiDownload::class);
+    }
 }

@@ -68,6 +68,22 @@ export const alphaValidator = value => {
   return /^[A-Z]*$/i.test(String(value)) || 'The Alpha field may only contain alphabetic characters'
 }
 
+// 👉 Alpha + space Validator
+export const alphaSpaceValidator = value => {
+  if (isEmpty(value))
+    return true
+  
+  return /^[A-Z ]+$/i.test(String(value)) || 'Only alphabets and spaces allowed'
+}
+
+// 👉 Alpha-numeric + space Validator
+export const alphaNumericSpaceValidator = value => {
+  if (isEmpty(value))
+    return true
+  
+  return /^[A-Z0-9 ]+$/i.test(String(value)) || 'Only alphabets, numbers and spaces allowed'
+}
+
 // 👉 URL Validator
 export const urlValidator = value => {
   if (isEmpty(value))

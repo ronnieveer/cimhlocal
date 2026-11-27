@@ -14,7 +14,6 @@ definePage({
     <PageTitle
       title="Pharmacy"
       :info="menuInfo('pharmacy')"
-      :breadcrumbs="['Clinical', 'Pharmacy']"
     />
 
     <ModulePlaceholder />

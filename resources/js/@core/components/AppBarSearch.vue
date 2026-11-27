@@ -206,11 +206,13 @@ watch(() => props.isDialogVisible, () => {
 
         <!-- 👉 Loading -->
         <template v-if="isLoading">
-          <VSkeletonLoader
-            v-for="i in 3"
-            :key="i"
-            type="list-item-two-line"
-          />
+          <div class="d-flex justify-center py-4">
+            <VProgressCircular
+              indeterminate
+              color="primary"
+              size="24"
+            />
+          </div>
         </template>
       </PerfectScrollbar>
     </VCard>

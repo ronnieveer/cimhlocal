@@ -4,6 +4,7 @@ namespace Tests\Feature;
 
 use App\Models\Center;
 use App\Models\Form;
+use App\Models\FormButton;
 use App\Models\FormButtonAllocation;
 use App\Models\Menu;
 use App\Models\Role;
@@ -112,8 +113,8 @@ class AuthorizationTest extends TestCase
         $this->getJson('/api/users')->assertOk();
         $this->getJson('/api/menus')->assertOk()->assertJsonCount(Menu::query()->where('status', 1)->count(), 'menus');
         $this->getJson('/api/forms')->assertOk()->assertJsonCount(Form::query()->where('status', 1)->count(), 'forms');
-        $this->getJson('/api/buttons')->assertOk()->assertJsonCount(5, 'buttons');
-        $this->getJson('/api/centers')->assertOk()->assertJsonCount(5, 'centers');
+        $this->getJson('/api/buttons')->assertOk()->assertJsonCount(FormButton::query()->where('status', 1)->count(), 'buttons');
+        $this->getJson('/api/centers/list')->assertOk()->assertJsonCount(5, 'centers');
     }
 
     public function test_admin_can_create_role_and_edit_matrix(): void
@@ -222,6 +223,31 @@ class AuthorizationTest extends TestCase
         $this->assertFalse($service->can($doctor, 'delete', 'acl-roles'));
         $this->assertTrue($service->can($doctor, 'read', 'dashboards-crm'));
         $this->assertFalse($service->can($doctor, 'read', 'acl-menus'));
+    }
+
+    public function test_export_is_admin_only_even_with_the_export_button_allocated(): void
+    {
+        $doctor = $this->doctor();
+        $exportButtonId = array_search('export', PermissionService::ACTION_BY_BUTTON, true);
+
+        $form = Form::query()->where('formName', 'acl-users')->firstOrFail();
+        $allocation = FormButtonAllocation::firstOrCreate(
+            ['formID' => $form->formID, 'formButtonID' => $exportButtonId],
+            ['status' => 1],
+        );
+
+        RoleAllocation::firstOrCreate(
+            ['userRoleID' => $doctor->role_id, 'formButtonAllocationID' => $allocation->formButtonAllocationID],
+            ['status' => 1],
+        );
+
+        $service = app(PermissionService::class);
+        $rules = $service->forUser($doctor)['rules'];
+
+        $this->assertNotContains(['action' => 'export', 'subject' => 'acl-users'], $rules);
+        $this->assertFalse($service->can($doctor, 'export', 'acl-users'));
+        $this->assertTrue($service->can($doctor, 'read', 'acl-users'));
+        $this->assertTrue($service->can($this->admin(), 'export', 'acl-users'));
     }
 
     public function test_doctor_gets_filtered_menu_tree(): void

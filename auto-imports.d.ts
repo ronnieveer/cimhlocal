@@ -9,15 +9,23 @@ declare global {
   const $api: typeof import('./resources/js/utils/api.js')['$api']
   const COOKIE_MAX_AGE_1_YEAR: typeof import('./resources/js/utils/constants.js')['COOKIE_MAX_AGE_1_YEAR']
   const EffectScope: typeof import('vue')['EffectScope']
+  const FIRST_YEAR: typeof import('./resources/js/utils/monthYear.js')['FIRST_YEAR']
+  const MONTH_ABBR: typeof import('./resources/js/utils/monthYear.js')['MONTH_ABBR']
+  const MONTH_NAMES: typeof import('./resources/js/utils/monthYear.js')['MONTH_NAMES']
+  const TOAST_DURATION: typeof import('./resources/js/composables/useToast.js')['TOAST_DURATION']
   const acceptHMRUpdate: typeof import('pinia')['acceptHMRUpdate']
   const alphaDashValidator: typeof import('./resources/js/@core/utils/validators.js')['alphaDashValidator']
+  const alphaNumericSpaceValidator: typeof import('./resources/js/@core/utils/validators.js')['alphaNumericSpaceValidator']
+  const alphaSpaceValidator: typeof import('./resources/js/@core/utils/validators.js')['alphaSpaceValidator']
   const alphaValidator: typeof import('./resources/js/@core/utils/validators.js')['alphaValidator']
   const asyncComputed: typeof import('@vueuse/core')['asyncComputed']
   const autoResetRef: typeof import('@vueuse/core')['autoResetRef']
   const avatarText: typeof import('./resources/js/@core/utils/formatters.js')['avatarText']
   const betweenValidator: typeof import('./resources/js/@core/utils/validators.js')['betweenValidator']
+  const buildChunkKey: typeof import('./resources/js/composables/useCimhTableQuery.js')['buildChunkKey']
   const buildHorizontalNavigationItems: typeof import('./resources/js/utils/navigation.js')['buildHorizontalNavigationItems']
   const buildNavigationItems: typeof import('./resources/js/utils/navigation.js')['buildNavigationItems']
+  const buildQueryKey: typeof import('./resources/js/composables/useCimhTableQuery.js')['buildQueryKey']
   const closePwaSnackbar: typeof import('./resources/js/composables/usePwa.js')['closePwaSnackbar']
   const computed: typeof import('vue')['computed']
   const computedAsync: typeof import('@vueuse/core')['computedAsync']
@@ -28,10 +36,12 @@ declare global {
   const controlledComputed: typeof import('@vueuse/core')['controlledComputed']
   const controlledRef: typeof import('@vueuse/core')['controlledRef']
   const createApp: typeof import('vue')['createApp']
+  const createCimhTableCache: typeof import('./resources/js/composables/useCimhTableCache.js')['createCimhTableCache']
   const createEventHook: typeof import('@vueuse/core')['createEventHook']
   const createGenericProjection: typeof import('@vueuse/math')['createGenericProjection']
   const createGlobalState: typeof import('@vueuse/core')['createGlobalState']
   const createInjectionState: typeof import('@vueuse/core')['createInjectionState']
+  const createPendingGate: typeof import('./resources/js/composables/useCimhTableQuery.js')['createPendingGate']
   const createPinia: typeof import('pinia')['createPinia']
   const createProjection: typeof import('@vueuse/math')['createProjection']
   const createReactiveFn: typeof import('@vueuse/core')['createReactiveFn']
@@ -40,7 +50,10 @@ declare global {
   const createTemplatePromise: typeof import('@vueuse/core')['createTemplatePromise']
   const createUnrefFn: typeof import('@vueuse/core')['createUnrefFn']
   const createUrl: typeof import('./resources/js/@core/composable/createUrl.js')['createUrl']
+  const currentMonth: typeof import('./resources/js/utils/monthYear.js')['currentMonth']
+  const currentYear: typeof import('./resources/js/utils/monthYear.js')['currentYear']
   const customRef: typeof import('vue')['customRef']
+  const dateConditionMatches: typeof import('./resources/js/utils/tableFilterConditions.js')['dateConditionMatches']
   const debouncedRef: typeof import('@vueuse/core')['debouncedRef']
   const debouncedWatch: typeof import('@vueuse/core')['debouncedWatch']
   const defineAsyncComponent: typeof import('vue')['defineAsyncComponent']
@@ -50,6 +63,7 @@ declare global {
   const eagerComputed: typeof import('@vueuse/core')['eagerComputed']
   const effectScope: typeof import('vue')['effectScope']
   const emailValidator: typeof import('./resources/js/@core/utils/validators.js')['emailValidator']
+  const employeeLabel: typeof import('./resources/js/utils/employeeLabel.js')['employeeLabel']
   const extendRef: typeof import('@vueuse/core')['extendRef']
   const formatDate: typeof import('./resources/js/@core/utils/formatters.js')['formatDate']
   const formatDateToMonthShort: typeof import('./resources/js/@core/utils/formatters.js')['formatDateToMonthShort']
@@ -69,6 +83,7 @@ declare global {
   const isNullOrUndefined: typeof import('./resources/js/@core/utils/helpers.js')['isNullOrUndefined']
   const isObject: typeof import('./resources/js/@core/utils/helpers.js')['isObject']
   const isProxy: typeof import('vue')['isProxy']
+  const isRangeFilterOperator: typeof import('./resources/js/utils/tableFilterConditions.js')['isRangeFilterOperator']
   const isReactive: typeof import('vue')['isReactive']
   const isReadonly: typeof import('vue')['isReadonly']
   const isRef: typeof import('vue')['isRef']
@@ -86,7 +101,13 @@ declare global {
   const mapWritableState: typeof import('pinia')['mapWritableState']
   const markRaw: typeof import('vue')['markRaw']
   const menuInfo: typeof import('./resources/js/utils/menuInfo.js')['menuInfo']
+  const menuSection: typeof import('./resources/js/utils/menuInfo.js')['menuSection']
+  const monthOptions: typeof import('./resources/js/utils/monthYear.js')['monthOptions']
+  const monthTitle: typeof import('./resources/js/utils/monthYear.js')['monthTitle']
   const nextTick: typeof import('vue')['nextTick']
+  const normalizeParams: typeof import('./resources/js/composables/useCimhTableQuery.js')['normalizeParams']
+  const numberConditionMatches: typeof import('./resources/js/utils/tableFilterConditions.js')['numberConditionMatches']
+  const numberFilterOperators: typeof import('./resources/js/utils/tableFilterConditions.js')['numberFilterOperators']
   const onActivated: typeof import('vue')['onActivated']
   const onBeforeMount: typeof import('vue')['onBeforeMount']
   const onBeforeRouteLeave: typeof import('vue-router/auto')['onBeforeRouteLeave']
@@ -146,6 +167,8 @@ declare global {
   const syncRef: typeof import('@vueuse/core')['syncRef']
   const syncRefs: typeof import('@vueuse/core')['syncRefs']
   const templateRef: typeof import('@vueuse/core')['templateRef']
+  const textConditionMatches: typeof import('./resources/js/utils/tableFilterConditions.js')['textConditionMatches']
+  const textFilterOperators: typeof import('./resources/js/utils/tableFilterConditions.js')['textFilterOperators']
   const throttledRef: typeof import('@vueuse/core')['throttledRef']
   const throttledWatch: typeof import('@vueuse/core')['throttledWatch']
   const toRaw: typeof import('vue')['toRaw']
@@ -193,6 +216,8 @@ declare global {
   const useBrowserLocation: typeof import('@vueuse/core')['useBrowserLocation']
   const useCached: typeof import('@vueuse/core')['useCached']
   const useCeil: typeof import('@vueuse/math')['useCeil']
+  const useCimhHBar: typeof import('./resources/js/composables/useCimhHBar.js')['useCimhHBar']
+  const useCimhTable: typeof import('./resources/js/composables/useCimhTable.js')['useCimhTable']
   const useClamp: typeof import('@vueuse/math')['useClamp']
   const useClipboard: typeof import('@vueuse/core')['useClipboard']
   const useClipboardItems: typeof import('@vueuse/core')['useClipboardItems']
@@ -207,7 +232,9 @@ declare global {
   const useCurrentElement: typeof import('@vueuse/core')['useCurrentElement']
   const useCycleList: typeof import('@vueuse/core')['useCycleList']
   const useDark: typeof import('@vueuse/core')['useDark']
+  const useDataTable: typeof import('./resources/js/composables/useDataTable.js')['useDataTable']
   const useDateFormat: typeof import('@vueuse/core')['useDateFormat']
+  const useDatePickerOnFocus: typeof import('./resources/js/composables/useDatePickerOnFocus.js')['useDatePickerOnFocus']
   const useDebounce: typeof import('@vueuse/core')['useDebounce']
   const useDebounceFn: typeof import('@vueuse/core')['useDebounceFn']
   const useDebouncedRefHistory: typeof import('@vueuse/core')['useDebouncedRefHistory']
@@ -244,6 +271,7 @@ declare global {
   const useId: typeof import('vue')['useId']
   const useIdle: typeof import('@vueuse/core')['useIdle']
   const useImage: typeof import('@vueuse/core')['useImage']
+  const useImportCsv: typeof import('./resources/js/composables/useImportCsv.js')['useImportCsv']
   const useInfiniteScroll: typeof import('@vueuse/core')['useInfiniteScroll']
   const useIntersectionObserver: typeof import('@vueuse/core')['useIntersectionObserver']
   const useInterval: typeof import('@vueuse/core')['useInterval']
@@ -272,6 +300,7 @@ declare global {
   const useObjectUrl: typeof import('@vueuse/core')['useObjectUrl']
   const useOffsetPagination: typeof import('@vueuse/core')['useOffsetPagination']
   const useOnline: typeof import('@vueuse/core')['useOnline']
+  const usePageAuthorization: typeof import('./resources/js/composables/usePageAuthorization.js')['usePageAuthorization']
   const usePageLeave: typeof import('@vueuse/core')['usePageLeave']
   const useParallax: typeof import('@vueuse/core')['useParallax']
   const useParentElement: typeof import('@vueuse/core')['useParentElement']
@@ -281,6 +310,7 @@ declare global {
   const usePointerLock: typeof import('@vueuse/core')['usePointerLock']
   const usePointerSwipe: typeof import('@vueuse/core')['usePointerSwipe']
   const usePrecision: typeof import('@vueuse/math')['usePrecision']
+  const usePrecognitiveValidation: typeof import('./resources/js/composables/usePrecognitiveValidation.js')['usePrecognitiveValidation']
   const usePreferredColorScheme: typeof import('@vueuse/core')['usePreferredColorScheme']
   const usePreferredContrast: typeof import('@vueuse/core')['usePreferredContrast']
   const usePreferredDark: typeof import('@vueuse/core')['usePreferredDark']
@@ -290,6 +320,7 @@ declare global {
   const useProjection: typeof import('@vueuse/math')['useProjection']
   const useRafFn: typeof import('@vueuse/core')['useRafFn']
   const useRefHistory: typeof import('@vueuse/core')['useRefHistory']
+  const useReportExport: typeof import('./resources/js/composables/useReportExport.js')['useReportExport']
   const useResizeObserver: typeof import('@vueuse/core')['useResizeObserver']
   const useResponsiveLeftSidebar: typeof import('./resources/js/@core/composable/useResponsiveSidebar.js')['useResponsiveLeftSidebar']
   const useRound: typeof import('@vueuse/math')['useRound']
@@ -313,6 +344,8 @@ declare global {
   const useSum: typeof import('@vueuse/math')['useSum']
   const useSupported: typeof import('@vueuse/core')['useSupported']
   const useSwipe: typeof import('@vueuse/core')['useSwipe']
+  const useTableFilters: typeof import('./resources/js/composables/useTableFilters.js')['useTableFilters']
+  const useTablePreferences: typeof import('./resources/js/composables/useTablePreferences.js')['useTablePreferences']
   const useTemplateRef: typeof import('vue')['useTemplateRef']
   const useTemplateRefsList: typeof import('@vueuse/core')['useTemplateRefsList']
   const useTextDirection: typeof import('@vueuse/core')['useTextDirection']
@@ -329,10 +362,13 @@ declare global {
   const useTitle: typeof import('@vueuse/core')['useTitle']
   const useToNumber: typeof import('@vueuse/core')['useToNumber']
   const useToString: typeof import('@vueuse/core')['useToString']
+  const useToast: typeof import('./resources/js/composables/useToast.js')['useToast']
   const useToggle: typeof import('@vueuse/core')['useToggle']
   const useTransition: typeof import('@vueuse/core')['useTransition']
   const useTrunc: typeof import('@vueuse/math')['useTrunc']
+  const useUnsavedChangesGuard: typeof import('./resources/js/composables/useUnsavedChangesGuard.js')['useUnsavedChangesGuard']
   const useUrlSearchParams: typeof import('@vueuse/core')['useUrlSearchParams']
+  const useUserFilterOptions: typeof import('./resources/js/composables/useUserFilterOptions.js')['useUserFilterOptions']
   const useUserMedia: typeof import('@vueuse/core')['useUserMedia']
   const useVModel: typeof import('@vueuse/core')['useVModel']
   const useVModels: typeof import('@vueuse/core')['useVModels']
@@ -362,6 +398,7 @@ declare global {
   const watchTriggerable: typeof import('@vueuse/core')['watchTriggerable']
   const watchWithFilter: typeof import('@vueuse/core')['watchWithFilter']
   const whenever: typeof import('@vueuse/core')['whenever']
+  const yearOptions: typeof import('./resources/js/utils/monthYear.js')['yearOptions']
 }
 // for type re-export
 declare global {
@@ -378,15 +415,23 @@ declare module 'vue' {
     readonly $api: UnwrapRef<typeof import('./resources/js/utils/api.js')['$api']>
     readonly COOKIE_MAX_AGE_1_YEAR: UnwrapRef<typeof import('./resources/js/utils/constants.js')['COOKIE_MAX_AGE_1_YEAR']>
     readonly EffectScope: UnwrapRef<typeof import('vue')['EffectScope']>
+    readonly FIRST_YEAR: UnwrapRef<typeof import('./resources/js/utils/monthYear.js')['FIRST_YEAR']>
+    readonly MONTH_ABBR: UnwrapRef<typeof import('./resources/js/utils/monthYear.js')['MONTH_ABBR']>
+    readonly MONTH_NAMES: UnwrapRef<typeof import('./resources/js/utils/monthYear.js')['MONTH_NAMES']>
+    readonly TOAST_DURATION: UnwrapRef<typeof import('./resources/js/composables/useToast.js')['TOAST_DURATION']>
     readonly acceptHMRUpdate: UnwrapRef<typeof import('pinia')['acceptHMRUpdate']>
     readonly alphaDashValidator: UnwrapRef<typeof import('./resources/js/@core/utils/validators.js')['alphaDashValidator']>
+    readonly alphaNumericSpaceValidator: UnwrapRef<typeof import('./resources/js/@core/utils/validators.js')['alphaNumericSpaceValidator']>
+    readonly alphaSpaceValidator: UnwrapRef<typeof import('./resources/js/@core/utils/validators.js')['alphaSpaceValidator']>
     readonly alphaValidator: UnwrapRef<typeof import('./resources/js/@core/utils/validators.js')['alphaValidator']>
     readonly asyncComputed: UnwrapRef<typeof import('@vueuse/core')['asyncComputed']>
     readonly autoResetRef: UnwrapRef<typeof import('@vueuse/core')['autoResetRef']>
     readonly avatarText: UnwrapRef<typeof import('./resources/js/@core/utils/formatters.js')['avatarText']>
     readonly betweenValidator: UnwrapRef<typeof import('./resources/js/@core/utils/validators.js')['betweenValidator']>
+    readonly buildChunkKey: UnwrapRef<typeof import('./resources/js/composables/useCimhTableQuery.js')['buildChunkKey']>
     readonly buildHorizontalNavigationItems: UnwrapRef<typeof import('./resources/js/utils/navigation.js')['buildHorizontalNavigationItems']>
     readonly buildNavigationItems: UnwrapRef<typeof import('./resources/js/utils/navigation.js')['buildNavigationItems']>
+    readonly buildQueryKey: UnwrapRef<typeof import('./resources/js/composables/useCimhTableQuery.js')['buildQueryKey']>
     readonly closePwaSnackbar: UnwrapRef<typeof import('./resources/js/composables/usePwa.js')['closePwaSnackbar']>
     readonly computed: UnwrapRef<typeof import('vue')['computed']>
     readonly computedAsync: UnwrapRef<typeof import('@vueuse/core')['computedAsync']>
@@ -397,10 +442,12 @@ declare module 'vue' {
     readonly controlledComputed: UnwrapRef<typeof import('@vueuse/core')['controlledComputed']>
     readonly controlledRef: UnwrapRef<typeof import('@vueuse/core')['controlledRef']>
     readonly createApp: UnwrapRef<typeof import('vue')['createApp']>
+    readonly createCimhTableCache: UnwrapRef<typeof import('./resources/js/composables/useCimhTableCache.js')['createCimhTableCache']>
     readonly createEventHook: UnwrapRef<typeof import('@vueuse/core')['createEventHook']>
     readonly createGenericProjection: UnwrapRef<typeof import('@vueuse/math')['createGenericProjection']>
     readonly createGlobalState: UnwrapRef<typeof import('@vueuse/core')['createGlobalState']>
     readonly createInjectionState: UnwrapRef<typeof import('@vueuse/core')['createInjectionState']>
+    readonly createPendingGate: UnwrapRef<typeof import('./resources/js/composables/useCimhTableQuery.js')['createPendingGate']>
     readonly createPinia: UnwrapRef<typeof import('pinia')['createPinia']>
     readonly createProjection: UnwrapRef<typeof import('@vueuse/math')['createProjection']>
     readonly createReactiveFn: UnwrapRef<typeof import('@vueuse/core')['createReactiveFn']>
@@ -409,7 +456,10 @@ declare module 'vue' {
     readonly createTemplatePromise: UnwrapRef<typeof import('@vueuse/core')['createTemplatePromise']>
     readonly createUnrefFn: UnwrapRef<typeof import('@vueuse/core')['createUnrefFn']>
     readonly createUrl: UnwrapRef<typeof import('./resources/js/@core/composable/createUrl.js')['createUrl']>
+    readonly currentMonth: UnwrapRef<typeof import('./resources/js/utils/monthYear.js')['currentMonth']>
+    readonly currentYear: UnwrapRef<typeof import('./resources/js/utils/monthYear.js')['currentYear']>
     readonly customRef: UnwrapRef<typeof import('vue')['customRef']>
+    readonly dateConditionMatches: UnwrapRef<typeof import('./resources/js/utils/tableFilterConditions.js')['dateConditionMatches']>
     readonly debouncedRef: UnwrapRef<typeof import('@vueuse/core')['debouncedRef']>
     readonly debouncedWatch: UnwrapRef<typeof import('@vueuse/core')['debouncedWatch']>
     readonly defineAsyncComponent: UnwrapRef<typeof import('vue')['defineAsyncComponent']>
@@ -419,6 +469,7 @@ declare module 'vue' {
     readonly eagerComputed: UnwrapRef<typeof import('@vueuse/core')['eagerComputed']>
     readonly effectScope: UnwrapRef<typeof import('vue')['effectScope']>
     readonly emailValidator: UnwrapRef<typeof import('./resources/js/@core/utils/validators.js')['emailValidator']>
+    readonly employeeLabel: UnwrapRef<typeof import('./resources/js/utils/employeeLabel.js')['employeeLabel']>
     readonly extendRef: UnwrapRef<typeof import('@vueuse/core')['extendRef']>
     readonly formatDate: UnwrapRef<typeof import('./resources/js/@core/utils/formatters.js')['formatDate']>
     readonly formatDateToMonthShort: UnwrapRef<typeof import('./resources/js/@core/utils/formatters.js')['formatDateToMonthShort']>
@@ -438,6 +489,7 @@ declare module 'vue' {
     readonly isNullOrUndefined: UnwrapRef<typeof import('./resources/js/@core/utils/helpers.js')['isNullOrUndefined']>
     readonly isObject: UnwrapRef<typeof import('./resources/js/@core/utils/helpers.js')['isObject']>
     readonly isProxy: UnwrapRef<typeof import('vue')['isProxy']>
+    readonly isRangeFilterOperator: UnwrapRef<typeof import('./resources/js/utils/tableFilterConditions.js')['isRangeFilterOperator']>
     readonly isReactive: UnwrapRef<typeof import('vue')['isReactive']>
     readonly isReadonly: UnwrapRef<typeof import('vue')['isReadonly']>
     readonly isRef: UnwrapRef<typeof import('vue')['isRef']>
@@ -455,7 +507,12 @@ declare module 'vue' {
     readonly mapWritableState: UnwrapRef<typeof import('pinia')['mapWritableState']>
     readonly markRaw: UnwrapRef<typeof import('vue')['markRaw']>
     readonly menuInfo: UnwrapRef<typeof import('./resources/js/utils/menuInfo.js')['menuInfo']>
+    readonly monthOptions: UnwrapRef<typeof import('./resources/js/utils/monthYear.js')['monthOptions']>
+    readonly monthTitle: UnwrapRef<typeof import('./resources/js/utils/monthYear.js')['monthTitle']>
     readonly nextTick: UnwrapRef<typeof import('vue')['nextTick']>
+    readonly normalizeParams: UnwrapRef<typeof import('./resources/js/composables/useCimhTableQuery.js')['normalizeParams']>
+    readonly numberConditionMatches: UnwrapRef<typeof import('./resources/js/utils/tableFilterConditions.js')['numberConditionMatches']>
+    readonly numberFilterOperators: UnwrapRef<typeof import('./resources/js/utils/tableFilterConditions.js')['numberFilterOperators']>
     readonly onActivated: UnwrapRef<typeof import('vue')['onActivated']>
     readonly onBeforeMount: UnwrapRef<typeof import('vue')['onBeforeMount']>
     readonly onBeforeRouteLeave: UnwrapRef<typeof import('vue-router/auto')['onBeforeRouteLeave']>
@@ -515,6 +572,8 @@ declare module 'vue' {
     readonly syncRef: UnwrapRef<typeof import('@vueuse/core')['syncRef']>
     readonly syncRefs: UnwrapRef<typeof import('@vueuse/core')['syncRefs']>
     readonly templateRef: UnwrapRef<typeof import('@vueuse/core')['templateRef']>
+    readonly textConditionMatches: UnwrapRef<typeof import('./resources/js/utils/tableFilterConditions.js')['textConditionMatches']>
+    readonly textFilterOperators: UnwrapRef<typeof import('./resources/js/utils/tableFilterConditions.js')['textFilterOperators']>
     readonly throttledRef: UnwrapRef<typeof import('@vueuse/core')['throttledRef']>
     readonly throttledWatch: UnwrapRef<typeof import('@vueuse/core')['throttledWatch']>
     readonly toRaw: UnwrapRef<typeof import('vue')['toRaw']>
@@ -562,6 +621,8 @@ declare module 'vue' {
     readonly useBrowserLocation: UnwrapRef<typeof import('@vueuse/core')['useBrowserLocation']>
     readonly useCached: UnwrapRef<typeof import('@vueuse/core')['useCached']>
     readonly useCeil: UnwrapRef<typeof import('@vueuse/math')['useCeil']>
+    readonly useCimhHBar: UnwrapRef<typeof import('./resources/js/composables/useCimhHBar.js')['useCimhHBar']>
+    readonly useCimhTable: UnwrapRef<typeof import('./resources/js/composables/useCimhTable.js')['useCimhTable']>
     readonly useClamp: UnwrapRef<typeof import('@vueuse/math')['useClamp']>
     readonly useClipboard: UnwrapRef<typeof import('@vueuse/core')['useClipboard']>
     readonly useClipboardItems: UnwrapRef<typeof import('@vueuse/core')['useClipboardItems']>
@@ -576,7 +637,9 @@ declare module 'vue' {
     readonly useCurrentElement: UnwrapRef<typeof import('@vueuse/core')['useCurrentElement']>
     readonly useCycleList: UnwrapRef<typeof import('@vueuse/core')['useCycleList']>
     readonly useDark: UnwrapRef<typeof import('@vueuse/core')['useDark']>
+    readonly useDataTable: UnwrapRef<typeof import('./resources/js/composables/useDataTable.js')['useDataTable']>
     readonly useDateFormat: UnwrapRef<typeof import('@vueuse/core')['useDateFormat']>
+    readonly useDatePickerOnFocus: UnwrapRef<typeof import('./resources/js/composables/useDatePickerOnFocus.js')['useDatePickerOnFocus']>
     readonly useDebounce: UnwrapRef<typeof import('@vueuse/core')['useDebounce']>
     readonly useDebounceFn: UnwrapRef<typeof import('@vueuse/core')['useDebounceFn']>
     readonly useDebouncedRefHistory: UnwrapRef<typeof import('@vueuse/core')['useDebouncedRefHistory']>
@@ -641,6 +704,7 @@ declare module 'vue' {
     readonly useObjectUrl: UnwrapRef<typeof import('@vueuse/core')['useObjectUrl']>
     readonly useOffsetPagination: UnwrapRef<typeof import('@vueuse/core')['useOffsetPagination']>
     readonly useOnline: UnwrapRef<typeof import('@vueuse/core')['useOnline']>
+    readonly usePageAuthorization: UnwrapRef<typeof import('./resources/js/composables/usePageAuthorization.js')['usePageAuthorization']>
     readonly usePageLeave: UnwrapRef<typeof import('@vueuse/core')['usePageLeave']>
     readonly useParallax: UnwrapRef<typeof import('@vueuse/core')['useParallax']>
     readonly useParentElement: UnwrapRef<typeof import('@vueuse/core')['useParentElement']>
@@ -650,6 +714,7 @@ declare module 'vue' {
     readonly usePointerLock: UnwrapRef<typeof import('@vueuse/core')['usePointerLock']>
     readonly usePointerSwipe: UnwrapRef<typeof import('@vueuse/core')['usePointerSwipe']>
     readonly usePrecision: UnwrapRef<typeof import('@vueuse/math')['usePrecision']>
+    readonly usePrecognitiveValidation: UnwrapRef<typeof import('./resources/js/composables/usePrecognitiveValidation.js')['usePrecognitiveValidation']>
     readonly usePreferredColorScheme: UnwrapRef<typeof import('@vueuse/core')['usePreferredColorScheme']>
     readonly usePreferredContrast: UnwrapRef<typeof import('@vueuse/core')['usePreferredContrast']>
     readonly usePreferredDark: UnwrapRef<typeof import('@vueuse/core')['usePreferredDark']>
@@ -659,6 +724,7 @@ declare module 'vue' {
     readonly useProjection: UnwrapRef<typeof import('@vueuse/math')['useProjection']>
     readonly useRafFn: UnwrapRef<typeof import('@vueuse/core')['useRafFn']>
     readonly useRefHistory: UnwrapRef<typeof import('@vueuse/core')['useRefHistory']>
+    readonly useReportExport: UnwrapRef<typeof import('./resources/js/composables/useReportExport.js')['useReportExport']>
     readonly useResizeObserver: UnwrapRef<typeof import('@vueuse/core')['useResizeObserver']>
     readonly useResponsiveLeftSidebar: UnwrapRef<typeof import('./resources/js/@core/composable/useResponsiveSidebar.js')['useResponsiveLeftSidebar']>
     readonly useRound: UnwrapRef<typeof import('@vueuse/math')['useRound']>
@@ -682,6 +748,8 @@ declare module 'vue' {
     readonly useSum: UnwrapRef<typeof import('@vueuse/math')['useSum']>
     readonly useSupported: UnwrapRef<typeof import('@vueuse/core')['useSupported']>
     readonly useSwipe: UnwrapRef<typeof import('@vueuse/core')['useSwipe']>
+    readonly useTableFilters: UnwrapRef<typeof import('./resources/js/composables/useTableFilters.js')['useTableFilters']>
+    readonly useTablePreferences: UnwrapRef<typeof import('./resources/js/composables/useTablePreferences.js')['useTablePreferences']>
     readonly useTemplateRef: UnwrapRef<typeof import('vue')['useTemplateRef']>
     readonly useTemplateRefsList: UnwrapRef<typeof import('@vueuse/core')['useTemplateRefsList']>
     readonly useTextDirection: UnwrapRef<typeof import('@vueuse/core')['useTextDirection']>
@@ -698,10 +766,13 @@ declare module 'vue' {
     readonly useTitle: UnwrapRef<typeof import('@vueuse/core')['useTitle']>
     readonly useToNumber: UnwrapRef<typeof import('@vueuse/core')['useToNumber']>
     readonly useToString: UnwrapRef<typeof import('@vueuse/core')['useToString']>
+    readonly useToast: UnwrapRef<typeof import('./resources/js/composables/useToast.js')['useToast']>
     readonly useToggle: UnwrapRef<typeof import('@vueuse/core')['useToggle']>
     readonly useTransition: UnwrapRef<typeof import('@vueuse/core')['useTransition']>
     readonly useTrunc: UnwrapRef<typeof import('@vueuse/math')['useTrunc']>
+    readonly useUnsavedChangesGuard: UnwrapRef<typeof import('./resources/js/composables/useUnsavedChangesGuard.js')['useUnsavedChangesGuard']>
     readonly useUrlSearchParams: UnwrapRef<typeof import('@vueuse/core')['useUrlSearchParams']>
+    readonly useUserFilterOptions: UnwrapRef<typeof import('./resources/js/composables/useUserFilterOptions.js')['useUserFilterOptions']>
     readonly useUserMedia: UnwrapRef<typeof import('@vueuse/core')['useUserMedia']>
     readonly useVModel: UnwrapRef<typeof import('@vueuse/core')['useVModel']>
     readonly useVModels: UnwrapRef<typeof import('@vueuse/core')['useVModels']>
@@ -731,5 +802,6 @@ declare module 'vue' {
     readonly watchTriggerable: UnwrapRef<typeof import('@vueuse/core')['watchTriggerable']>
     readonly watchWithFilter: UnwrapRef<typeof import('@vueuse/core')['watchWithFilter']>
     readonly whenever: UnwrapRef<typeof import('@vueuse/core')['whenever']>
+    readonly yearOptions: UnwrapRef<typeof import('./resources/js/utils/monthYear.js')['yearOptions']>
   }
 }

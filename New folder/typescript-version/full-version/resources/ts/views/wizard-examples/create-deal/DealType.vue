@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import type { DealType } from './types'
 import { useGenerateImageVariant } from '@core/composable/useGenerateImageVariant'
 import type { CustomInputContent } from '@core/types'
 import sittingGirlWithLaptop from '@images/illustrations/sitting-girl-with-laptop.png'
@@ -8,6 +7,7 @@ import CreateDealBackgroundLight from '@images/pages/DealTypeBackground-light.pn
 import card from '@images/svg/Card.svg'
 import check from '@images/svg/Check.svg'
 import diamond from '@images/svg/Diamond.svg'
+import type { DealType } from './types'
 
 const props = defineProps<{
   formData: DealType

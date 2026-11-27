@@ -1,0 +1,533 @@
+// ============================================================================
+// CIMH native table styles (plan/CIMHHighPerform.pdf - native <table> rendering)
+// Mirrors the Vuetify v-data-table look using the app's theme CSS variables so
+// light/dark theming keeps working (resources/styles/@core has the source vars).
+// Height tokens match the density override in styles.scss:
+//   --v-table-header-height: 40px;  --v-table-row-height: 40px;
+// ============================================================================
+
+.cimh-table-wrap {
+  inline-size: 100%;
+
+  // The table scrolls inside its own box (capped height, both axes) instead of
+  // the page, so the sticky thead can pin to the top of this container (the
+  // card clips to its rounded corners on its own layer, and both the card and
+  // this wrapper being scroll containers would otherwise break sticky against
+  // the window). Virtualized rows + the infinite sentinel resolve this wrapper
+  // as their scroll parent.
+  overflow: auto;
+  max-block-size: calc(100dvh - 15rem);
+  min-block-size: 8rem;
+}
+
+// ---------------------------------------------------------------------------
+// Mirrored horizontal scrollbar (all CIMH native tables, installed globally by
+// composables/useCimhHBar.js). A native scrollbar always renders at the bottom
+// edge of the wrap; the injected track is pinned directly below the 40px sticky
+// header instead and the composable owns the two-way scrollLeft sync.
+// ---------------------------------------------------------------------------
+
+.cimh-hbar-host {
+  // Height of the mirrored scrollbar. The sticky spacer row in the header uses
+  // the same token, so the track always reserves exactly its own height.
+  --cimh-hbar-size: 8px;
+  position: relative;
+}
+
+// Mirror track: an overflow-x strip whose spacer mirrors the table's scroll
+// width. It overlays the rows right below the sticky header (the inline
+// inset is set by the page so the track never covers the wrap's vertical
+// scrollbar when both are visible).
+.cimh-hbar {
+  position: absolute;
+  inset-block-start: 40px;
+  inset-inline-start: 0;
+  block-size: var(--cimh-hbar-size, 8px);
+  overflow-x: auto;
+  overflow-y: hidden;
+  z-index: 4;
+  background-color: rgba(var(--v-theme-primary), 0.12);
+
+  // Windows' classic scrollbars are taller than this strip, so the scrollbar
+  // itself is sized down (::-webkit-scrollbar only takes physical units).
+  &::-webkit-scrollbar {
+    height: var(--cimh-hbar-size, 8px);
+  }
+
+  &::-webkit-scrollbar-track {
+    background-color: transparent;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    background-color: rgba(var(--v-theme-primary), 0.35);
+    border-block: 1px solid transparent;
+    border-inline: 1px solid transparent;
+    border-radius: 4px;
+    background-clip: content-box;
+  }
+
+  // Firefox
+  scrollbar-width: thin;
+  scrollbar-color: rgba(var(--v-theme-primary), 0.35) transparent;
+}
+
+// While the track is pressed/dragged the thumb switches from the lighter tint
+// to the full primary color.
+.cimh-hbar--active {
+  &::-webkit-scrollbar-thumb {
+    background-color: rgb(var(--v-theme-primary));
+  }
+
+  scrollbar-color: rgb(var(--v-theme-primary)) transparent;
+}
+
+.cimh-hbar--hidden {
+  display: none;
+}
+
+// Invisible filler giving the track the table's real scroll width
+.cimh-hbar__spacer {
+  block-size: 1px;
+}
+
+// Sticky band rendered inside the header's <thead> (CimhTableHeader.vue). It
+// reserves the track's height in the scroll flow, so the first data row starts
+// below the track instead of being partially covered, and rows scrolling under
+// the sticky header stay hidden behind this opaque band.
+table.cimh-table tr.cimh-hbar-spacer {
+  display: none;
+}
+
+.cimh-hbar-host--bar-active table.cimh-table tr.cimh-hbar-spacer {
+  display: table-row;
+}
+
+table.cimh-table tr.cimh-hbar-spacer td {
+  position: sticky;
+  inset-block-start: 40px;
+  z-index: 2;
+  height: var(--cimh-hbar-size, 8px);
+  padding: 0;
+  border: 0;
+  background-color: rgb(var(--v-theme-surface));
+}
+
+// With the overlay track active the wrap's native bottom scrollbar is dropped
+// (they would scroll the same axis). Without it the native fallback stays, so
+// the table remains horizontally scrollable even if the page's JS failed.
+.cimh-hbar-host--bar-active .cimh-table-wrap {
+  overflow-x: hidden;
+}
+
+table.cimh-table {
+  inline-size: 100%;
+  table-layout: fixed;
+  border-collapse: separate;
+  border-spacing: 0;
+  border: var(--cimh-table-border-width, 1px) solid rgba(var(--v-theme-on-surface), 0.14);
+  color: rgb(var(--v-theme-on-background));
+   font-size: 0.9375rem;
+
+  th,
+  td {
+    border-right: var(--cimh-table-border-width, 1px) solid rgba(var(--v-theme-on-surface), 0.14);
+    border-bottom: var(--cimh-table-border-width, 1px) solid rgba(var(--v-theme-on-surface), 0.14);
+  }
+
+  th {
+    position: sticky;
+    inset-block-start: 0;
+    z-index: 2;
+    height: 40px;
+padding: 0px 8px 0px 8px;
+font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 0.2px;
+    text-transform: none;
+    text-align: center;
+    white-space: nowrap;
+    vertical-align: middle;
+    background-color: #eeedfd;
+    user-select: none;
+    overflow: visible;
+
+    .cimh-table__header-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+    }
+
+    &.cimh-table__sortable {
+      cursor: pointer;
+    }
+
+    &.cimh-table__sortable:hover {
+      color: rgba(var(--v-theme-on-background), var(--v-high-emphasis-opacity));
+    }
+  }
+
+  tbody {
+    td {
+      height: 40px;
+      padding: 0px 8px 0px 8px;
+      vertical-align: middle;
+      font-family: "Helvetica Neue", Roboto, Arial, "Droid Sans", sans-serif;
+    }
+
+    tr:hover {
+      background-color: rgba(var(--v-theme-on-surface), var(--v-hover-opacity));
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    // Let the compositor skip offscreen rows - keeps fast-scroll chunk loads
+    // smooth on large tables instead of mounting/painting every row. Spacer
+    // rows carry explicit heights so they are excluded here.
+    tr:not(.cimh-table__virtual-space) {
+      content-visibility: auto;
+      contain-intrinsic-size: auto 40px;
+    }
+  }
+}
+
+// Borderless variant for the editable in-form grid (Employee Master > Contract).
+// The read-only list tables keep the full grid above; this one is a row of form
+// inputs, so the cell rules and the inline cell padding only made it read as a
+// boxed spreadsheet. Declared after `table.cimh-table` and at matching
+// specificity, so source order decides and these win.
+table.cimh-table--borderless {
+  border: none;
+
+  th,
+  td {
+    border-right: none;
+    border-bottom: none;
+  }
+
+  th {
+    padding-inline: 0;
+
+    // Kept explicit: this grid's headers always read as authored
+    // ("Contract Date"), matching the natural-case table default.
+    text-transform: none;
+  }
+
+  tbody td {
+    padding-inline: 0;
+  }
+}
+
+.cimh-table__state {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 1.5rem 1rem;
+  color: rgba(var(--v-theme-on-surface), var(--v-medium-emphasis-opacity));
+}
+
+.cimh-table__infinite {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-block-size: 3rem;
+  padding: 0.75rem;
+  color: rgba(var(--v-theme-on-surface), var(--v-medium-emphasis-opacity));
+}
+
+// ID column: narrow numeric cells. No hard max-inline-size, so an unusually
+// long auto-increment ID widens the column instead of wrapping inside the
+// fixed 40px row height. Right-aligned (both th and td) to read as numbers.
+table.cimh-table .cimh-table__cell-fixed {
+  width: 7%;
+  min-inline-size: 60px;
+  max-inline-size: 80px;
+}
+
+// ID header sits centered over the column, while the ID numbers themselves in
+// the body cells stay right-aligned. Base th/td rules use matching or higher
+// specificity, so both overrides keep the table qualifier to win.
+table.cimh-table th.cimh-table__cell-fixed {
+  text-align: center;
+}
+
+table.cimh-table td.cimh-table__cell-fixed {
+  text-align: end;
+}
+
+.cimh-table__select-cell {
+   width: 65px;
+   min-inline-size: 65px;
+   max-inline-size: 65px;
+   padding: 0 0.5rem;
+   text-align: center;
+   vertical-align: middle;
+ }
+
+// Pinned Actions column: narrow like the ID column and always visible at the
+// right edge while the table scrolls horizontally.
+.cimh-table__actions-cell {
+  position: sticky;
+  right: 0;
+  width: 130px;
+  min-inline-size: 100px;
+  max-inline-size: 130px;
+  background-color: rgb(var(--v-theme-surface));
+}
+
+// Force header dropdown menu to 120px width
+.cimh-header-menu {
+  max-width: 120px !important;
+  width: 120px !important;
+  min-width: 0 !important;
+}
+
+// User-pinned columns: stick to the left edge while the table scrolls horizontally.
+.cimh-table__cell-sticky {
+  position: sticky !important;
+  left: 0;
+  z-index: 2;
+  background-color: rgb(var(--v-theme-surface));
+}
+
+// Pinned body cells must stay below the sticky header: the page inline style
+// gives them a high z-index (100 - index), which makes them float above the
+// column titles while the table scrolls vertically. Keeping them at 1 keeps
+// them above ordinary cells but under every header cell and the scrollbar band.
+table.cimh-table tbody td.cimh-table__cell-sticky {
+  z-index: 1 !important;
+}
+
+thead th.cimh-table__cell-sticky {
+  z-index: 4;
+  background-color: #eeedfd;
+}
+
+.v-theme--dark table.cimh-table thead th.cimh-table__cell-sticky {
+  background-color: rgb(var(--v-theme-surface));
+  background-image: var(--cimh-table-header-tint);
+}
+
+// ============================================================================
+// Global "wrap long cell text" preference
+// (Access Control > Application Settings). The class lives on <html> and every
+// native CIMH table inherits it, so no per-page wiring is needed.
+//
+//   class absent         -> single line, cut off with an ellipsis (compact)
+//   .cimh-wrap-cell-text -> wraps onto multiple lines, full value visible
+// ============================================================================
+
+// Default (switch OFF): one line per cell. table-layout: fixed gives every
+// column its header width, so text that does not fit is clipped with "..."
+// instead of widening the table.
+table.cimh-table tbody td {
+  white-space: nowrap;
+  word-break: normal;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+// Utility cells hold controls (checkbox, chip, action buttons), not text, so
+// they must never be clipped.
+table.cimh-table tbody td.cimh-table__select-cell,
+table.cimh-table tbody td.cimh-table__actions-cell,
+table.cimh-table tbody td.cimh-table__status-cell {
+  overflow: visible;
+  text-overflow: clip;
+}
+
+// The address/location cells use helper wrappers that force their own clamp;
+// under the default preference they collapse to the same single-line ellipsis.
+table.cimh-table tbody td .text-truncate,
+table.cimh-table tbody td .cimh-table__cell-wrap-3 {
+  display: block;
+  -webkit-line-clamp: unset;
+  line-clamp: unset;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+// Switch ON: show the complete value, wrapping onto as many lines as it needs.
+html.cimh-wrap-cell-text table.cimh-table tbody td {
+  white-space: normal;
+  overflow: visible;
+  text-overflow: clip;
+  overflow-wrap: anywhere;
+}
+
+html.cimh-wrap-cell-text table.cimh-table tbody td .text-truncate,
+html.cimh-wrap-cell-text table.cimh-table tbody td .cimh-table__cell-wrap-3 {
+  display: block;
+  -webkit-line-clamp: unset;
+  line-clamp: unset;
+  overflow: visible;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+// Numeric values never split mid-number, even with wrapping enabled.
+html.cimh-wrap-cell-text table.cimh-table tbody td.cimh-table__cell-number {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+// Natural case is now the default for every table. This opt-in class is kept
+// so existing pages passing `header-title-case` continue to work unchanged.
+table.cimh-table.cimh-table--title-case thead th {
+  text-transform: none;
+}
+
+// Row density is one per-user application setting applied to every table via
+// a class on <html>. Heights match the rowHeight values passed to
+// CimhTableVirtualRows so virtual spacer rows stay aligned with real rows.
+.cimh-table-density-compact table.cimh-table tbody td {
+  height: 32px;
+}
+
+.cimh-table-density-compact table.cimh-table tbody tr:not(.cimh-table__virtual-space) {
+  contain-intrinsic-size: auto 32px;
+}
+
+.cimh-table-density-comfortable table.cimh-table tbody td {
+  height: 52px;
+}
+
+.cimh-table-density-comfortable table.cimh-table tbody tr:not(.cimh-table__virtual-space) {
+  contain-intrinsic-size: auto 52px;
+}
+
+// Only the column header names are centered; text values stay left-aligned.
+// Status chips and user names stay centered via their own classes.
+table.cimh-table tbody td.text-center {
+  text-align: start !important;
+}
+
+table.cimh-table tbody td.cimh-table__status-cell,
+table.cimh-table tbody td.cimh-table__user-cell {
+  text-align: center !important;
+}
+
+// Long text (e.g. address) wraps onto up to three lines instead of overflowing.
+.cimh-table__cell-wrap-3 {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+  overflow: hidden;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  line-height: 1.25;
+}
+
+// Numeric values (capacity, pincode, etc.) are always right-aligned.
+table.cimh-table tbody td.cimh-table__cell-number {
+  text-align: end !important;
+  white-space: nowrap;
+}
+
+// Keeps the User column the same fixed width as ID/Status/Actions, truncating
+// long display names with an ellipsis instead of expanding the column.
+.cimh-table__status-cell {
+  width: 130px;
+  min-inline-size: 100px;
+  max-inline-size: 130px;
+  padding-inline: 8px;
+  text-align: center;
+  overflow: hidden;
+
+    .v-chip {
+     font-size: 13px;
+     height: 22px;
+     padding-inline: 6px;
+   }
+}
+
+.cimh-table__user-cell {
+  width: 130px;
+  min-inline-size: 100px;
+  max-inline-size: 130px;
+  padding-inline: 8px;
+  text-align: center;
+  overflow: hidden;
+  white-space: normal;
+  word-break: break-word;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+thead th.cimh-table__actions-cell {
+  z-index: 3;
+  background-color: #eeedfd;
+}
+
+tbody td.cimh-table__actions-cell {
+  z-index: 1;
+}
+
+// Skeleton placeholder rows while data is being fetched - the bones sit
+// inside the standard 40px cell rows so the shimmer mimics the real table.
+.cimh-table__skeleton-row {
+  pointer-events: none;
+
+  td {
+    padding-block: 8px;
+  }
+}
+
+// Full-width shimmer strip used by the infinite/scroll-back loaders
+.cimh-table__infinite-skeleton {
+  inline-size: 100%;
+  min-block-size: 3rem;
+}
+
+// Dark mode: header matches the Import button (tonal primary over the dark
+// surface) exactly as Vuetify renders it, with white header text. The tonal
+// layer is composited over an opaque surface base (instead of a translucent
+// background-color), so rows scrolling under the sticky header - especially
+// behind the pinned Actions column - cannot bleed through the column labels.
+.v-theme--dark table.cimh-table thead {
+  --cimh-table-header-tint: linear-gradient(
+    rgba(var(--v-theme-primary), var(--v-activated-opacity)),
+    rgba(var(--v-theme-primary), var(--v-activated-opacity))
+  );
+
+  th {
+    color: #fff;
+    background-color: rgb(var(--v-theme-surface));
+    background-image: var(--cimh-table-header-tint);
+
+    &.cimh-table__sortable:hover {
+      color: #fff;
+    }
+  }
+
+  th.cimh-table__actions-cell {
+    background-color: rgb(var(--v-theme-surface));
+    background-image: var(--cimh-table-header-tint);
+  }
+}
+
+// Dark mode: the mirrored scrollbar track uses the dark header surface with a
+// softened white thumb by default, switching to solid white while pressed.
+.v-theme--dark .cimh-hbar {
+  background-color: rgba(var(--v-theme-primary), var(--v-activated-opacity));
+
+  &::-webkit-scrollbar-thumb {
+    background-color: rgba(255, 255, 255, 0.45);
+  }
+
+  scrollbar-color: rgba(255, 255, 255, 0.45) transparent;
+
+  &.cimh-hbar--active::-webkit-scrollbar-thumb {
+    background-color: #fff;
+  }
+
+  &.cimh-hbar--active {
+    scrollbar-color: #fff transparent;
+  }
+}

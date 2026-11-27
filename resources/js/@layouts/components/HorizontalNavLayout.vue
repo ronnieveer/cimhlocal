@@ -14,13 +14,21 @@ const props = defineProps({
 })
 
 const configStore = useLayoutConfigStore()
+const route = useRoute()
+
+// Route-specific wrapper classes live here (component context) rather than in
+// the store computed, where `useRoute()` is unavailable during plugin init.
+const layoutClasses = computed(() => [
+  configStore._layoutClasses,
+  route.meta.layoutWrapperClasses,
+])
 </script>
 
 <template>
   <div
     class="layout-wrapper"
     data-allow-mismatch
-    :class="configStore._layoutClasses"
+    :class="layoutClasses"
   >
     <div
       class="layout-navbar-and-nav-container"
@@ -40,7 +48,10 @@ const configStore = useLayoutConfigStore()
       </div>
     </div>
 
-    <main class="layout-page-content">
+    <main
+      id="layout-page-content"
+      class="layout-page-content"
+    >
       <slot />
     </main>
 

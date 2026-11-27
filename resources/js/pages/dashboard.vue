@@ -1,5 +1,6 @@
 <script setup>
 import { useAuthStore } from '@/stores/auth'
+import { useRouter } from 'vue-router'
 
 definePage({
   meta: {
@@ -10,6 +11,7 @@ definePage({
 })
 
 const authStore = useAuthStore()
+const router = useRouter()
 
 const userName = computed(() => authStore.user?.name || 'User')
 
@@ -19,17 +21,21 @@ const statsCards = [
   { title: 'IPD Occupancy', value: '—', icon: 'tabler-bed', color: 'info' },
   { title: 'Stock Alerts', value: '—', icon: 'tabler-alert-triangle', color: 'warning' },
 ]
+
+const quickLinks = [
+  { title: 'Patients', icon: 'tabler-users', to: { name: 'patients-list' }, color: 'primary' },
+  { title: 'Appointments', icon: 'tabler-calendar-event', to: { name: 'appointments' }, color: 'success' },
+  { title: 'Agency Master', icon: 'tabler-building-store', to: { name: 'masters-agency' }, color: 'info' },
+  { title: 'Reports', icon: 'tabler-report', to: { name: 'reports' }, color: 'warning' },
+]
 </script>
 
 <template>
   <div>
-    <PageTitle
-      title="Dashboard"
-      :breadcrumbs="['Home', 'Dashboard']"
-    />
+    <PageTitle title="Dashboard" />
 
     <VRow class="match-height">
-      <!-- 👉 Welcome card -->
+      <!-- Welcome card -->
       <VCol cols="12">
         <VCard>
           <VCardText class="d-flex align-center flex-wrap gap-4 py-6">
@@ -47,7 +53,7 @@ const statsCards = [
 
             <div>
               <h5 class="text-h5 mb-1">
-                Welcome back, {{ userName }}! 👋
+                Welcome back, {{ userName }}!
               </h5>
               <p class="text-body-2 text-disabled mb-0">
                 Here is an overview of today's hospital activity.
@@ -57,7 +63,7 @@ const statsCards = [
         </VCard>
       </VCol>
 
-      <!-- 👉 Stats cards -->
+      <!-- Stats cards -->
       <VCol
         v-for="card in statsCards"
         :key="card.title"
@@ -91,12 +97,35 @@ const statsCards = [
         </VCard>
       </VCol>
 
-      <!-- 👉 Modules under construction -->
+      <!-- Quick actions -->
       <VCol cols="12">
-        <ModulePlaceholder
+        <VCard>
+          <VCardItem class="pb-2">
+            <VCardTitle>Quick actions</VCardTitle>
+            <VCardSubtitle>Jump to frequently used modules</VCardSubtitle>
+          </VCardItem>
+          <VDivider />
+          <VCardText class="d-flex flex-wrap gap-3 py-4">
+            <VBtn
+              v-for="link in quickLinks"
+              :key="link.title"
+              :color="link.color"
+              variant="tonal"
+              :prepend-icon="link.icon"
+              @click="router.push(link.to)"
+            >
+              {{ link.title }}
+            </VBtn>
+          </VCardText>
+        </VCard>
+      </VCol>
+
+      <!-- Widgets placeholder -->
+      <VCol cols="12">
+        <EmptyState
+          icon="tabler-chart-area-line-filled"
           title="Hospital Dashboard Widgets"
           description="Live statistics, charts and quick actions for each module will appear here as the modules are built out."
-          icon="tabler-chart-area-line-filled"
         />
       </VCol>
     </VRow>

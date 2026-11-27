@@ -55,7 +55,24 @@ export const initConfigStore = () => {
         : 'light'
       : configStore.theme
 
+    // Avoid re-applying the same theme (causes an unnecessary full re-render).
+    if (vuetifyTheme.global.name.value === themetoUpdate)
+      return
+
     vuetifyTheme.change(themetoUpdate)
+
+    // Force a reflow so icon/text colors (which rely on CSS variables) repaint
+    // immediately instead of lagging behind the background change.
+    requestAnimationFrame(() => {
+      const el = document.documentElement
+
+      el.classList.add('theme-switching')
+
+      // eslint-disable-next-line no-unused-expressions
+      void el.offsetHeight
+
+      el.classList.remove('theme-switching')
+    })
   })
   onMounted(() => {
     if (configStore.theme === 'system')

@@ -13,6 +13,8 @@ import {
   Theme,
 } from '@core/enums'
 import { useConfigStore } from '@core/stores/config'
+import { useAuthStore } from '@/stores/auth'
+import { useToast } from '@/composables/useToast'
 import horizontalLight from '@images/customizer-icons/horizontal-light.svg'
 import {
   AppContentLayoutNav,
@@ -33,6 +35,48 @@ import wideSvg from '@images/customizer-icons/wide-light.svg'
 
 const isNavDrawerOpen = ref(false)
 const configStore = useConfigStore()
+const authStore = useAuthStore()
+const { error: toastError } = useToast()
+
+// Personal row density: saved server-side for this user and applied to every
+// table, so it is intentionally not part of the theme-only reset above.
+const rowDensityOptions = [
+  { title: 'Default', value: 'default' },
+  { title: 'Compact', value: 'compact' },
+  { title: 'Comfortable', value: 'comfortable' },
+]
+
+const rowDensity = computed({
+  get: () => authStore.tableRowDensity,
+  set: async value => {
+    try {
+      await authStore.setTableRowDensity(value)
+    }
+    catch {
+      toastError('Unable to save your row density preference.')
+    }
+  },
+})
+
+// Personal form layout: also stored server-side for this user and applied to
+// every input, select, textarea and label. Independent of table row density.
+const formLayoutOptions = [
+  { title: 'Default', value: 'default' },
+  { title: 'Compact', value: 'compact' },
+  { title: 'Medium', value: 'medium' },
+]
+
+const formLayout = computed({
+  get: () => authStore.formLayout,
+  set: async value => {
+    try {
+      await authStore.setFormLayout(value)
+    }
+    catch {
+      toastError('Unable to save your form layout preference.')
+    }
+  },
+})
 
 // 👉 Primary Color
 const vuetifyTheme = useTheme()
@@ -560,6 +604,54 @@ const resetCustomizer = async () => {
                 <span class="text-sm text-medium-emphasis">{{ item?.label }}</span>
               </template>
             </CustomRadiosWithImage>
+          </div>
+        </CustomizerSection>
+        <!-- !SECTION -->
+
+        <!-- SECTION FORMS -->
+        <CustomizerSection title="Forms">
+          <!-- 👉 Form layout (personal, applies to every form control) -->
+          <div class="d-flex flex-column gap-2">
+            <h6 class="text-base font-weight-medium">
+              Form layout
+            </h6>
+
+            <VSelect
+              v-model="formLayout"
+              :items="formLayoutOptions"
+              label="Form layout"
+              density="compact"
+              hide-details
+              variant="outlined"
+            />
+
+            <p class="text-caption text-medium-emphasis mb-0">
+              Saved for your account. Compact and Medium resize text boxes, dropdowns and labels across the app.
+            </p>
+          </div>
+        </CustomizerSection>
+        <!-- !SECTION -->
+
+        <!-- SECTION TABLES -->
+        <CustomizerSection title="Tables">
+          <!-- 👉 Table row density (personal, applies to every table) -->
+          <div class="d-flex flex-column gap-2">
+            <h6 class="text-base font-weight-medium">
+              Row density
+            </h6>
+
+            <VSelect
+              v-model="rowDensity"
+              :items="rowDensityOptions"
+              label="Table row density"
+              density="compact"
+              hide-details
+              variant="outlined"
+            />
+
+            <p class="text-caption text-medium-emphasis mb-0">
+              Saved for your account and used by every table by default.
+            </p>
           </div>
         </CustomizerSection>
         <!-- !SECTION -->

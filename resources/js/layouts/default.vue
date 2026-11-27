@@ -48,6 +48,8 @@ watch([
         <Component :is="Component" />
       </Suspense>
     </RouterView>
+
+    <AIAssistant />
   </Component>
 </template>
 

@@ -13,11 +13,12 @@ class FormButtonSeeder extends Seeder
     public function run(): void
     {
         $buttons = [
-            ['formButtonID' => 1, 'formButtonName' => 'List', 'buttonIDName' => ''],
+            ['formButtonID' => 1, 'formButtonName' => 'List', 'buttonIDName' => 'list_form'],
             ['formButtonID' => 2, 'formButtonName' => 'Add', 'buttonIDName' => 'add_form'],
-            ['formButtonID' => 3, 'formButtonName' => 'View', 'buttonIDName' => ''],
+            ['formButtonID' => 3, 'formButtonName' => 'View', 'buttonIDName' => 'view_form'],
             ['formButtonID' => 4, 'formButtonName' => 'Edit', 'buttonIDName' => 'edit_form'],
             ['formButtonID' => 5, 'formButtonName' => 'Delete', 'buttonIDName' => 'delete_form'],
+            ['formButtonID' => 7, 'formButtonName' => 'Export', 'buttonIDName' => 'export'],
         ];
 
         foreach ($buttons as $button) {

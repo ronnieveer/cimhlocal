@@ -11,12 +11,6 @@ const developedBy = import.meta.env.VITE_DEVELOPED_BY || 'ZENEXT'
 const currentYear = new Date().getFullYear()
 
 // All footer links are inert placeholders ('#') - no external destinations.
-const footerLinks = [
-  { label: 'License' },
-  { label: 'More Themes' },
-  { label: 'Documentation' },
-  { label: 'Support' },
-]
 
 // 👉 Original template footer links (only rendered under /build)
 const templateFooterLinks = [
@@ -80,14 +74,6 @@ const templateFooterLinks = [
         href="#"
         class="text-primary ms-1"
       >{{ developedBy }}</a>
-    </span>
-
-    <span class="d-md-flex gap-x-4 text-primary d-none">
-      <a
-        v-for="link in footerLinks"
-        :key="link.label"
-        href="#"
-      >{{ link.label }}</a>
     </span>
   </div>
 </template>

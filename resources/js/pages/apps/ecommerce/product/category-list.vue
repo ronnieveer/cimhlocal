@@ -144,7 +144,7 @@ const isAddProductDrawerOpen = ref(false)
         <div class="d-flex justify-sm-space-between flex-wrap gap-y-4 gap-x-6 justify-start">
           <AppTextField
             v-model="searchQuery"
-            placeholder="Search Category"
+            placeholder="Enter min 3 characters"
             style="max-inline-size: 280px; min-inline-size: 280px;"
           />
 

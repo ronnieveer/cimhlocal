@@ -1,4 +1,6 @@
 <script setup>
+import { themeConfig } from '@themeConfig'
+
 const props = defineProps({
   title: {
     type: String,
@@ -12,30 +14,37 @@ const props = defineProps({
     default: '',
   },
 
-  // Strings or { title, to?, href? } - rendered left to right
-  breadcrumbs: {
-    type: Array,
-    default: () => [],
-  },
-
   // Bottom margin of the whole header block
   noMargin: {
     type: Boolean,
     default: false,
   },
+
+  // Optional icon rendered before the title
+  icon: {
+    type: String,
+    default: '',
+  },
 })
 
-// Standard page header - uniform across all pages:
-//   Title (i)                          [action buttons]
-//   Group >> Page
-const items = computed(() =>
-  props.breadcrumbs.map(crumb => typeof crumb === 'string' ? { title: crumb } : crumb))
+// Browser tab title follows the on-page header, matching the auth pages:
+// "Page Header | App Name" (e.g. "Dashboard | Chaitanya")
+watchEffect(() => {
+  document.title = `${props.title} | ${themeConfig.app.title}`
+})
 </script>
 
 <template>
   <div :class="props.noMargin ? '' : 'mb-6'">
     <div class="d-flex align-center flex-wrap gap-2 justify-space-between">
       <div class="d-flex align-center gap-2">
+        <VIcon
+          v-if="props.icon"
+          :icon="props.icon"
+          size="28"
+          class="text-primary"
+        />
+
         <h4 class="text-h4">
           {{ props.title }}
         </h4>
@@ -51,7 +60,7 @@ const items = computed(() =>
               v-bind="activatorProps"
               icon="tabler-info-circle"
               size="20"
-              class="text-medium-emphasis cursor-pointer"
+              class="text-medium-emphasis cursor-pointer align-self-end mb-1"
             />
           </template>
           <span>{{ props.info }}</span>
@@ -60,15 +69,5 @@ const items = computed(() =>
 
       <slot name="actions" />
     </div>
-
-    <VBreadcrumbs
-      v-if="items.length"
-      :items="items"
-      class="text-body-2 ps-0 pt-1 pb-0"
-    >
-      <template #divider>
-        <span class="mx-1">&gt;&gt;</span>
-      </template>
-    </VBreadcrumbs>
   </div>
 </template>

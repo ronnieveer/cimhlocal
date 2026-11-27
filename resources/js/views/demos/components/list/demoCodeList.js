@@ -292,7 +292,6 @@ const items = [
 export const progressList = { ts: `<script setup lang="ts">
 interface Language {
   'react': string
-  'bootstrap': string
   'vue': string
   'angular': string
   'javascript': string
@@ -311,12 +310,6 @@ const languageProgress: Progress[] = [
     title: 'React is a JavaScript library for building user interfaces',
     language: 'react',
     amount: 90,
-  },
-  {
-    avatar: 'tabler-brand-bootstrap',
-    title: 'Bootstrap is an open source toolkit',
-    language: 'bootstrap',
-    amount: 80,
   },
   {
     avatar: 'tabler-brand-vue',
@@ -340,7 +333,6 @@ const languageProgress: Progress[] = [
 
 const resolveStatusColor: Language = {
   react: 'info',
-  bootstrap: 'primary',
   vue: 'success',
   angular: 'error',
   javascript: 'warning',
@@ -395,12 +387,6 @@ const languageProgress = [
     amount: 90,
   },
   {
-    avatar: 'tabler-brand-bootstrap',
-    title: 'Bootstrap is an open source toolkit',
-    language: 'bootstrap',
-    amount: 80,
-  },
-  {
     avatar: 'tabler-brand-vue',
     title: 'Vue.js is the Progressive JavaScript Framework',
     language: 'vue',
@@ -422,7 +408,6 @@ const languageProgress = [
 
 const resolveStatusColor = {
   react: 'info',
-  bootstrap: 'primary',
   vue: 'success',
   angular: 'error',
   javascript: 'warning',

@@ -1,1 +1,0 @@
-import{aw as o,cj as r,ck as a}from"./main-B_pb99zg.js";import{a as p}from"./VSlideGroup-xGcEs2ra.js";const c=o()({name:"VSlideGroupItem",props:a(),emits:{"group:selected":t=>!0},setup(t,s){let{slots:l}=s;const e=r(t,p);return()=>l.default?.({isSelected:e.isSelected.value,select:e.select,toggle:e.toggle,selectedClass:e.selectedClass.value})}});export{c as V};

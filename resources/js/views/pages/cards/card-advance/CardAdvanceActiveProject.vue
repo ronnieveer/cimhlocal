@@ -1,5 +1,4 @@
 <script setup>
-import bootstrapLogo from '@images/icons/brands/bootstrap-logo.png'
 import figmaLogo from '@images/icons/brands/figma-logo.png'
 import laravelLogo from '@images/icons/brands/laravel-logo.png'
 import reactLogo from '@images/icons/brands/react-logo.png'
@@ -7,20 +6,6 @@ import sketchLogo from '@images/icons/brands/sketch-logo.png'
 import vuejsLogo from '@images/icons/brands/vuejs-logo.png'
 
 const activeProjects = [
-  {
-    avatarImg: laravelLogo,
-    title: 'Laravel',
-    subtitle: 'Ecommerce',
-    stats: '65',
-    progressColor: 'error',
-  },
-  {
-    avatarImg: figmaLogo,
-    title: 'Figma',
-    subtitle: 'App UI Kit',
-    stats: '86',
-    progressColor: 'primary',
-  },
   {
     avatarImg: vuejsLogo,
     title: 'VueJs',

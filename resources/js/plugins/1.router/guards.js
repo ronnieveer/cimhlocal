@@ -4,6 +4,11 @@ import { useAuthStore } from '@/stores/auth'
 export const setupGuards = router => {
   // 👉 router.beforeEach
   // Docs: https://router.vuejs.org/guide/advanced/navigation-guards.html#global-before-guards
+  //
+  // Every route that is not explicitly public MUST pass an ACL check before
+  // the page loads. If the user is not authorized, they are redirected to the
+  // not-authorized page (401). This prevents direct-URL access to any page the
+  // user's role does not permit.
   router.beforeEach(async to => {
     /*
          * If it's a public route, continue navigation. This kind of pages are allowed to visited by login & non-login users. Basically, without any restrictions.
@@ -47,6 +52,10 @@ export const setupGuards = router => {
         ? undefined
         : { name: 'login', query: { to: to.path !== '/' ? to.path : undefined } }
     }
+
+    // Fail-closed ACL check: every non-public page must have explicit
+    // definePage({ meta: { action, subject } }) and the user must be able
+    // to perform that action on that subject. No route name fallback.
     if (!canNavigate(to) && to.matched.length) {
       /* eslint-disable indent */
             return isLoggedIn

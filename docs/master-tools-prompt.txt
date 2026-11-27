@@ -1,0 +1,384 @@
+# MASTER TASK: Install and Integrate AI Development, UI Design, Code Intelligence and Browser Testing Tools into OpenCode
+
+Act as a senior DevOps engineer, OpenCode configuration specialist and Laravel/Vue architect.
+
+I want you to directly install, configure, integrate and verify the following tools in my EXISTING Laravel + Vue.js + Inertia.js project running on Windows.
+
+Do not just give me instructions or commands. Execute the installation and configuration yourself using the terminal and available tools.
+
+## 1. Project environment
+
+My environment:
+- Operating system: Windows 10
+- Terminal: PowerShell
+- IDE: VS Code
+- AI coding agent: OpenCode
+- Backend: Laravel
+- Frontend: Vue.js
+- Integration: Inertia.js
+- Styling: Tailwind CSS
+- Existing project: Yes
+- Laravel Boost: Already installed
+
+Important:
+- Detect the actual versions of Laravel, PHP, Node.js, Vue, Inertia and Tailwind before making changes.
+- Detect the existing OpenCode version and configuration format.
+- Inspect the current project structure before installation.
+- Preserve all existing OpenCode plugins, MCPs, skills, agents and configuration.
+- Do not replace existing configurations blindly.
+- Do not introduce React, Next.js, Node/Express or another frontend framework.
+- All UI implementations must remain compatible with the existing Vue + Inertia stack.
+
+## 2. Tools to install and integrate
+
+### A. 21st.dev Magic / 21st MCP
+
+Official documentation:
+https://docs.21st.dev/mcp
+
+Install:
+- @21st-dev/cli
+- 21st agent skills
+- 21st MCP integration for OpenCode
+
+Commands:
+npm install -g @21st-dev/cli
+npx @21st-dev/cli install-skill
+
+Authenticate using:
+21st login
+
+Configure the official 21st MCP endpoint for OpenCode:
+https://21st.dev/api/mcp
+
+Use the API key through an environment variable named API_KEY_21ST, never hardcode secrets in project files.
+
+If the user has not authenticated or supplied an API key, complete everything else and clearly identify the one authentication step remaining. Do not invent credentials.
+
+Verify:
+- 21st CLI works.
+- Skills are installed in a location OpenCode can discover.
+- MCP is connected.
+- Available 21st tools can be discovered and invoked.
+
+UI-specific requirements:
+- Use 21st to search for professional UI component references.
+- Search for components before designing substantial new interfaces.
+- Compare multiple design directions when useful.
+- Adapt components to Vue 3 and the existing Tailwind version.
+- Never copy React/TSX components directly into this project.
+- Do not introduce unnecessary UI libraries or dependencies.
+
+### B. Graphify
+
+Official documentation:
+https://graphiffy.com/docs/install
+
+Install the official Graphify package:
+
+winget install astral-sh.uv
+
+Then:
+uv tool install graphifyy
+
+Install its OpenCode integration at project scope:
+
+graphify install --platform opencode --project
+
+Important:
+- The PyPI package name is graphifyy (double y).
+- The executable is graphify.
+- Use the official Graphify-Labs/VetonyDev-maintained package and verify its source.
+- Do not install unrelated packages named graphify.
+
+After installation:
+- Verify graphify --version.
+- Verify the OpenCode skill is present.
+- Build the initial project graph using the installed Graphify OpenCode skill.
+- Exclude generated and dependency-heavy directories such as vendor, node_modules, storage/framework, bootstrap/cache, .git and other irrelevant generated files where supported.
+- Do not include secrets, .env files, credentials, private keys or user uploads in the graph.
+
+Use Graphify for:
+- Understanding controllers, models, services and repositories.
+- Finding relationships between routes, controllers and models.
+- Understanding database relationships.
+- Identifying dependencies before changing existing functionality.
+- Finding affected files when modifying a module.
+- Investigating architecture and circular dependencies.
+
+Make sure the graph can be refreshed after significant project changes.
+
+### C. Compound Engineering
+
+Official repository:
+https://github.com/EveryInc/compound-engineering-plugin
+
+Official installation documentation:
+https://everyinc.github.io/compound-engineering-plugin/install/
+
+Integrate Compound Engineering as a native OpenCode plugin.
+
+For OpenCode 1.x, the configuration uses the singular `plugin` key. Detect the actual OpenCode version and follow its corresponding official configuration schema.
+
+Plugin package:
+
+compound-engineering@git+https://github.com/EveryInc/compound-engineering-plugin.git
+
+Add it to the existing configuration without deleting existing plugins.
+
+Do not install Bun merely for this plugin if the native OpenCode integration does not require it.
+
+After installation, verify the plugin and available commands/skills.
+
+Check for workflows including:
+- Brainstorming.
+- Planning.
+- Implementation.
+- Code simplification.
+- Code review.
+- Frontend polishing.
+- Browser testing.
+- Saving reusable engineering knowledge.
+
+Use Compound Engineering for substantial features, not every trivial edit.
+
+### D. Playwright CLI
+
+Official documentation:
+https://playwright.dev/agent-cli/installation
+
+Prerequisite:
+Node.js 20 or newer.
+
+Install:
+
+npm install -g @playwright/cli@latest
+
+Initialize the project:
+
+playwright-cli install
+
+Install OpenCode-compatible agent skills:
+
+playwright-cli install --skills=agents
+
+Install the required browser:
+
+playwright-cli install-browser
+
+Verify:
+
+playwright-cli --help
+
+Use Playwright for:
+- Browser automation.
+- Login and logout testing.
+- Form submission and validation.
+- CRUD workflows.
+- Search and filtering.
+- Pagination and sorting.
+- Modal and dropdown interactions.
+- Responsive layout testing.
+- Screenshot capture.
+- Browser console error inspection.
+- Regression testing.
+
+Do not report browser tests as successful unless you actually execute them.
+
+### E. Anthropic Code Review alternative
+
+The official Anthropic Code Review plugin targets Claude Code. Do not install a Claude-only plugin and falsely claim it is working in OpenCode.
+
+Instead:
+- Integrate Compound Engineering's code-review workflow.
+- Configure a reusable project-level code review skill or agent if required.
+- Use an independent review pass after significant implementations.
+- Review security, bugs, performance, Laravel architecture, Vue implementation and test coverage.
+
+The review must inspect actual code changes, not merely generate a generic checklist.
+
+## 3. Create a permanent OpenCode project instruction file
+
+Inspect the existing AGENTS.md and OpenCode instruction files first.
+
+Update the existing AGENTS.md without removing its current instructions. If none exists, create it.
+
+Add the following permanent development rules.
+
+### Architecture rules
+- Follow the existing Laravel MVC architecture.
+- Keep controllers thin.
+- Put complex business logic into appropriate service/action classes following existing project conventions.
+- Use Form Requests or the existing validation pattern.
+- Use policies, gates and middleware for authorization.
+- Use Eloquent relationships correctly.
+- Avoid unnecessary abstractions.
+- Maintain clear separation of backend and frontend responsibilities.
+- Follow existing Inertia page and Vue component conventions.
+
+### UI and design rules
+- Produce polished, modern, professional interfaces.
+- Avoid generic AI-generated dashboard designs.
+- Use a consistent design system.
+- Maintain consistent typography, spacing, colors, borders and component styles.
+- Reuse existing components and tokens.
+- Search 21st.dev for relevant design references before major UI work.
+- Use appropriate loading, empty, error and success states.
+- Build responsive layouts for desktop, tablet and mobile.
+- Ensure accessibility and keyboard navigation.
+- Avoid excessive animations and unnecessary dependencies.
+- Adapt all reference designs to Vue + Inertia.
+- Never introduce React components into this application.
+
+### Graphify rules
+- For substantial tasks, use Graphify to understand the affected architecture before changing files.
+- Investigate dependencies and potential side effects.
+- Refresh the graph after substantial architectural changes.
+
+### Compound Engineering rules
+For substantial features, follow:
+1. Understand requirements.
+2. Brainstorm and identify edge cases.
+3. Inspect the existing implementation.
+4. Prepare an implementation plan.
+5. Implement in manageable stages.
+6. Simplify and refactor.
+7. Review the code.
+8. Execute relevant tests.
+9. Record reusable architectural knowledge.
+
+### Playwright rules
+- Use Playwright for meaningful frontend changes.
+- Test real user interactions.
+- Test validation and error states.
+- Test permissions and authentication flows.
+- Check responsive behavior.
+- Check browser console errors.
+- Capture screenshots when visual verification is useful.
+
+### Security rules
+Review:
+- SQL injection.
+- XSS.
+- CSRF.
+- Authentication bypass.
+- Authorization bypass.
+- Mass assignment.
+- Insecure file uploads.
+- Sensitive information exposure.
+- API security.
+- Input validation.
+- Database transaction integrity.
+
+### Performance rules
+Review:
+- N+1 queries.
+- Eager loading.
+- Pagination for large datasets.
+- Database indexes.
+- Unnecessary frontend reactivity.
+- Large JavaScript bundles.
+- Unnecessary API requests.
+- Expensive computations.
+- Caching opportunities.
+
+## 4. Configure tool usage so OpenCode actually uses them
+
+Do not merely install tools and leave them unused.
+
+Create or update project instructions so OpenCode follows these rules:
+
+| Task | Required tool |
+|---|---|
+| Understand existing architecture | Graphify |
+| Explore UI references | 21st.dev |
+| Plan substantial features | Compound Engineering |
+| Implement application code | OpenCode + Laravel Boost |
+| Simplify code | Compound Engineering |
+| Review substantial changes | Compound Engineering code review |
+| Test frontend workflows | Playwright |
+| Save reusable lessons | Compound Engineering |
+
+Tool usage must be conditional on relevance.
+
+Do not call tools unnecessarily or waste context.
+
+If a tool is unavailable, report it and use an appropriate fallback. Never pretend that a tool was invoked.
+
+## 5. Installation safety requirements
+
+Before executing commands:
+- Inspect existing configuration.
+- Check whether each tool is already installed.
+- Avoid duplicate installations.
+- Check command availability.
+- Check required runtime versions.
+- Use official installation sources only.
+
+During configuration:
+- Back up files before modifying them.
+- Preserve existing configuration.
+- Do not overwrite opencode.json or opencode.jsonc blindly.
+- Preserve existing plugins, MCP servers, skills and agents.
+- Do not commit API keys or credentials.
+- Do not modify .env files unnecessarily.
+- Never expose secrets in terminal output or reports.
+- Do not make destructive changes to application data.
+- Do not change application business logic during this integration task.
+
+If a tool requires browser authentication or a user-owned API key, complete all other installation work first and request only the required authentication action.
+
+## 6. Actual verification
+
+After installation, execute real verification commands.
+
+Check:
+- OpenCode version.
+- OpenCode plugin configuration.
+- OpenCode MCP connection status.
+- Compound Engineering plugin and commands.
+- 21st CLI, skill and MCP connection.
+- Graphify CLI and OpenCode skill.
+- Graphify initial project graph.
+- Playwright CLI, skill and browser.
+- AGENTS.md instructions.
+
+For each tool, perform a small non-destructive integration test.
+
+Do not claim success based only on the presence of a package or configuration entry.
+
+Where possible, actually invoke the tool and show its output.
+
+## 7. Final deliverables
+
+When finished, provide a clear report containing:
+
+1. Tools installed successfully.
+2. Tools already present.
+3. Tools requiring authentication.
+4. Exact commands executed.
+5. Configuration files created or modified.
+6. Skills and commands made available.
+7. MCP connection status.
+8. Graphify indexing status.
+9. Playwright browser installation status.
+10. Any errors and how they were resolved.
+11. Any remaining manual action.
+12. Exact commands I can use to verify everything myself.
+
+Also provide a few example prompts demonstrating how to use the integrated tools together.
+
+## 8. Most important instruction
+
+EXECUTE THE TASK.
+
+Do not simply explain how I can install these tools.
+Do not stop after generating a plan.
+Do not ask me to run commands one by one.
+Do not claim a tool is installed without verifying it.
+
+Proceed through inspection, installation, configuration, integration and verification.
+
+Only pause when an actual user-owned API key, browser authentication, permission approval or another unavoidable interactive action is required.
+
+Keep my existing Laravel + Vue + Inertia application intact.

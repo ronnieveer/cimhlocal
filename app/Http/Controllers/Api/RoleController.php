@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
 use App\Models\Form;
+use App\Models\FormButton;
 use App\Models\FormButtonAllocation;
 use App\Models\Role;
 use App\Models\RoleAllocation;
@@ -11,6 +12,7 @@ use App\Services\ActivityLogger;
 use App\Services\PermissionService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
 
 class RoleController extends Controller
@@ -66,6 +68,8 @@ class RoleController extends Controller
             'userRoleName' => ['required', 'string', 'max:25', 'unique:user_role_master,userRoleName'],
             'ISDefault' => ['nullable', 'string', 'in:Y,N'],
             'status' => ['nullable', 'integer', 'in:0,1'],
+            'allocations' => ['nullable', 'array'],
+            'allocations.*' => ['integer', 'exists:form_button_allocation,formButtonAllocationID'],
         ]);
 
         // Only an admin may mint another default role - otherwise creating a
@@ -77,12 +81,23 @@ class RoleController extends Controller
             ], 403);
         }
 
-        $role = Role::create($data + [
-            'ISDefault' => $data['ISDefault'] ?? 'N',
-            'status' => $data['status'] ?? 1,
-            'createdUser' => $request->user()->id,
-            'createdDateTime' => now(),
-        ]);
+        $role = DB::transaction(function () use ($data, $request) {
+            $role = Role::create([
+                'userRoleName' => $data['userRoleName'],
+                'ISDefault' => $data['ISDefault'] ?? 'N',
+                'status' => $data['status'] ?? 1,
+                'createdUser' => $request->user()->id,
+                'createdDateTime' => now(),
+            ]);
+
+            // A default role is always fully privileged, so its grants are
+            // never stored from the form.
+            if (! $role->isDefault() && array_key_exists('allocations', $data) && is_array($data['allocations'])) {
+                $this->syncAllocations($role, $data['allocations'], $request->user()->id);
+            }
+
+            return $role;
+        });
 
         ActivityLogger::record('CREATE', 'ACL_ROLE', $request->user()->id, 'role', $role->userRoleID, 'Role created: '.$role->userRoleName);
 
@@ -97,6 +112,8 @@ class RoleController extends Controller
             'userRoleName' => ['required', 'string', 'max:25', 'unique:user_role_master,userRoleName,'.$role->userRoleID.',userRoleID'],
             'ISDefault' => ['nullable', 'string', 'in:Y,N'],
             'status' => ['nullable', 'integer', 'in:0,1'],
+            'allocations' => ['nullable', 'array'],
+            'allocations.*' => ['integer', 'exists:form_button_allocation,formButtonAllocationID'],
         ]);
 
         if (($data['ISDefault'] ?? 'N') === 'Y' && ! $this->permissions->isAdmin($request->user())) {
@@ -106,10 +123,20 @@ class RoleController extends Controller
             ], 403);
         }
 
-        $role->update($data + [
-            'modifiedUser' => $request->user()->id,
-            'modifiedDateTime' => now(),
-        ]);
+        DB::transaction(function () use ($role, $data, $request) {
+            $role->update([
+                'userRoleName' => $data['userRoleName'],
+                'ISDefault' => $data['ISDefault'] ?? $role->ISDefault ?? 'N',
+                'status' => $data['status'] ?? $role->status,
+                'modifiedUser' => $request->user()->id,
+                'modifiedDateTime' => now(),
+            ]);
+
+            // The default role keeps full access - ignore any matrix sent for it.
+            if (! $role->isDefault() && array_key_exists('allocations', $data) && is_array($data['allocations'])) {
+                $this->syncAllocations($role, $data['allocations'], $request->user()->id);
+            }
+        });
 
         ActivityLogger::record('UPDATE', 'ACL_ROLE', $request->user()->id, 'role', $role->userRoleID, 'Role updated: '.$role->userRoleName);
 
@@ -136,6 +163,45 @@ class RoleController extends Controller
         return response()->json(['message' => 'Role deleted.']);
     }
 
+    public function toggleStatus(Request $request, Role $role): JsonResponse
+    {
+        $this->authorizeDefaultRoleAccess($request, $role);
+
+        if ($role->isDefault()) {
+            return response()->json(['message' => 'The default role cannot be deactivated.'], 422);
+        }
+
+        $status = (int) $request->input('status', 0) === 1 ? Role::STATUS_ACTIVE : Role::STATUS_INACTIVE;
+
+        $role->update([
+            'status' => $status,
+            'modifiedUser' => $request->user()->id,
+            'modifiedDateTime' => now(),
+        ]);
+
+        ActivityLogger::record(
+            $status === Role::STATUS_ACTIVE ? 'ENABLE' : 'DISABLE',
+            'ACL_ROLE',
+            $request->user()->id,
+            'role',
+            $role->userRoleID,
+            'Role '.($status === Role::STATUS_ACTIVE ? 'enabled' : 'disabled').': '.$role->userRoleName,
+        );
+
+        return response()->json(['role' => $role->fresh()]);
+    }
+
+    /**
+     * Permission matrix definition (forms + their button allocations +
+     * the button catalogue). Used to render the role form's permission
+     * table for both create and edit (mirrors chaitanya's
+     * UserRoleMasterform).
+     */
+    public function permissions(Request $request): JsonResponse
+    {
+        return response()->json($this->permissionDefinition());
+    }
+
     /**
      * Permission matrix for a role: every form x button cell with the
      * checked state, plus the available forms and buttons (mirrors
@@ -144,17 +210,6 @@ class RoleController extends Controller
     public function matrix(Request $request, Role $role): JsonResponse
     {
         $this->authorizeDefaultRoleAccess($request, $role);
-
-        $forms = Form::query()
-            ->with('menu:menuID,menuName')
-            ->where('status', 1)
-            ->orderBy('formName')
-            ->get(['formID', 'formName', 'menuID']);
-
-        $allocations = FormButtonAllocation::query()
-            ->whereIn('formID', $forms->pluck('formID'))
-            ->orderBy('formButtonID')
-            ->get();
 
         $checked = RoleAllocation::query()
             ->where('userRoleID', $role->userRoleID)
@@ -165,9 +220,8 @@ class RoleController extends Controller
 
         return response()->json([
             'role' => $role,
-            'forms' => $forms,
-            'allocations' => $allocations,
             'checked' => $checked,
+            ...$this->permissionDefinition(),
         ]);
     }
 
@@ -188,19 +242,7 @@ class RoleController extends Controller
             return response()->json(['message' => 'The default role has full access and its matrix cannot be edited.'], 422);
         }
 
-        DB::transaction(function () use ($role, $data, $request) {
-            RoleAllocation::query()->where('userRoleID', $role->userRoleID)->delete();
-
-            foreach (array_unique($data['allocations']) as $allocationId) {
-                RoleAllocation::create([
-                    'userRoleID' => $role->userRoleID,
-                    'formButtonAllocationID' => $allocationId,
-                    'status' => 1,
-                    'createdUser' => $request->user()->id,
-                    'createdDateTime' => now(),
-                ]);
-            }
-        });
+        DB::transaction(fn () => $this->syncAllocations($role, $data['allocations'], $request->user()->id));
 
         ActivityLogger::record('PERMISSION_CHANGED', 'ACL_ROLE', $request->user()->id, 'role', $role->userRoleID, 'Permission matrix saved for role: '.$role->userRoleName);
 
@@ -241,5 +283,54 @@ class RoleController extends Controller
         ActivityLogger::record('PERMISSION_CHANGED', 'ACL_ROLE', $request->user()->id, 'role', $role->userRoleID, 'Role copied from role '.$data['fromRoleID']);
 
         return response()->json(['message' => 'Role permissions copied.']);
+    }
+
+    /**
+     * The immutable side of the matrix: active forms (with their menu),
+     * each form's button allocations and the button catalogue.
+     *
+     * @return array{forms: Collection, allocations: Collection, buttons: Collection}
+     */
+    private function permissionDefinition(): array
+    {
+        $forms = Form::query()
+            ->with('menu:menuID,menuName')
+            ->where('status', 1)
+            ->orderBy('formID')
+            ->get(['formID', 'formName', 'menuID']);
+
+        $allocations = FormButtonAllocation::query()
+            ->whereIn('formID', $forms->pluck('formID'))
+            ->where('status', 1)
+            ->orderBy('formButtonID')
+            ->get(['formButtonAllocationID', 'formID', 'formButtonID']);
+
+        $buttons = FormButton::query()
+            ->where('status', 1)
+            ->orderBy('formButtonID')
+            ->get(['formButtonID', 'formButtonName', 'buttonIDName']);
+
+        return compact('forms', 'allocations', 'buttons');
+    }
+
+    /**
+     * Replace a role's grants with exactly the given allocation ids.
+     * Mirrors chaitanya's delete-then-insert in UserRoleMasterModel.
+     *
+     * @param  array<int, int|string>  $allocationIds
+     */
+    private function syncAllocations(Role $role, array $allocationIds, int $userId): void
+    {
+        RoleAllocation::query()->where('userRoleID', $role->userRoleID)->delete();
+
+        foreach (array_unique(array_map('intval', $allocationIds)) as $allocationId) {
+            RoleAllocation::create([
+                'userRoleID' => $role->userRoleID,
+                'formButtonAllocationID' => $allocationId,
+                'status' => 1,
+                'createdUser' => $userId,
+                'createdDateTime' => now(),
+            ]);
+        }
     }
 }

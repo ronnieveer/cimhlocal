@@ -23,3 +23,16 @@ body,
 .v-application {
   --v-global-theme-primary: var(--v-theme-primary);
 }
+
+// Compact density inputs should be 36.5px tall instead of Vuetify's 40px.
+// Uses a doubled class selector so it wins over Vuetify's own
+// `.v-input--density-compact` rule regardless of stylesheet order.
+.v-input.v-input--density-compact {
+  --v-input-control-height: 36.5px;
+  --v-input-padding-top: 6.25px;
+
+  .v-field .v-field__input {
+    font-size: 0.877rem;
+    line-height: 1.375rem;
+  }
+}

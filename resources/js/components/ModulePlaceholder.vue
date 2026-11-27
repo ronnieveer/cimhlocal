@@ -20,28 +20,12 @@ defineProps({
     <VCol cols="12">
       <VCard>
         <VCardText class="d-flex flex-column align-center text-center py-16">
-          <VAvatar
-            color="primary"
-            variant="tonal"
-            size="72"
-            rounded
-            class="mb-6"
-          >
-            <VIcon
-              :icon="icon"
-              size="36"
-            />
-          </VAvatar>
-
-          <h5
-            v-if="title"
-            class="text-h5 mb-2"
-          >
-            {{ title }}
-          </h5>
-          <p class="text-body-1 text-disabled mb-0">
-            {{ description }}
-          </p>
+          <EmptyState
+            :icon="icon"
+            :title="title"
+            :description="description"
+            compact
+          />
 
           <VChip
             class="mt-6"

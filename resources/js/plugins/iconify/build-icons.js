@@ -45,10 +45,11 @@ const sources = {
         // Custom JSON file
         // 'json/gg.json',
         // Iconify JSON file (@iconify/json is a package name, /json/ is directory where files are, then filename)
-        // Tabler set: bundle only the icons actually referenced in source (see getUsedTablerIcons below)
+        // Tabler set: bundle only the icons actually referenced in source (see getUsedTablerIcons below),
+        // plus any extra icons referenced only at runtime (menu_master.iconClass / shortcuts from the DB).
         {
             filename: require.resolve('@iconify-json/tabler/icons.json'),
-            icons: getUsedTablerIcons(),
+            icons: [...getUsedTablerIcons(), ...getBackendOnlyIcons()],
         },
         {
             filename: require.resolve('@iconify-json/mdi/icons.json'),
@@ -227,6 +228,19 @@ function getUsedTablerIcons() {
     }
     walk(srcDir);
     return [...new Set(names)];
+}
+
+/**
+ * Tabler icon names used ONLY by backend-driven UI (menu_master.iconClass and
+ * user shortcut rows in the DB). These never appear verbatim in static frontend
+ * source, so the source scan above cannot see them; without bundling them the
+ * sidebar/shortcuts render empty squares. Keep this list in sync whenever such
+ * an icon is introduced.
+ */
+function getBackendOnlyIcons() {
+    return [
+        'stethoscope',
+    ];
 }
 function extname(file) {
     const i = file.lastIndexOf('.');

@@ -352,7 +352,7 @@ const deleteProduct = async id => {
           <!-- 👉 Search  -->
           <AppTextField
             v-model="searchQuery"
-            placeholder="Search Product"
+            placeholder="Enter min 3 characters"
             style="inline-size: 200px;"
             class="me-3"
           />

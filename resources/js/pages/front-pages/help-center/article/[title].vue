@@ -42,10 +42,6 @@ setTimeout(async () => {
             md="8"
           >
             <div>
-              <VBreadcrumbs
-                class="px-0 pb-2 pt-0 help-center-breadcrumbs"
-                :items="[{ title: 'Help Center', to: { name: 'front-pages-help-center' }, class: 'text-primary' }, { title: 'how to add product in cart' }]"
-              />
               <h4 class="text-h4 mb-2">
                 {{ articleData?.title }}
               </h4>
@@ -77,7 +73,7 @@ setTimeout(async () => {
           >
             <VTextField
               prepend-inner-icon="tabler-search"
-              placeholder="Search..."
+              placeholder="Enter min 3 characters"
               class="mb-6"
             />
             <div>
@@ -138,18 +134,6 @@ setTimeout(async () => {
   .help-center-article {
     .v-container {
       padding-inline: 2rem !important;
-    }
-  }
-}
-
-.help-center-breadcrumbs {
-  &.v-breadcrumbs {
-    .v-breadcrumbs-item {
-      padding: 0 !important;
-
-      &.v-breadcrumbs-item--disabled {
-        opacity: 0.9;
-      }
     }
   }
 }

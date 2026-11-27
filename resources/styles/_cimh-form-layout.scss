@@ -1,0 +1,226 @@
+@use 'sass:map';
+
+// ============================================================================
+// Global form-input layout (Application Settings > Form Layouts)
+//
+// The class lives on <html> and is set from the signed-in user's personal
+// preference, so every text box, select, textarea, date picker and label picks
+// it up without any per-page wiring.
+//
+//   .cimh-form-layout-default  -> unchanged (Vuetify defaults)
+//   .cimh-form-layout-compact  -> 12px / 28px high
+//   .cimh-form-layout-medium   -> 15px / 32px high
+//
+// Besides fields and labels this also sizes dropdown menu values, tabs,
+// buttons, form headers, the text inside tables embedded in forms and the left
+// navigation sidebar labels. Table row heights are deliberately left alone -
+// those belong to row density.
+//
+// The supplied .form-control-* metrics are applied directly to plain native
+// controls. Vuetify fields need the same numbers translated into their
+// --v-input-* / --v-field-* custom properties: Vuetify computes min-height as
+// 1.5rem + field padding, so adding the full 4px/5px vertical padding on top
+// would make a "28px" field 32px tall and clip its floating label. The vertical
+// values below are the ones that actually produce the requested field height.
+// ============================================================================
+
+$form-layouts: (
+  compact: (
+    font-size: 12px,
+    line-height: 16px,
+    height: 28px,
+    padding-x: 5px,
+    padding-y: 2px,
+    native-padding-y: 4px,
+    icon-size: 16px,
+    message-font-size: 11px,
+    heading-font-size: 14px,
+    menu-item-height: 36px,
+  ),
+  medium: (
+    font-size: 15px,
+    line-height: 20px,
+    height: 32px,
+    padding-x: 7px,
+    padding-y: 4px,
+    native-padding-y: 5px,
+    icon-size: 20px,
+    message-font-size: 13px,
+    heading-font-size: 17px,
+    menu-item-height: 40px,
+  ),
+);
+
+@mixin form-control-size($config) {
+  font-size: map.get($config, font-size);
+  line-height: map.get($config, line-height);
+}
+
+// Exact metrics supplied for plain HTML controls (not used by Vuetify fields).
+.form-control-compact {
+  @include form-control-size(map.get($form-layouts, compact));
+
+  block-size: 28px;
+  padding: 4px 5px;
+  box-sizing: border-box;
+}
+
+.form-control-medium {
+  @include form-control-size(map.get($form-layouts, medium));
+
+  block-size: 32px;
+  padding: 5px 7px;
+  box-sizing: border-box;
+}
+
+@mixin apply-form-layout($config) {
+  $font-size: map.get($config, font-size);
+  $line-height: map.get($config, line-height);
+  $height: map.get($config, height);
+  $padding-x: map.get($config, padding-x);
+  $padding-y: map.get($config, padding-y);
+  $native-padding-y: map.get($config, native-padding-y);
+  $icon-size: map.get($config, icon-size);
+  $message-font-size: map.get($config, message-font-size);
+  $heading-font-size: map.get($config, heading-font-size);
+  $menu-item-height: map.get($config, menu-item-height);
+
+  // Plain inputs that are not part of a Vuetify field (flatpickr, etc.).
+  input:not([type='hidden']):not([type='file']):not([type='checkbox']):not([type='radio']):not([type='range']),
+  select,
+  textarea {
+    @include form-control-size($config);
+
+    block-size: $height;
+    padding: $native-padding-y $padding-x;
+    box-sizing: border-box;
+  }
+
+  // One switch for all Vuetify inputs, regardless of their density prop.
+  .v-application .v-input,
+  .v-application .v-input .v-field,
+  .v-application .v-input .v-field .v-field__input {
+    --v-input-control-height: #{$height};
+    --v-input-padding-top: 0px;
+    --v-field-padding-top: #{$padding-y};
+    --v-field-padding-bottom: #{$padding-y};
+    --v-field-padding-start: #{$padding-x};
+    --v-field-padding-end: #{$padding-x};
+  }
+
+  .v-application .v-input .v-field .v-field__input,
+  .v-application .v-input .v-field .v-field__input input,
+  .v-application .v-input .v-field .v-field__input textarea,
+  .v-application .v-input .v-field .v-select__selection-text,
+  .v-application .v-input .v-field .v-autocomplete__selection-text,
+  .v-application .v-input .v-field .v-combobox__selection-text {
+    @include form-control-size($config);
+  }
+
+  // Both Vuetify's in-field floating labels and the external VLabel used by
+  // AppTextField / AppSelect / AppTextarea.
+  .v-application .v-label {
+    font-size: $font-size;
+  }
+
+  .v-application .v-input .v-field {
+    .v-field__append-inner > .v-icon,
+    .v-field__prepend-inner > .v-icon,
+    .v-field__clearable > .v-icon {
+      block-size: $icon-size;
+      font-size: $icon-size;
+      inline-size: $icon-size;
+    }
+  }
+
+  .v-application .v-input .v-input__details .v-messages,
+  .v-application .v-input .v-input__details .v-counter {
+    font-size: $message-font-size;
+  }
+
+  // Menu values live in a teleported overlay, outside .v-application, so these
+  // selectors must hang off <html> rather than the app mount point.
+  .v-overlay__content .v-list-item {
+    min-height: $menu-item-height;
+  }
+
+  .v-overlay__content .v-list-item-title {
+    @include form-control-size($config);
+  }
+
+  .v-overlay__content .v-list-item-subtitle {
+    font-size: $message-font-size;
+    line-height: $line-height;
+  }
+
+  // Vuetify sets button size and density on the button itself. An inherited
+  // custom property would lose to .v-btn--size-*, so override it on .v-btn.
+  .v-application .v-btn,
+  .v-overlay__content .v-btn {
+    --v-btn-size: #{$font-size};
+    --v-btn-height: #{$height};
+
+    font-size: $font-size;
+    height: $height;
+    padding-inline: $padding-x + 4px;
+  }
+
+  .v-application .v-tabs {
+    --v-tabs-height: #{$height};
+  }
+
+  .v-application .v-tabs .v-tab {
+    font-size: $font-size;
+    height: $height;
+  }
+
+  // Card headers (including the header of a form card) and any heading shown
+  // inside a form. Vuetify's text-h* utilities use !important, so those need
+  // !important here too.
+  .v-application .v-card-title,
+  .v-overlay__content .v-card-title {
+    font-size: $heading-font-size;
+  }
+
+  .v-application .v-card-subtitle,
+  .v-overlay__content .v-card-subtitle {
+    font-size: $font-size;
+  }
+
+  .v-form :is(.text-h4, .text-h5, .text-h6, .text-subtitle-1, .text-subtitle-2) {
+    font-size: $heading-font-size !important;
+  }
+
+  // Tables embedded in a form (e.g. the contract grid) follow the form text
+  // size. Row heights stay with the separate table row-density preference.
+  .v-form table,
+  table.cimh-table--borderless {
+    font-size: $font-size;
+
+    :is(th, td) {
+      font-size: $font-size;
+    }
+  }
+
+  // Left navigation sidebar. These labels are plain spans/divs rather than
+  // Vuetify list items, so they need an explicit size. Setting it on the row
+  // container also lets the em-based nav badge scale with the label.
+  .layout-vertical-nav .nav-link > a,
+  .layout-vertical-nav .nav-group > .nav-group-label {
+    font-size: $font-size;
+  }
+
+  // Section headings have their own 0.75rem rule on the <li>, so size the inner
+  // span directly instead of fighting that placeholder's specificity.
+  .layout-vertical-nav .nav-section-title .title-text {
+    font-size: $font-size;
+  }
+}
+
+html.cimh-form-layout-compact {
+  @include apply-form-layout(map.get($form-layouts, compact));
+}
+
+html.cimh-form-layout-medium {
+  @include apply-form-layout(map.get($form-layouts, medium));
+}

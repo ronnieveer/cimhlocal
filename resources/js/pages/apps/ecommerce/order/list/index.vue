@@ -219,7 +219,7 @@ const deleteOrder = async id => {
         <div class="d-flex justify-sm-space-between justify-start flex-wrap gap-4">
           <AppTextField
             v-model="searchQuery"
-            placeholder="Search Order"
+            placeholder="Enter min 3 characters"
             style=" max-inline-size: 200px; min-inline-size: 200px;"
           />
 

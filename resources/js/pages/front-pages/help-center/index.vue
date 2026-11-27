@@ -33,7 +33,7 @@ setTimeout(async () => {
       <AppSearchHeader
         subtitle="Common troubleshooting topics: eCommerce, Blogging to payment"
         custom-class="rounded-0"
-        placeholder="Search"
+        placeholder="Enter min 3 characters"
       >
         <template #title>
           <h4

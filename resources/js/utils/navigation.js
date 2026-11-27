@@ -13,6 +13,29 @@
  *                action: 'read', subject: routeName }        (gated by $can)
  */
 
+import { router } from '@/plugins/1.router'
+
+/**
+ * Route-name hrefAction whose route carries mandatory params that the menu
+ * cannot supply (e.g. "apps-ecommerce-order-details-id" for
+ * /apps/ecommerce/order/details/:id) cannot become a RouterLink `to`:
+ * vue-router throws "Missing required param ..." while rendering the nav,
+ * which aborts the whole page render and leaves a blank screen behind it.
+ */
+const canResolveMenuAction = action => {
+  if (typeof action !== 'string' || !router.hasRoute(action))
+    return false
+
+  try {
+    router.resolve({ name: action })
+
+    return true
+  } catch {
+    return false
+  }
+}
+
+
 const walk = nodes => nodes
   .filter(node => node.menuName)
   .map(node => {
@@ -40,9 +63,17 @@ const walk = nodes => nodes
         item.subject = node.hrefAction
       }
       else {
-        item.to = node.hrefAction
-        item.action = 'read'
+        // Keep the ACL subject so gating/active-state logic is unaffected, but
+        // only emit a link when the route can be resolved without params.
         item.subject = node.hrefAction
+        item.action = 'read'
+
+        if (canResolveMenuAction(node.hrefAction)) {
+          item.to = node.hrefAction
+        }
+        else {
+          item.disable = true
+        }
       }
     }
 
@@ -65,10 +96,16 @@ export const buildNavigationItems = menus => {
       sections.push({ heading: node.headingName })
 
     if (node.hrefAction) {
+      // Same param-route safety as walk(): an unresolvable top-level
+      // route-name link would crash the render - keep it inert instead.
+      const resolvable = /^https?:\/\//.test(node.hrefAction)
+        || node.hrefAction.startsWith('/')
+        || canResolveMenuAction(node.hrefAction)
+
       sections.push({
         title: node.menuName,
         icon: node.iconClass ? { icon: node.iconClass } : undefined,
-        to: node.hrefAction,
+        to: resolvable ? node.hrefAction : undefined,
         action: 'read',
         subject: node.hrefAction,
       })

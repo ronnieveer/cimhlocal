@@ -3,13 +3,13 @@ import type { App } from 'vue'
 import { createVuetify } from 'vuetify'
 import { VBtn } from 'vuetify/components/VBtn'
 import { VVideo } from 'vuetify/labs/VVideo'
+import { themeConfig } from '@themeConfig'
+import { cookieRef } from '@/@layouts/stores/config'
 import defaults from './defaults'
 import { icons } from './icons'
 import { staticPrimaryColor, staticPrimaryDarkenColor, themes } from './theme'
-import { themeConfig } from '@themeConfig'
 
 // Styles
-import { cookieRef } from '@/@layouts/stores/config'
 import '@core-scss/template/libs/vuetify/index.scss'
 import 'vuetify/styles'
 

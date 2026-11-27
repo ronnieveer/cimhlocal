@@ -95,6 +95,7 @@ router.beforeEach(to => {
 })
 
 const app = createApp(AuthRoot)
+
 app.use(createPinia())
 app.use(vuetify)
 app.use(createLayouts(layoutConfig))

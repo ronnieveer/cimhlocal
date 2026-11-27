@@ -10,6 +10,7 @@ use App\Models\RoleAllocation;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Str;
 
 /**
  * Seeds the sidebar structure (mirror of resources/js/navigation/vertical)
@@ -298,6 +299,30 @@ class AclSeeder extends Seeder
             ],
         ],
         [
+            'menuName' => 'Office',
+            'iconClass' => 'tabler-building',
+            'children' => [
+                ['menuName' => 'Payment / Receive Voucher', 'hrefAction' => 'office-payment-receive'],
+                ['menuName' => 'Vehicle Voucher', 'hrefAction' => 'office-vehicle-voucher'],
+                ['menuName' => 'Travelling Bill Form', 'hrefAction' => 'office-travelling-bill'],
+                ['menuName' => 'Cash Denomination - Office', 'hrefAction' => 'office-cash-denomination'],
+            ],
+        ],
+        [
+            'menuName' => 'Masters',
+            'iconClass' => 'tabler-map-pin',
+            'children' => [
+                ['menuName' => 'Center Master', 'hrefAction' => 'masters-center'],
+            ],
+        ],
+        [
+            'menuName' => 'Patient Management',
+            'iconClass' => 'tabler-users',
+            'children' => [
+                ['menuName' => 'Patient Details', 'hrefAction' => 'patients-details'],
+            ],
+        ],
+        [
             'menuName' => 'Others',
             'iconClass' => 'tabler-menu-2',
             'children' => [
@@ -324,12 +349,20 @@ class AclSeeder extends Seeder
     public function run(): void
     {
         $defaultRole = Role::query()->where('ISDefault', 'Y')->firstOrFail();
+        $doctorRole = Role::query()->where('userRoleName', 'Doctor')->first();
 
-        DB::transaction(function () use ($defaultRole) {
+        DB::transaction(function () use ($defaultRole, $doctorRole) {
             $index = 1;
 
             foreach ($this->tree as $node) {
                 $index = $this->insertNode($node, null, $defaultRole, $index);
+            }
+
+            if ($doctorRole !== null) {
+                $index = 1;
+                foreach ($this->tree as $node) {
+                    $index = $this->insertNode($node, null, $doctorRole, $index);
+                }
             }
         });
     }
@@ -344,7 +377,7 @@ class AclSeeder extends Seeder
         // so they satisfy the rule without creating fake forms.
         $hrefAction = filled($node['hrefAction'] ?? null)
             ? $node['hrefAction']
-            : ($parentMenuID !== null ? '/'.\Illuminate\Support\Str::slug($node['menuName']) : '');
+            : ($parentMenuID !== null ? '/'.Str::slug($node['menuName']) : '');
 
         $menu = Menu::firstOrCreate(
             ['menuName' => $node['menuName'], 'parentMenuID' => $parentMenuID],
@@ -360,7 +393,7 @@ class AclSeeder extends Seeder
             foreach ($node['children'] as $child) {
                 $index = $this->insertNode($child, $menu->menuID, $defaultRole, $index + 1);
             }
-        } elseif (!empty($node['hrefAction']) && !str_starts_with($node['hrefAction'], 'http')) {
+        } elseif (! empty($node['hrefAction']) && ! str_starts_with($node['hrefAction'], 'http')) {
             $this->createFormWithAllocations($menu, $node['hrefAction'], $defaultRole);
         }
 

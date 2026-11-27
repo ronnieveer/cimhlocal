@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import type { DealReviewComplete } from './types'
 import standingGirlImg from '@images/illustrations/standingGirlImg.png'
+import type { DealReviewComplete } from './types'
 
 const props = defineProps<{
   formData: DealReviewComplete

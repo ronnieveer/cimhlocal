@@ -20,6 +20,7 @@ const CATALOG = [
   { icon: 'tabler-user', title: 'Users', subtitle: 'Manage Users', to: { name: 'acl-users' } },
   { icon: 'tabler-users', title: 'Role Management', subtitle: 'Permission', to: { name: 'acl-roles' } },
   { icon: 'tabler-world', title: 'Country Master', subtitle: 'Masters', to: { name: 'masters-country' } },
+  { icon: 'tabler-map-pin', title: 'Center Master', subtitle: 'Masters', to: { name: 'masters-center' } },
   { icon: 'tabler-heartbeat', title: 'Patients', subtitle: 'Clinical', to: { name: 'patients-list' } },
   { icon: 'tabler-calendar-event', title: 'Appointments', subtitle: 'Clinical', to: { name: 'appointments' } },
   { icon: 'tabler-report-analytics', title: 'Reports', subtitle: 'Analytics', to: { name: 'reports' } },

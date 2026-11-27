@@ -358,7 +358,7 @@ const widgetData = ref([
           <div style="inline-size: 15.625rem;">
             <AppTextField
               v-model="searchQuery"
-              placeholder="Search User"
+              placeholder="Enter min 3 characters"
             />
           </div>
 

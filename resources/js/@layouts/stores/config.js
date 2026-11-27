@@ -10,8 +10,6 @@ export const cookieRef = (key, defaultValue) => {
   return useCookie(namespaceConfig(key), { default: () => defaultValue })
 }
 export const useLayoutConfigStore = defineStore('layoutConfig', () => {
-  const route = useRoute()
-
   // 👉 Navbar Type
   // ℹ️ User preferences are cookie-backed (like isNavbarBlurEnabled below) so
   // they survive page refreshes and only change when the user changes them
@@ -36,6 +34,7 @@ export const useLayoutConfigStore = defineStore('layoutConfig', () => {
       return ContentWidth.Fluid
     if (isVerticalNavCollapsed.value)
       return ContentWidth.Fluid
+    
     return appContentWidth.value
   })
 
@@ -80,10 +79,22 @@ export const useLayoutConfigStore = defineStore('layoutConfig', () => {
   })
 
 
+  // ℹ️ `useWindowScroll()` installs a scroll listener (a watcher). Creating it
+  // inside the `_layoutClasses` computed corrupts Vue 3.5's dependency
+  // invalidation: the computed tracks its deps but its cached value is never
+  // refreshed, so switching the nav to collapsed did not apply until an
+  // unrelated dep changed. Keep it in the store setup scope instead.
+  const { y: windowScrollY } = useWindowScroll()
+
   // 👉 Layout Classes
+  // ℹ️ Do not call composables (e.g. `useRoute`) inside this computed. The
+  // store is instantiated by the layouts plugin outside a component render
+  // context, so `useRoute()` returns `undefined` there. Accessing
+  // `route.meta` then throws *after* the other deps were tracked, which leaves
+  // the cached value permanently stale (Vue keeps the dep versions in sync but
+  // never stores the new value). Route-specific wrapper classes are added in
+  // the layout components instead, where the route is always available.
   const _layoutClasses = computed(() => {
-    const { y: windowScrollY } = useWindowScroll()
-    
     return [
       `layout-nav-type-${appContentLayoutNav.value}`,
       `layout-navbar-${navbarType.value}`,
@@ -97,7 +108,6 @@ export const useLayoutConfigStore = defineStore('layoutConfig', () => {
       `layout-content-width-${effectiveContentWidth.value}`,
       { 'layout-overlay-nav': isLessThanOverlayNavBreakpoint.value },
       { 'window-scrolled': unref(windowScrollY) },
-      route.meta.layoutWrapperClasses ? route.meta.layoutWrapperClasses : null,
     ]
   })
 

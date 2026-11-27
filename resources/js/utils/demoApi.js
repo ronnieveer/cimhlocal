@@ -54,6 +54,7 @@ const handlers = [
   const rawPath = handler.info?.path || ''
 
   const paramNames = [...rawPath.matchAll(/:([^/]+)/g)].map(match => match[1])
+
   const pattern = rawPath
     .replace(/[.+?^${}()|[\]\\]/g, '\\$&')
     .replace(/:[^/]+/g, '([^/]+)')
@@ -74,11 +75,13 @@ const handlers = [
  */
 export const resolveDemoApi = async (input, init) => {
   const url = new URL(typeof input === 'string' ? input : input.url, window.location.origin)
+
   const method = (
     init?.method
     || (typeof input === 'object' && input.method)
     || 'GET'
   ).toUpperCase()
+
   const path = url.pathname
 
   const handler = handlers.find(h => h.method === method && h.regex.test(path))
@@ -87,6 +90,7 @@ export const resolveDemoApi = async (input, init) => {
 
   const match = handler.regex.exec(path)
   const params = {}
+
   handler.paramNames.forEach((name, index) => {
     params[name] = decodeURIComponent(match[index + 1])
   })

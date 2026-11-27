@@ -138,7 +138,7 @@ export default {
     variant: 'outlined',
     density: 'comfortable',
     color: 'primary',
-    hideDetails: 'auto',
+    hideDetails: true,
   },
   VAutocomplete: {
     variant: 'outlined',

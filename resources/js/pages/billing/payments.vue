@@ -14,7 +14,6 @@ definePage({
     <PageTitle
       title="Payments"
       :info="menuInfo('billing-payments')"
-      :breadcrumbs="['Billing & Finance', 'Payments']"
     />
 
     <ModulePlaceholder />

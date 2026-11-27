@@ -5,14 +5,14 @@ import { createVuetify } from 'vuetify'
 import { VBtn } from 'vuetify/components/VBtn'
 import { VVideo } from 'vuetify/labs/VVideo'
 import { createVueI18nAdapter } from 'vuetify/locale/adapters/vue-i18n'
+import { themeConfig } from '@themeConfig'
+import { getI18n } from '@/plugins/i18n/index'
+import { cookieRef } from '@/@layouts/stores/config'
 import defaults from './defaults'
 import { icons } from './icons'
 import { staticPrimaryColor, staticPrimaryDarkenColor, themes } from './theme'
-import { themeConfig } from '@themeConfig'
-import { getI18n } from '@/plugins/i18n/index'
 
 // Styles
-import { cookieRef } from '@/@layouts/stores/config'
 import '@core-scss/template/libs/vuetify/index.scss'
 import 'vuetify/styles'
 

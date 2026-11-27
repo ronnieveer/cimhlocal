@@ -11,12 +11,22 @@
 // ============================================================================
 import { createApp } from 'vue'
 import App from '@/App.vue'
+import { themeConfig } from '@themeConfig'
 import { registerPlugins } from '@core/utils/plugins'
 import { initPwa } from '@/composables/usePwa'
+import { useDatePickerOnFocus } from '@/composables/useDatePickerOnFocus'
+import { useCimhHBar } from '@/composables/useCimhHBar'
 
 // Styles
 import '@core-scss/template/index.scss'
 import '@styles/styles.scss'
+
+// Apply the theme-config table border toggle as a CSS custom property consumed
+// by the CIMH table styles (_cimh-table.scss)
+document.documentElement.style.setProperty(
+  '--cimh-table-border-width',
+  themeConfig.app.table?.showBorders === false ? '0px' : '1px',
+)
 
 // Create vue app
 const app = createApp(App)
@@ -26,6 +36,16 @@ registerPlugins(app)
 
 // Mount vue app
 app.mount('#app')
+
+// Focus anywhere in a date field opens its calendar. Installed once on the app
+// entry point because date fields are declared both through AppTextField and
+// through bare Vuetify VTextField across the pages.
+useDatePickerOnFocus()
+
+// Mirrored horizontal scrollbar for every CIMH native table. Installed once on
+// the app entry point because each page declares its own table markup; the
+// composable watches the DOM so route changes and list/form toggles are covered.
+useCimhHBar()
 
 // PWA support. When the MSW fake-api plugin is active (window.__MSW_FAKE_API__),
 // it owns the root service worker scope: initPwa() then only cleans up any stale

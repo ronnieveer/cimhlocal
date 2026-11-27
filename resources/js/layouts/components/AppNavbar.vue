@@ -2,6 +2,7 @@
 import NavBarNotifications from '@/layouts/components/NavBarNotifications.vue'
 import NavSearchBar from '@/layouts/components/NavSearchBar.vue'
 import NavbarShortcuts from '@/layouts/components/NavbarShortcuts.vue'
+import CenterSwitcher from '@/layouts/components/CenterSwitcher.vue'
 import NavbarThemeSwitcher from '@/layouts/components/NavbarThemeSwitcher.vue'
 import UserProfile from '@/layouts/components/UserProfile.vue'
 
@@ -42,6 +43,11 @@ const hasPrepend = computed(() => !!slots.prepend)
     <!-- 👉 Standard navbar content -->
     <slot>
       <NavSearchBar :class="hasPrepend ? 'ms-2 ms-lg-3' : 'ms-lg-n3'" />
+
+      <VSpacer />
+
+      <!-- 👉 Active center switcher (centered in the menubar) -->
+      <CenterSwitcher class="mx-auto" />
 
       <VSpacer />
 

@@ -1,0 +1,13 @@
+{
+    "libraries": [],
+    "php_reader": [
+        { "name": "smalot/pdfparser", "purpose": "digital PDF text extraction in PHP (AiFileReader)", "used_by": "php-document-worker" },
+        { "name": "phpoffice/phpspreadsheet", "purpose": "xlsx/xls text extraction", "used_by": "php-document-worker" },
+        { "name": "phpoffice/phpword", "purpose": "docx text extraction", "used_by": "php-document-worker" },
+        { "name": "barryvdh/laravel-dompdf", "purpose": "PDF export generation", "used_by": "ai-export" }
+    ],
+    "python_planned": [
+        { "name": "PyMuPDF", "version": "not-installed", "purpose": "PDF text extraction in the optional python/ worker", "used_by": "python-document-worker (scanned-PDF OCR once enabled and installed)" }
+    ],
+    "note": "DEPENDENCY RULE: Python is a specialist worker, DEFAULT OFF. Nothing is installed into python/.venv and no Python package may be installed until AI_PYTHON_ENABLED=true is explicitly set AND the feature requires it. When the worker is enabled and packages are installed, replace 'not-installed' above with the ACTUAL installed versions - never invented."
+}

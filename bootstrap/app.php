@@ -6,6 +6,7 @@ use App\Http\Middleware\DatabaseReachability;
 use App\Http\Middleware\EnsureIdempotency;
 use App\Http\Middleware\EnsureUserIsActive;
 use App\Http\Middleware\HandleInlinePrecognitiveRequests;
+use App\Http\Middleware\SecurityHeaders;
 use App\Support\DatabaseFailure;
 use Illuminate\Auth\Middleware\Authorize;
 use Illuminate\Foundation\Application;
@@ -30,9 +31,13 @@ return Application::configure(basePath: dirname(__DIR__))
         // canonicalized): trailing-slash + legacy-path redirects
         $middleware->prepend(CanonicalizeWebUrl::class);
 
+        // Security headers (X-Content-Type-Options, X-Frame-Options, etc.)
+        $middleware->append(SecurityHeaders::class);
+
         $middleware->alias([
             'auth.active' => EnsureUserIsActive::class,
             'can' => CanAction::class,
+            'idempotency' => EnsureIdempotency::class,
             'precognition.inline' => HandleInlinePrecognitiveRequests::class,
         ]);
 

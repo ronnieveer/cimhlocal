@@ -1,9 +1,9 @@
 <script setup lang="ts">
-import type { PersonalDetails } from './types'
 import type { CustomInputContent } from '@core/types'
 import diamond from '@images/svg/Diamond.svg'
 import office from '@images/svg/office.svg'
 import suitcase from '@images/svg/Suitcase.svg'
+import type { PersonalDetails } from './types'
 
 const props = defineProps<{
   formData: PersonalDetails

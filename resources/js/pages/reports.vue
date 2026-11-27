@@ -14,7 +14,6 @@ definePage({
     <PageTitle
       title="Reports"
       :info="menuInfo('reports')"
-      :breadcrumbs="['Reports', 'Reports']"
     />
 
     <ModulePlaceholder />

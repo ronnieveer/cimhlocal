@@ -106,7 +106,7 @@ const editPermission = name => {
           <div class="d-flex align-center gap-4 flex-wrap">
             <AppTextField
               v-model="search"
-              placeholder="Search Permission"
+              placeholder="Enter min 3 characters"
               style="inline-size: 15.625rem;"
             />
             <VBtn

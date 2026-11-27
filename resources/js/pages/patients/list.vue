@@ -14,7 +14,6 @@ definePage({
     <PageTitle
       title="Patients"
       :info="menuInfo('patients-list')"
-      :breadcrumbs="['Clinical', 'Patients']"
     />
 
     <ModulePlaceholder />

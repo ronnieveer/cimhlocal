@@ -14,7 +14,6 @@ definePage({
     <PageTitle
       title="Payroll"
       :info="menuInfo('hr-payroll')"
-      :breadcrumbs="['HR & Payroll', 'Payroll']"
     />
 
     <ModulePlaceholder />
