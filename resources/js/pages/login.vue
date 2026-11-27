@@ -11,6 +11,7 @@ import authV2MaskLight from '@images/pages/misc-mask-light.png'
 import { VNodeRenderer } from '@layouts/components/VNodeRenderer'
 import { themeConfig } from '@themeConfig'
 import { useAuthStore } from '@/stores/auth'
+import { usePrecognitiveValidation } from '@/composables/usePrecognitiveValidation'
 
 const authThemeImg = useGenerateImageVariant(authV2LoginIllustrationLight, authV2LoginIllustrationDark, authV2LoginIllustrationBorderedLight, authV2LoginIllustrationBorderedDark, true)
 const authThemeMask = useGenerateImageVariant(authV2MaskLight, authV2MaskDark)
@@ -26,11 +27,6 @@ const isPasswordVisible = ref(false)
 const router = useRouter()
 const authStore = useAuthStore()
 
-const errors = ref({
-  email: undefined,
-  password: undefined,
-})
-
 const refVForm = ref()
 
 const credentials = ref({
@@ -38,12 +34,26 @@ const credentials = ref({
   password: '',
 })
 
+const {
+  errors,
+  validating,
+  validate,
+  clearErrors,
+  setErrors,
+  cancelPending,
+} = usePrecognitiveValidation({
+  method: 'POST',
+  url: '/auth/login',
+  data: credentials,
+  validationTimeout: 500,
+})
+
 const rememberMe = ref(false)
 
 const savedCredentials = () => {
   try {
     const raw = localStorage.getItem('cimh-remembered-credentials')
-    
+
     return raw ? JSON.parse(raw) : null
   }
   catch {
@@ -54,7 +64,9 @@ const savedCredentials = () => {
 const rememberCredentials = () => {
   try {
     if (rememberMe.value)
-      localStorage.setItem('cimh-remembered-credentials', JSON.stringify(credentials.value))
+
+      // Only store the login (username), never the password
+      localStorage.setItem('cimh-remembered-credentials', JSON.stringify({ login: credentials.value.login }))
     else
       localStorage.removeItem('cimh-remembered-credentials')
   }
@@ -67,12 +79,26 @@ onMounted(() => {
   const saved = savedCredentials()
   if (saved) {
     credentials.value.login = saved.login
-    credentials.value.password = saved.password
+
+    // Never restore password from storage - user must re-enter it
     rememberMe.value = true
+
+    // Clean up any legacy stored password from previous versions
+    if (saved.password) {
+      try {
+        localStorage.setItem('cimh-remembered-credentials', JSON.stringify({ login: saved.login }))
+      }
+      catch {
+        // Storage unavailable
+      }
+    }
   }
 })
 
 const login = async () => {
+  cancelPending()
+  clearErrors()
+
   try {
     await authStore.login(credentials.value.login, credentials.value.password, rememberMe.value)
     rememberCredentials()
@@ -88,9 +114,9 @@ const login = async () => {
     // Generic server message (401) or validation errors (422) from the backend
     const data = err?.response?._data
 
-    errors.value = data?.errors || {
-      login: data?.message || 'The provided credentials do not match our records.',
-    }
+    setErrors(data?.errors || {
+      login: [data?.message || 'The provided credentials do not match our records.'],
+    })
   }
 }
 
@@ -177,6 +203,9 @@ const onSubmit = () => {
                   autofocus
                   :rules="[requiredValidator]"
                   :error-messages="errors.login"
+                  :loading="validating"
+                  @update:model-value="validate('login')"
+                  @blur="validate('login', { immediate: true })"
                 />
               </VCol>
 
@@ -190,8 +219,11 @@ const onSubmit = () => {
                   :type="isPasswordVisible ? 'text' : 'password'"
                   autocomplete="password"
                   :error-messages="errors.password"
+                  :loading="validating"
                   :append-inner-icon="isPasswordVisible ? 'tabler-eye-off' : 'tabler-eye'"
                   @click:append-inner="isPasswordVisible = !isPasswordVisible"
+                  @update:model-value="validate('password')"
+                  @blur="validate('password', { immediate: true })"
                 />
 
                 <div class="d-flex align-center flex-wrap justify-space-between my-6">

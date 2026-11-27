@@ -7,6 +7,7 @@ use App\Http\Controllers\Api\MenuController;
 use App\Http\Controllers\Api\RoleController;
 use App\Http\Controllers\Api\ShortcutController;
 use App\Http\Controllers\Api\UserController;
+use Illuminate\Foundation\Http\Middleware\HandlePrecognitiveRequests;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -25,7 +26,7 @@ use Illuminate\Support\Facades\Route;
 */
 
 Route::middleware('web')->group(function () {
-    Route::post('auth/login', [AuthController::class, 'login']);
+    Route::post('auth/login', [AuthController::class, 'login'])->middleware(['throttle:login', HandlePrecognitiveRequests::class]);
     Route::post('auth/logout', [AuthController::class, 'logout'])->middleware(['auth', 'auth.active']);
     Route::get('auth/me', [AuthController::class, 'me'])->middleware(['auth', 'auth.active']);
 });
@@ -44,8 +45,8 @@ Route::middleware(['web', 'auth', 'auth.active'])->group(function () {
 
     // User master
     Route::get('users', [UserController::class, 'index'])->middleware('can:read,acl-users');
-    Route::post('users', [UserController::class, 'store'])->middleware('can:create,acl-users');
-    Route::put('users/{user}', [UserController::class, 'update'])->middleware('can:update,acl-users');
+    Route::post('users', [UserController::class, 'store'])->middleware(['can:create,acl-users', HandlePrecognitiveRequests::class]);
+    Route::put('users/{user}', [UserController::class, 'update'])->middleware(['can:update,acl-users', HandlePrecognitiveRequests::class]);
     Route::post('users/{user}/status', [UserController::class, 'toggleStatus'])->middleware('can:update,acl-users');
     Route::get('centers', [UserController::class, 'centers'])->middleware('can:read,acl-users');
 

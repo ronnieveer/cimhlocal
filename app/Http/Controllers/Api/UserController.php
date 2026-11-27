@@ -3,6 +3,8 @@
 namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
+use App\Http\Requests\StoreUserRequest;
+use App\Http\Requests\UpdateUserRequest;
 use App\Models\Center;
 use App\Models\Role;
 use App\Models\User;
@@ -13,7 +15,6 @@ use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
-use Illuminate\Validation\Rule;
 
 class UserController extends Controller
 {
@@ -75,9 +76,9 @@ class UserController extends Controller
         return response()->json(['users' => $users]);
     }
 
-    public function store(Request $request): JsonResponse
+    public function store(StoreUserRequest $request): JsonResponse
     {
-        $data = $this->validated($request, null);
+        $data = $request->validated();
 
         // Main center invariants: it must be part of the center access list,
         // and the first selected center defaults to being the main one.
@@ -104,11 +105,11 @@ class UserController extends Controller
         return response()->json(['user' => $this->payload($user->load('role:userRoleID,userRoleName,ISDefault'))], 201);
     }
 
-    public function update(Request $request, User $user): JsonResponse
+    public function update(UpdateUserRequest $request, User $user): JsonResponse
     {
         $this->authorizeAdminAccountAccess($request, $user);
 
-        $data = $this->validated($request, $user);
+        $data = $request->validated();
 
         // Admin + demo accounts can never be set inactive
         if (array_key_exists('status', $data)) {
@@ -205,38 +206,6 @@ class UserController extends Controller
         }
 
         return [$ids->all(), $mainCenterId];
-    }
-
-    private function validated(Request $request, ?User $user): array
-    {
-        $userId = $user?->id;
-        $actor = $request->user();
-
-        return $request->validate([
-            'name' => ['required', 'string', 'max:255'],
-            'email' => ['required', 'email', 'max:255', Rule::unique('users', 'email')->ignore($userId)],
-            'user_name' => ['nullable', 'string', 'max:100', Rule::unique('users', 'user_name')->ignore($userId)],
-            'password' => [$user === null ? 'required' : 'nullable', 'string', 'min:6'],
-            // Hierarchy: the admin role can only ever be assigned by an admin
-            'role_id' => [
-                'nullable',
-                'integer',
-                'exists:user_role_master,userRoleID',
-                function (string $attribute, mixed $value, \Closure $fail) use ($actor) {
-                    if ($value !== null && ! $this->permissions->isAdmin($actor)) {
-                        $role = Role::query()->find($value);
-
-                        if ($role !== null && $role->isDefault()) {
-                            $fail('The administrator role cannot be assigned here.');
-                        }
-                    }
-                },
-            ],
-            'status' => ['nullable', 'integer', 'in:0,1'],
-            'center_ids' => ['nullable', 'array'],
-            'center_ids.*' => ['integer', 'exists:center_master,centerID'],
-            'main_center_id' => ['nullable', 'integer', 'exists:center_master,centerID'],
-        ]);
     }
 
     private function syncCenters(User $user, array $centerIds, int $userId): void

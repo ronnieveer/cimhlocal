@@ -3,8 +3,11 @@
 use App\Http\Middleware\CanAction;
 use App\Http\Middleware\CanonicalizeWebUrl;
 use App\Http\Middleware\DatabaseReachability;
+use App\Http\Middleware\EnsureIdempotency;
 use App\Http\Middleware\EnsureUserIsActive;
+use App\Http\Middleware\HandleInlinePrecognitiveRequests;
 use App\Support\DatabaseFailure;
+use Illuminate\Auth\Middleware\Authorize;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
@@ -30,7 +33,21 @@ return Application::configure(basePath: dirname(__DIR__))
         $middleware->alias([
             'auth.active' => EnsureUserIsActive::class,
             'can' => CanAction::class,
+            'precognition.inline' => HandleInlinePrecognitiveRequests::class,
         ]);
+
+        // Inline validation is the default for most API controllers. Apply it
+        // to the whole API group so every form gets the same behaviour without
+        // per-route wiring; Form Request routes are already handled by Laravel's
+        // own middleware, which sets the precognitive flag before this runs.
+        $middleware->api(prepend: HandleInlinePrecognitiveRequests::class);
+
+        // Keep inline precognition closest to the controller, after auth,
+        // authorization, binding and idempotency have all run.
+        $middleware->appendToPriorityList(
+            [CanAction::class, Authorize::class, EnsureIdempotency::class],
+            HandleInlinePrecognitiveRequests::class,
+        );
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         // Database connection failures always get a clean, friendly response -
