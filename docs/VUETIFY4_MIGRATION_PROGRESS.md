@@ -86,5 +86,26 @@ Inspect Vuexy core/layouts/theme for v4 incompatibilities.
 ### Remaining risks
 - Runtime layout/drawer/app-bar/menu behavior needs browser regression (Phase 9).
 
-## Next phases (remaining)
-Phase 4 Vuexy core/layout compatibility, Phase 5 theme/typography/SCSS migration, Phase 6 custom CIMH table migration, Phase 7 module regression, Phase 8 global functionality regression, Phase 9 responsive/visual regression, Phase 10 build/security/production verification, Phase 11 final review/merge prep.
+## Phase 7 — Application Module Regression (smoke checkpoint)
+- Built-asset Playwright smoke (admin login) loaded: /myapp/salary/emp-details, /myapp/salary/emp-salary-master, /myapp/emp-details-hrms, /myapp/application-settings — all HTTP 200, expected titles, 0 console errors.
+- Interaction smoke: opened employee details record (dialog/card visible), 0 console errors.
+- Not fully tested: all Patient/Advances/Separation/Inventory/Office/Messenger workflows, form submissions, exports, approvals, Reverb/messenger realtime.
+
+## Phase 8 — Global Functionality Regression (partial)
+- Verified: login, authenticated navigation, route loading for key pages, basic table/detail interaction.
+- Not fully verified: logout, session expiry, CASL role variations, all forms/validation, uploads/downloads, PDF/Excel exports, PWA/offline, Reverb.
+
+## Phase 9 — Responsive/Visual Regression (not completed)
+- No Playwright screenshot baseline comparison run. Visual parity needs manual/browser QA at required breakpoints.
+
+## Phase 10 — Build/Security/Production Verification (partial)
+- npm run build: PASS (final).
+- npm run test:unit: pre-existing failure remains (tableCellText.spec.js), others passing in Phase 0 baseline.
+- npm run lint: NOT run (script uses --fix).
+- E2E: not run as suite.
+- No DB migrations/production env changes.
+
+## Phase 11 — Final Review / Merge Preparation (not ready for merge)
+- Migration is a working checkpoint, not fully validated for production merge.
+- Main untouched. Branch: upgrade/vuetify-4.
+- Before merge: run full module QA, fix remaining v4 component API issues, run lint without --fix, run full tests, visual QA, and review diff.
