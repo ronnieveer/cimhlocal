@@ -1,12 +1,51 @@
 @use "sass:map";
 @use "@styles/variables/vuetify.scss";
 
+// Vuetify 4 removed v3 shadow-key-* Sass maps; keep legacy values for Vuexy mixin compatibility.
+$_shadow-key-umbra: (
+  0: (0 0 0 0 rgba(var(--v-shadow-key-umbra-color), 1)),
+  1: (0 2px 4px rgba(var(--v-shadow-key-umbra-color), 0.12)),
+  2: (0 1px 6px rgba(var(--v-shadow-key-umbra-color), var(--v-shadow-xs-opacity))),
+  3: (0 3px 8px rgba(var(--v-shadow-key-umbra-color), 0.14)),
+  4: (0 2px 8px rgba(var(--v-shadow-key-umbra-color), var(--v-shadow-sm-opacity))),
+  5: (0 4px 10px rgba(var(--v-shadow-key-umbra-color), 0.15)),
+  6: (0 3px 12px rgba(var(--v-shadow-key-umbra-color), var(--v-shadow-md-opacity))),
+  7: (0 4px 18px rgba(var(--v-shadow-key-umbra-color), 0.1)),
+  8: (0 4px 18px rgba(var(--v-shadow-key-umbra-color), var(--v-shadow-lg-opacity))),
+  9: (0 5px 14px rgba(var(--v-shadow-key-umbra-color), 0.18)),
+  10: (0 5px 30px rgba(var(--v-shadow-key-umbra-color), var(--v-shadow-xl-opacity))),
+  11: (0 5px 16px rgba(var(--v-shadow-key-umbra-color), 0.2)),
+  12: (0 6px 17px rgba(var(--v-shadow-key-umbra-color), 0.22)),
+  13: (0 6px 18px rgba(var(--v-shadow-key-umbra-color), 0.22)),
+  14: (0 6px 19px rgba(var(--v-shadow-key-umbra-color), 0.24)),
+  15: (0 7px 20px rgba(var(--v-shadow-key-umbra-color), 0.24)),
+  16: (0 7px 21px rgba(var(--v-shadow-key-umbra-color), 0.26)),
+  17: (0 7px 22px rgba(var(--v-shadow-key-umbra-color), 0.26)),
+  18: (0 8px 23px rgba(var(--v-shadow-key-umbra-color), 0.28)),
+  19: (0 8px 24px 6px rgba(var(--v-shadow-key-umbra-color), 0.28)),
+  20: (0 9px 25px rgba(var(--v-shadow-key-umbra-color), 0.3)),
+  21: (0 9px 26px rgba(var(--v-shadow-key-umbra-color), 0.32)),
+  22: (0 9px 27px rgba(var(--v-shadow-key-umbra-color), 0.32)),
+  23: (0 10px 28px rgba(var(--v-shadow-key-umbra-color), 0.34)),
+  24: (0 10px 30px rgba(var(--v-shadow-key-umbra-color), 0.34))
+);
+$_shadow-key-penumbra: (
+  0: (0 0 transparent), 1: (0 0 transparent), 2: (0 0 transparent), 3: (0 0 transparent),
+  4: (0 0 transparent), 5: (0 0 transparent), 6: (0 0 transparent), 7: (0 0 transparent),
+  8: (0 0 transparent), 9: (0 0 transparent), 10: (0 0 transparent), 11: (0 0 transparent),
+  12: (0 0 transparent), 13: (0 0 transparent), 14: (0 0 transparent), 15: (0 0 transparent),
+  16: (0 0 transparent), 17: (0 0 transparent), 18: (0 0 transparent), 19: (0 0 transparent),
+  20: (0 0 transparent), 21: (0 0 transparent), 22: (0 0 transparent), 23: (0 0 transparent),
+  24: (0 0 transparent)
+);
+$_shadow-key-ambient: $_shadow-key-penumbra;
+
 @mixin elevation($z, $important: false) {
-  box-shadow: map.get(vuetify.$shadow-key-umbra, $z), map.get(vuetify.$shadow-key-penumbra, $z), map.get(vuetify.$shadow-key-ambient, $z) if($important, !important, null);
+  box-shadow: map.get($_shadow-key-umbra, $z), map.get($_shadow-key-penumbra, $z), map.get($_shadow-key-ambient, $z) if($important, !important, null);
 }
 
 // #region before-pseudo
-// ℹ️ This mixin is inspired from vuetify for adding hover styles via before pseudo element
+// This mixin is inspired from vuetify for adding hover styles via before pseudo element
 @mixin before-pseudo() {
   position: relative;
 
@@ -34,7 +73,7 @@
 }
 
 // #region selected-states
-// ℹ️ Inspired from vuetify's active-states mixin
+// Inspired from vuetify's active-states mixin
 // focus => 0.12 & selected => 0.08
 @mixin selected-states($selector) {
   #{$selector} {

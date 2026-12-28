@@ -14,69 +14,83 @@
 - **No app source/dependency changes.** Docs created.
 
 ## Phase 1 — Complete Vuetify Dependency Audit (completed, no migration changes)
+- Audited `package.json`/lock, Vuetify plugin/config, styles, component usage patterns.
+- Official sources: Vuetify MCP `get_upgrade_plan/get_upgrade_rules/get_installation_guide` (v3→v4), Context7 Vuetify docs.
+- Upgrade target proposed: `vuetify@4.4.2`, `vite-plugin-vuetify@2.1.3`; keep Vue/Vite/Router/Pinia/Sass/i18n unchanged for now.
+- Identified 22 v4 rules / key risks: CSS layers mandatory, typography/grid renames, VBtn uppercase, theme default `system`, breakpoints, VSelect item slot, VForm slot unref, elevation scale, VVideo labs path, Sass variable removals.
+- No dependency/code changes.
+
+## Phase 2 — Vuetify 4 Configuration Migration (completed)
 
 ### Objective
-Identify every dependency that can affect Vuetify 4 compatibility and produce an upgrade plan (no dependency changes).
+Upgrade core Vuetify installation without redesigning the application; keep Laravel/Vite/Vuexy/PWA integration intact.
 
 ### Files inspected
 - `package.json`, `package-lock.json`
 - `vite.config.js`
 - `resources/js/plugins/vuetify/index.js`, `defaults.js`, `theme.js`, `icons.js`
-- `resources/js/components/tables/CimhDataTable.vue` (targeted)
-- `resources/js/composables/usePrecognitiveValidation.js`, `resources/js/@core/components/app-form-elements/AppDateTimePicker.vue` (false-positive check)
-- `resources/js/pages/application-rules.vue` (VRow dense)
-- `resources/js/pages/components/snackbar.vue`, `resources/js/views/demos/components/snackbar/*` (multi-line)
-- Scans across `resources/js/` and `resources/styles/` for typography/elevation/grid/snackbar/form-slot/item-slot/date-picker patterns
-
-### Official audit sources
-- Vuetify MCP: `get_upgrade_plan(v3->v4)`, `get_upgrade_rules(v3->v4)`, `get_installation_guide(vite)`
-- Context7 Vuetify docs (`/websites/vuetifyjs_en`) for v4 upgrade notes (CSS layers, default theme `system`, breakpoints, Vite install)
-
-### Dependency audit summary
-| Package | Current | Required/Target | Compatibility | Action |
-|---|---:|---:|---|---|
-| vuetify | 3.10.8 | 4.4.2 (latest stable v4) | Major breaking upgrade | Phase 2 only |
-| vite-plugin-vuetify | 2.1.2 | 2.1.3 | likely required/compatible | Phase 2 with vuetify |
-| vue | 3.5.46 | keep 3.5.x (optional 3.5.48 patch) | compatible | no change |
-| vite | 7.3.8 | keep | compatible | no change |
-| @vitejs/plugin-vue | 6.0.1 | keep | compatible | no change |
-| vue-router/pinia/vue-i18n | 4.5.1/3.0.3/11.4.24 | keep | unrelated | no change |
-| sass | 1.76.0 | keep 1.x for now | validate with v4 | no change now |
-| unplugin-* / eslint / vitest / playwright | current | keep | unrelated | no change |
-| eslint-plugin-vuetify | not installed | optional migration aid | optional | do not auto-install |
-
-### Key v4 breaking-change impacts identified
-- **CSS layers mandatory** (high): custom Vuexy/CIMH SCSS and overrides may be overridden by layer order; must plan layer/order strategy.
-- **Typography class rename** (high, codemod): widespread `text-h*`/`text-body-*`/`text-subtitle-*` usage in Vuexy pages/components.
-- **Grid overhaul** (high, codemod): VRow/VCol prop changes; `VRow dense` found (`application-rules.vue`); full scan needed.
-- **VSelect/VAutocomplete/VCombobox item slot** (high, codemod): no direct `#item="{ item ... }"` found in quick scan, but app wraps these components globally in Vuetify plugin.
-- **Default theme becomes `system`** (medium): app has explicit themes but should set `defaultTheme` intentionally to preserve current UX.
-- **Breakpoints changed** (medium): Vuexy layouts/responsive styles may shift.
-- **VBtn uppercase removed** (medium): visual change unless restored via defaults/Sass.
-- **Elevation scale 0-24 -> 0-5** (medium): limited usages found (`elevation-0/2/6`).
-- **Snackbar multi-line removed** (medium): demo snackbar usages found.
-- **VForm slot props unreffed** (medium): no obvious slot usage found; verify.
-- **VDatePicker/VDataTable API**: VDatePicker no direct usage found; VDataTableServer/Virtual used in demo views; custom table wrapper uses `items-per-page` prop and must be validated.
-
-### Validation
-- No commands that modify deps/code were run.
-- `git status --short` shows only intended Phase 0/1 docs + preserved `toArray()`.
-
-### Files modified
-- `docs/VUETIFY4_MIGRATION_PROGRESS.md`
-- `docs/VUETIFY4_MIGRATION_COMPATIBILITY.md`
+- `resources/styles/variables/_vuetify.scss` (via Vite config reference)
+- `resources/styles/@core/base/libs/vuetify/_variables.scss`
+- `resources/styles/@core/template/libs/vuetify/_variables.scss`
+- `resources/styles/@core/base/_mixins.scss`
+- `node_modules/vuetify/lib/components/VSwitch/_variables.scss` (diagnosis)
+- `node_modules/vuetify/lib/components/VSelect/*` (diagnosis)
 
 ### Dependencies changed
-- None.
+| Package | Before | After | Why |
+|---|---:|---:|---|
+| `vuetify` | 3.10.8 | 4.4.2 | Vuetify 4 migration target (latest stable v4) |
+| `vite-plugin-vuetify` | 2.1.2 | 2.1.3 | Align with Vuetify 4 / latest plugin |
 
-### Remaining risks / blockers for Phase 2
-- CSS layer/order strategy must preserve Vuexy + CIMH overrides without redesign.
-- Vuetify plugin uses `VVideo` from `vuetify/labs/VVideo` and global component wrappers; v4 API/path must be verified before upgrade.
-- Large typography/grid migration surface (mechanical but high-volume).
-- No eslint-plugin-vuetify/codemods applied yet; codemods must be reviewed before use.
+No other dependencies changed intentionally.
+
+### Files modified
+- `package.json`, `package-lock.json` (vuetify + vite-plugin-vuetify only)
+- `resources/js/plugins/vuetify/index.js` (VVideo import path updated for v4: `vuetify/labs/VVideo` -> `vuetify/components/VVideo`)
+- `resources/styles/@core/template/libs/vuetify/_variables.scss` (v4 Sass compatibility fixes)
+- `resources/styles/@core/base/libs/vuetify/_variables.scss` (removed v3 shadow-opacity forwards removed in v4)
+- `resources/styles/@core/base/_mixins.scss` (legacy shadow map fallback for v4-removed Vuetify shadow Sass maps)
+- `docs/VUETIFY4_MIGRATION_PROGRESS.md`, `docs/VUETIFY4_MIGRATION_COMPATIBILITY.md`
+
+### Technical explanation
+- Kept existing Vite/Laravel/PWA/auto-import/router/layouts config intact. Did **not** add optimizeDeps overlay include because existing config already has `optimizeDeps.exclude: ['vuetify']` (conflicting strategy); noted for follow-up if dev z-index issue appears.
+- Kept Vuexy Vuetify SCSS entry (`styles.configFile: resources/styles/variables/_vuetify.scss`) and existing plugin structure (defaults/icons/themes/i18n adapter/global select wrappers/aliases).
+- Preserved explicit `defaultTheme` from `resolveVuetifyTheme(themeConfig.app.theme)` (avoids v4 `system` default surprise).
+- Sass fixes required for v4 build:
+  - Switch inset vars changed rem -> px (v4 VSwitch size math uses px arithmetic).
+  - Removed v3-only forwards/vars no longer declared by Vuetify 4: `$shadow-key-umbra-opacity`, `$shadow-key-penumbra-opacity`, `$shadow-key-ambient-opacity`, `$shadow-key-umbra/penumbra/ambient` maps, `$select-chips-margin-bottom`, `$switch-inset-thumb-off-width`.
+  - `@core/base/_mixins.scss` `elevation()` now uses local legacy shadow maps (Vuetify 4 removed `$shadow-key-*` Sass maps).
+
+### Tests performed
+- `npm install vuetify@4.4.2 --save-exact`
+- `npm install vite-plugin-vuetify@2.1.3 --save-dev --save-exact`
+- `npm run build` (multiple attempts while fixing Sass compatibility; final PASS)
+- Built-app smoke test via Playwright (headless) against `https://cimhlocal.test/myapp/login` with `public/hot` temporarily removed/restored.
+
+### Test results
+- **Final `npm run build`: PASS** (`✓ built in 1m 43s`, PWA generated; warnings only: chunk size/dynamic-import notices).
+- **Login page smoke (built assets): PASS** (HTTP 200, title `Login | Chaitanya`, expected login UI text rendered, no console/page errors).
+- **Unit tests:** not rerun in Phase 2 (Phase 0 baseline: 1 pre-existing fail in `tableCellText.spec.js`).
+- **Lint:** not run (script uses `--fix`).
+
+### Issues found
+- v4 Sass incompatibilities in Vuexy Vuetify variable overrides (switch rem/px math; removed shadow/select variables).
+- Vuexy elevation mixin depended on removed Vuetify v3 shadow Sass maps.
+
+### Issues fixed
+- Build-blocking Sass incompatibilities above (minimal compatibility fixes).
+- VVideo labs import path for v4.
+
+### Remaining risks
+- **High:** CSS layers mandatory in v4 may cause visual/CSS override regressions (Phase 5).
+- **High:** typography/grid/component API breaking changes not migrated yet (Phase 3+).
+- **Medium:** VBtn uppercase default removed; theme default is now system by Vuetify but project sets explicit default (verify actual behavior).
+- **Medium:** VDataTable/VSelect/VForm/dialog/menu API behavior changes need runtime verification.
+- **Medium:** optimizeDeps exclude/include conflict not changed; dev overlay z-index issue may appear.
+- **Known pre-existing:** `tableCellText.spec.js` baseline failure.
 
 ### Git commit
-- Not committed (awaiting approval; can commit Phase 0+1 docs as a docs-only checkpoint). Untracked `toArray()` preserved.
+- Pending (Phase 2 code/config/dependency changes staged/ready to commit on approval).
 
 ## Next phase (blocked pending approval)
-Phase 2 — Vuetify 4 configuration migration (upgrade only necessary packages; preserve Laravel/Vite/Inertia?N/A/Vuexy/PWA setup; verify build/start). **STOP after Phase 1 plan per task instructions.**
+Phase 3 — Vuetify component API migration (deprecated/renamed props/slots/events, VDataTable/select/dialog/form/etc.), with careful manual review before codemods.
