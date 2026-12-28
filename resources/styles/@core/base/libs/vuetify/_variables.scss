@@ -42,6 +42,16 @@ $card-transition-property-custom: box-shadow, opacity;
   $overlay-opacity: 1 !default,
 
   // 👉 VContainer
+  // Vuetify 4 changed default breakpoints; restore v3 values to preserve layout.
+  $grid-breakpoints: (
+    'xs': 0,
+    'sm': 600px,
+    'md': 960px,
+    'lg': 1280px,
+    'xl': 1920px,
+    'xxl': 2560px,
+  ) !default,
+
   $container-max-widths: (
     "xl": 1440px,
     "xxl": 1440px

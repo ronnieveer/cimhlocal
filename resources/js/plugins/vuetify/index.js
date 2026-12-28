@@ -65,6 +65,15 @@ export default function (app) {
     },
     defaults,
     icons,
+    // Preserve Vuetify 3 breakpoint thresholds to avoid layout shifts.
+    display: {
+      thresholds: {
+        md: 960,
+        lg: 1280,
+        xl: 1920,
+        xxl: 2560,
+      },
+    },
     theme: optionTheme,
     locale: {
       adapter: createVueI18nAdapter({ i18n: getI18n(), useI18n }),
