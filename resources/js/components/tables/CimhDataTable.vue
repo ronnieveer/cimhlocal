@@ -253,6 +253,7 @@ const cellStyle = column => {
                         <VChip
                           :color="Number(row.status) === 1 ? 'success' : 'error'"
                           size="small"
+                          variant="tonal"
                         >
                           {{ Number(row.status) === 1 ? 'Active' : 'Inactive' }}
                         </VChip>

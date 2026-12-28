@@ -31,8 +31,6 @@ const updatePage = value => {
 
 <template>
   <div>
-    <VDivider />
-
     <div
       class="d-flex align-center justify-sm-space-between justify-center flex-wrap gap-3"
       :class="compact ? 'px-4 py-2' : 'px-6 py-3'"

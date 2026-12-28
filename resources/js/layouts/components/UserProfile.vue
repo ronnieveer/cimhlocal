@@ -91,41 +91,37 @@ const userProfileList = [
       >
         <VList>
           <VListItem>
-            <div class="d-flex gap-2 align-center">
-              <VListItemAction>
-                <VBadge
-                  dot
-                  location="bottom right"
-                  offset-x="3"
-                  offset-y="3"
-                  color="success"
-                  bordered
+            <template #prepend>
+              <VBadge
+                dot
+                location="bottom right"
+                offset-x="3"
+                offset-y="3"
+                color="success"
+                bordered
+              >
+                <VAvatar
+                  :color="!userAvatar ? 'primary' : undefined"
+                  :variant="!userAvatar ? 'tonal' : undefined"
                 >
-                  <VAvatar
-                    :color="!userAvatar ? 'primary' : undefined"
-                    :variant="!userAvatar ? 'tonal' : undefined"
-                  >
-                    <VImg
-                      v-if="userAvatar"
-                      :src="userAvatar"
-                    />
-                    <VIcon
-                      v-else
-                      icon="tabler-user"
-                    />
-                  </VAvatar>
-                </VBadge>
-              </VListItemAction>
+                  <VImg
+                    v-if="userAvatar"
+                    :src="userAvatar"
+                  />
+                  <VIcon
+                    v-else
+                    icon="tabler-user"
+                  />
+                </VAvatar>
+              </VBadge>
+            </template>
 
-              <div>
-                <h6 class="text-h6 font-weight-medium">
-                  {{ userData.name || userData.fullName || userData.username }}
-                </h6>
-                <VListItemSubtitle class="text-capitalize text-disabled">
-                  {{ userData.role_name || userData.role || 'User' }}
-                </VListItemSubtitle>
-              </div>
-            </div>
+            <VListItemTitle class="font-weight-medium">
+              {{ userData.name || userData.fullName || userData.username }}
+            </VListItemTitle>
+            <VListItemSubtitle class="text-capitalize text-disabled">
+              {{ userData.role_name || userData.role || 'User' }}
+            </VListItemSubtitle>
           </VListItem>
 
           <PerfectScrollbar :options="{ wheelPropagation: false }">

@@ -13,3 +13,20 @@
 .text-button { font-size: 0.9375rem !important; font-weight: 500 !important; line-height: 1.125rem !important; letter-spacing: 0.0269rem !important; text-transform: capitalize !important; }
 .text-caption { font-size: 0.8125rem !important; font-weight: 400 !important; line-height: 1.125rem !important; letter-spacing: 0.025rem !important; }
 .text-overline { font-size: 0.75rem !important; font-weight: 400 !important; line-height: 0.875rem !important; letter-spacing: 0.05rem !important; text-transform: uppercase !important; }
+/* Vuetify 4 CSS-layer fallback: restore tonal chip colors/backgrounds when
+   unlayered component rules override layered theme utilities. */
+.v-chip.v-chip--variant-tonal[class*="text-"] {
+  --v-chip-color: currentColor;
+}
+.v-chip.v-chip--variant-tonal.text-success { color: rgb(var(--v-theme-success)) !important; background-color: rgb(var(--v-theme-success), var(--v-activated-opacity)) !important; }
+.v-chip.v-chip--variant-tonal.text-error { color: rgb(var(--v-theme-error)) !important; background-color: rgb(var(--v-theme-error), var(--v-activated-opacity)) !important; }
+.v-chip.v-chip--variant-tonal.text-warning { color: rgb(var(--v-theme-warning)) !important; background-color: rgb(var(--v-theme-warning), var(--v-activated-opacity)) !important; }
+.v-chip.v-chip--variant-tonal.text-info { color: rgb(var(--v-theme-info)) !important; background-color: rgb(var(--v-theme-info), var(--v-activated-opacity)) !important; }
+.v-chip.v-chip--variant-tonal.text-primary { color: rgb(var(--v-theme-primary)) !important; background-color: rgb(var(--v-theme-primary), var(--v-activated-opacity)) !important; }
+.v-chip.v-chip--variant-tonal.text-secondary { color: rgb(var(--v-theme-secondary)) !important; background-color: rgb(var(--v-theme-secondary), var(--v-activated-opacity)) !important; }
+
+/* Vuetify 4 browser-reset fallback: vertical nav list should not inherit ul default indent. */
+.layout-vertical-nav .nav-items {
+  padding-inline-start: 0;
+  margin-block: 0;
+}
