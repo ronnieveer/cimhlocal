@@ -7,7 +7,7 @@ defineEmits(['open'])
     <template #activator="{ props }">
       <VBtn
         v-bind="props"
-        class="ai-assistant-float-btn elevation-6"
+        class="ai-assistant-float-btn elevation-2"
         color="primary"
         icon
         size="x-large"

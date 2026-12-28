@@ -21,76 +21,54 @@
 - No dependency/code changes.
 
 ## Phase 2 — Vuetify 4 Configuration Migration (completed)
+- Upgraded `vuetify` 3.10.8 -> 4.4.2 and `vite-plugin-vuetify` 2.1.2 -> 2.1.3.
+- Updated VVideo import (`vuetify/labs/VVideo` -> `vuetify/components/VVideo`).
+- Preserved Vuexy Vite/Laravel/PWA/router/i18n/plugin structure and explicit default theme.
+- Fixed v4 Sass compatibility blockers: switch inset rem->px, removed v3-only shadow/select vars, added legacy shadow map fallback in elevation mixin.
+- **Build PASS** (`npm run build`), **login smoke PASS** (built assets, 0 console errors).
+- Commit: `76f29b1`.
+
+## Phase 3 — Vuetify Component API Migration (partial checkpoint)
 
 ### Objective
-Upgrade core Vuetify installation without redesigning the application; keep Laravel/Vite/Vuexy/PWA integration intact.
+Migrate v3 component API usage to v4 safely (no blind mass rewrite).
 
 ### Files inspected
-- `package.json`, `package-lock.json`
-- `vite.config.js`
-- `resources/js/plugins/vuetify/index.js`, `defaults.js`, `theme.js`, `icons.js`
-- `resources/styles/variables/_vuetify.scss` (via Vite config reference)
-- `resources/styles/@core/base/libs/vuetify/_variables.scss`
-- `resources/styles/@core/template/libs/vuetify/_variables.scss`
-- `resources/styles/@core/base/_mixins.scss`
-- `node_modules/vuetify/lib/components/VSwitch/_variables.scss` (diagnosis)
-- `node_modules/vuetify/lib/components/VSelect/*` (diagnosis)
-
-### Dependencies changed
-| Package | Before | After | Why |
-|---|---:|---:|---|
-| `vuetify` | 3.10.8 | 4.4.2 | Vuetify 4 migration target (latest stable v4) |
-| `vite-plugin-vuetify` | 2.1.2 | 2.1.3 | Align with Vuetify 4 / latest plugin |
-
-No other dependencies changed intentionally.
+- Grep scans for typography/elevation/grid/snackbar/item-slot/form-slot/date-picker/table patterns across `resources/js` and `resources/styles`.
+- `resources/js/plugins/vuetify/defaults.js`, `resources/js/pages/application-rules.vue`, snackbar demos, messenger/chat components, AI components.
 
 ### Files modified
-- `package.json`, `package-lock.json` (vuetify + vite-plugin-vuetify only)
-- `resources/js/plugins/vuetify/index.js` (VVideo import path updated for v4: `vuetify/labs/VVideo` -> `vuetify/components/VVideo`)
-- `resources/styles/@core/template/libs/vuetify/_variables.scss` (v4 Sass compatibility fixes)
-- `resources/styles/@core/base/libs/vuetify/_variables.scss` (removed v3 shadow-opacity forwards removed in v4)
-- `resources/styles/@core/base/_mixins.scss` (legacy shadow map fallback for v4-removed Vuetify shadow Sass maps)
-- `docs/VUETIFY4_MIGRATION_PROGRESS.md`, `docs/VUETIFY4_MIGRATION_COMPATIBILITY.md`
+- `resources/js/plugins/vuetify/defaults.js` (VBtn `text-capitalize` default to preserve existing style after v4 uppercase removal)
+- `resources/js/pages/application-rules.vue` (`VRow dense` -> `density="compact"`)
+- `resources/js/components/messenger/MessengerPopupComposer.vue` (`elevation-6` -> `elevation-2`)
+- `resources/js/components/messenger/MessengerPopupChat.vue` (`elevation-2` -> `elevation-1`)
+- `resources/js/views/apps/chat/ChatLog.vue` (`elevation-2` -> `elevation-1`)
+- `resources/js/@core/components/AIChatWindow.vue` (`elevation-6` -> `elevation-2`)
+- `resources/js/@core/components/AIAssistantButton.vue` (`elevation-6` -> `elevation-2`)
+- `resources/js/views/demos/components/snackbar/DemoSnackbarMultiLine.vue` (`multi-line` -> `min-height="68"`)
+- `resources/js/views/demos/components/snackbar/demoCodeSnackbar.js` (`multi-line` -> `min-height="68"`)
+- `resources/styles/_cimh-vuetify4-compat.scss` (new legacy typography class compatibility layer)
+- `resources/styles/styles.scss` (imports compat stylesheet)
 
 ### Technical explanation
-- Kept existing Vite/Laravel/PWA/auto-import/router/layouts config intact. Did **not** add optimizeDeps overlay include because existing config already has `optimizeDeps.exclude: ['vuetify']` (conflicting strategy); noted for follow-up if dev z-index issue appears.
-- Kept Vuexy Vuetify SCSS entry (`styles.configFile: resources/styles/variables/_vuetify.scss`) and existing plugin structure (defaults/icons/themes/i18n adapter/global select wrappers/aliases).
-- Preserved explicit `defaultTheme` from `resolveVuetifyTheme(themeConfig.app.theme)` (avoids v4 `system` default surprise).
-- Sass fixes required for v4 build:
-  - Switch inset vars changed rem -> px (v4 VSwitch size math uses px arithmetic).
-  - Removed v3-only forwards/vars no longer declared by Vuetify 4: `$shadow-key-umbra-opacity`, `$shadow-key-penumbra-opacity`, `$shadow-key-ambient-opacity`, `$shadow-key-umbra/penumbra/ambient` maps, `$select-chips-margin-bottom`, `$switch-inset-thumb-off-width`.
-  - `@core/base/_mixins.scss` `elevation()` now uses local legacy shadow maps (Vuetify 4 removed `$shadow-key-*` Sass maps).
+- Applied low-risk official v4 mappings found by scan (elevation scale, VRow dense, snackbar multi-line).
+- Preserved VBtn visual style via defaults class `text-capitalize`.
+- Added typography compatibility CSS for legacy MD2 class names (1146 usages) to preserve visuals without blind mass rename; full MD3 key/Sass typography migration still pending (Phase 5).
+- No codemods run.
 
 ### Tests performed
-- `npm install vuetify@4.4.2 --save-exact`
-- `npm install vite-plugin-vuetify@2.1.3 --save-dev --save-exact`
-- `npm run build` (multiple attempts while fixing Sass compatibility; final PASS)
-- Built-app smoke test via Playwright (headless) against `https://cimhlocal.test/myapp/login` with `public/hot` temporarily removed/restored.
+- `npm run build` (PASS)
+- Built-app login smoke previously PASS after Phase 2 (same build pipeline)
 
-### Test results
-- **Final `npm run build`: PASS** (`✓ built in 1m 43s`, PWA generated; warnings only: chunk size/dynamic-import notices).
-- **Login page smoke (built assets): PASS** (HTTP 200, title `Login | Chaitanya`, expected login UI text rendered, no console/page errors).
-- **Unit tests:** not rerun in Phase 2 (Phase 0 baseline: 1 pre-existing fail in `tableCellText.spec.js`).
-- **Lint:** not run (script uses `--fix`).
-
-### Issues found
-- v4 Sass incompatibilities in Vuexy Vuetify variable overrides (switch rem/px math; removed shadow/select variables).
-- Vuexy elevation mixin depended on removed Vuetify v3 shadow Sass maps.
-
-### Issues fixed
-- Build-blocking Sass incompatibilities above (minimal compatibility fixes).
-- VVideo labs import path for v4.
-
-### Remaining risks
-- **High:** CSS layers mandatory in v4 may cause visual/CSS override regressions (Phase 5).
-- **High:** typography/grid/component API breaking changes not migrated yet (Phase 3+).
-- **Medium:** VBtn uppercase default removed; theme default is now system by Vuetify but project sets explicit default (verify actual behavior).
-- **Medium:** VDataTable/VSelect/VForm/dialog/menu API behavior changes need runtime verification.
-- **Medium:** optimizeDeps exclude/include conflict not changed; dev overlay z-index issue may appear.
-- **Known pre-existing:** `tableCellText.spec.js` baseline failure.
+### Issues remaining (Phase 3 not fully complete)
+- Typography class names still mostly legacy (compat layer added; MD3 class/key migration pending decision).
+- VSelect/VAutocomplete/VCombobox item slot `internalItem` migration not applied (no direct pattern found; global wrappers need runtime validation).
+- VDataTable/VDataTableServer/VDataTableVirtual API behavior not fully validated.
+- VForm slot unref/defaults-provider undefined->null/dialog/menu/select behavior need runtime/module audit.
+- Demo pages still contain some v3 patterns.
 
 ### Git commit
-- Pending (Phase 2 code/config/dependency changes staged/ready to commit on approval).
+- Pending (this checkpoint).
 
-## Next phase (blocked pending approval)
-Phase 3 — Vuetify component API migration (deprecated/renamed props/slots/events, VDataTable/select/dialog/form/etc.), with careful manual review before codemods.
+## Next phases (remaining)
+Phase 4 Vuexy core/layout compatibility, Phase 5 theme/typography/SCSS migration, Phase 6 custom CIMH table migration, Phase 7 module regression, Phase 8 global functionality regression, Phase 9 responsive/visual regression, Phase 10 build/security/production verification, Phase 11 final review/merge prep.

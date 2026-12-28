@@ -365,7 +365,7 @@ onMounted(loadLookups)
 
     <VCard>
       <VCardText class="pb-0">
-        <VRow dense>
+        <VRow density="compact">
           <VCol
             cols="12"
             md="4"

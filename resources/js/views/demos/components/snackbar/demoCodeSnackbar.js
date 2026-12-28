@@ -40,7 +40,7 @@ const isSnackbarVisible = ref(false)
   <!-- Snackbar -->
   <VSnackbar
     v-model="isSnackbarVisible"
-    multi-line
+    min-height="68"
   >
     I am a multi-line snackbar. I can have more than one line. This is another line that is quite long.
 
@@ -66,7 +66,7 @@ const isSnackbarVisible = ref(false)
   <!-- Snackbar -->
   <VSnackbar
     v-model="isSnackbarVisible"
-    multi-line
+    min-height="68"
   >
     I am a multi-line snackbar. I can have more than one line. This is another line that is quite long.
 

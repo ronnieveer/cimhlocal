@@ -21,6 +21,8 @@ export default {
   VBtn: {
     // set v-btn default color to primary
     color: 'primary',
+    // Vuetify 4 removed default uppercase; preserve existing app style.
+    class: 'text-capitalize',
   },
   VChip: {
     label: true,

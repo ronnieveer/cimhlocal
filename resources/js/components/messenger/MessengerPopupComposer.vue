@@ -298,7 +298,7 @@ onBeforeUnmount(() => {
     <div class="position-relative">
       <div
         v-if="showMentionMenu"
-        class="mention-menu elevation-6"
+        class="mention-menu elevation-2"
       >
         <div class="mention-menu-title text-xs text-medium-emphasis px-3 py-2">
           Mention a member

@@ -90,7 +90,7 @@ const msgGroups = computed(() => {
         <div
           v-for="(msgData, msgIndex) in msgGrp.messages"
           :key="msgData.time"
-          class="chat-content py-2 px-4 elevation-2"
+          class="chat-content py-2 px-4 elevation-1"
           style="background-color: rgb(var(--v-theme-surface));"
           :class="[
             msgGrp.senderId === contact.id ? 'chat-left' : 'bg-primary text-white chat-right',

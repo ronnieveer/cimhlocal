@@ -898,7 +898,7 @@ onBeforeUnmount(() => {
                     v-for="message in group.messages"
                     :key="message.id || message.client_request_id"
                     :data-message-id="message.id || message.client_request_id"
-                    class="chat-content py-2 px-4 elevation-2"
+                    class="chat-content py-2 px-4 elevation-1"
                     :class="[
                       group.mine ? 'bg-primary text-white chat-right' : 'chat-left',
                       {

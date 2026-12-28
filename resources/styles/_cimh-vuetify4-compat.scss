@@ -1,0 +1,15 @@
+/* Vuetify 4 compatibility: preserve legacy typography class names used across
+   Vuexy/CIMH templates. Values match existing project typography settings. */
+.text-h1 { font-size: 2.875rem !important; font-weight: 500 !important; line-height: 4.25rem !important; letter-spacing: normal !important; }
+.text-h2 { font-size: 2.375rem !important; font-weight: 500 !important; line-height: 3.5rem !important; letter-spacing: normal !important; }
+.text-h3 { font-size: 1.75rem !important; font-weight: 500 !important; line-height: 2.625rem !important; letter-spacing: normal !important; }
+.text-h4 { font-size: 1.5rem !important; font-weight: 500 !important; line-height: 2.375rem !important; letter-spacing: normal !important; }
+.text-h5 { font-size: 1.125rem !important; font-weight: 500 !important; line-height: 1.75rem !important; letter-spacing: normal !important; }
+.text-h6 { font-size: 0.9375rem !important; font-weight: 500 !important; line-height: 1.375rem !important; letter-spacing: normal !important; }
+.text-subtitle-1 { font-size: 0.9375rem !important; font-weight: 400 !important; line-height: 1.375rem !important; letter-spacing: normal !important; }
+.text-subtitle-2 { font-size: 0.8125rem !important; font-weight: 400 !important; line-height: 1.25rem !important; letter-spacing: normal !important; }
+.text-body-1 { font-size: 0.9375rem !important; font-weight: 400 !important; line-height: 1.375rem !important; letter-spacing: normal !important; }
+.text-body-2 { font-size: 0.8125rem !important; font-weight: 400 !important; line-height: 1.25rem !important; letter-spacing: normal !important; }
+.text-button { font-size: 0.9375rem !important; font-weight: 500 !important; line-height: 1.125rem !important; letter-spacing: 0.0269rem !important; text-transform: capitalize !important; }
+.text-caption { font-size: 0.8125rem !important; font-weight: 400 !important; line-height: 1.125rem !important; letter-spacing: 0.025rem !important; }
+.text-overline { font-size: 0.75rem !important; font-weight: 400 !important; line-height: 0.875rem !important; letter-spacing: 0.05rem !important; text-transform: uppercase !important; }

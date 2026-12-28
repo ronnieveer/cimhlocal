@@ -452,7 +452,7 @@ onMounted(async () => {
 </script>
 
 <template>
-  <div class="ai-chat-window elevation-6">
+  <div class="ai-chat-window elevation-2">
     <!-- Header -->
     <div
       v-if="mode === 'ai'"
