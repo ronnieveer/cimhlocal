@@ -65,6 +65,7 @@ export default function (app) {
     },
     defaults,
     icons,
+
     // Preserve Vuetify 3 breakpoint thresholds to avoid layout shifts.
     display: {
       thresholds: {
