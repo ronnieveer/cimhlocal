@@ -5,7 +5,7 @@ import { menuInfo } from '@/utils/menuInfo'
 import { useToast } from '@/composables/useToast'
 import { can } from '@layouts/plugins/casl'
 import Swal from 'sweetalert2'
-import * as XLSX from 'xlsx'
+import * as XLSX from 'xlsx-js-style'
 import { jsPDF } from 'jspdf'
 import autoTable from 'jspdf-autotable'
 
@@ -20,147 +20,62 @@ const { success: toastSuccess, error: toastError } = useToast()
 
 const statusFilter = ref('active')
 
-const roleTableWrapRef = ref(null)
-
-// Roles index returns the full lightweight set - the table runs fully in
-// local mode (search / sort / paginate in the browser), exactly like the
-// master pages; only the active/inactive filter is applied on fetch.
 const fetchRoles = async () => {
   const res = await $api('/roles')
+  const activeStatus = table?.statusFilter?.value ?? statusFilter.value
 
   const list = (res.roles || []).filter(role => {
-    if (statusFilter.value === 'all')
+    if (activeStatus === 'all')
       return true
-
-    return statusFilter.value === 'active'
-      ? Number(role.status) === 1
-      : Number(role.status) !== 1
+    
+    return activeStatus === 'active' ? Number(role.status) === 1 : Number(role.status) !== 1
   })
 
+  
   return { data: list, meta: { mode: 'local', total: list.length } }
 }
 
-const roleTable = useCimhTable({
+const table = useDataTable({
+  tableId: 'acl-roles',
   endpoint: '/roles',
   primaryKey: 'userRoleID',
   defaultSort: { key: 'userRoleName', order: 'asc' },
   searchMode: 'local',
   localSearchKeys: ['userRoleName'],
-  serverParams: () => ({ status: statusFilter.value }),
   fetchFn: fetchRoles,
+  status: true,
+  defaultStatus: 'active',
+  columns: [
+    { title: '#', key: '__select', sortable: false },
+    { title: 'Role', key: 'userRoleName', width: 260 },
+    { title: 'Type', key: 'ISDefault', align: 'center', width: 120 },
+    { title: 'Users', key: 'users_count', align: 'center', width: 100 },
+    { title: 'Grants', key: 'allocations_count', align: 'center', width: 110 },
+    { title: 'Status', key: 'status', align: 'center', width: 110, class: 'cimh-table__status-cell' },
+    { title: 'Actions', key: 'actions', sortable: false, align: 'left', width: 190, class: 'cimh-table__actions-cell' },
+  ],
+  filters: [
+    { key: 'userRoleName', label: 'Role', type: 'text', accessor: row => row.userRoleName },
+  ],
+  searchPlaceholder: 'Search Role',
+  reportTitle: 'Role Report',
+  selectedReportTitle: 'Role - Selected Records Report',
+  exportCellValue: (row, key) => {
+    if (key === 'userRoleName') return row.userRoleName || ''
+    if (key === 'ISDefault') return row.ISDefault === 'Y' ? 'Default' : 'Custom'
+    if (key === 'users_count') return row.users_count ?? 0
+    if (key === 'allocations_count') return row.allocations_count ?? 0
+    if (key === 'status') return Number(row.status) === 1 ? 'Active' : 'Inactive'
+    
+    return row[key] ?? ''
+  },
 })
 
-const {
-  search,
-  sort,
-  setSort,
-  itemsPerPage,
-  page,
-  rows,
-  sortedLocal,
-  visibleTotal,
-  initialLoading,
-  refresh,
-} = roleTable
+const { refresh, sortedLocal, visibleHeaders, selectedIds, itemsPerPage, search } = table
+const rows = computed(() => table.rows.value)
 
-onBeforeUnmount(() => roleTable.stop())
-
-const allHeaders = [
-  { title: '#', key: '__select', sortable: false },
-  { title: 'Role', key: 'userRoleName' },
-  { title: 'Type', key: 'ISDefault', align: 'center', width: 120 },
-  { title: 'Users', key: 'users_count', align: 'center', width: 100 },
-  { title: 'Grants', key: 'allocations_count', align: 'center', width: 110 },
-  { title: 'Status', key: 'status', align: 'center', width: 110, class: 'cimh-table__status-cell' },
-  { title: 'Actions', key: 'actions', sortable: false, align: 'left', width: 190, class: 'cimh-table__actions-cell' },
-]
-
-const hiddenColumns = ref(['__select'])
-
-const visibleHeaders = computed(() =>
-  allHeaders.filter(h =>
-    h.key !== '__select' && !hiddenColumns.value.includes(h.key),
-  ),
-)
-
-const showSelectColumn = computed(() => !hiddenColumns.value.includes('__select'))
-
-
-const nativeColumns = computed(() =>
-  visibleHeaders.value.map(h => ({
-    key: h.key,
-    title: h.title,
-    sortable: h.sortable !== false,
-    ...(h.sortKey ? { sortKey: h.sortKey } : {}),
-    ...(h.align ? { align: h.align } : {}),
-    ...(h.width ? { width: h.width } : {}),
-    ...(h.class ? { class: h.class } : {}),
-  })),
-)
-
-const toggleColumn = key => {
-  hiddenColumns.value = hiddenColumns.value.includes(key)
-    ? hiddenColumns.value.filter(k => k !== key)
-    : [...hiddenColumns.value, key]
-}
-
-const selectedIds = ref(new Set())
-
-const selectAllActive = ref(false)
-
-const allSelected = computed(() =>
-  rows.value.length > 0 && rows.value.every(r => selectedIds.value.has(r.userRoleID)),
-)
-
-const someSelected = computed(() =>
-  rows.value.some(r => selectedIds.value.has(r.userRoleID)),
-)
-
-const toggleRowSelect = row => {
-  const next = new Set(selectedIds.value)
-
-  if (next.has(row.userRoleID))
-    next.delete(row.userRoleID)
-  else
-    next.add(row.userRoleID)
-
-  selectedIds.value = next
-}
-
-const toggleSelectAll = checked => {
-  selectAllActive.value = checked
-
-  const next = new Set(selectedIds.value)
-
-  rows.value.forEach(r => {
-    if (checked)
-      next.add(r.userRoleID)
-    else
-      next.delete(r.userRoleID)
-  })
-
-  selectedIds.value = next
-}
-
-watch(showSelectColumn, visible => {
-  if (!visible) {
-    selectedIds.value = new Set()
-    selectAllActive.value = false
-  }
-})
-
-const colspanCount = computed(() =>
-  visibleHeaders.value.length + (showSelectColumn.value ? 1 : 0),
-)
-
-const errorText = computed(() => {
-  const e = roleTable.errorMessage.value
-
-  if (!e)
-    return ''
-
-  return e?.response?._data?.message || e?.message || String(e || '')
-})
+watch(table.statusFilter, value => { statusFilter.value = value }, { immediate: true })
+onBeforeUnmount(() => table.table.stop())
 
 // ---------------------------------------------------------------------------
 // Permission matrix catalogue (forms + button allocations + button list)
@@ -605,7 +520,34 @@ const exportTimestamp = () => {
 }
 
 const exportToExcel = (list = exportRows.value) => {
-  const worksheet = XLSX.utils.json_to_sheet(list)
+  const title = 'Role Report'
+  const headers = list.length ? Object.keys(list[0]) : []
+  const data = list.map(row => headers.map(h => row[h]))
+  const aoa = [[title], headers, ...data]
+  const worksheet = XLSX.utils.aoa_to_sheet(aoa)
+
+  if (headers.length) {
+    worksheet['!merges'] = [{ s: { r: 0, c: 0 }, e: { r: 0, c: Math.max(headers.length - 1, 0) } }]
+
+    const titleCell = XLSX.utils.encode_cell({ r: 0, c: 0 })
+    if (worksheet[titleCell])
+      worksheet[titleCell].s = { font: { bold: true, sz: 14 }, alignment: { horizontal: 'center', vertical: 'center' } }
+  }
+
+  worksheet['!cols'] = headers.map((header, ci) => {
+    const t = String(header || '').trim().toLowerCase()
+    if (t === 'status' || t === 'user')
+      return { wch: 10 }
+
+    let maxLen = header.length
+    data.forEach(row => {
+      const len = row[ci] == null ? 0 : String(row[ci]).length
+      if (len > maxLen) maxLen = len
+    })
+
+    return { wch: Math.min(Math.max(maxLen + 3, 10), 45) }
+  })
+
   const workbook = XLSX.utils.book_new()
 
   XLSX.utils.book_append_sheet(workbook, worksheet, 'Roles')
@@ -614,10 +556,50 @@ const exportToExcel = (list = exportRows.value) => {
 
 const exportToPdf = (list = exportRows.value) => {
   const doc = new jsPDF({ orientation: 'landscape' })
+  const title = 'Role Report'
   const head = list.length ? [Object.keys(list[0])] : []
   const body = list.map(row => Object.values(row))
+  const pageWidth = doc.internal.pageSize.getWidth()
 
-  autoTable(doc, { head, body })
+  doc.setFontSize(14)
+  doc.setFont('helvetica', 'bold')
+  doc.text(title, pageWidth / 2, 12, { align: 'center' })
+  doc.setFontSize(8)
+
+  const headers = head[0] || []
+  const char10Width = doc.getTextWidth('0000000000') + 4
+  const isFixed = h => ['status', 'user'].includes(String(h || '').trim().toLowerCase())
+
+  const colWidths = headers.map((h, ci) => {
+    const hw = doc.getTextWidth(String(h)) + 4
+    if (isFixed(h))
+      return Math.min(Math.max(hw, 12), char10Width)
+
+    let maxW = hw
+    body.forEach(row => {
+      const w = doc.getTextWidth(String(row[ci] ?? '')) + 4
+      if (w > maxW) maxW = w
+    })
+
+    return Math.min(Math.max(maxW, 12), 60)
+  })
+
+  const printableWidth = pageWidth - 20
+  const fixed = new Set()
+
+  colWidths.forEach((w, i) => { if (isFixed(headers[i])) fixed.add(i) })
+
+  const fixedTotal = [...fixed].reduce((s, i) => s + colWidths[i], 0)
+  const flexTotal = colWidths.reduce((s, w, i) => s + (fixed.has(i) ? 0 : w), 0)
+  const remainingWidth = printableWidth - fixedTotal
+  const flexScale = flexTotal > 0 && remainingWidth > 0 ? remainingWidth / flexTotal : 1
+  const columnStyles = {}
+
+  colWidths.forEach((w, i) => {
+    columnStyles[i] = { cellWidth: fixed.has(i) ? w : w * flexScale, halign: isFixed(headers[i]) ? 'center' : 'left' }
+  })
+
+  autoTable(doc, { head, body, startY: 18, styles: { fontSize: 8, cellPadding: 1.5, overflow: 'linebreak' }, headStyles: { halign: 'center' }, columnStyles, margin: { left: 10, right: 10 } })
   doc.save(`role_report_${exportTimestamp()}.pdf`)
 }
 
@@ -627,352 +609,88 @@ fetchPermissions()
 <template>
   <VRow>
     <VCol cols="12">
-      <VCard
+      <CimhDataTable
         v-if="showRoleListView"
-        key="role-list"
+        :table="table"
+        title="Roles"
+        subject="acl-roles"
+        search-placeholder="Search Role"
       >
-        <VCardText class="d-flex align-center flex-wrap gap-4">
-          <!-- 👉 Left: show/hide columns + rows per page + status filter -->
-          <div class="d-flex align-center flex-wrap gap-4">
-            <VMenu :close-on-content-click="false">
-              <template #activator="{ props: menuProps }">
-                <VTooltip
-                  location="top"
-                  open-delay="0"
-                >
-                  <template #activator="{ props: tooltipProps }">
-                    <IconBtn v-bind="{ ...menuProps, ...tooltipProps }">
-                      <VIcon
-                        size="22"
-                        icon="tabler-filter"
-                      />
-                    </IconBtn>
-                  </template>
-                  <span>Show / hide columns</span>
-                </VTooltip>
-              </template>
-
-              <PerfectScrollbar
-                :options="{ wheelPropagation: false }"
-                style="max-block-size: 12.5rem;"
-              >
-                <VList class="py-1">
-                  <VListItem
-                    v-for="header in allHeaders"
-                    :key="header.key"
-                    :title="header.title"
-                    :class="{ 'text-disabled': hiddenColumns.includes(header.key) }"
-                  >
-                    <template #prepend>
-                      <VCheckboxBtn
-                        :model-value="!hiddenColumns.includes(header.key)"
-                        @click.stop
-                        @update:model-value="toggleColumn(header.key)"
-                      />
-                    </template>
-                  </VListItem>
-                </VList>
-              </PerfectScrollbar>
-            </VMenu>
-
-            <PageTitle
-              no-margin
-              title="Roles"
-              :info="menuInfo('acl-roles')"
-            />
-          </div>
-
-          <VSpacer />
-
-          <div class="d-flex align-center flex-wrap gap-4 ms-auto">
-            <AppSelect
-              v-model="itemsPerPage"
-              :items="[5, 10, 25, 50, 100, { title: 'All', value: -1 }]"
-              hide-details
-              density="compact"
-              style="inline-size: 5.5rem;"
-            />
-
-            <AppSelect
-              v-model="statusFilter"
-              :items="[
-                { title: 'Active', value: 'active' },
-                { title: 'Inactive', value: 'inactive' },
-                { title: 'All', value: 'all' },
-              ]"
-              hide-details
-              density="compact"
-              style="inline-size: 7rem;"
-            />
-
-            <div
-              class="search-field"
-              style="inline-size: 17rem;"
-            >
-              <AppTextField
-                v-model="search"
-                density="compact"
-                prepend-inner-icon="tabler-search"
-                placeholder="Search Role"
-              />
-            </div>
-
-            <!-- 👉 Action buttons on right side of search -->
-            <div class="d-flex align-center gap-2">
-              <VTooltip
-                v-if="$can('create', 'acl-roles')"
-                location="top"
-                open-delay="0"
-              >
-                <template #activator="{ props: tooltipProps }">
-                  <VBtn
-                    v-bind="tooltipProps"
-                    prepend-icon="tabler-plus"
-                    color="primary"
-                    @click="openAddRoleForm"
-                  >
-                    Add
-                  </VBtn>
-                </template>
-                <span>Add Role</span>
-              </VTooltip>
-            </div>
-          </div>
-        </VCardText>
-
-
-
-        <VDivider />
-
-        <div
-          ref="roleTableWrapRef"
-          class="cimh-table-wrap"
-        >
-          <table class="cimh-table">
-            <CimhTableHeader
-              :columns="nativeColumns"
-              :sort="sort"
-              :selectable="showSelectColumn"
-              :select-all-model="allSelected"
-              :select-all-indeterminate="someSelected && !allSelected"
-              @update:sort="setSort"
-              @update:select-all="toggleSelectAll"
-            />
-
-            <CimhTableBody
-              :empty="!rows.length && !initialLoading"
-              :error="errorText"
-              :colspan="colspanCount"
-              :columns="visibleHeaders"
-              :select-column="showSelectColumn"
-              @retry="refresh"
-            >
-              <template #default>
-                <tr
-                  v-for="role in rows"
-                  :key="role.userRoleID"
-                >
-                  <td
-                    v-show="showSelectColumn"
-                    class="cimh-table__select-cell"
-                  >
-                    <VCheckboxBtn
-                      :model-value="selectedIds.has(role.userRoleID)"
-                      title="Select Row"
-                      @update:model-value="toggleRowSelect(role)"
-                    />
-                  </td>
-
-                  <template
-                    v-for="column in visibleHeaders"
-                    :key="column.key"
-                  >
-                    <td v-if="column.key === 'userRoleName'">
-                      <div class="d-flex flex-column">
-                        <span class="font-weight-medium">{{ role.userRoleName }}</span>
-                        <span class="text-xs text-disabled">ID: {{ role.userRoleID }}</span>
-                      </div>
-                    </td>
-
-                    <td
-                      v-else-if="column.key === 'ISDefault'"
-                      class="text-center"
-                    >
-                      <VChip
-                        v-if="role.ISDefault === 'Y'"
-                        color="primary"
-                        size="small"
-                      >
-                        Default
-                      </VChip>
-                      <span v-else>&mdash;</span>
-                    </td>
-
-                    <td
-                      v-else-if="column.key === 'users_count'"
-                      class="text-center"
-                    >
-                      {{ role.users_count ?? 0 }}
-                    </td>
-
-                    <td
-                      v-else-if="column.key === 'allocations_count'"
-                      class="text-center"
-                    >
-                      {{ role.allocations_count ?? 0 }}
-                    </td>
-
-                    <td
-                      v-else-if="column.key === 'status'"
-                      class="cimh-table__status-cell"
-                    >
-                      <VChip
-                        :color="Number(role.status) === 1 ? 'success' : 'error'"
-                        size="small"
-                      >
-                        {{ Number(role.status) === 1 ? 'Active' : 'Inactive' }}
-                      </VChip>
-                    </td>
-
-                    <td
-                      v-else-if="column.key === 'actions'"
-                      class="cimh-table__actions-cell"
-                    >
-                      <div class="d-flex align-center gap-x-1">
-                        <IconBtn
-                          title="View Role"
-                          color="#00BAD1"
-                          @click="openViewRoleForm(role)"
-                        >
-                          <VIcon
-                            size="22"
-                            icon="tabler-eye"
-                          />
-                        </IconBtn>
-
-                        <IconBtn
-                          v-if="$can('update', 'acl-roles')"
-                          title="Edit Role"
-                          color="#00BAD1"
-                          @click="openEditRoleForm(role)"
-                        >
-                          <VIcon
-                            size="22"
-                            icon="tabler-pencil"
-                          />
-                        </IconBtn>
-
-                        <IconBtn
-                          v-if="$can('delete', 'acl-roles') && role.ISDefault !== 'Y'"
-                          title="Delete Role"
-                          color="#FF4C51"
-                          @click="removeRole(role)"
-                        >
-                          <VIcon
-                            size="22"
-                            icon="tabler-trash"
-                          />
-                        </IconBtn>
-                      </div>
-                    </td>
-                  </template>
-                </tr>
-              </template>
-            </CimhTableBody>
-          </table>
-        </div>
-
-        <div class="position-relative">
-          <TablePagination
-            v-if="!roleTable.isScrollMode.value"
-            v-model:page="page"
-            compact
-            :items-per-page="itemsPerPage"
-            :total-items="visibleTotal"
-          />
-
-          <div
-            v-if="showSelectColumn && selectedIds.size"
-            class="position-absolute top-0 bottom-0 left-0 right-0 d-flex align-center justify-center flex-wrap gap-x-4 gap-y-2 px-4 pointer-events-none"
+        <template #toolbar-actions>
+          <VTooltip
+            v-if="$can('create', 'acl-roles')"
+            location="top"
+            open-delay="0"
           >
-            <VIcon
-              icon="tabler-checkbox-checked"
-              color="#545CD8"
-              size="20"
-            />
+            <template #activator="{ props: tooltipProps }">
+              <VBtn
+                v-bind="tooltipProps"
+                prepend-icon="tabler-plus"
+                color="primary"
+                @click="openAddRoleForm"
+              >
+                Add Role
+              </VBtn>
+            </template>
+            <span>Add Role</span>
+          </VTooltip>
+        </template>
 
-            <span class="text-body-2 font-weight-medium">
-              {{ selectedIds.size }} selected
-            </span>
-
-            <VMenu
-              location="top"
-              :close-on-content-click="false"
-            >
-              <template #activator="{ props: menuProps }">
-                <VBtn
-                  v-bind="menuProps"
-                  color="#545CD8"
-                  style="pointer-events: auto"
-                  prepend-icon="tabler-list-details"
-                  append-icon="tabler-chevron-down"
-                >
-                  Actions
-                </VBtn>
-              </template>
-
-              <VList class="py-1">
-                <VMenu
-                  v-if="$can('export', 'acl-roles')"
-                  location="right"
-                  open-on-hover
-                >
-                  <template #activator="{ props: subMenuProps }">
-                    <VListItem
-                      v-bind="subMenuProps"
-                      prepend-icon="tabler-file-export"
-                      title="Export"
-                    >
-                      <template #append>
-                        <VIcon
-                          icon="tabler-chevron-right"
-                          size="18"
-                        />
-                      </template>
-                    </VListItem>
-                  </template>
-
-                  <VList class="py-1">
-                    <VListItem
-                      prepend-icon="tabler-file-spreadsheet"
-                      title="Excel"
-                      @click="exportToExcel(selectedExportRows)"
-                    />
-                    <VListItem
-                      prepend-icon="tabler-file-type-pdf"
-                      title="PDF"
-                      @click="exportToPdf(selectedExportRows)"
-                    />
-                  </VList>
-                </VMenu>
-
-                <VListItem
-                  v-if="$can('delete', 'acl-roles')"
-                  @click="deleteSelected"
-                >
-                  <template #prepend>
-                    <VIcon
-                      icon="tabler-trash"
-                      color="#FF4C51"
-                    />
-                  </template>
-                  Delete
-                </VListItem>
-              </VList>
-            </VMenu>
+        <template #cell-userRoleName="{ row }">
+          <div class="d-flex flex-column">
+            <span class="font-weight-medium">{{ row.userRoleName }}</span>
+            <span class="text-xs text-disabled">ID: {{ row.userRoleID }}</span>
           </div>
-        </div>
-      </VCard>
+        </template>
+
+        <template #cell-ISDefault="{ row }">
+          <VChip
+            :color="row.ISDefault === 'Y' ? 'primary' : 'secondary'"
+            size="small"
+            label
+          >
+            {{ row.ISDefault === 'Y' ? 'Default' : 'Custom' }}
+          </VChip>
+        </template>
+
+        <template #cell-actions="{ row }">
+          <div class="d-flex align-center gap-x-1">
+            <IconBtn
+              v-if="$can('read', 'acl-roles')"
+              title="View"
+              color="secondary"
+              @click="openViewRoleForm(row)"
+            >
+              <VIcon
+                size="22"
+                icon="tabler-eye"
+              />
+            </IconBtn>
+            <IconBtn
+              v-if="$can('update', 'acl-roles')"
+              title="Edit"
+              color="#00BAD1"
+              @click="openEditRoleForm(row)"
+            >
+              <VIcon
+                size="22"
+                icon="tabler-pencil"
+              />
+            </IconBtn>
+            <IconBtn
+              v-if="$can('delete', 'acl-roles')"
+              title="Delete"
+              color="#FF4C51"
+              @click="removeRole(row)"
+            >
+              <VIcon
+                size="22"
+                icon="tabler-trash"
+              />
+            </IconBtn>
+          </div>
+        </template>
+      </CimhDataTable>
 
       <VCard
         v-else-if="showRoleFormView"

@@ -48,7 +48,7 @@ const headers = [
 const {
   data: invoiceData,
   execute: fetchInvoices,
-} = await useApi(createUrl('/apps/invoice', {
+} = useApi(createUrl('/apps/invoice', {
   query: {
     q: searchQuery,
     status: selectedStatus,
@@ -59,8 +59,8 @@ const {
   },
 }))
 
-const invoices = computed(() => invoiceData.value.invoices)
-const totalInvoices = computed(() => invoiceData.value.totalInvoices)
+const invoices = computed(() => invoiceData.value?.invoices ?? [])
+const totalInvoices = computed(() => invoiceData.value?.totalInvoices ?? 0)
 
 // 👉 Invoice balance variant resolver
 const resolveInvoiceBalanceVariant = (balance, total) => {

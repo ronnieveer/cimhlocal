@@ -19,13 +19,24 @@ const { confirmLeave } = useUnsavedChangesGuard()
 
 const columns = [
   { title: 'ID', key: 'advSchedulingMasterID', width: '7%', class: 'cimh-table__cell-fixed' },
-  { title: 'Employee', key: 'employeeName', width: 180 },
-  { title: 'Advance Amount', key: 'advAmtTaken', align: 'end', width: 120 },
-  { title: 'Advance Date', key: 'advAmtTakenDate', width: 120 },
-  { title: 'Return/Month', key: 'returnAmtPerMonth', align: 'end', width: 110 },
-  { title: 'From Date', key: 'fromDate', width: 110 },
+  { title: 'Employee', key: 'employeeName', width: 150 },
+  { title: 'Center', key: 'centerName', width: 130 },
+  { title: 'Advance Month', key: 'fromDate', width: 110, value: row => row.fromDate?.slice?.(0, 7) || '—' },
+  { title: 'Total Advance', key: 'advAmtTaken', align: 'end', width: 110, value: row => formatMoney(row.advAmtTaken) },
+  { title: 'Monthly Deduction', key: 'returnAmtPerMonth', align: 'end', width: 120, value: row => formatMoney(row.returnAmtPerMonth) },
+  { title: 'Returned', key: 'returnedAdvance', align: 'end', width: 100, value: row => formatMoney(row.returnedAdvance) },
+  { title: 'Pending', key: 'pendingAdvance', align: 'end', width: 100, value: row => formatMoney(row.pendingAdvance) },
   { title: 'Status', key: 'status', align: 'center', width: 90, class: 'cimh-table__status-cell' },
   { title: 'Actions', key: 'actions', sortable: false, align: 'left', width: 110, class: 'cimh-table__actions-cell' },
+]
+
+const historyHeaders = [
+  { title: 'Month', key: 'fromDate' },
+  { title: 'Total Taken', key: 'advAmtTaken' },
+  { title: 'Monthly Deduction', key: 'returnAmtPerMonth' },
+  { title: 'Returned', key: 'returnedAdvance' },
+  { title: 'Pending', key: 'pendingAdvance' },
+  { title: 'Status', key: 'status' },
 ]
 
 const table = useDataTable({
@@ -36,10 +47,30 @@ const table = useDataTable({
   sortColumns: {
     advSchedulingMasterID: 'advSchedulingMasterID',
     advAmtTaken: 'advAmtTaken',
+    returnAmtPerMonth: 'returnAmtPerMonth',
     fromDate: 'fromDate',
     status: 'status',
   },
   columns,
+  filters: [
+    {
+      key: 'advanceStatus',
+      label: 'Advance Status',
+      type: 'select',
+      param: 'advanceStatus',
+      options: [{ title: 'Pending', value: 'pending' }, { title: 'Completed', value: 'completed' }],
+      accessor: row => (Number(row.pendingAdvance) > 0 ? 'pending' : 'completed'),
+      match: (row, value) => (Number(row.pendingAdvance) > 0 ? 'pending' : 'completed') === value,
+    },
+    {
+      key: 'empID',
+      label: 'Employee',
+      type: 'select',
+      param: 'empID',
+      options: () => empOptions.value,
+      accessor: row => row.empID,
+    },
+  ],
   searchPlaceholder: 'Search Advance Scheduling',
   reportTitle: 'Advance Scheduling Report',
   bulkDeleteNoun: 'advance scheduling',
@@ -65,6 +96,30 @@ const loadOptions = async () => {
 
 onMounted(loadOptions)
 
+const advanceHistory = ref([])
+const historyLoading = ref(false)
+
+const loadAdvanceHistory = async () => {
+  const empID = formModel.value?.empID
+
+  if (!empID) {
+    advanceHistory.value = []
+
+    return
+  }
+
+  historyLoading.value = true
+  try {
+    const response = await $api(`/adv-schedulings/employee/${empID}/history`)
+
+    advanceHistory.value = response?.history || []
+  } catch {
+    advanceHistory.value = []
+  } finally {
+    historyLoading.value = false
+  }
+}
+
 const formModel = ref({
   empID: null,
   advAmtTaken: 0,
@@ -76,6 +131,18 @@ const formModel = ref({
   remark: '',
   status: 1,
 })
+
+const advanceMonth = computed({
+  get: () => formModel.value.fromDate?.slice?.(0, 7) || '',
+  set: value => {
+    formModel.value.fromDate = value ? `${value}-01` : ''
+  },
+})
+
+const formPendingAdvance = computed(() => Number(recordBeingEdited.value?.pendingAdvance || 0))
+const formReturnedAdvance = computed(() => Number(recordBeingEdited.value?.returnedAdvance || 0))
+
+watch(() => formModel.value.empID, loadAdvanceHistory)
 
 const {
   errors: precogErrors,
@@ -141,6 +208,7 @@ const openEdit = async row => {
     }
     original.value = JSON.parse(JSON.stringify(formModel.value))
     version.value = schedule.version
+    await loadAdvanceHistory()
   } catch {
     fireErrorAlert('Unable to load the record. Please try again.')
     
@@ -231,6 +299,18 @@ const statusLabel = v => (v === 1 ? 'Active' : v === 0 ? 'Inactive' : 'Deleted')
               Add
             </VBtn>
           </template>
+          <template #cell-fromDate="{ row }">
+            {{ row.fromDate ? String(row.fromDate).slice(0, 7) : '—' }}
+          </template>
+          <template #cell-pendingAdvance="{ row }">
+            <VChip
+              :color="Number(row.pendingAdvance) > 0 ? 'warning' : 'success'"
+              size="small"
+              label
+            >
+              {{ formatMoney(row.pendingAdvance) }}
+            </VChip>
+          </template>
           <template #cell-status="{ row }">
             <VChip
               :color="row.status === 1 ? 'success' : 'error'"
@@ -318,6 +398,33 @@ const statusLabel = v => (v === 1 ? 'Active' : v === 0 ? 'Inactive' : 'Deleted')
                 @update:model-value="validatePrecog('empID')"
                 @blur="validatePrecog('empID', { immediate: true })"
               />
+              <VRow class="mt-2">
+                <VCol
+                  cols="12"
+                  md="6"
+                >
+                  <AppTextField
+                    :model-value="formatMoney(formReturnedAdvance)"
+                    label="Already Returned"
+                    readonly
+                    density="comfortable"
+                    persistent-hint
+                    hint="Salary deductions and return vouchers"
+                  />
+                </VCol>
+                <VCol
+                  cols="12"
+                  md="6"
+                >
+                  <AppTextField
+                    :model-value="formatMoney(formPendingAdvance)"
+                    label="Pending Advance"
+                    readonly
+                    density="comfortable"
+                    color="warning"
+                  />
+                </VCol>
+              </VRow>
               <VRow class="mt-4">
                 <VCol
                   cols="12"
@@ -369,10 +476,10 @@ const statusLabel = v => (v === 1 ? 'Active' : v === 0 ? 'Inactive' : 'Deleted')
                   md="4"
                 >
                   <AppTextField
-                    v-model="formModel.fromDate"
+                    v-model="advanceMonth"
                     :error-messages="precogErrors.fromDate"
-                    label="From Date"
-                    type="date"
+                    label="Advance From Month"
+                    type="month"
                     density="comfortable"
                     :rules="[requiredValidator]"
                     @update:model-value="validatePrecog('fromDate')"
@@ -431,6 +538,43 @@ const statusLabel = v => (v === 1 ? 'Active' : v === 0 ? 'Inactive' : 'Deleted')
               </VRow>
 
               <VDivider class="mt-6" />
+              <div class="mt-4">
+                <div class="text-subtitle-2 mb-2">
+                  Previous advances for this employee
+                  <span
+                    v-if="historyLoading"
+                    class="text-caption text-medium-emphasis"
+                  >
+                    (loading...)
+                  </span>
+                </div>
+                <VDataTable
+                  :headers="historyHeaders"
+                  :items="advanceHistory"
+                  density="compact"
+                  hide-default-footer
+                  no-data-text="No previous advances found."
+                >
+                  <template #item.fromDate="{ item }">
+                    {{ item.fromDate ? String(item.fromDate).slice(0, 7) : '—' }}
+                  </template>
+                  <template #item.advAmtTaken="{ item }">
+                    {{ formatMoney(item.advAmtTaken) }}
+                  </template>
+                  <template #item.returnAmtPerMonth="{ item }">
+                    {{ formatMoney(item.returnAmtPerMonth) }}
+                  </template>
+                  <template #item.returnedAdvance="{ item }">
+                    {{ formatMoney(item.returnedAdvance) }}
+                  </template>
+                  <template #item.pendingAdvance="{ item }">
+                    {{ formatMoney(item.pendingAdvance) }}
+                  </template>
+                  <template #item.status="{ item }">
+                    {{ item.status === 1 ? 'Active' : item.status === 0 ? 'Inactive' : 'Deleted' }}
+                  </template>
+                </VDataTable>
+              </div>
               <div class="d-flex justify-center gap-2 mt-4">
                 <VBtn
                   type="button"

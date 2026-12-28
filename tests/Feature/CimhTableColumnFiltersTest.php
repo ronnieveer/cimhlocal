@@ -2,6 +2,8 @@
 
 namespace Tests\Feature;
 
+use App\Models\EmpMaster;
+use App\Models\EmpWorkDetail;
 use App\Models\ItemCategoryMaster;
 use App\Models\ItemMaster;
 use App\Models\LeaveTypeMaster;
@@ -138,5 +140,67 @@ class CimhTableColumnFiltersTest extends TestCase
             ['New Year', 'Republic Day'],
             $this->names($response, 'occationName'),
         );
+    }
+
+    public function test_employee_column_filters_support_name_work_details_and_multiple_conditions(): void
+    {
+        $this->loginAsAdmin();
+
+        $rahul = EmpMaster::create([
+            'empCode' => 'E1001',
+            'empFirstName' => 'Rahul',
+            'empLastName' => 'Sharma',
+            'empFatherName' => 'Sunil',
+            'gender' => 1,
+            'marritalStatus' => 1,
+            'dateOfBirth' => '1990-01-01',
+            'bloodGroup' => 1,
+            'residentType' => 1,
+            'agencyemp' => 0,
+            'status' => 1,
+            'createdUser' => 1,
+            'createdDateTime' => now(),
+            'modifiedUser' => 1,
+            'modifiedDateTime' => now(),
+        ]);
+
+        $priya = EmpMaster::create([
+            'empCode' => 'E1002',
+            'empFirstName' => 'Priya',
+            'empLastName' => 'Nair',
+            'empFatherName' => 'Rajan',
+            'gender' => 2,
+            'marritalStatus' => 1,
+            'dateOfBirth' => '1992-05-10',
+            'bloodGroup' => 1,
+            'residentType' => 1,
+            'agencyemp' => 0,
+            'status' => 1,
+            'createdUser' => 1,
+            'createdDateTime' => now(),
+            'modifiedUser' => 1,
+            'modifiedDateTime' => now(),
+        ]);
+
+        EmpWorkDetail::create(['empID' => $rahul->empID, 'centerID' => 10, 'joiningDate' => '2024-01-15', 'status' => 1]);
+        EmpWorkDetail::create(['empID' => $priya->empID, 'centerID' => 11, 'joiningDate' => '2025-06-01', 'status' => 1]);
+
+        $byFirstName = $this->getJson('/api/salary-emp-details?employee=Rahul&employeeOp=contains')->assertOk()->json();
+        $this->assertSame([$rahul->empID], collect($byFirstName['data'])->pluck('empID')->all());
+
+        $byLastName = $this->getJson('/api/salary-emp-details?employee=Nair&employeeOp=contains')->assertOk()->json();
+        $this->assertSame([$priya->empID], collect($byLastName['data'])->pluck('empID')->all());
+
+        $byCode = $this->getJson('/api/salary-emp-details?employee=E1001&employeeOp=equals')->assertOk()->json();
+        $this->assertSame([$rahul->empID], collect($byCode['data'])->pluck('empID')->all());
+
+        $twoEmployeeFilters = $this->getJson('/api/salary-emp-details?employee[]=a&employeeOp[]=contains&employee[]=i&employeeOp[]=contains')->assertOk()->json();
+        $this->assertSame([$priya->empID], collect($twoEmployeeFilters['data'])->pluck('empID')->all());
+
+        $byCenter = $this->getJson('/api/salary-emp-details?centerID[]=10')->assertOk()->json();
+        $this->assertSame([$rahul->empID], collect($byCenter['data'])->pluck('empID')->all());
+
+        $byJoiningDate = $this->getJson('/api/salary-emp-details?joiningDateFrom=2025-01-01&joiningDateTo=2025-12-31')->assertOk()->json();
+        $this->assertSame([$priya->empID], collect($byJoiningDate['data'])->pluck('empID')->all());
     }
 }

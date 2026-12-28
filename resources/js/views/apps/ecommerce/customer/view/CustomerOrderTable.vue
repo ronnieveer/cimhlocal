@@ -50,7 +50,7 @@ const resolveStatus = status => {
 const {
   data: ordersData,
   execute: fetchOrders,
-} = await useApi(createUrl('/apps/ecommerce/orders', {
+} = useApi(createUrl('/apps/ecommerce/orders', {
   query: {
     q: searchQuery,
     page,

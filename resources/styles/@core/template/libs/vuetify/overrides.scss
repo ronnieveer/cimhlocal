@@ -1,11 +1,17 @@
 @use "@core-scss/base/utils";
 @use "@configured-variables" as variables;
 
-// 👉 Body
+// 👉 Global text scale
+// 88% root (14.08px) -> 13.2px body from the 15px / 0.9375rem design base.
+// Shared by both the main SPA and the standalone auth entry.
+:root {
+  font-size: 88%;
+}
 
-// set body font size 15px
+// 👉 Body
+// set body font size to the 15px design base, scaled by the global html root
 body {
-  font-size: 15px !important;
+  font-size: 0.9375rem !important;
 
   // We reduced this margin to get 40px input height
   .v-input--density-compact {

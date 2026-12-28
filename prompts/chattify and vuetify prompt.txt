@@ -1,0 +1,21 @@
+For the ticket management and messenger module, use Vuetify with Vue 3 and Inertia as the frontend component framework.
+
+Do not install or use Chatify's bundled messenger UI.
+
+Before deciding whether to install Chatify as a backend dependency, evaluate whether its messaging database and lifecycle can support our Discord-first architecture.
+
+Our requirements:
+1. Discord is the primary storage for message content and attachments.
+2. Laravel stores ticket metadata, Discord message IDs, synchronization status, assignments and work logs.
+3. Build custom Laravel messaging services and APIs if Chatify introduces unnecessary database duplication or architectural restrictions.
+4. Build the messenger UI using Vuetify components.
+5. Build custom ticket conversations, private support chats, organization-scoped groups, company broadcasts and AI chat tabs.
+6. Support real-time updates through the existing Laravel broadcasting infrastructure or Reverb.
+7. Keep the frontend reusable for future Flutter mobile integration.
+8. Maintain strict tenant isolation.
+
+Use Vuetify consistently across the dashboard, messenger, client portal, ticket management and reporting modules.
+
+Do not introduce another CSS component framework without first checking the existing project styles.
+
+Prioritize a clean, responsive, lightweight and customizable interface.

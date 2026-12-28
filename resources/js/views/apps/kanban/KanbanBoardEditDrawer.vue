@@ -1,7 +1,6 @@
 <script setup>
 import { Placeholder } from '@tiptap/extension-placeholder'
 import { TextAlign } from '@tiptap/extension-text-align'
-import { Underline } from '@tiptap/extension-underline'
 import { StarterKit } from '@tiptap/starter-kit'
 import {
   EditorContent,
@@ -147,7 +146,6 @@ const editor = useEditor({
       ],
     }),
     Placeholder.configure({ placeholder: 'Write a Comment...' }),
-    Underline,
   ],
 })
 

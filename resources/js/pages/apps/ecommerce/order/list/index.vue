@@ -127,7 +127,7 @@ const resolveStatus = status => {
 const {
   data: ordersData,
   execute: fetchOrders,
-} = await useApi(createUrl('/apps/ecommerce/orders', {
+} = useApi(createUrl('/apps/ecommerce/orders', {
   query: {
     q: searchQuery,
     page,
@@ -137,8 +137,8 @@ const {
   },
 }))
 
-const orders = computed(() => ordersData.value.orders)
-const totalOrder = computed(() => ordersData.value.total)
+const orders = computed(() => ordersData.value?.orders ?? [])
+const totalOrder = computed(() => ordersData.value?.total ?? 0)
 
 const deleteOrder = async id => {
   await $api(`/apps/ecommerce/orders/${ id }`, { method: 'DELETE' })
@@ -231,7 +231,7 @@ const deleteOrder = async id => {
             />
             <VBtn
               variant="tonal"
-              color="secondary"
+              color="success"
               prepend-icon="tabler-upload"
               text="Export"
             />

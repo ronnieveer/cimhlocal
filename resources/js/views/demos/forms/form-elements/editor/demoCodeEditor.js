@@ -63,7 +63,6 @@ const basicEditorContent = ref(\`
 export const customEditor = { ts: `<script setup lang="ts">
 import { Placeholder } from '@tiptap/extension-placeholder'
 import { TextAlign } from '@tiptap/extension-text-align'
-import { Underline } from '@tiptap/extension-underline'
 import { StarterKit } from '@tiptap/starter-kit'
 import { EditorContent, useEditor } from '@tiptap/vue-3'
 
@@ -106,7 +105,6 @@ const editor = useEditor({
     Placeholder.configure({
       placeholder: 'Write something here...',
     }),
-    Underline,
   ],
 })
 </script>
@@ -332,7 +330,6 @@ const editor = useEditor({
 `, js: `<script setup>
 import { Placeholder } from '@tiptap/extension-placeholder'
 import { TextAlign } from '@tiptap/extension-text-align'
-import { Underline } from '@tiptap/extension-underline'
 import { StarterKit } from '@tiptap/starter-kit'
 import {
   EditorContent,
@@ -379,7 +376,6 @@ const editor = useEditor({
       ],
     }),
     Placeholder.configure({ placeholder: 'Write something here...' }),
-    Underline,
   ],
 })
 </script>

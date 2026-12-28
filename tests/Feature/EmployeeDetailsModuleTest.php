@@ -455,6 +455,36 @@ class EmployeeDetailsModuleTest extends TestCase
         $this->assertTrue(collect($payload['relations'])->contains('relationID', $relation->relationID));
     }
 
+    public function test_dependencies_can_skip_unused_cities(): void
+    {
+        $this->login($this->adminUser());
+
+        $payload = $this->getJson('/api/salary-emp-details/dependencies?skip_cities=1')->assertOk()->json();
+
+        $this->assertArrayNotHasKey('cities', $payload);
+        $this->assertArrayHasKey('centers', $payload);
+        $this->assertArrayHasKey('educationTypes', $payload);
+    }
+
+    public function test_dependencies_payload_survives_serialized_cache(): void
+    {
+        $this->login($this->adminUser());
+
+        config([
+            'cache.stores.array.serialize' => true,
+            'cache.stores.array.serializable_classes' => false,
+        ]);
+        cache()->forgetDriver('array');
+
+        $first = $this->getJson('/api/salary-emp-details/dependencies?skip_cities=1')->assertOk()->json();
+        $cached = $this->getJson('/api/salary-emp-details/dependencies?skip_cities=1')->assertOk()->json();
+
+        $this->assertSame($first, $cached);
+        $this->assertIsArray($cached['bloodGroups']);
+        $this->assertIsArray($cached['qualifications']);
+        $this->assertArrayNotHasKey('__PHP_Incomplete_Class_Name', $cached['bloodGroups']);
+    }
+
     public function test_dependencies_expose_center_company_and_designation_department_links(): void
     {
         $company = $this->company();

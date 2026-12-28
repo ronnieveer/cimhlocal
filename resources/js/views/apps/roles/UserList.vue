@@ -50,7 +50,7 @@ const headers = [
 const {
   data: usersData,
   execute: fetchUsers,
-} = await useApi(createUrl('/apps/users', {
+} = useApi(createUrl('/apps/users', {
   query: {
     q: searchQuery,
     status: selectedStatus,
@@ -63,8 +63,8 @@ const {
   },
 }))
 
-const users = computed(() => usersData.value.users)
-const totalUsers = computed(() => usersData.value.totalUsers)
+const users = computed(() => usersData.value?.users ?? [])
+const totalUsers = computed(() => usersData.value?.totalUsers ?? 0)
 
 // 👉 search filters
 const roles = [

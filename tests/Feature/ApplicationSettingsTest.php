@@ -4,6 +4,8 @@ namespace Tests\Feature;
 
 use App\Models\ApplicationSetting;
 use App\Models\BloodGroupMaster;
+use App\Models\EmpContactDetail;
+use App\Models\EmpMaster;
 use App\Models\Role;
 use App\Models\User;
 use App\Services\AI\BackupService;
@@ -368,6 +370,101 @@ class ApplicationSettingsTest extends TestCase
         $this->getJson('/api/auth/me')
             ->assertOk()
             ->assertJsonPath('uiSettings.wrapTableText', true);
+    }
+
+    public function test_employee_name_detail_defaults_to_code_and_accepts_one_selection(): void
+    {
+        $this->login($this->adminUser());
+
+        $this->getJson('/api/application-settings')
+            ->assertOk()
+            ->assertJsonPath('settings.empNameDetail', 'code');
+
+        $this->getJson('/api/auth/me')
+            ->assertOk()
+            ->assertJsonPath('uiSettings.employeeNameDetail', 'code');
+
+        $this->putJson('/api/application-settings', [
+            'empInitialCode' => 'CIMH',
+            'empNameDetail' => 'email',
+            'version' => 1,
+        ])->assertOk()
+            ->assertJsonPath('settings.empNameDetail', 'email');
+
+        $this->getJson('/api/auth/me')
+            ->assertOk()
+            ->assertJsonPath('uiSettings.employeeNameDetail', 'email');
+
+        $this->putJson('/api/application-settings', [
+            'empInitialCode' => 'CIMH',
+            'empNameDetail' => 'mobile',
+            'version' => 2,
+        ])->assertOk()
+            ->assertJsonPath('settings.empNameDetail', 'mobile');
+
+        // "None" shows nothing under the employee name.
+        $this->putJson('/api/application-settings', [
+            'empInitialCode' => 'CIMH',
+            'empNameDetail' => 'none',
+            'version' => 3,
+        ])->assertOk()
+            ->assertJsonPath('settings.empNameDetail', 'none');
+    }
+
+    public function test_employee_name_detail_rejects_invalid_values(): void
+    {
+        $this->login($this->adminUser());
+
+        $this->putJson('/api/application-settings', [
+            'empInitialCode' => 'CIMH',
+            'empNameDetail' => 'all',
+            'version' => 1,
+        ])->assertStatus(422)->assertJsonValidationErrors('empNameDetail');
+
+        $this->putJson('/api/application-settings', [
+            'empInitialCode' => 'CIMH',
+            'empNameDetail' => ['code', 'email'],
+            'version' => 1,
+        ])->assertStatus(422)->assertJsonValidationErrors('empNameDetail');
+    }
+
+    public function test_employee_list_includes_contact_details_for_name_sublines(): void
+    {
+        $this->login($this->adminUser());
+
+        $employee = EmpMaster::create([
+            'empCode' => 'CIMH0000123',
+            'empFirstName' => 'Anita',
+            'empLastName' => 'Rao',
+            'empFatherName' => 'Ramesh',
+            'gender' => 2,
+            'marritalStatus' => 1,
+            'dateOfBirth' => '1991-04-05',
+            'bloodGroup' => 1,
+            'residentType' => 1,
+            'agencyemp' => 0,
+            'status' => 1,
+            'createdUser' => 1,
+            'createdDateTime' => now(),
+            'modifiedUser' => 1,
+            'modifiedDateTime' => now(),
+        ]);
+
+        EmpContactDetail::create([
+            'empID' => $employee->empID,
+            'emailID1' => 'anita.rao@hospital.com',
+            'mobNo1' => 9876543210,
+            'status' => 1,
+            'createdUser' => 1,
+            'createdDateTime' => now(),
+        ]);
+
+        $response = $this->getJson('/api/salary-emp-details')->assertOk()->json();
+        $row = collect($response['data'])->firstWhere('empID', $employee->empID);
+
+        $this->assertNotNull($row);
+        $this->assertSame('anita.rao@hospital.com', $row['contact_details'][0]['emailID1']);
+        $this->assertSame(9876543210, $row['contact_details'][0]['mobNo1']);
     }
 
     private function writableFolder(): string

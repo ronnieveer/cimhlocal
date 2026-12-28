@@ -8,6 +8,8 @@ const { success: toastSuccess, error: toastError } = useToast()
 const centers = computed(() => authStore.centers)
 const activeCenter = computed(() => authStore.activeCenter)
 
+const centerLabel = center => [center?.companyShortName, center?.centerName].filter(Boolean).join(' - ')
+
 const switchCenter = async center => {
   if (center.centerID === authStore.activeCenterId)
     return
@@ -52,7 +54,7 @@ const switchCenter = async center => {
           v-bind="props"
           type="button"
           class="me-1"
-          :aria-label="`Active center: ${activeCenter?.companyShortName} - ${activeCenter?.centerName}`"
+          :aria-label="`Active center: ${centerLabel(activeCenter)}`"
           style="color: rgba(var(--v-theme-on-surface), var(--v-high-emphasis-opacity)); caret-color: rgba(var(--v-theme-on-surface), var(--v-high-emphasis-opacity)); background: none; border: none; padding: 0; cursor: pointer; display: inline-flex; align-items: center;"
         >
           <VIcon
@@ -61,7 +63,7 @@ const switchCenter = async center => {
           />
 
           <span class="center-label d-none d-md-inline-flex ms-1 font-weight-medium">
-            {{ activeCenter?.companyShortName }} - {{ activeCenter?.centerName }}
+            {{ centerLabel(activeCenter) }}
           </span>
 
           <VTooltip
@@ -91,7 +93,7 @@ const switchCenter = async center => {
           </template>
 
           <VListItemTitle>
-            {{ center.companyShortName }} - {{ center.centerName }}{{ center.is_main ? ' (Main)' : '' }}
+            {{ centerLabel(center) }}{{ center.is_main ? ' (Main)' : '' }}
           </VListItemTitle>
         </VListItem>
       </VList>

@@ -1,0 +1,1641 @@
+# MASTER EXECUTION PROMPT — BUILD COMPLETE NATIVE LARAVEL MESSENGER (OPTION C)
+
+## PROJECT
+
+Project directory:
+
+`C:\herd\cimhlocal`
+
+Project type: Existing Laravel + Vue 3 SPA business application.
+
+## 1. YOUR MISSION
+
+You are the lead Laravel architect, senior PHP developer, Vue 3 developer, database engineer, security engineer and QA engineer responsible for implementing a complete production-quality internal messaging application inside my existing application.
+
+I am authorizing **Option C: A completely custom Laravel messaging backend with MySQL storage and a custom Vue 3 + Vuetify 3 frontend.**
+
+This is an implementation task, not another research or planning task.
+
+Your responsibility is to implement, integrate, test, debug and deliver a working messenger.
+
+Do not stop after creating documentation, database designs, migration files, mockups, static frontend screens or sample APIs.
+
+Continue through implementation and verification until the acceptance criteria in this prompt are satisfied, or a genuine external/environmental blocker prevents further progress.
+
+Do not ask me to approve each ordinary implementation phase. You are authorized to make normal development decisions within the boundaries below.
+
+Ask for my approval only when an action is genuinely destructive, requires paid external services, changes production infrastructure in a potentially disruptive way, or requires a business/privacy decision that cannot safely be assumed.
+
+If you encounter a blocker, implement everything that does not depend on it, document the exact blocker, and provide a working fallback wherever reasonably possible.
+
+---
+
+# 2. EXISTING PROJECT — PRESERVE IT
+
+The application already exists and is working.
+
+The latest project inspection reported:
+
+| Component | Existing version |
+|---|---|
+| PHP | 8.4.24 |
+| Laravel | 13.40.0 |
+| Vue | 3.5.46 |
+| Vuetify | 3.10.8 |
+| Pinia | 3.0.3 |
+| Vite | 7.3.8 |
+| Database | MySQL |
+
+Recheck the actual installed versions before implementation. Do not assume that this report is newer than the live project state.
+
+Existing architecture:
+
+- Laravel backend.
+- Vue 3 SPA.
+- Vuetify 3 UI.
+- Pinia state management.
+- Vite build system.
+- Session-based authentication.
+- CSRF protection.
+- Custom authorization through `PermissionService`.
+- Existing `can:` middleware.
+- Existing AI functionality and AI chat interface.
+- Existing database-backed session, queue and cache configuration.
+- Existing idempotency middleware and `idempotency_keys` table.
+
+The existing API route structure uses middleware including:
+
+- `web`
+- `auth`
+- `auth.active`
+- `idempotency`
+- `can:`
+
+Follow the existing application conventions.
+
+### Absolutely do not:
+
+- Migrate the application to Inertia.
+- Replace Vue 3.
+- Replace Vuetify 3.
+- Introduce Tailwind CSS.
+- Introduce Livewire.
+- Create a separate frontend application.
+- Replace existing authentication.
+- Replace the existing ACL.
+- Replace the existing AI functionality.
+- Break existing application modules.
+- Introduce mandatory Redis.
+- Introduce Discord.
+- Install Chatify.
+
+This is a new module inside the existing application.
+
+---
+
+# 3. FINAL ARCHITECTURE — FOLLOW THIS
+
+Implement the following architecture:
+
+**Frontend**
+- Vue 3.
+- Vuetify 3.
+- Pinia.
+- Existing Vite setup.
+- Custom reusable Vue components.
+
+**Backend**
+- Native Laravel controllers.
+- Laravel Form Requests.
+- Laravel services.
+- Eloquent models.
+- Laravel policies and existing ACL.
+- Laravel events and notifications.
+- Database transactions.
+- Queue jobs where necessary.
+
+**Database**
+- MySQL.
+- Native messenger-specific tables.
+- Message bodies and conversation content stored in MySQL.
+- No Discord storage.
+- No external messaging provider.
+
+**Realtime**
+- Laravel Reverb.
+- Laravel Echo.
+- Private broadcasting channels.
+- Database-backed queue initially, if appropriate.
+- No mandatory Redis.
+
+**File storage**
+- Laravel private filesystem disk.
+- Private attachment download/view endpoints.
+- No public attachment URLs by default.
+- Storage abstraction so S3-compatible storage can be introduced later.
+
+**Authentication**
+- Existing Laravel session authentication.
+- Existing CSRF protection.
+- Existing authenticated application users.
+
+**Authorization**
+- Existing `PermissionService`.
+- Existing `can:` middleware.
+- Laravel policies and explicit conversation membership checks.
+
+The messenger must work without requiring users to register for another service.
+
+---
+
+# 4. USE THE EXISTING ARCHITECTURE DOCUMENTS
+
+Before implementation, read the following files completely:
+
+- `docs/messenger/chatify-vs-custom-assessment.md`
+- `docs/messenger/revised-messenger-architecture.md`
+- `docs/messenger/revised-messenger-database-design.md`
+- `docs/messenger/revised-messenger-implementation-plan.md`
+
+These documents represent the latest Option C decision.
+
+Use them as the starting design, but validate them against the actual current application.
+
+Do not blindly follow outdated Discord-era documents.
+
+If the latest documents contain an incorrect assumption, fix it and document the reason.
+
+Create or update:
+
+`docs/messenger/implementation-report.md`
+
+This should become the final source of truth for the implemented messenger.
+
+---
+
+# 5. REMOVE THE ABANDONED ARCHITECTURES
+
+Discord and Chatify are no longer part of the implementation.
+
+Do not install:
+
+- `munafio/chatify`
+- Discord bots or libraries.
+- Discord API integrations.
+- Discord Gateway clients.
+- Sanctum solely for the abandoned Chatify architecture.
+- Pusher as an unnecessary paid service.
+
+Remove obsolete Discord-only architecture references from active implementation documentation.
+
+Keep useful historical assessment documents if needed, but clearly mark them as superseded.
+
+Do not delete unrelated historical project files or third-party references.
+
+Do not remove useful general-purpose functionality such as queues, events, notifications or idempotency handling.
+
+The final working application must not depend on Discord or Chatify.
+
+---
+
+# 6. BUILD A COMPLETE MESSAGING BACKEND
+
+Create a clean and maintainable Laravel messenger module.
+
+Follow existing project MVC conventions.
+
+Suggested organization (adapt to the actual project structure):
+
+- `app/Models/Messenger/`
+- `app/Services/Messenger/`
+- `app/Http/Controllers/Messenger/`
+- `app/Http/Requests/Messenger/`
+- `app/Policies/Messenger/`
+- `app/Events/Messenger/`
+- `app/Jobs/Messenger/`
+- `app/Notifications/Messenger/`
+- `app/Enums/Messenger/`
+
+Do not put all business logic in controllers.
+
+Use service classes for operations such as:
+
+- ConversationService
+- MessageService
+- GroupService
+- AttachmentService
+- ReadReceiptService
+- PresenceService
+- NotificationService
+- RetentionService
+- MessengerPermissionService
+- SearchService
+
+These are suggested responsibilities, not mandatory class names. Follow existing naming conventions.
+
+Keep business rules centralized and testable.
+
+## 6.1 Direct messages
+
+Implement one-to-one messaging between authenticated application users.
+
+Required:
+
+- Search users.
+- Start a new conversation.
+- Prevent duplicate direct conversations.
+- Retrieve existing conversations.
+- Send and receive messages.
+- Display conversation list.
+- Display last-message preview.
+- Display last-message timestamp.
+- Display unread count.
+- Show online/offline status.
+- Show the other user's profile/avatar.
+- Support message pagination.
+- Load older messages without reloading the whole conversation.
+- Resume existing conversations.
+- Support blocking or disabling conversations where required by existing ACL/business rules.
+
+A user must not be able to create duplicate one-to-one conversations by repeatedly clicking New Chat.
+
+Use database constraints or transaction-safe logic to enforce uniqueness.
+
+## 6.2 Group messaging
+
+Implement full group conversations.
+
+Features:
+
+- Create a group.
+- Set group name.
+- Upload/change group image.
+- Add participants.
+- Remove participants.
+- Leave a group.
+- View group members.
+- View group member count.
+- Group administrator.
+- Multiple administrators if appropriate.
+- Moderator role.
+- Regular member role.
+- Group description.
+- Group creation time.
+- Group settings.
+- Group activity.
+
+### Group permissions
+
+Implement explicit server-side permissions.
+
+Suggested roles:
+
+**Owner**
+- Full control.
+- Change group information.
+- Manage administrators.
+- Add/remove participants.
+- Change group permissions.
+- Delete/archive group according to defined rules.
+
+**Administrator**
+- Manage group information.
+- Add/remove permitted participants.
+- Manage messages where authorized.
+- Moderate the group.
+
+**Moderator**
+- Moderate messages.
+- Manage participants only where permitted.
+- Cannot remove the owner or override owner permissions.
+
+**Member**
+- Read group messages.
+- Send messages if allowed.
+- Reply to messages.
+- Share permitted attachments.
+- Leave the group.
+
+Make permissions configurable where practical.
+
+A frontend button being hidden is not authorization. Every action must be checked on the backend.
+
+Prevent unauthorized users from accessing group messages or attachments after leaving or being removed, subject to the defined historical-access policy.
+
+## 6.3 Saved Messages / Self Chat
+
+Implement Telegram-style Saved Messages.
+
+Each user must have a personal private conversation with themselves.
+
+Features:
+
+- Personal notes.
+- Saved messages.
+- Saved attachments.
+- Message bookmarks.
+- Search within saved messages.
+- Access saved messages from the main conversation list.
+
+Privacy requirements:
+
+- Only the owner can access saved messages.
+- Other users must never be able to access them.
+- Saved messages must not appear in ordinary user searches.
+- Saved-message permissions must be enforced server-side.
+
+## 6.4 Message functionality
+
+Implement:
+
+- Text messages.
+- Emoji.
+- Replies.
+- Message editing.
+- Message deletion.
+- Forwarding.
+- Message reactions.
+- Message pinning where permitted.
+- Message timestamps.
+- Delivery state.
+- Read/seen state.
+- Message ownership.
+- Attachment messages.
+- Message pagination.
+- Conversation search.
+
+### Editing
+
+- Only authorized users can edit a message.
+- Record edit timestamps.
+- Maintain edit history where appropriate.
+- Prevent editing another user's message without moderator/admin permission.
+
+### Deletion
+
+Support:
+
+- Delete for me.
+- Delete for everyone, where authorized.
+- Moderator/admin deletion where permitted.
+- Deleted-message placeholder/tombstone when required for conversation consistency.
+
+Define what happens to replies and attachments when a message is deleted.
+
+Do not leave inaccessible or orphaned attachment files.
+
+### Forwarding
+
+Allow forwarding messages to other permitted conversations.
+
+Maintain appropriate original-message attribution without exposing private conversation information to unauthorized recipients.
+
+### Reactions
+
+Support adding and removing emoji reactions.
+
+Prevent duplicate reactions from the same user on the same message.
+
+### Pinning
+
+Allow authorized users to pin/unpin messages.
+
+Support pinned-message retrieval.
+
+---
+
+# 7. ATTACHMENTS AND MEDIA
+
+Build a secure attachment system.
+
+Supported types:
+
+- Images: JPG, JPEG, PNG, GIF, WEBP.
+- Documents: PDF, DOC, DOCX, XLS, XLSX, TXT, CSV.
+- Audio.
+- Voice notes.
+- Video, subject to configurable limits.
+
+Do not allow dangerous file types such as executable files or scripts.
+
+## Storage
+
+Use Laravel private filesystem storage.
+
+Do not use the public disk for private conversation attachments.
+
+Do not expose physical storage paths or direct public URLs.
+
+Create an attachment abstraction so storage can later be changed to S3-compatible storage without changing the messaging business logic.
+
+## Upload functionality
+
+Implement:
+
+- Upload progress.
+- File validation.
+- MIME validation.
+- File size validation.
+- Safe generated filenames.
+- Attachment metadata.
+- Image preview.
+- Document preview/download.
+- Audio playback.
+- Video preview where supported.
+- Attachment deletion.
+- Attachment authorization.
+- Upload failure handling.
+- Cleanup of orphaned files.
+
+Check the actual file MIME type rather than trusting the browser-provided extension.
+
+Serve attachments through authorized Laravel endpoints or short-lived protected delivery mechanisms.
+
+Verify that the requesting user is an authorized conversation participant before serving any file.
+
+## Security
+
+Protect against:
+
+- Path traversal.
+- Malicious uploads.
+- Executable files.
+- MIME spoofing.
+- Unauthorized attachment access.
+- Direct storage URL exposure.
+- Oversized files.
+- Duplicate upload submissions.
+
+Create an antivirus scanning integration point.
+
+If malware scanning software is unavailable in the development environment, implement safe upload validation and quarantine-compatible design, document the missing scanner, and do not claim malware scanning is active.
+
+---
+
+# 8. REAL-TIME MESSAGING — REVERB + ECHO
+
+Implement Laravel Reverb and Laravel Echo.
+
+First verify the installed Laravel version's official Reverb compatibility and the compatible Echo/Vite dependencies.
+
+Install compatible versions only.
+
+Do not blindly copy old Laravel broadcasting instructions.
+
+Use the existing session-authenticated user.
+
+Do not introduce Sanctum or JWT unless an independently justified requirement is discovered and approved.
+
+## Required real-time events
+
+Implement:
+
+1. New message.
+2. Message edited.
+3. Message deleted.
+4. Message reaction added/removed.
+5. Message pinned/unpinned.
+6. Typing started.
+7. Typing stopped.
+8. Message read.
+9. User online.
+10. User offline.
+11. Group participant added.
+12. Group participant removed.
+13. Group information updated.
+14. Conversation updated.
+15. Unread count updated.
+16. Attachment message received.
+
+## Broadcasting requirements
+
+- Use private channels for individual conversations.
+- Use private channels for groups.
+- Authenticate channel subscriptions.
+- Verify conversation membership.
+- Prevent unauthorized subscriptions.
+- Do not broadcast private content to unrelated users.
+- Dispatch message events after successful database commit.
+- Use appropriate event payloads.
+- Avoid broadcasting unnecessary full message histories.
+
+### Message delivery
+
+A message must be saved successfully in MySQL before other users receive its confirmed-message event.
+
+Handle:
+
+- Duplicate submissions.
+- Simultaneous requests.
+- Database failures.
+- Broadcasting failures.
+- Retrying where appropriate.
+- Idempotency.
+
+Do not lose a saved message merely because a realtime connection is temporarily unavailable.
+
+The conversation must still be retrievable through the API after reconnecting.
+
+## Typing indicators
+
+- Use short-lived ephemeral events.
+- Do not store typing events permanently.
+- Automatically clear stale typing indicators.
+- Avoid sending a network event for every keystroke.
+- Debounce appropriately.
+
+## Presence
+
+Implement accurate online/offline status.
+
+Consider multiple browser tabs and devices.
+
+A user must not become offline simply because one tab disconnects while another remains connected.
+
+Use Reverb presence channels or an appropriate heartbeat/connection model.
+
+If a user disconnects unexpectedly, handle stale presence safely.
+
+Presence must not be represented by an unreliable permanent `is_online` database flag.
+
+---
+
+# 9. READ RECEIPTS AND UNREAD COUNTS
+
+Implement read tracking.
+
+Requirements:
+
+- Track the latest read message per user per conversation.
+- Support group read states.
+- Update read receipts in real time.
+- Calculate unread counts efficiently.
+- Mark messages read when the user opens/views a conversation according to a clearly defined rule.
+- Avoid marking messages as read merely because a conversation is present in a hidden browser tab.
+- Avoid updating every historical message unnecessarily.
+- Handle pagination correctly.
+
+Use indexed queries and efficient aggregate operations.
+
+For group conversations, support a way to view which participants have read a message, subject to privacy and group settings.
+
+---
+
+# 10. SEARCH
+
+Implement:
+
+- User search.
+- Conversation search.
+- Group search.
+- Message search.
+- Search within the active conversation.
+- Saved-message search.
+- Shared attachment search.
+
+Requirements:
+
+- Paginate search results.
+- Enforce conversation membership.
+- Do not reveal private messages in global search.
+- Do not expose saved messages to other users.
+- Escape search input safely.
+- Use appropriate MySQL indexes.
+- Use MySQL full-text indexes where appropriate and supported.
+- Avoid loading entire conversation histories.
+
+If an advanced search engine is not necessary, do not introduce Elasticsearch or another external service.
+
+---
+
+# 11. NOTIFICATIONS
+
+Implement application-level messaging notifications.
+
+Features:
+
+- New direct message.
+- New group message.
+- Unread conversation badge.
+- Unread total count.
+- Notification preferences.
+- Mute/unmute conversations.
+- Browser notifications where permission is granted.
+- Sound notification setting.
+- Avoid duplicate notifications.
+
+Do not send unnecessary notifications when a user is already actively viewing the relevant conversation.
+
+Respect notification preferences and group mute settings.
+
+Use the existing Laravel notification conventions.
+
+---
+
+# 12. SUPPORT TICKET INTEGRATION
+
+Inspect the existing ticket module before implementing this feature.
+
+The messenger must integrate with existing tickets.
+
+Requirements:
+
+- Every eligible ticket can have an associated conversation.
+- Existing ticket IDs must remain unchanged.
+- Authorized ticket participants can communicate.
+- Support staff can access only tickets they are authorized to handle.
+- Customers/users cannot access internal-only messages.
+- Internal staff notes must be separated from customer-visible messages.
+- Ticket status remains managed by the existing ticket module.
+- Ticket reports must continue working.
+- Conversation and ticket relationships must be explicit.
+- Avoid creating a second ticket/message implementation.
+
+Implement the correct authorization model for:
+
+- Customer-visible ticket messages.
+- Internal support notes.
+- Assigned staff.
+- Supervisors/administrators.
+- Other authorized ticket participants.
+
+Do not expose internal ticket notes to customers through the ordinary conversation API.
+
+Do not break the existing ticket module.
+
+---
+
+# 13. RETENTION, DELETION AND PRIVACY
+
+Message data is stored in MySQL.
+
+Attachments are stored in private filesystem storage.
+
+Implement configurable retention.
+
+Requirements:
+
+- Admin can configure message retention.
+- Admin can configure attachment retention.
+- Retention can be enabled or disabled.
+- Retention policies can be applied according to conversation type.
+- Expired messages and attachments can be cleaned up safely.
+- Deletion must coordinate database records and filesystem files.
+- Provide cleanup logs and error handling.
+- Provide a dry-run option for cleanup.
+- Prevent repeated deletion jobs from causing inconsistent data.
+- Support manual deletion according to permissions.
+
+**Default policy:** Automatic permanent deletion must remain disabled until an authorized administrator configures a retention period. Do not invent a deletion period.
+
+Document backup implications. A deleted message may remain in an existing backup until that backup expires. Do not claim that deleting a database row immediately removes every backup copy.
+
+Do not automatically send messaging content to the existing AI service.
+
+Do not use private messages for AI training or analytics.
+
+---
+
+# 14. DATABASE DESIGN
+
+Use a clean native MySQL schema.
+
+Review the existing revised database design before implementation.
+
+Create only the tables needed for the final messenger.
+
+Suggested table families:
+
+- `messenger_conversations`
+- `messenger_participants`
+- `messenger_messages`
+- `messenger_message_revisions`
+- `messenger_message_reactions`
+- `messenger_attachments`
+- `messenger_message_reads`
+- `messenger_group_settings`
+- `messenger_pinned_messages`
+- `messenger_notification_preferences`
+- `messenger_retention_policies`
+- `messenger_ticket_links`
+- `messenger_internal_notes` or an appropriately permissioned message type
+- `messenger_outbox` if required for reliable event dispatch.
+
+These are design suggestions. Avoid creating unnecessary tables or duplicating the same data.
+
+Use:
+
+- Foreign keys.
+- Unique constraints.
+- Proper indexes.
+- Appropriate data types.
+- Transactions.
+- Efficient relationship design.
+- Soft deletion where appropriate.
+- Consistent timestamps.
+
+Use UUIDs/ULIDs or the project's established ID strategy consistently.
+
+Make direct-conversation uniqueness safe under concurrent requests.
+
+Do not put binary attachment content in MySQL.
+
+Do not duplicate existing user records.
+
+Do not store unnecessary denormalized message bodies in unrelated metadata tables.
+
+## Existing database protection
+
+The project has legacy tables:
+
+- `conversations`
+- `messages`
+- `tickets`
+- `attachments`
+- `customers`
+- `whatsapp_groups`
+
+Do not drop, rename, truncate or repurpose them.
+
+Do not change existing AI history or unrelated data.
+
+Use new `messenger_*` tables.
+
+### Migration rules
+
+1. Inspect the database configuration.
+2. Verify the actual active database name.
+3. Verify the dedicated testing database.
+4. Create additive migrations.
+5. Inspect generated SQL.
+6. Test migrations on the dedicated testing database.
+7. Test rollback on the testing database.
+8. Run migrations on the intended development database only after confirming it is the expected local development database and taking an appropriate backup.
+9. Never run `migrate:fresh`, `db:wipe` or destructive commands against the existing database.
+10. Do not remove legacy columns or tables.
+
+If the active database cannot be positively identified as the intended development database, stop before executing migrations and report the exact issue.
+
+---
+
+# 15. AUTHENTICATION AND ACL
+
+Integrate the messenger into the existing authentication system.
+
+Every endpoint must enforce:
+
+- Authenticated session.
+- Active user status.
+- Correct conversation membership.
+- Correct message permissions.
+- Correct group role.
+- Correct ticket permissions.
+- Correct attachment permissions.
+
+Use the existing `PermissionService` and `can:` middleware.
+
+Create messenger-specific permission keys following existing naming conventions.
+
+Suggested permission categories:
+
+- Messenger access.
+- Start direct conversation.
+- Create groups.
+- Manage groups.
+- Add/remove participants.
+- Send messages.
+- Edit own messages.
+- Delete own messages.
+- Moderate messages.
+- View read receipts.
+- Search messages.
+- Share attachments.
+- Manage retention settings.
+- Manage ticket conversations.
+- View internal ticket notes.
+
+Inspect the existing permission system before deciding exact keys.
+
+Do not create a competing permission system.
+
+Do not assume that being authenticated automatically grants access to every conversation.
+
+Protect against:
+
+- IDOR.
+- User ID manipulation.
+- Conversation ID enumeration.
+- Unauthorized group access.
+- Unauthorized attachment access.
+- Unauthorized ticket access.
+- Unauthorized saved-message access.
+
+All important authorization must be enforced on the backend.
+
+---
+
+# 16. FRONTEND — COMPLETE VUETIFY MESSENGER
+
+This is an important part of the task.
+
+Do not deliver a backend-only messenger.
+
+Build a complete functional interface inside the existing Vue application.
+
+Use Vuetify 3.
+
+Use Pinia for state where appropriate.
+
+Follow the existing application layout, theme, routing and component conventions.
+
+Do not create one giant Vue component.
+
+Use reusable components.
+
+Suggested organization:
+
+`resources/js/`
+
+- `pages/Messenger/`
+- `components/messenger/`
+- `stores/messenger/`
+- `services/messenger/`
+- `composables/messenger/`
+
+Adapt this to the actual project.
+
+## 16.1 Main messenger layout
+
+Build a professional WhatsApp/Telegram-inspired interface.
+
+Desktop layout:
+
+**Left column — Conversation list**
+
+- Search conversations.
+- New direct message.
+- Create group.
+- Saved Messages.
+- Recent conversations.
+- User avatars.
+- Group avatars.
+- Last-message preview.
+- Timestamps.
+- Unread badges.
+- Online indicators.
+- Muted indicators.
+- Pinned conversations if supported.
+
+**Center column — Active conversation**
+
+- Conversation header.
+- User/group information.
+- Message history.
+- Incoming/outgoing message bubbles.
+- Timestamps.
+- Read receipts.
+- Reply previews.
+- Reactions.
+- Attachment previews.
+- Typing indicator.
+- Message composer.
+- Emoji picker.
+- File attachment button.
+- Voice-note recording where supported.
+- Send button.
+
+**Right column — Conversation details**
+
+- User/group profile.
+- Group participants.
+- Shared media.
+- Shared documents.
+- Conversation search.
+- Mute settings.
+- Relevant permissions and group settings.
+
+The right column must be collapsible.
+
+## 16.2 Responsive behavior
+
+Desktop:
+
+- Three-column layout where space allows.
+- Conversation list remains easy to navigate.
+- Message area uses available width.
+
+Tablet:
+
+- Responsive two-panel behavior.
+- Details drawer collapses.
+
+Mobile:
+
+- Conversation list screen.
+- Active chat screen.
+- Back navigation.
+- Mobile-friendly composer.
+- Attachment picker.
+- Proper keyboard behavior.
+- No horizontal overflow.
+
+## 16.3 Message composer
+
+Implement:
+
+- Text input.
+- Enter to send.
+- Shift+Enter for newline.
+- Emoji picker.
+- Attachment picker.
+- Reply mode.
+- Cancel reply.
+- Edit mode.
+- Cancel edit.
+- Upload progress.
+- Send failure and retry.
+- Disabled/loading state.
+- Keyboard accessibility.
+
+Prevent duplicate submissions.
+
+Show a clear sending, sent or failed state.
+
+## 16.4 Message interaction
+
+Implement an appropriate message action menu:
+
+- Reply.
+- React.
+- Forward.
+- Copy.
+- Edit (where permitted).
+- Delete (where permitted).
+- Pin/unpin (where permitted).
+
+Show confirmation dialogs for destructive operations.
+
+## 16.5 Visual quality
+
+The interface must:
+
+- Use existing Vuetify components.
+- Match the existing application theme.
+- Support dark and light modes if the existing application does.
+- Use consistent spacing.
+- Use appropriate loading skeletons.
+- Have empty states.
+- Have error states.
+- Have accessible controls.
+- Have proper focus handling.
+- Avoid excessive animations.
+- Avoid unnecessary packages.
+- Avoid Tailwind.
+
+Do not simply build a page with a text box and message list. The result should be a complete usable messaging application.
+
+---
+
+# 17. API DESIGN
+
+Create consistent REST endpoints following existing project conventions.
+
+Suggested endpoint groups:
+
+`/api/messenger/conversations`
+
+- List conversations.
+- Create direct conversation.
+- Create group conversation.
+- Retrieve conversation.
+- Update conversation.
+- Archive conversation.
+- Mute/unmute conversation.
+
+`/api/messenger/messages`
+
+- List messages.
+- Send message.
+- Edit message.
+- Delete message.
+- Forward message.
+- Reply to message.
+- React/unreact.
+- Pin/unpin.
+
+`/api/messenger/groups`
+
+- Group information.
+- Participant list.
+- Add participant.
+- Remove participant.
+- Leave group.
+- Change role.
+- Update group settings.
+
+`/api/messenger/attachments`
+
+- Upload attachment.
+- Retrieve authorized attachment.
+- Delete attachment.
+
+`/api/messenger/search`
+
+- Search users.
+- Search conversations.
+- Search messages.
+- Search attachments.
+
+`/api/messenger/notifications`
+
+- Retrieve unread counts.
+- Retrieve notifications.
+- Update notification preferences.
+- Mark notifications read.
+
+`/api/messenger/presence`
+
+- Presence/heartbeat functionality if required.
+
+`/api/messenger/saved`
+
+- Saved-message operations.
+
+These are suggested routes. Follow existing route conventions and avoid unnecessary endpoint duplication.
+
+Use consistent JSON response formats.
+
+Use proper HTTP status codes.
+
+Use Form Request validation.
+
+Use pagination.
+
+Return only data the requesting user is authorized to see.
+
+Document every endpoint in:
+
+`docs/messenger/api-reference.md`
+
+---
+
+# 18. PERFORMANCE AND SCALABILITY
+
+The messenger may be used by multiple employees simultaneously.
+
+Design for concurrent usage.
+
+Requirements:
+
+- Avoid N+1 queries.
+- Index frequently queried columns.
+- Paginate messages.
+- Lazy-load old messages.
+- Optimize unread counts.
+- Avoid repeated full conversation retrieval.
+- Avoid unnecessary API calls.
+- Debounce search.
+- Debounce typing events.
+- Prevent duplicate message submissions.
+- Use database transactions where necessary.
+- Use appropriate queue jobs.
+- Use after-commit broadcasting.
+- Avoid unnecessary polling.
+- Handle reconnects.
+- Handle network interruptions.
+- Handle concurrent group membership changes.
+
+Do not introduce Redis merely because it is commonly used with Laravel Reverb.
+
+Use the existing database queue initially where suitable.
+
+Document the conditions under which Redis would become beneficial.
+
+---
+
+# 19. FAILURE HANDLING AND RELIABILITY
+
+The messenger must remain usable when the network or realtime connection fails.
+
+Implement:
+
+- API error handling.
+- Reverb connection status.
+- Reconnect handling.
+- Failed message indicators.
+- Safe message retry.
+- Idempotency.
+- Duplicate submission protection.
+- Upload retry where appropriate.
+- Transaction rollback on failed database operations.
+- Consistent database state.
+- Event dispatch after successful commit.
+
+A failed broadcast must not delete a successfully stored message.
+
+A user must be able to reload a conversation and retrieve persisted messages even when Reverb is unavailable.
+
+Do not create fake messages that appear successfully delivered when the database operation failed.
+
+If implementing optimistic UI, reconcile the optimistic message with the server response and handle failure visibly.
+
+Use the existing `idempotency_keys` middleware where appropriate rather than duplicating it.
+
+---
+
+# 20. TESTING — REQUIRED BEFORE COMPLETION
+
+Do not claim the messenger is complete until it has been tested.
+
+Use the existing PHPUnit/Pest and frontend testing conventions. Do not introduce unnecessary test frameworks.
+
+## Backend feature tests
+
+Test:
+
+1. Authenticated user can access messenger.
+2. Unauthenticated user cannot access messenger.
+3. Inactive users cannot access messenger.
+4. User can create a direct conversation.
+5. Duplicate direct conversations are prevented.
+6. User can send a message.
+7. User can retrieve messages.
+8. Nonparticipants cannot access a conversation.
+9. User cannot read another user's private conversation.
+10. User cannot access another user's Saved Messages.
+11. Group creation works.
+12. Group members can receive messages.
+13. Nonmembers cannot access group messages.
+14. Administrators can manage permitted group actions.
+15. Members cannot perform administrator actions.
+16. Users can leave groups.
+17. Unauthorized users cannot remove participants.
+18. Replies work.
+19. Editing works with correct permissions.
+20. Deletion works with correct permissions.
+21. Reactions work.
+22. Forwarding respects permissions.
+23. Pinning works.
+24. Attachments upload correctly.
+25. Invalid files are rejected.
+26. Unauthorized attachment downloads are blocked.
+27. Read receipts work.
+28. Unread counts work.
+29. Search respects permissions.
+30. Muted conversations respect notification preferences.
+31. Ticket conversations enforce ticket authorization.
+32. Internal ticket notes remain private.
+33. Retention cleanup works when enabled.
+34. Retention cleanup does not run when disabled.
+35. Duplicate submissions do not create duplicate messages.
+36. Broadcasting authorization is correct.
+
+## Frontend tests
+
+Test:
+
+- Messenger page renders.
+- Conversation list renders.
+- Conversation switching.
+- Direct conversation creation.
+- Group creation.
+- Saved Messages.
+- Message sending.
+- Message editing.
+- Message deletion.
+- Replies.
+- Reactions.
+- Attachment selection.
+- Upload progress.
+- Upload failure.
+- Search.
+- Unread badges.
+- Responsive behavior.
+- Loading and error states.
+- Realtime event handling.
+
+## Real browser integration tests
+
+Use two separate authenticated application users and two separate browser sessions.
+
+This is mandatory.
+
+Verify the following real workflow:
+
+1. User A logs in.
+2. User B logs in in another session.
+3. User A starts a direct conversation with User B.
+4. User A sends a message.
+5. User B receives it without refreshing.
+6. User B replies.
+7. User A receives the reply without refreshing.
+8. Typing indicators work in both directions.
+9. Read receipts update.
+10. Unread counts update.
+11. User A uploads an image.
+12. User B can view the image.
+13. An unrelated User C cannot view the image.
+14. User A creates a group.
+15. User A adds User B.
+16. Both users exchange group messages.
+17. User C cannot access the group.
+18. Group roles and permissions are enforced.
+19. Saved Messages remain private.
+20. Ticket messaging works for authorized participants.
+21. Internal ticket notes are hidden from unauthorized users.
+22. Disconnecting Reverb does not lose stored messages.
+23. Reconnecting restores realtime functionality.
+
+Do not rely only on mocked API responses.
+
+Do not report a browser workflow as tested if it was not actually executed.
+
+If a browser automation tool is available, use it. Otherwise, create a reproducible test procedure and execute all available integration tests.
+
+---
+
+# 21. EXISTING APPLICATION REGRESSION TESTING
+
+The messenger is an extension, not a replacement.
+
+Verify that existing modules still work.
+
+In particular:
+
+- Login/logout.
+- Session authentication.
+- CSRF.
+- Existing ACL.
+- Existing user management.
+- Existing AI chat.
+- Existing AI service.
+- Existing routes.
+- Existing Vue navigation.
+- Existing Vuetify components.
+- Existing database relationships.
+- Existing ticket module.
+- Existing file handling.
+- Existing notification functionality, if present.
+
+Run the existing test suite before and after implementation.
+
+If there are pre-existing test failures, identify them and compare against the baseline.
+
+Do not modify unrelated code simply to make old tests pass.
+
+Do not silently disable existing tests.
+
+---
+
+# 22. SECURITY REVIEW
+
+Perform a dedicated security review of the completed messenger.
+
+Check:
+
+- Authentication.
+- Authorization.
+- IDOR.
+- CSRF.
+- XSS.
+- SQL injection.
+- File upload security.
+- File download authorization.
+- Private channel authorization.
+- Group permission escalation.
+- Saved-message privacy.
+- Ticket data separation.
+- Message search leakage.
+- Rate limiting.
+- Request validation.
+- User enumeration.
+- Duplicate submission.
+- Sensitive logging.
+- Private message exposure in browser console.
+- Private message exposure in notifications.
+
+Do not log complete message bodies or sensitive attachment data unnecessarily.
+
+Do not put private content in URLs.
+
+Do not expose storage paths.
+
+Document all remaining security limitations.
+
+---
+
+# 23. DEPLOYMENT AND RUNNING INSTRUCTIONS
+
+The implementation must be runnable in my existing development environment.
+
+Inspect the current Herd setup and provide exact commands.
+
+Prepare the required:
+
+- Composer dependencies.
+- NPM dependencies.
+- Migrations.
+- Broadcasting configuration.
+- Reverb configuration.
+- Queue configuration.
+- Private storage configuration.
+- Environment variable documentation.
+
+Update `.env.example` only with safe placeholder values.
+
+Do not expose actual credentials.
+
+Ensure the messenger works using the existing application authentication.
+
+Document how to start:
+
+- Laravel application.
+- Reverb server.
+- Queue worker.
+- Vite development server.
+
+Document production requirements for:
+
+- Reverb process management.
+- Queue worker management.
+- Private storage permissions.
+- Database backups.
+- WebSocket reverse proxy.
+- HTTPS/WSS.
+- Scheduled retention cleanup.
+
+Do not claim realtime functionality works in production merely because it works under Vite development.
+
+Provide actual commands and explain which processes must remain running.
+
+Do not overwrite existing environment settings without inspection.
+
+---
+
+# 24. IMPLEMENTATION PHASES — EXECUTE ALL PHASES
+
+You are authorized to execute the following phases without asking me for approval after every phase.
+
+## Phase 1 — Inspect and prepare
+
+- Read all current messenger documentation.
+- Inspect current project architecture.
+- Inspect git status.
+- Inspect current routes and middleware.
+- Inspect User model.
+- Inspect PermissionService.
+- Inspect database schema.
+- Inspect ticket module.
+- Inspect existing AI functionality.
+- Inspect existing testing setup.
+- Inspect existing package versions.
+- Inspect existing broadcasting configuration.
+
+Record baseline test results.
+
+## Phase 2 — Implement backend and database
+
+- Create safe migrations.
+- Create messenger models.
+- Create relationships.
+- Create services.
+- Create controllers.
+- Create Form Requests.
+- Create policies.
+- Create API routes.
+- Implement direct messaging.
+- Implement groups.
+- Implement Saved Messages.
+- Implement message features.
+- Implement attachments.
+- Implement search.
+- Implement read receipts.
+- Implement notifications.
+- Implement ticket integration.
+- Implement retention configuration.
+
+Test the backend before moving to the frontend.
+
+## Phase 3 — Implement realtime
+
+- Install compatible Reverb/Echo dependencies.
+- Configure broadcasting.
+- Implement private channels.
+- Implement events.
+- Implement typing.
+- Implement presence.
+- Implement read receipts.
+- Implement message delivery updates.
+- Implement reconnect behavior.
+- Test with two authenticated users.
+
+## Phase 4 — Implement complete frontend
+
+- Build the messenger layout.
+- Build conversation list.
+- Build active chat.
+- Build message composer.
+- Build message interactions.
+- Build attachments.
+- Build group management.
+- Build Saved Messages.
+- Build details drawer.
+- Build search.
+- Build notification controls.
+- Integrate Reverb/Echo.
+- Implement responsive layouts.
+
+## Phase 5 — Integrate and optimize
+
+- Integrate support tickets.
+- Integrate existing ACL.
+- Optimize queries.
+- Add indexes.
+- Improve error handling.
+- Verify retention.
+- Verify attachment security.
+- Verify realtime reliability.
+
+## Phase 6 — Testing and final verification
+
+- Run backend tests.
+- Run frontend tests.
+- Run browser integration tests.
+- Run existing regression tests.
+- Run static analysis and linting.
+- Run production build.
+- Run security review.
+- Fix issues introduced by this implementation.
+- Re-run failed tests.
+
+## Phase 7 — Final delivery
+
+Update documentation and provide a detailed completion report.
+
+Do not stop after Phase 1.
+
+Do not stop after generating migrations.
+
+Do not stop after building the UI.
+
+Continue until the complete working implementation has been verified.
+
+---
+
+# 25. DEVELOPMENT AND GIT SAFETY
+
+Before changing anything:
+
+- Inspect `git status --short`.
+- Identify all existing modified and untracked files.
+- Preserve previous work.
+- Do not reset the repository.
+- Do not discard unrelated changes.
+- Do not commit or push unless explicitly requested.
+
+Do not modify vendor source code.
+
+Do not overwrite existing modules.
+
+Do not delete existing uncommitted work.
+
+Keep changes focused on the messenger and necessary integration points.
+
+---
+
+# 26. DEFINITION OF DONE
+
+The project is NOT complete simply because the code compiles.
+
+The messenger is complete only when all of the following are true:
+
+### Backend
+- [ ] Database schema implemented.
+- [ ] Direct messaging works.
+- [ ] Group messaging works.
+- [ ] Group permissions work.
+- [ ] Saved Messages work.
+- [ ] Message replies work.
+- [ ] Message editing works.
+- [ ] Message deletion works.
+- [ ] Reactions work.
+- [ ] Forwarding works.
+- [ ] Pinning works.
+- [ ] Attachments work.
+- [ ] Search works.
+- [ ] Read receipts work.
+- [ ] Unread counts work.
+- [ ] Notifications work.
+- [ ] Ticket integration works.
+- [ ] Retention configuration works.
+
+### Realtime
+- [ ] Reverb is configured.
+- [ ] Echo is configured.
+- [ ] Private channels work.
+- [ ] New messages arrive without refreshing.
+- [ ] Typing indicators work.
+- [ ] Presence works.
+- [ ] Read receipts update in realtime.
+- [ ] Group updates work.
+- [ ] Reconnection works.
+
+### Frontend
+- [ ] Full Vuetify messenger UI.
+- [ ] Conversation list.
+- [ ] Active conversation.
+- [ ] Message composer.
+- [ ] Attachment previews.
+- [ ] Group management.
+- [ ] Saved Messages.
+- [ ] Conversation details drawer.
+- [ ] Search.
+- [ ] Notification settings.
+- [ ] Mobile responsiveness.
+- [ ] Dark/light theme compatibility.
+
+### Security
+- [ ] Session authentication preserved.
+- [ ] Existing ACL integrated.
+- [ ] Unauthorized conversation access blocked.
+- [ ] Unauthorized attachment access blocked.
+- [ ] Group permissions enforced.
+- [ ] Saved Messages private.
+- [ ] Ticket internal notes protected.
+- [ ] Upload validation implemented.
+- [ ] Private storage enforced.
+
+### Application integrity
+- [ ] Existing AI functionality works.
+- [ ] Existing modules work.
+- [ ] No Discord integration remains active.
+- [ ] No Chatify dependency.
+- [ ] No Tailwind migration.
+- [ ] No Inertia migration.
+- [ ] No existing user data lost.
+- [ ] Migrations tested.
+- [ ] Production build succeeds.
+- [ ] Existing regression tests reviewed.
+
+A feature must not be marked complete just because its database table or frontend button exists.
+
+---
+
+# 27. FINAL COMPLETION REPORT
+
+At the end, provide:
+
+1. Final architecture implemented.
+2. All features implemented.
+3. Features that could not be completed and exact reasons.
+4. Database tables and relationships created.
+5. Migrations executed and their target database.
+6. Composer packages installed.
+7. NPM packages installed.
+8. Routes and API endpoints created.
+9. Vue components and Pinia stores created.
+10. Reverb/Echo configuration.
+11. Queue and scheduler requirements.
+12. Attachment storage configuration.
+13. Security review results.
+14. PHPUnit/Pest results.
+15. Frontend test results.
+16. Browser integration test results.
+17. Existing regression test results.
+18. Production build result.
+19. Remaining deployment tasks.
+20. Exact commands required to run the completed application.
+
+For every failed test, explain whether it is:
+- Introduced by the messenger.
+- Pre-existing.
+- Environment-dependent.
+- Blocked by an external service.
+
+Do not hide failures or report unexecuted tests as passing.
+
+Provide a clear list of files created and modified.
+
+Do not commit or push.
+
+---
+
+# FINAL INSTRUCTION
+
+I am explicitly authorizing Option C.
+
+Build a complete, native messaging application inside my existing Laravel + Vue 3 + Vuetify 3 project.
+
+Use MySQL for messages and conversations, private Laravel filesystem storage for attachments, Reverb/Echo for realtime, and the existing session authentication and ACL.
+
+Do not use Chatify or Discord.
+
+Do not change the application's existing frontend architecture.
+
+Do not stop at planning or partial implementation.
+
+Execute every implementation phase, run the tests, fix the issues you introduce, and deliver the working messenger.
+
+If an irreversible or genuinely unsafe operation requires my approval, stop only that operation and continue all other safe work.
+
+**The final deliverable must be a functioning messenger that real authenticated users can open, use to communicate, exchange files, create groups and use in their daily work — not just a collection of backend APIs or demonstration screens.**

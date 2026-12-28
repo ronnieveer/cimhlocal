@@ -16,7 +16,10 @@ import { createRequire } from 'node:module';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 // Installation: npm install --save-dev @iconify/tools @iconify/utils @iconify/json @iconify/iconify
-import { cleanupSVG, importDirectory, isEmptyColor, parseColors, runSVGO } from '@iconify/tools';
+import { isEmptyColor, parseColors } from '@iconify/tools/lib/colors/parse.js';
+import { importDirectory } from '@iconify/tools/lib/import/directory.js';
+import { runSVGO } from '@iconify/tools/lib/optimise/svgo.js';
+import { cleanupSVG } from '@iconify/tools/lib/svg/cleanup.js';
 import { getIcons, getIconsCSS, stringToIcon } from '@iconify/utils';
 // Create require function for ES modules
 const require = createRequire(import.meta.url);
@@ -240,6 +243,7 @@ function getUsedTablerIcons() {
 function getBackendOnlyIcons() {
     return [
         'stethoscope',
+        'message-circle-2',
     ];
 }
 function extname(file) {

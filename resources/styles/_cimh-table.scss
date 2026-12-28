@@ -140,7 +140,7 @@ table.cimh-table {
     z-index: 2;
     height: 40px;
 padding: 0px 8px 0px 8px;
-font-size: 15px;
+font-size: 0.9375rem;
     font-weight: 700;
     letter-spacing: 0.2px;
     text-transform: none;
@@ -441,7 +441,7 @@ table.cimh-table tbody td.cimh-table__cell-number {
   overflow: hidden;
 
     .v-chip {
-     font-size: 13px;
+     font-size: 0.8125rem;
      height: 22px;
      padding-inline: 6px;
    }
@@ -456,7 +456,7 @@ table.cimh-table tbody td.cimh-table__cell-number {
   overflow: hidden;
   white-space: normal;
   word-break: break-word;
-  font-size: 14px;
+  font-size: 0.875rem;
   font-weight: 500;
 }
 
@@ -529,5 +529,13 @@ tbody td.cimh-table__actions-cell {
 
   &.cimh-hbar--active {
     scrollbar-color: #fff transparent;
+  }
+}
+
+// User setting: hide vertical column separators for normal CIMH tables.
+html.cimh-table-no-cell-borders table.cimh-table:not(.cimh-table--borderless) {
+  th,
+  td {
+    border-inline-end-width: 0;
   }
 }

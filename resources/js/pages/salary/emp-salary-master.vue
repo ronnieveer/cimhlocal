@@ -5,7 +5,7 @@ import { menuInfo } from '@/utils/menuInfo'
 import { employeeLabel } from '@/utils/employeeLabel'
 import { useToast } from '@/composables/useToast'
 import Swal from 'sweetalert2'
-import * as XLSX from 'xlsx'
+import * as XLSX from 'xlsx-js-style'
 import { jsPDF } from 'jspdf'
 import autoTable from 'jspdf-autotable'
 
@@ -511,7 +511,34 @@ const exportTimestamp = () => {
 }
 
 const exportToExcel = (rows = exportRows.value) => {
-  const worksheet = XLSX.utils.json_to_sheet(rows)
+  const title = 'Employee Salary Master Report'
+  const headers = rows.length ? Object.keys(rows[0]) : []
+  const data = rows.map(row => headers.map(h => row[h]))
+  const aoa = [[title], headers, ...data]
+  const worksheet = XLSX.utils.aoa_to_sheet(aoa)
+
+  if (headers.length) {
+    worksheet['!merges'] = [{ s: { r: 0, c: 0 }, e: { r: 0, c: Math.max(headers.length - 1, 0) } }]
+
+    const titleCell = XLSX.utils.encode_cell({ r: 0, c: 0 })
+    if (worksheet[titleCell])
+      worksheet[titleCell].s = { font: { bold: true, sz: 14 }, alignment: { horizontal: 'center', vertical: 'center' } }
+  }
+
+  worksheet['!cols'] = headers.map((header, ci) => {
+    const t = String(header || '').trim().toLowerCase()
+    if (t === 'status' || t === 'user')
+      return { wch: 10 }
+
+    let maxLen = header.length
+    data.forEach(row => {
+      const len = row[ci] == null ? 0 : String(row[ci]).length
+      if (len > maxLen) maxLen = len
+    })
+
+    return { wch: Math.min(Math.max(maxLen + 3, 10), 45) }
+  })
+
   const workbook = XLSX.utils.book_new()
 
   XLSX.utils.book_append_sheet(workbook, worksheet, 'EmpSalary')
@@ -520,10 +547,50 @@ const exportToExcel = (rows = exportRows.value) => {
 
 const exportToPdf = (rows = exportRows.value) => {
   const doc = new jsPDF({ orientation: 'landscape' })
+  const title = 'Employee Salary Master Report'
   const head = rows.length ? [Object.keys(rows[0])] : []
   const body = rows.map(row => Object.values(row))
+  const pageWidth = doc.internal.pageSize.getWidth()
 
-  autoTable(doc, { head, body })
+  doc.setFontSize(14)
+  doc.setFont('helvetica', 'bold')
+  doc.text(title, pageWidth / 2, 12, { align: 'center' })
+  doc.setFontSize(8)
+
+  const headers = head[0] || []
+  const char10Width = doc.getTextWidth('0000000000') + 4
+  const isFixed = h => ['status', 'user'].includes(String(h || '').trim().toLowerCase())
+
+  const colWidths = headers.map((h, ci) => {
+    const hw = doc.getTextWidth(String(h)) + 4
+    if (isFixed(h))
+      return Math.min(Math.max(hw, 12), char10Width)
+
+    let maxW = hw
+    body.forEach(row => {
+      const w = doc.getTextWidth(String(row[ci] ?? '')) + 4
+      if (w > maxW) maxW = w
+    })
+
+    return Math.min(Math.max(maxW, 12), 60)
+  })
+
+  const printableWidth = pageWidth - 20
+  const fixed = new Set()
+
+  colWidths.forEach((w, i) => { if (isFixed(headers[i])) fixed.add(i) })
+
+  const fixedTotal = [...fixed].reduce((s, i) => s + colWidths[i], 0)
+  const flexTotal = colWidths.reduce((s, w, i) => s + (fixed.has(i) ? 0 : w), 0)
+  const remainingWidth = printableWidth - fixedTotal
+  const flexScale = flexTotal > 0 && remainingWidth > 0 ? remainingWidth / flexTotal : 1
+  const columnStyles = {}
+
+  colWidths.forEach((w, i) => {
+    columnStyles[i] = { cellWidth: fixed.has(i) ? w : w * flexScale, halign: isFixed(headers[i]) ? 'center' : 'left' }
+  })
+
+  autoTable(doc, { head, body, startY: 18, styles: { fontSize: 8, cellPadding: 1.5, overflow: 'linebreak' }, headStyles: { halign: 'center' }, columnStyles, margin: { left: 10, right: 10 } })
   doc.save(`emp_salary_master_${exportTimestamp()}.pdf`)
 }
 
@@ -964,6 +1031,7 @@ const capitalFirstName = name => {
                       v-bind="subMenuProps"
                       prepend-icon="tabler-file-export"
                       title="Export"
+                      base-color="success"
                     >
                       <template #append>
                         <VIcon

@@ -11,16 +11,20 @@ const props = defineProps({
   table: { type: Object, required: true },
   showFilters: { type: Boolean, default: true },
   showColumnManager: { type: Boolean, default: true },
+  showAddFilterButton: { type: Boolean, default: true },
 })
 
 const table = props.table
 const filters = table.filters
 
-const entryPlaceholder = entry => entry.placeholder
-  ?? `Filter by ${String(entry.label ?? '').toLowerCase()}`
+const entryOf = key => filters.configOf?.(key) ?? filters.byKey[key]
+const baseKeyOf = key => filters.baseKeyOf?.(key) ?? key
 
-const isRange = entry => entry.type === 'number'
-  ? isRangeFilterOperator(filters.operators[entry.key])
+const entryPlaceholder = entry => entry?.placeholder
+  ?? `Filter by ${String(entry?.label ?? '').toLowerCase()}`
+
+const isRange = (entry, instanceId) => entry?.type === 'number'
+  ? isRangeFilterOperator(filters.operators[instanceId ?? entry.key])
   : false
 </script>
 
@@ -107,7 +111,10 @@ const isRange = entry => entry.type === 'number'
 
     <template v-if="showFilters">
       <!-- 👉 Add filter -->
-      <VMenu :close-on-content-click="false">
+      <VMenu
+        v-if="showAddFilterButton"
+        :close-on-content-click="false"
+      >
         <template #activator="{ props: menuProps }">
           <VTooltip
             location="top"
@@ -117,7 +124,7 @@ const isRange = entry => entry.type === 'number'
               <IconBtn v-bind="{ ...menuProps, ...tooltipProps }">
                 <VIcon
                   size="22"
-                  icon="tabler-adjustments-horizontal"
+                  icon="tabler-filter"
                 />
               </IconBtn>
             </template>
@@ -144,25 +151,31 @@ const isRange = entry => entry.type === 'number'
               <VListItem
                 v-for="filter in filters.config"
                 :key="filter.key"
-                :title="filter.label"
-                :disabled="filters.isActive(filter.key)"
-                :class="{ 'filter-item-disabled': filters.isActive(filter.key) }"
-                @click="filters.isActive(filter.key) ? null : filters.addFilter(filter.key)"
+                :disabled="filters.canAddFilter ? !filters.canAddFilter(filter.key) : filters.isActive(filter.key)"
+                @click="(filters.canAddFilter ? filters.canAddFilter(filter.key) : !filters.isActive(filter.key)) && filters.addFilter(filter.key)"
               >
                 <template #prepend>
                   <div class="filter-prepend-slot">
                     <VIcon
-                      v-if="!filters.isActive(filter.key)"
-                      icon="tabler-plus"
+                      :icon="(filters.canAddFilter ? filters.canAddFilter(filter.key) : !filters.isActive(filter.key)) ? 'tabler-plus' : 'tabler-ban'"
                       size="18"
-                    />
-                    <VIcon
-                      v-else
-                      icon="tabler-ban"
-                      size="18"
-                      class="disabled-hover-icon"
                     />
                   </div>
+                </template>
+
+                <VListItemTitle>{{ filter.label }}</VListItemTitle>
+
+                <template
+                  v-if="filters.activeCount?.(filter.key)"
+                  #append
+                >
+                  <VChip
+                    size="x-small"
+                    color="primary"
+                    variant="tonal"
+                  >
+                    {{ filters.activeCount(filter.key) }}/{{ filters.maxFiltersPerColumn ?? 4 }}
+                  </VChip>
                 </template>
               </VListItem>
             </VList>
@@ -206,7 +219,7 @@ const isRange = entry => entry.type === 'number'
           border
         >
           <div class="d-flex flex-column gap-3">
-            <template v-if="filters.byKey[key]?.type === 'text'">
+            <template v-if="entryOf(key)?.type === 'text'">
               <AppSelect
                 v-model="filters.operators[key]"
                 :items="textFilterOperators"
@@ -219,11 +232,11 @@ const isRange = entry => entry.type === 'number'
                 density="compact"
                 hide-details
                 prepend-inner-icon="tabler-search"
-                :placeholder="entryPlaceholder(filters.byKey[key])"
+                :placeholder="entryPlaceholder(entryOf(key))"
               />
             </template>
 
-            <template v-else-if="filters.byKey[key]?.type === 'number'">
+            <template v-else-if="entryOf(key)?.type === 'number'">
               <AppSelect
                 v-model="filters.operators[key]"
                 :items="numberFilterOperators"
@@ -237,11 +250,11 @@ const isRange = entry => entry.type === 'number'
                 hide-details
                 type="number"
                 prepend-inner-icon="tabler-search"
-                :placeholder="isRange(filters.byKey[key]) ? 'From value' : entryPlaceholder(filters.byKey[key])"
+                :placeholder="isRange(entryOf(key), key) ? 'From value' : entryPlaceholder(entryOf(key))"
               />
               <AppTextField
-                v-if="isRange(filters.byKey[key])"
-                v-model="filters.values[filters.toKeyOf(filters.byKey[key])]"
+                v-if="isRange(entryOf(key), key)"
+                v-model="filters.values[filters.toKeyOf(entryOf(key), key)]"
                 density="compact"
                 hide-details
                 type="number"
@@ -250,7 +263,7 @@ const isRange = entry => entry.type === 'number'
               />
             </template>
 
-            <template v-else-if="filters.byKey[key]?.type === 'dateRange'">
+            <template v-else-if="entryOf(key)?.type === 'dateRange'">
               <AppTextField
                 v-model="filters.values[key]"
                 type="date"
@@ -260,7 +273,7 @@ const isRange = entry => entry.type === 'number'
                 prepend-inner-icon="tabler-calendar"
               />
               <AppTextField
-                v-model="filters.values[filters.toKeyOf(filters.byKey[key])]"
+                v-model="filters.values[filters.toKeyOf(entryOf(key), key)]"
                 type="date"
                 label="To"
                 density="compact"
@@ -270,10 +283,10 @@ const isRange = entry => entry.type === 'number'
             </template>
 
             <AppSelect
-              v-else-if="filters.byKey[key]?.type === 'select'"
+              v-else-if="entryOf(key)?.type === 'select'"
               v-model="filters.values[key]"
-              :items="filters.resolveOptions(filters.byKey[key])"
-              :label="filters.byKey[key].label"
+              :items="filters.resolveOptions(entryOf(key))"
+              :label="entryOf(key)?.label"
               density="compact"
               hide-details
               clearable
@@ -281,10 +294,10 @@ const isRange = entry => entry.type === 'number'
             />
 
             <AppSelect
-              v-else-if="filters.byKey[key]?.type === 'multiSelect'"
+              v-else-if="entryOf(key)?.type === 'multiSelect'"
               v-model="filters.values[key]"
-              :items="filters.resolveOptions(filters.byKey[key])"
-              :label="filters.byKey[key].label"
+              :items="filters.resolveOptions(entryOf(key))"
+              :label="entryOf(key)?.label"
               density="compact"
               hide-details
               multiple

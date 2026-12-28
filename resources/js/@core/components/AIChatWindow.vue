@@ -1,8 +1,10 @@
 <script setup>
-import { useTheme } from 'vuetify'
 import { useGenerateImageVariant } from '@core/composable/useGenerateImageVariant'
 import chatBackgroundDark from '@images/pages/chat-wallpaper-dark.svg?url'
 import chatBackgroundLight from '@images/pages/chat-wallpaper-light.svg?url'
+import { useMessengerStore } from '@/stores/messenger'
+import MessengerPopupChat from '@/components/messenger/MessengerPopupChat.vue'
+import ChatComposerInput from './ChatComposerInput.vue'
 
 const props = defineProps({
   config: { type: Object, required: true },
@@ -11,7 +13,31 @@ const props = defineProps({
 const emit = defineEmits(['close'])
 
 const route = useRoute()
-const themeGlobal = useTheme().global
+const messengerStore = useMessengerStore()
+
+const mode = ref('messenger') // 'messenger' | 'ai' - Messenger opens first in popup
+const messengerReady = ref(false)
+const messengerInitError = ref('')
+
+const initMessenger = async () => {
+  if (messengerReady.value) {
+    if (messengerStore.enabled && !messengerStore._echoBound)
+      messengerStore.connectRealtime()
+
+    return
+  }
+
+  try {
+    await messengerStore.initialize()
+    messengerReady.value = true
+  }
+  catch (e) {
+    messengerInitError.value = e?.data?.message || e?.message || 'Unable to load messenger.'
+  }
+}
+
+watch(mode, val => { if (val === 'messenger') initMessenger() })
+
 
 // WhatsApp-style conversation wallpaper that follows the active theme. The chat
 // window is teleported to <body>, outside the themed .v-application tree, so the
@@ -20,7 +46,7 @@ const chatBackground = useGenerateImageVariant(chatBackgroundLight, chatBackgrou
 
 const chatBackgroundStyle = computed(() => ({
   backgroundImage: `url(${chatBackground.value})`,
-  backgroundColor: themeGlobal.name.value === 'dark' ? '#0b141a' : '#efeae2',
+  backgroundColor: 'rgb(var(--v-theme-surface))',
 }))
 
 // Config arrives asynchronously from /ai/config; the window may briefly render
@@ -149,6 +175,13 @@ function cancelEdit() {
 
 function openFilePicker() {
   fileInput.value?.click()
+}
+
+function onComposerKeydown(event) {
+  if (event.key === 'Enter' && !event.shiftKey) {
+    event.preventDefault()
+    send()
+  }
 }
 
 async function onFilesSelected(event) {
@@ -406,6 +439,7 @@ function scrollToBottom() {
 }
 
 onMounted(async () => {
+  await initMessenger()
   await loadConversations()
 
   // Resume the most recent conversation when one exists; otherwise (or after a
@@ -420,34 +454,58 @@ onMounted(async () => {
 <template>
   <div class="ai-chat-window elevation-6">
     <!-- Header -->
-    <div class="ai-chat-header d-flex align-center ga-2 px-4 py-3">
+    <div
+      v-if="mode === 'ai'"
+      class="ai-chat-header d-flex align-center ga-2 px-4 py-3"
+    >
       <VBtn
         v-if="showSidebar"
         icon
         size="small"
         variant="text"
         aria-label="Hide conversation list"
-        @click="showSidebar = false"
+        @click="showSidebar = !showSidebar"
       >
-        <VIcon icon="tabler-arrow-left" />
+        <VIcon :icon="showSidebar ? 'tabler-arrow-left' : 'tabler-arrow-right'" />
       </VBtn>
 
-      <VBtn
-        v-else
-        icon
-        size="small"
-        variant="text"
-        aria-label="Show conversation list"
-        @click="showSidebar = true"
-      >
-        <VIcon icon="tabler-arrow-right" />
-      </VBtn>
-
-      <div class="flex-grow-1">
-        <div class="text-body-1 font-weight-medium lh-sm">
-          Offline Assistant
+      <div class="flex-grow-1 d-flex align-center gap-2 min-width-0">
+        <div class="text-body-1 font-weight-medium lh-sm text-truncate">
+          {{ mode === 'ai' ? 'Offline Assistant' : 'Messenger' }}
         </div>
+        <VBtnToggle
+          v-model="mode"
+          density="compact"
+          mandatory
+          variant="outlined"
+          divided
+          color="primary"
+          class="ms-1 flex-shrink-0"
+        >
+          <VBtn
+            value="ai"
+            size="x-small"
+            aria-label="AI Chat"
+          >
+            <VIcon
+              icon="tabler-sparkles"
+              size="16"
+            />
+          </VBtn>
+          <VBtn
+            value="messenger"
+            size="x-small"
+            aria-label="Messenger"
+          >
+            <VIcon
+              icon="tabler-message-circle-2"
+              size="16"
+            />
+          </VBtn>
+        </VBtnToggle>
       </div>
+
+      <!-- Full messenger page navigation removed from popup to keep everything inside AI Assistant -->
 
       <VBtn
         icon
@@ -463,138 +521,126 @@ onMounted(async () => {
 
     <!-- Body -->
     <div class="ai-chat-body d-flex">
-      <!-- History pane -->
-      <div
-        class="ai-chat-side"
-        :class="{ 'ai-chat-side--active': showSidebar }"
-      >
-        <AIConversationList
-          :conversations="conversations"
-          :active-id="activeConversation?.id ?? null"
-          :is-new-chat="isNewChat"
-          :loading="conversationsLoading"
-          :can-send="abilities.can_send"
-          @new="newChat"
-          @select="openConversation"
-          @delete="deleteConversation"
-          @rename="openRename"
-          @pin="pinConversation"
-          @archive="archiveConversation"
-          @suggest="askSuggestion"
-        />
-      </div>
-
-      <!-- Chat pane: messages + always-visible composer -->
-      <div class="ai-chat-pane ai-chat-pane--active">
+      <!-- AI mode -->
+      <template v-if="mode === 'ai'">
         <div
-          ref="scrollRef"
-          class="ai-chat-messages"
-          :style="chatBackgroundStyle"
+          class="ai-chat-side"
+          :class="{ 'ai-chat-side--active': showSidebar }"
         >
-          <div class="d-flex flex-column ga-3 px-4 py-4">
-            <AIMessage
-              v-for="message in messages"
-              :key="message.id"
-              :message="message"
-              :role="message.role"
-              :content="message.message"
-              @edit="startEdit"
-            />
+          <AIConversationList
+            :conversations="conversations"
+            :active-id="activeConversation?.id ?? null"
+            :is-new-chat="isNewChat"
+            :loading="conversationsLoading"
+            :can-send="abilities.can_send"
+            @new="newChat"
+            @select="openConversation"
+            @delete="deleteConversation"
+            @rename="openRename"
+            @pin="pinConversation"
+            @archive="archiveConversation"
+            @suggest="askSuggestion"
+          />
+        </div>
 
-            <div
-              v-if="!messages.length && !sending"
-              class="ai-chat-welcome d-flex flex-column align-center justify-center text-center pa-6"
-            >
-              <VIcon
-                icon="tabler-star-filled"
-                size="36"
-                class="text-medium-emphasis mb-2"
+        <div class="ai-chat-pane ai-chat-pane--active">
+          <div
+            ref="scrollRef"
+            class="ai-chat-messages"
+            :style="chatBackgroundStyle"
+          >
+            <div class="d-flex flex-column ga-3 px-4 py-4">
+              <AIMessage
+                v-for="message in messages"
+                :key="message.id"
+                :message="message"
+                :role="message.role"
+                :content="message.message"
+                @edit="startEdit"
               />
-              <p class="text-sm text-medium-emphasis mb-1">
-                Start a new conversation or pick one from the list.
-              </p>
-              <p class="text-xs text-medium-emphasis">
-                I can only read records your role allows.
-              </p>
-            </div>
-
-            <div
-              v-if="sending"
-              class="d-flex justify-center"
-            >
-              <div class="ai-typing d-flex align-center gap-2">
-                <span class="ai-typing-dot" />
-                <span class="ai-typing-dot" />
-                <span class="ai-typing-dot" />
+              <div
+                v-if="!messages.length && !sending"
+                class="ai-chat-welcome d-flex flex-column align-center justify-center text-center pa-6"
+              >
+                <VIcon
+                  icon="tabler-star-filled"
+                  size="36"
+                  class="text-medium-emphasis mb-2"
+                />
+                <p class="text-sm text-medium-emphasis mb-1">
+                  Start a new conversation or pick one from the list.
+                </p>
+                <p class="text-xs text-medium-emphasis">
+                  I can only read records your role allows.
+                </p>
+              </div>
+              <div
+                v-if="sending"
+                class="d-flex justify-center"
+              >
+                <div class="ai-typing d-flex align-center gap-2">
+                  <span class="ai-typing-dot" /><span class="ai-typing-dot" /><span class="ai-typing-dot" />
+                </div>
               </div>
             </div>
           </div>
-        </div>
 
-        <div class="ai-chat-composer pa-3">
-          <div
-            v-if="!abilities.can_send"
-            class="text-sm text-medium-emphasis pb-1"
-          >
-            You have view-only access to the assistant.
-          </div>
-
-          <template v-else>
+          <div class="ai-chat-composer pa-3">
             <div
-              v-if="editingMessage"
-              class="d-flex align-center ga-2 pb-2"
+              v-if="!abilities.can_send"
+              class="text-sm text-medium-emphasis pb-1"
             >
-              <VIcon
-                icon="tabler-pencil"
-                size="14"
-              />
-              <span class="flex-grow-1 text-sm text-medium-emphasis text-truncate">
-                Editing prompt
-              </span>
-              <VBtn
-                icon
-                size="x-small"
-                variant="text"
-                aria-label="Cancel editing"
-                @click="cancelEdit"
+              You have view-only access to the assistant.
+            </div>
+            <template v-else>
+              <div
+                v-if="editingMessage"
+                class="d-flex align-center ga-2 pb-2"
               >
                 <VIcon
-                  icon="tabler-x"
+                  icon="tabler-pencil"
                   size="14"
                 />
-              </VBtn>
-            </div>
-
-            <div
-              v-if="pendingAttachments.length"
-              class="d-flex flex-wrap align-center ga-2 pb-2"
-            >
-              <VChip
-                v-for="(attachment, index) in pendingAttachments"
-                :key="attachment.token"
-                closable
-                size="small"
-                @click:close="removePendingAttachment(index)"
+                <span class="flex-grow-1 text-sm text-medium-emphasis text-truncate">Editing prompt</span>
+                <VBtn
+                  icon
+                  size="x-small"
+                  variant="text"
+                  aria-label="Cancel editing"
+                  @click="cancelEdit"
+                >
+                  <VIcon
+                    icon="tabler-x"
+                    size="14"
+                  />
+                </VBtn>
+              </div>
+              <div
+                v-if="pendingAttachments.length"
+                class="d-flex flex-wrap align-center ga-2 pb-2"
               >
-                <VIcon
-                  :icon="attachmentIcon(attachment)"
-                  size="16"
-                  class="me-1"
-                />
-                <span class="text-truncate">{{ attachment.original_name }}</span>
-                <span class="text-xs text-medium-emphasis ms-1">{{ formatBytes(attachment.size) }}</span>
-              </VChip>
-            </div>
-
-            <p
-              v-if="attachmentError"
-              class="text-xs text-error mb-0"
-            >
-              {{ attachmentError }}
-            </p>
-
-            <VForm @submit.prevent="send">
-              <div class="d-flex align-end ga-2">
+                <VChip
+                  v-for="(attachment, index) in pendingAttachments"
+                  :key="attachment.token"
+                  closable
+                  size="small"
+                  @click:close="removePendingAttachment(index)"
+                >
+                  <VIcon
+                    :icon="attachmentIcon(attachment)"
+                    size="16"
+                    class="me-1"
+                  />
+                  <span class="text-truncate">{{ attachment.original_name }}</span>
+                </VChip>
+              </div>
+              <p
+                v-if="attachmentError"
+                class="text-xs text-error mb-0"
+              >
+                {{ attachmentError }}
+              </p>
+              <VForm @submit.prevent="send">
                 <input
                   ref="fileInput"
                   type="file"
@@ -603,56 +649,55 @@ onMounted(async () => {
                   accept=".txt,.csv,.xlsx,.xls,.png,.jpeg,.jpg,.pdf,.docx"
                   @change="onFilesSelected"
                 >
-
-                <VBtn
-                  v-if="!editingMessage"
-                  icon
-                  variant="text"
-                  aria-label="Attach files"
-                  :disabled="sending"
-                  @click="openFilePicker"
-                >
-                  <VIcon icon="tabler-paperclip" />
-                </VBtn>
-
-                <VTextarea
-                  v-model="draft"
-                  variant="outlined"
-                  class="flex-grow-1"
-                  auto-grow
-                  :rows="1"
-                  :max-rows="2"
-                  hide-details
-                  density="comfortable"
+                <ChatComposerInput
+                  :model-value="draft"
                   :placeholder="editingMessage ? 'Edit your prompt and send...' : 'Ask about countries, users, roles...'"
                   :disabled="sending"
-                  @keydown.enter.exact.prevent="send"
-                />
-
-                <VBtn
-                  type="submit"
-                  color="primary"
                   :loading="sending"
-                  icon
-                  aria-label="Send message"
+                  :can-send="Boolean(draft.trim()) || pendingAttachments.length > 0"
+                  :rows="1"
+                  :max-rows="4"
+                  @update:model-value="value => draft = value"
+                  @submit="send"
+                  @keydown="onComposerKeydown"
                 >
-                  <VIcon icon="tabler-send" />
-                </VBtn>
-              </div>
-            </VForm>
-          </template>
-
-          <p class="ai-chat-disclaimer text-xs text-center mt-2 mb-0">
-            <VIcon
-              icon="tabler-alert-triangle"
-              color="warning"
-              size="16"
-              class="me-1"
-            />
-            <span class="text-warning">Assistant can make mistakes. Check important information.</span>
-          </p>
+                  <template #prepend>
+                    <VBtn
+                      v-if="!editingMessage"
+                      icon
+                      variant="text"
+                      aria-label="Attach files"
+                      :disabled="sending"
+                      @click="openFilePicker"
+                    >
+                      <VIcon icon="tabler-paperclip" />
+                    </VBtn>
+                  </template>
+                </ChatComposerInput>
+              </VForm>
+            </template>
+            <p class="ai-chat-disclaimer text-xs text-center mt-2 mb-0">
+              <VIcon
+                icon="tabler-alert-triangle"
+                color="warning"
+                size="16"
+                class="me-1"
+              />
+              <span class="text-warning">Assistant can make mistakes. Check important information.</span>
+            </p>
+          </div>
         </div>
-      </div>
+      </template>
+
+      <!-- Messenger mode: the real messenger stack, rendered with the chat app layout -->
+      <template v-else>
+        <MessengerPopupChat
+          :ready="messengerReady"
+          :init-error="messengerInitError"
+          @close="emit('close')"
+          @switch-to-ai="mode = 'ai'"
+        />
+      </template>
     </div>
 
     <!-- Rename dialog -->
@@ -700,7 +745,7 @@ onMounted(async () => {
   bottom: 0;
   display: flex;
   flex-direction: column;
-  width: min(880px, 100vw);
+  width: min(900px, 100vw);
   height: 100%;
   overflow: hidden;
   background: rgb(var(--v-theme-surface));
@@ -719,7 +764,7 @@ onMounted(async () => {
 
 .ai-chat-side {
   display: none;
-  width: 280px;
+  width: 300px;
   min-height: 0;
   border-right: 1px solid rgba(var(--v-border-color), var(--v-border-opacity));
 
@@ -751,7 +796,7 @@ onMounted(async () => {
   min-height: 0;
   overflow-y: auto;
   overscroll-behavior: contain;
-  background-color: #efeae2;
+  background-color: rgb(var(--v-theme-surface));
   background-position: top left;
   background-repeat: repeat;
   background-size: 420px 420px;

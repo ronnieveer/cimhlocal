@@ -28,6 +28,7 @@ class ApplicationSetting extends Model
         'empInitialCode',
         'backupFolderPath',
         'wrapTableText',
+        'empNameDetail',
         'status',
         'createdUser',
         'createdDateTime',

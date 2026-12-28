@@ -40,6 +40,9 @@ export const canNavigate = to => {
   // inject Ability instance"). The app provides this exact singleton instance
   // to components (abilitiesPlugin) and mutates it via authStore, so checking
   // against it directly is equivalent - and context-independent.
+  if (ability.can('manage', 'all'))
+    return true
+
   const targetRoute = to.matched[to.matched.length - 1]
 
   const meta = targetRoute?.meta ?? {}

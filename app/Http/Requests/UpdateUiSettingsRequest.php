@@ -21,6 +21,7 @@ class UpdateUiSettingsRequest extends FormRequest
         return [
             'tableRowDensity' => ['sometimes', 'string', 'in:'.implode(',', self::TABLE_ROW_DENSITIES)],
             'formLayout' => ['sometimes', 'string', 'in:'.implode(',', self::FORM_LAYOUTS)],
+            'tableCellBorders' => ['sometimes', 'boolean'],
         ];
     }
 }

@@ -19,11 +19,17 @@ class DatabaseSeeder extends Seeder
             RoleSeeder::class,
             CenterSeeder::class,
             AclSeeder::class,
+            ChaitanyaLegacyAccessSeeder::class,
             AdminUserSeeder::class,
             DemoUserSeeder::class,
             AiAssistantSeeder::class,
             ApplicationSettingsSeeder::class,
             ApplicationRulesSeeder::class,
+            MessengerSeeder::class,
         ]);
+
+        // Optional demo/reference data for all modules (NOT run by default).
+        // Run manually when needed:
+        // php artisan db:seed --class=DemoDataSeeder
     }
 }

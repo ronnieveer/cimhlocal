@@ -1,3 +1,5 @@
+import { toTitleCase } from './textCase'
+
 /**
  * Display label for an employee.
  *
@@ -12,8 +14,6 @@
 export const employeeLabel = employee => {
   if (!employee)
     return ''
-
-  const toTitleCase = value => (value || '').toLowerCase().replace(/\b\w/g, char => char.toUpperCase())
 
   const name = toTitleCase(`${employee.empFirstName ?? ''} ${employee.empLastName ?? ''}`.trim())
 

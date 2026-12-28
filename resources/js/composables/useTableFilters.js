@@ -1,4 +1,4 @@
-// ============================================================================
+﻿// ============================================================================
 // FILE    : useTableFilters.js
 // PURPOSE : Config-driven filter state for the centralized CIMH DataTable.
 //           A page declares its filterable columns once; this composable owns
@@ -45,6 +45,7 @@ const defaultStateValue = entry => {
 }
 
 export const useTableFilters = (config = []) => {
+  const MAX_FILTERS_PER_COLUMN = 4
   const entries = [...config]
   const byKey = Object.fromEntries(entries.map(entry => [entry.key, entry]))
 
@@ -54,19 +55,35 @@ export const useTableFilters = (config = []) => {
   const openMenus = reactive({})
   const baseline = ref([])
 
-  const toKeyOf = entry => entry.toKey ?? `${entry.key}To`
+  const baseKeyOf = instanceId => String(instanceId).replace(/__\d+$/, '')
+  const instanceSuffix = instanceId => String(instanceId).slice(baseKeyOf(instanceId).length)
+  const configOf = instanceId => byKey[baseKeyOf(instanceId)]
+  const instancesOf = key => activeKeys.value.filter(id => baseKeyOf(id) === key)
+  const activeCount = key => instancesOf(key).length
+  const canAddFilter = key => Boolean(byKey[key]) && activeCount(key) < MAX_FILTERS_PER_COLUMN
+
+  const toKeyOf = (entry, instanceId = entry.key) => `${entry.toKey ?? `${entry.key}To`}${instanceSuffix(instanceId)}`
 
   const defaultOperator = entry => entry.op
     ?? (entry.type === 'number' ? defaultNumberOperator : defaultTextOperator)
 
-  entries.forEach(entry => {
-    values[entry.key] = defaultStateValue(entry)
+  const ensureInstanceState = instanceId => {
+    const entry = configOf(instanceId)
 
-    if (entry.type === 'number' || entry.type === 'dateRange')
-      values[toKeyOf(entry)] = ''
+    if (!entry)
+      return
 
-    operators[entry.key] = defaultOperator(entry)
-  })
+    if (!(instanceId in values))
+      values[instanceId] = defaultStateValue(entry)
+
+    if ((entry.type === 'number' || entry.type === 'dateRange') && !(toKeyOf(entry, instanceId) in values))
+      values[toKeyOf(entry, instanceId)] = ''
+
+    if (!(instanceId in operators))
+      operators[instanceId] = defaultOperator(entry)
+  }
+
+  entries.forEach(entry => ensureInstanceState(entry.key))
 
   const resolveOptions = entry => {
     const raw = typeof entry.options === 'function'
@@ -96,16 +113,16 @@ export const useTableFilters = (config = []) => {
     return String(left ?? '') === String(right ?? '')
   }
 
-  const isRangeEntry = entry => entry.type === 'dateRange'
-    || (entry.type === 'number' && isRangeFilterOperator(operators[entry.key]))
+  const isRangeEntry = (entry, instanceId = entry.key) => entry.type === 'dateRange'
+    || (entry.type === 'number' && isRangeFilterOperator(operators[instanceId]))
 
-  const hasValue = key => {
-    const entry = byKey[key]
+  const hasValue = instanceId => {
+    const entry = configOf(instanceId)
 
     if (!entry)
       return false
 
-    const value = values[key]
+    const value = values[instanceId]
 
     if (entry.type === 'multiSelect')
       return Array.isArray(value) && value.length > 0
@@ -115,98 +132,131 @@ export const useTableFilters = (config = []) => {
 
     if (entry.type === 'dateRange') {
       return String(trim(value) ?? '') !== ''
-        || String(trim(values[toKeyOf(entry)]) ?? '') !== ''
+        || String(trim(values[toKeyOf(entry, instanceId)]) ?? '') !== ''
     }
 
     return String(value ?? '').trim() !== ''
   }
 
-  const isActive = key => activeKeys.value.includes(key)
+  const isActive = key => activeCount(key) > 0
 
-  const addFilter = key => {
-    if (!byKey[key] || isActive(key))
-      return
+  const nextInstanceId = key => {
+    if (!activeKeys.value.includes(key))
+      return key
 
-    activeKeys.value = [...activeKeys.value, key]
+    for (let i = 2; i <= MAX_FILTERS_PER_COLUMN; i++) {
+      const candidate = `${key}__${i}`
+
+      if (!activeKeys.value.includes(candidate))
+        return candidate
+    }
+
+    return null
   }
 
-  const resetFilter = key => {
-    const entry = byKey[key]
+  const addFilter = key => {
+    const baseKey = baseKeyOf(key)
+    const instanceId = nextInstanceId(baseKey)
+
+    if (!instanceId)
+      return
+
+    ensureInstanceState(instanceId)
+    activeKeys.value = [...activeKeys.value, instanceId]
+    openMenus[instanceId] = true
+  }
+
+  const resetFilter = instanceId => {
+    const entry = configOf(instanceId)
 
     if (!entry)
       return
 
-    values[key] = defaultStateValue(entry)
+    values[instanceId] = defaultStateValue(entry)
 
     if (entry.type === 'number' || entry.type === 'dateRange')
-      values[toKeyOf(entry)] = ''
+      values[toKeyOf(entry, instanceId)] = ''
 
-    operators[key] = defaultOperator(entry)
-    delete openMenus[key]
+    operators[instanceId] = defaultOperator(entry)
+    delete openMenus[instanceId]
   }
 
-  const removeFilter = key => {
-    activeKeys.value = activeKeys.value.filter(active => active !== key)
-    resetFilter(key)
+  const removeFilter = instanceId => {
+    activeKeys.value = activeKeys.value.filter(active => active !== instanceId)
+    resetFilter(instanceId)
   }
 
   const clearAll = () => {
-    entries.forEach(entry => resetFilter(entry.key))
+    [...activeKeys.value].forEach(instanceId => resetFilter(instanceId))
     activeKeys.value = []
+  }
+
+  const pushParam = (params, key, value) => {
+    if (params[key] === undefined) {
+      params[key] = value
+
+      return
+    }
+
+    params[key] = Array.isArray(params[key]) ? [...params[key], value] : [params[key], value]
   }
 
   const serverParams = () => {
     const params = {}
 
-    entries.forEach(entry => {
-      if (!hasValue(entry.key))
+    activeKeys.value.forEach(instanceId => {
+      if (!hasValue(instanceId))
         return
 
-      const value = values[entry.key]
+      const entry = configOf(instanceId)
+      const value = values[instanceId]
 
       if (entry.type === 'text') {
-        params[entry.param ?? entry.key] = trim(value)
+        pushParam(params, entry.param ?? entry.key, trim(value))
 
         if (entry.opParam)
-          params[entry.opParam] = operators[entry.key]
+          pushParam(params, entry.opParam, operators[instanceId])
       }
       else if (entry.type === 'number') {
-        params[entry.param ?? entry.key] = trim(value)
+        pushParam(params, entry.param ?? entry.key, trim(value))
 
         if (entry.opParam)
-          params[entry.opParam] = operators[entry.key]
+          pushParam(params, entry.opParam, operators[instanceId])
 
-        const upper = trim(values[toKeyOf(entry)])
+        const upper = trim(values[toKeyOf(entry, instanceId)])
 
-        if (isRangeFilterOperator(operators[entry.key]) && upper)
-          params[entry.toParam ?? `${entry.param ?? entry.key}To`] = upper
+        if (isRangeFilterOperator(operators[instanceId]) && upper)
+          pushParam(params, entry.toParam ?? `${entry.param ?? entry.key}To`, upper)
       }
       else if (entry.type === 'select') {
-        params[entry.param ?? entry.key] = value
+        pushParam(params, entry.param ?? entry.key, value)
       }
       else if (entry.type === 'multiSelect') {
-        params[entry.param ?? entry.key] = [...value]
+        const param = entry.param ?? entry.key
+        const existing = Array.isArray(params[param]) ? params[param] : []
+
+        params[param] = [...new Set([...existing, ...value])]
       }
       else if (entry.type === 'dateRange') {
-        const from = trim(values[entry.key])
-        const to = trim(values[toKeyOf(entry)])
+        const from = trim(values[instanceId])
+        const to = trim(values[toKeyOf(entry, instanceId)])
 
         if (from)
-          params[entry.fromParam ?? entry.param ?? entry.key] = from
+          pushParam(params, entry.fromParam ?? entry.param ?? entry.key, from)
 
         if (to)
-          params[entry.toParam ?? toKeyOf(entry)] = to
+          pushParam(params, entry.toParam ?? `${entry.param ?? entry.key}To`, to)
       }
     })
 
     return params
   }
 
-  const matches = (entry, row) => {
-    if (!hasValue(entry.key))
+  const matches = (entry, row, instanceId = entry.key) => {
+    if (!hasValue(instanceId))
       return true
 
-    const value = values[entry.key]
+    const value = values[instanceId]
 
     if (entry.match)
       return entry.match(row, value)
@@ -215,40 +265,38 @@ export const useTableFilters = (config = []) => {
 
     switch (entry.type) {
     case 'text':
-      return textConditionMatches(cell, trim(value), operators[entry.key])
+      return textConditionMatches(cell, trim(value), operators[instanceId])
     case 'number':
       return numberConditionMatches(
         cell,
         trim(value),
-        trim(values[toKeyOf(entry)]),
-        operators[entry.key],
+        trim(values[toKeyOf(entry, instanceId)]),
+        operators[instanceId],
       )
     case 'select':
       return sameId(cell, value)
     case 'multiSelect':
       return Array.isArray(value) && value.some(item => sameId(item, cell))
     case 'dateRange':
-      return dateConditionMatches(cell, trim(value), trim(values[toKeyOf(entry)]))
+      return dateConditionMatches(cell, trim(value), trim(values[toKeyOf(entry, instanceId)]))
     default:
       return true
     }
   }
 
-  // Chip feedback: green when the filter matches at least one row from the
-  // un-filtered baseline set, red when it matches none.
-  const chipClass = key => {
-    const entry = byKey[key]
+  const chipClass = instanceId => {
+    const entry = configOf(instanceId)
 
-    if (!entry || !hasValue(key) || !baseline.value.length)
+    if (!entry || !hasValue(instanceId) || !baseline.value.length)
       return ''
 
-    return baseline.value.some(row => matches(entry, row))
+    return baseline.value.some(row => matches(entry, row, instanceId))
       ? 'text-success font-weight-medium'
       : 'text-error font-weight-medium'
   }
 
-  const valueLabel = entry => {
-    const value = values[entry.key]
+  const valueLabel = (entry, instanceId = entry.key) => {
+    const value = values[instanceId]
 
     if (entry.type === 'select') {
       const option = resolveOptions(entry).find(item => sameId(item.value, value))
@@ -263,16 +311,16 @@ export const useTableFilters = (config = []) => {
     }
 
     if (entry.type === 'number') {
-      if (!isRangeFilterOperator(operators[entry.key]))
+      if (!isRangeFilterOperator(operators[instanceId]))
         return trim(value)
 
-      const upper = trim(values[toKeyOf(entry)])
+      const upper = trim(values[toKeyOf(entry, instanceId)])
 
       return upper ? `${trim(value)} to ${upper}` : `${trim(value)} to ...`
     }
 
     if (entry.type === 'dateRange') {
-      const to = trim(values[toKeyOf(entry)])
+      const to = trim(values[toKeyOf(entry, instanceId)])
 
       return `${trim(value) || '...'} to ${to || '...'}`
     }
@@ -280,12 +328,15 @@ export const useTableFilters = (config = []) => {
     return trim(value)
   }
 
-  // Human-readable "Label - value" parts, joined by the page/export layer.
-  const summary = () => entries
-    .filter(entry => hasValue(entry.key))
-    .map(entry => `${entry.label} - ${valueLabel(entry)}`)
+  const summary = () => activeKeys.value
+    .filter(instanceId => hasValue(instanceId))
+    .map(instanceId => {
+      const entry = configOf(instanceId)
 
-  const anyActive = computed(() => entries.some(entry => hasValue(entry.key)))
+      return `${entry.label} - ${valueLabel(entry, instanceId)}`
+    })
+
+  const anyActive = computed(() => activeKeys.value.some(instanceId => hasValue(instanceId)))
 
   return {
     config: entries,
@@ -295,6 +346,7 @@ export const useTableFilters = (config = []) => {
     openMenus,
     baseline,
     anyActive,
+    maxFiltersPerColumn: MAX_FILTERS_PER_COLUMN,
 
     addFilter,
     removeFilter,
@@ -310,11 +362,13 @@ export const useTableFilters = (config = []) => {
     matches,
     valueLabel,
     byKey,
+    baseKeyOf,
+    configOf,
+    activeCount,
+    canAddFilter,
 
     toKeyOf,
 
-    // Wire the un-filtered row set used for chip colours once the table
-    // composable exists (avoids a circular dependency at creation time).
     bindRows: rowsGetter => {
       watch([() => rowsGetter(), anyActive], ([currentRows, filtered]) => {
         if (!filtered)

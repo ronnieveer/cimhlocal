@@ -14,6 +14,7 @@ use Illuminate\Validation\ValidationException;
  *   - empInitialCode   -> builds emp_master.empCode on insert.
  *   - backupFolderPath -> where the backup service writes its archives.
  *   - wrapTableText    -> global wrap/truncate preference for native tables.
+ *   - empNameDetail   -> single detail shown under an employee name in the list.
  *
  * Defaults are defined here (not in the controllers) so there is exactly one
  * place that decides how an employee code is built.
@@ -34,6 +35,11 @@ class AppSettings
     /** Default for the global "wrap long cell text" table preference. */
     public const DEFAULT_WRAP_TABLE_TEXT = false;
 
+    /** Single detail allowed underneath an employee name. */
+    public const EMP_NAME_DETAIL_OPTIONS = ['code', 'email', 'mobile', 'none'];
+
+    public const DEFAULT_EMP_NAME_DETAIL = 'code';
+
     /**
      * The singleton settings row, created with defaults on first use so callers
      * never have to branch on "has an admin ever saved settings yet".
@@ -52,6 +58,7 @@ class AppSettings
             'empInitialCode' => self::DEFAULT_EMP_INITIAL_CODE,
             'backupFolderPath' => null,
             'wrapTableText' => self::DEFAULT_WRAP_TABLE_TEXT,
+            'empNameDetail' => self::DEFAULT_EMP_NAME_DETAIL,
             'status' => ApplicationSetting::STATUS_ACTIVE,
         ])->refresh();
     }
@@ -70,6 +77,19 @@ class AppSettings
     public function wrapTableText(): bool
     {
         return (bool) $this->current()->wrapTableText;
+    }
+
+    /**
+     * Single detail allowed underneath the employee name in the Employee Master
+     * list. Empty or unexpected values degrade to the documented default.
+     */
+    public function employeeNameDetail(): string
+    {
+        $value = $this->current()->empNameDetail;
+
+        return in_array($value, self::EMP_NAME_DETAIL_OPTIONS, true)
+            ? $value
+            : self::DEFAULT_EMP_NAME_DETAIL;
     }
 
     /**

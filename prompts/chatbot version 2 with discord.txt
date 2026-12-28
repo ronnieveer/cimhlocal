@@ -1,0 +1,423 @@
+# MASTER IMPLEMENTATION SPECIFICATION: DISCORD-CENTRIC MULTI-TENANT TICKET MANAGEMENT SYSTEM
+
+## 1. Project objective
+
+Implement a centralized multi-tenant customer support and ticket management system inside the existing Laravel + Vue 3 + Inertia application.
+
+Discord is the primary cloud storage for customer conversations and attachments. Laravel is responsible for ticket metadata, organizations, employees, assignments, permissions, reporting, synchronization and retention management.
+
+Do not permanently store complete message bodies, message transcripts or attachment files in the Laravel database or local filesystem.
+
+The system must support approximately 500 client organizations initially, with the ability to scale further.
+
+## 2. Mandatory architecture
+
+- Laravel is the business logic and authorization layer.
+- Discord is the primary conversation and attachment archive.
+- A dedicated Discord bot handles two-way synchronization.
+- One central Discord server is used by company employees.
+- Customers never need Discord accounts and must never join the Discord server.
+- Use private Discord threads, one per ticket, inside department text channels.
+- Do not create one Discord server or one channel per client.
+- Do not use public threads for confidential customer tickets.
+- Laravel stores ticket metadata, status history, assignments, work logs and reporting snapshots.
+- Existing AI chat functionality must remain unaffected.
+- Preserve existing application architecture and coding conventions.
+
+## 3. Mandatory initial audit
+
+Before coding:
+
+1. Inspect Laravel version, Vue version, Inertia version, authentication, middleware, models, policies, migrations, routes and existing database.
+2. Inspect current user, employee, organization, role and permission models.
+3. Inspect existing messaging, notification, broadcasting and queue implementations.
+4. Identify existing modules that can be reused.
+5. Check whether Chatify or another messaging package already exists.
+6. Inspect existing mobile API readiness.
+7. Produce an architecture assessment and implementation plan.
+8. Identify missing requirements and risks before changing the codebase.
+
+Do not duplicate existing functionality or create competing authentication and authorization systems.
+
+Do not perform destructive migrations.
+
+## 4. Multi-tenant organization management
+
+Support:
+
+- Multiple client organizations.
+- Multiple users within each organization.
+- Company employees assigned to multiple organizations.
+- Employees with different department responsibilities.
+- Owner/super-admin access to all organizations.
+- Organization-scoped access for employees.
+- Ticket-level assignment and collaboration.
+
+All organization data must be isolated by default.
+
+Enforce tenant authorization in policies, query scopes, controllers, API endpoints, broadcasting channels, notifications, attachment access and search.
+
+Never trust organization_id, user_id, ticket_id or Discord IDs supplied by the browser without verifying authorization on the server.
+
+## 5. Ticket management
+
+Implement:
+
+- Unique ticket number.
+- Organization.
+- Ticket creator.
+- Subject and description.
+- Department.
+- Category and subcategory.
+- Priority.
+- Status.
+- Primary assignee.
+- Collaborators.
+- Creation and update timestamps.
+- First response timestamp.
+- Resolution timestamp.
+- Reopening timestamp.
+- Resolution category.
+- Resolution code.
+- Discord guild ID.
+- Discord parent channel ID.
+- Discord private thread ID.
+- Retention expiration date.
+
+Statuses:
+
+- Open
+- Assigned
+- In Progress
+- Waiting for Customer
+- Waiting for Internal Team
+- On Hold
+- Resolved
+- Closed
+- Reopened
+
+Implement status transition validation and complete status history.
+
+## 6. Discord integration
+
+Create a dedicated Discord integration service.
+
+Use environment variables for:
+
+DISCORD_BOT_TOKEN=
+DISCORD_APPLICATION_ID=
+DISCORD_GUILD_ID=
+DISCORD_TECHNICAL_CHANNEL_ID=
+DISCORD_DEVELOPMENT_CHANNEL_ID=
+DISCORD_ACCOUNTS_CHANNEL_ID=
+DISCORD_GENERAL_CHANNEL_ID=
+
+Never expose credentials to the frontend.
+
+Implement:
+
+- Discord bot authentication.
+- Gateway event listener.
+- Message creation.
+- Message editing, where supported.
+- Message deletion synchronization.
+- Private thread creation.
+- Thread membership management.
+- Thread archiving and reopening.
+- Attachment uploading.
+- Attachment metadata retrieval.
+- Employee identity mapping.
+- API rate-limit handling.
+- Retry and recovery mechanisms.
+
+Create one private thread per ticket in its relevant department text channel.
+
+Thread naming format:
+
+TKT-YYYY-NNNNNN | Organization | Short Subject
+
+The bot must post an initial structured ticket summary in each thread.
+
+When a ticket is created:
+
+1. Create the Laravel ticket record.
+2. Create the Discord thread asynchronously.
+3. Store the Discord IDs.
+4. Add the authorized employees to the thread.
+5. Send the initial customer message and attachments.
+6. Update synchronization status.
+
+Use a recovery mechanism for failures between ticket creation and Discord thread creation.
+
+## 7. Two-way message synchronization
+
+Customer to Discord:
+
+1. Authenticate customer.
+2. Verify organization and ticket ownership.
+3. Create the message operation.
+4. Queue Discord message delivery.
+5. Upload attachments directly to Discord.
+6. Store only Discord message ID and synchronization metadata in Laravel.
+7. Notify authorized employees.
+
+Discord to customer:
+
+1. Receive Gateway MESSAGE_CREATE event.
+2. Ignore messages authored by the bot itself.
+3. Identify the Discord thread.
+4. Resolve thread ID to the Laravel ticket using server-side mapping.
+5. Resolve Discord user ID to an authorized employee.
+6. Verify the employee has access to the organization and ticket.
+7. Prevent unauthorized messages from being forwarded.
+8. Queue delivery to the customer application.
+9. Notify authorized customer participants.
+
+Prevent message echo loops, duplicate delivery and duplicate webhook/event processing.
+
+Use idempotency keys and unique constraints where appropriate.
+
+Do not use Discord usernames for authorization. Use immutable Discord user IDs.
+
+## 8. Message storage rules
+
+Do not persist message body content in Laravel.
+
+Do not persist full message transcripts.
+
+Do not download and permanently retain Discord attachments locally.
+
+Store only:
+
+- Discord message ID.
+- Discord channel/thread ID.
+- Ticket ID.
+- Sender identity reference.
+- Message direction.
+- Timestamp.
+- Sync status.
+- Attachment count and non-sensitive attachment metadata if needed.
+- Error status for failed synchronization.
+
+The actual message and attachment content remain in Discord.
+
+If temporary processing is required, do not log message bodies or attachment contents.
+
+## 9. Work logs
+
+Create structured work logs independently of chat messages.
+
+Fields:
+
+- Ticket ID.
+- Organization ID.
+- Employee ID.
+- Work category.
+- Short work description.
+- Work date.
+- Start time.
+- End time.
+- Duration.
+- Created timestamp.
+
+Work descriptions must be structured business records, not copied chat transcripts.
+
+Support multiple work logs per ticket and multiple employees per ticket.
+
+## 10. Reporting
+
+Generate reports exclusively from Laravel metadata and structured work logs.
+
+Do not depend on searching Discord conversations for historical reporting.
+
+Provide:
+
+- Company-wide reports.
+- Organization-wise reports.
+- Department-wise reports.
+- Employee-wise reports.
+- Daily reports.
+- Weekly reports.
+- Monthly reports.
+- Annual summaries.
+- Ticket status distribution.
+- Resolution rate.
+- Average first response time.
+- Average resolution time.
+- Reopened tickets.
+- Overdue tickets.
+- Work category distribution.
+- Total employee work duration.
+
+Create monthly report snapshots so historical reports remain accurate after message deletion.
+
+Reports must use consistent definitions for ticket creation date, resolution date, reopened status and reporting period.
+
+Organization users can access only their own reports.
+
+Company owners can access consolidated reports.
+
+Employees can access reports within their authorized scope.
+
+Support PDF and Excel exports using existing project conventions.
+
+## 11. Retention management
+
+Default message retention: 365 days from each Discord message's creation timestamp.
+
+Do not delete Laravel ticket metadata or monthly report snapshots as part of Discord message cleanup.
+
+Implement a configurable retention policy.
+
+Create a scheduled retention manager that:
+
+1. Finds expired Discord message records.
+2. Checks for legal holds and approved retention exceptions.
+3. Queues eligible message deletions.
+4. Uses bulk deletion only for eligible messages within Discord's 14-day bulk-delete window.
+5. Deletes older messages individually.
+6. Respects Discord rate limits.
+7. Retries temporary failures.
+8. Records successful and failed deletion operations.
+9. Avoids deleting messages newer than the retention cutoff.
+10. Deletes or archives an empty thread only after its messages have been processed.
+11. Marks completed retention operations.
+12. Provides an administrator-visible cleanup report.
+
+Use pagination and batch processing.
+
+Never run an unbounded deletion loop in a web request.
+
+Provide a dry-run mode and manual approval option before enabling automatic deletion in production.
+
+Support legal hold and retention exceptions.
+
+## 12. Notifications and mobile readiness
+
+Implement application notifications for:
+
+- New ticket.
+- New customer message.
+- New employee reply.
+- Ticket assignment.
+- Status change.
+- Ticket resolution.
+- Ticket reopening.
+- Overdue ticket.
+
+Prepare APIs for a Flutter mobile application.
+
+Support Firebase Cloud Messaging if configured.
+
+Never expose confidential message content or attachments in push payloads unnecessarily.
+
+Use ticket IDs and deep links, then fetch authorized content from Laravel.
+
+Support device token registration, token revocation and notification preferences.
+
+## 13. Security
+
+- Use Laravel policies and authorization middleware.
+- Enforce tenant isolation at every layer.
+- Keep Discord bot credentials server-side.
+- Validate every incoming Discord event.
+- Authorize Discord employees using immutable user ID mappings.
+- Do not trust client-supplied Discord thread IDs.
+- Protect against duplicate events and message echo loops.
+- Restrict thread membership to authorized staff.
+- Separate internal notes from customer-visible conversations.
+- Ensure internal notes are never mirrored to customers.
+- Avoid logging sensitive message content.
+- Add audit logs for assignment, status, deletion and administrative actions.
+- Add legal-hold protection for retention jobs.
+
+## 14. Queue and performance architecture
+
+Use Laravel queues for:
+
+- Discord message sending.
+- Discord message receiving and processing.
+- Attachment uploads.
+- Notifications.
+- Thread creation.
+- Thread management.
+- Report generation.
+- Retention cleanup.
+
+Use the existing queue infrastructure initially. Do not introduce Redis as a mandatory dependency unless the project requires it.
+
+Implement retry policies, exponential backoff, failed-job handling, idempotency and monitoring.
+
+Never block customer message submission while waiting for Discord API responses.
+
+## 15. Testing requirements
+
+Create automated tests for:
+
+- Organization isolation.
+- Employee access across assigned organizations.
+- Ticket creation.
+- Discord thread mapping.
+- Customer-to-Discord message flow.
+- Discord-to-customer message flow.
+- Duplicate event prevention.
+- Bot message loop prevention.
+- Unauthorized Discord employee rejection.
+- Attachment handling.
+- Ticket assignment.
+- Status transitions.
+- Work log calculations.
+- Monthly reporting.
+- Retention cutoff calculations.
+- Bulk versus individual deletion selection.
+- Failed deletion retries.
+- Legal hold protection.
+- Historical report accuracy after conversation deletion.
+
+Use mocked Discord API responses in automated tests. Do not send real Discord messages during normal test execution.
+
+## 16. Implementation discipline
+
+Implement this in small, verifiable phases.
+
+After each phase:
+
+1. Explain files created or modified.
+2. Explain database migrations.
+3. Run relevant tests.
+4. Fix failures before proceeding.
+5. Check for security regressions.
+6. Confirm existing modules still work.
+7. Update technical documentation.
+
+Do not rewrite unrelated modules.
+
+Do not invent existing table or field names. Inspect the database first.
+
+Follow existing naming conventions and MVC architecture.
+
+Keep controllers thin. Put Discord communication, ticket operations, reporting and retention logic into dedicated service classes or appropriate application services.
+
+Do not claim a feature is complete until the implementation and tests demonstrate it.
+
+## 17. Required deliverables
+
+- Architecture assessment.
+- Database and relationship design.
+- Migration files.
+- Discord bot integration.
+- Two-way synchronization.
+- Ticket management module.
+- Assignment and work-log module.
+- Reporting dashboard.
+- Retention manager.
+- Notification APIs.
+- Mobile API documentation.
+- Automated tests.
+- Environment configuration example.
+- Discord bot setup documentation.
+- Deployment and recovery documentation.
+
+FINAL PRINCIPLE:
+
+Discord stores conversations and attachments. Laravel manages business records, authorization, tickets, work logs and reports. No customer can access another organization's conversations or records. Expired Discord content is deleted according to the configured retention policy, while authorized historical business statistics remain available.

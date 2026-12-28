@@ -1,12 +1,13 @@
 <script setup>
 const profileHeaderData = ref()
-const { data, error } = await useApi('/pages/profile/header')
-if (error.value) {
-  console.log(error.value)
-} else {
-  if (data.value)
+const { data, error } = useApi('/pages/profile/header')
+
+watchEffect(() => {
+  if (error.value)
+    console.log(error.value)
+  else
     profileHeaderData.value = data.value
-}
+})
 </script>
 
 <template>

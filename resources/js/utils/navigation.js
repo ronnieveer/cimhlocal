@@ -14,27 +14,35 @@
  */
 
 import { router } from '@/plugins/1.router'
+import { routeForLegacyAction } from '@/utils/menuRoutes'
 
 /**
- * Route-name hrefAction whose route carries mandatory params that the menu
- * cannot supply (e.g. "apps-ecommerce-order-details-id" for
- * /apps/ecommerce/order/details/:id) cannot become a RouterLink `to`:
- * vue-router throws "Missing required param ..." while rendering the nav,
- * which aborts the whole page render and leaves a blank screen behind it.
+ * Legacy hrefAction values are WinForms names such as `bankmasterform`.
+ * Resolve them to this app's route name before asking the router; anything
+ * that still has no route is kept visible but disabled rather than becoming
+ * a dead link.
  */
-const canResolveMenuAction = action => {
-  if (typeof action !== 'string' || !router.hasRoute(action))
-    return false
+const resolveMenuRoute = action => {
+  const routeName = routeForLegacyAction(action) || action
+
+  if (typeof routeName !== 'string' || !router.hasRoute(routeName))
+    return null
 
   try {
-    router.resolve({ name: action })
+    router.resolve({ name: routeName })
 
-    return true
+    return routeName
   } catch {
-    return false
+    return null
   }
 }
 
+const permissionSubject = node => {
+  const formChild = (node.children || []).find(child => !child.menuName && child.formName)
+  const legacySubject = formChild?.formName || node.hrefAction
+
+  return routeForLegacyAction(legacySubject) || legacySubject
+}
 
 const walk = nodes => nodes
   .filter(node => node.menuName)
@@ -45,7 +53,8 @@ const walk = nodes => nodes
       item.icon = { icon: node.iconClass }
 
     // A group node's children are sub-menu nodes (they carry menuName);
-    // a leaf node's children are form entries (no menuName).
+    // a leaf node's children are form entries (no menuName). Groups take
+    // precedence over hrefAction - the legacy group action is not a link.
     const childMenus = (node.children || []).filter(child => child.menuName)
 
     if (childMenus.length) {
@@ -53,27 +62,23 @@ const walk = nodes => nodes
     }
     else if (node.hrefAction) {
       if (/^https?:\/\//.test(node.hrefAction)) {
-        // External link (seed hrefAction = full URL)
         item.href = node.hrefAction
       }
       else if (node.hrefAction.startsWith('/')) {
-        // Router path link (seed hrefAction = '/path' for pages without a route name)
         item.to = { path: node.hrefAction }
         item.action = 'read'
-        item.subject = node.hrefAction
+        item.subject = permissionSubject(node)
       }
       else {
-        // Keep the ACL subject so gating/active-state logic is unaffected, but
-        // only emit a link when the route can be resolved without params.
-        item.subject = node.hrefAction
+        item.subject = permissionSubject(node)
         item.action = 'read'
 
-        if (canResolveMenuAction(node.hrefAction)) {
-          item.to = node.hrefAction
-        }
-        else {
+        const routeName = resolveMenuRoute(node.hrefAction)
+
+        if (routeName)
+          item.to = routeName
+        else
           item.disable = true
-        }
       }
     }
 
@@ -82,10 +87,12 @@ const walk = nodes => nodes
 
 /**
  * Vertical nav: top-level groups become section titles followed by their
- * items.
+ * items. A menu with active child menus is always a group, even when the
+ * legacy record also carries an hrefAction pointing at its first form.
  */
 export const buildNavigationItems = menus => {
   const sections = []
+
   for (const node of menus) {
     if (!node.menuName)
       continue
@@ -95,19 +102,27 @@ export const buildNavigationItems = menus => {
     if (node.headingName)
       sections.push({ heading: node.headingName })
 
+    const hasChildMenus = (node.children || []).some(child => child.menuName)
+
+    if (hasChildMenus) {
+      sections.push(...walk([node]))
+
+      continue
+    }
+
     if (node.hrefAction) {
-      // Same param-route safety as walk(): an unresolvable top-level
-      // route-name link would crash the render - keep it inert instead.
-      const resolvable = /^https?:\/\//.test(node.hrefAction)
-        || node.hrefAction.startsWith('/')
-        || canResolveMenuAction(node.hrefAction)
+      const routeName = resolveMenuRoute(node.hrefAction)
+      const isExternal = /^https?:\/\//.test(node.hrefAction)
+      const isPath = node.hrefAction.startsWith('/')
 
       sections.push({
         title: node.menuName,
         icon: node.iconClass ? { icon: node.iconClass } : undefined,
-        to: resolvable ? node.hrefAction : undefined,
+        to: isPath ? node.hrefAction : isExternal ? undefined : routeName || undefined,
+        href: isExternal ? node.hrefAction : undefined,
+        disable: !isExternal && !isPath && !routeName,
         action: 'read',
-        subject: node.hrefAction,
+        subject: permissionSubject(node),
       })
     }
     else {

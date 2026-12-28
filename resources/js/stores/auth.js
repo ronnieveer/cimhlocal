@@ -1,5 +1,6 @@
 import { defineStore } from 'pinia'
 import { ability } from '@/plugins/0.casl/ability'
+import { expandAbilityRules } from '@/utils/menuRoutes'
 
 export const useAuthStore = defineStore('auth', {
   state: () => ({
@@ -9,14 +10,26 @@ export const useAuthStore = defineStore('auth', {
     error: null,
     activeCenterId: null,
 
-    // Presentation preferences from the backend. wrapTableText is global;
-    // tableRowDensity and formLayout are personal to the signed-in user.
-    uiSettings: { wrapTableText: false, tableRowDensity: 'default', formLayout: 'default' },
+    // Presentation preferences from the backend. wrapTableText and
+    // employeeNameDetail are global; tableRowDensity and formLayout are
+    // personal to the signed-in user.
+    uiSettings: {
+      wrapTableText: false,
+      employeeNameDetail: 'code',
+      tableRowDensity: 'default',
+      formLayout: 'default',
+      tableCellBorders: true,
+    },
   }),
 
   getters: {
     isAuthenticated: state => !!state.user,
     wrapTableText: state => !!state.uiSettings?.wrapTableText,
+    employeeNameDetail: state => {
+      const value = state.uiSettings?.employeeNameDetail
+
+      return ['code', 'email', 'mobile', 'none'].includes(value) ? value : 'code'
+    },
     tableRowDensity: state => {
       const value = state.uiSettings?.tableRowDensity
 
@@ -27,6 +40,7 @@ export const useAuthStore = defineStore('auth', {
 
       return ['default', 'compact', 'medium'].includes(value) ? value : 'default'
     },
+    tableCellBorders: state => state.uiSettings?.tableCellBorders !== false,
     centers: state => state.user?.centers ?? [],
     activeCenter: state => {
       const centers = state.user?.centers ?? []
@@ -50,9 +64,13 @@ export const useAuthStore = defineStore('auth', {
 
         const { user, userAbilityRules, menus, uiSettings } = res
 
-        // Rules + menus come from the backend (PermissionService).
-        useCookie('userAbilityRules').value = userAbilityRules || []
-        ability.update(userAbilityRules || [])
+        // Rules + menus come from the backend (PermissionService). Legacy
+        // form subjects are aliased to their Vue route names so page guards
+        // and $can checks use the same vocabulary as the menu links.
+        const rules = expandAbilityRules(userAbilityRules)
+
+        useCookie('userAbilityRules').value = rules
+        ability.update(rules)
 
         useCookie('userData').value = user
         this.user = user
@@ -78,7 +96,7 @@ export const useAuthStore = defineStore('auth', {
         const res = await $api('/auth/me')
         const user = res.user
 
-        const rules = res.userAbilityRules || []
+        const rules = expandAbilityRules(res.userAbilityRules)
 
         useCookie('userAbilityRules').value = rules
         ability.update(rules)
@@ -98,7 +116,13 @@ export const useAuthStore = defineStore('auth', {
         this.user = null
         this.activeCenterId = null
         this.menus = []
-        this.uiSettings = { wrapTableText: false, tableRowDensity: 'default', formLayout: 'default' }
+        this.uiSettings = {
+          wrapTableText: false,
+          employeeNameDetail: 'code',
+          tableRowDensity: 'default',
+          formLayout: 'default',
+          tableCellBorders: true,
+        }
         throw err
       }
     },
@@ -107,8 +131,10 @@ export const useAuthStore = defineStore('auth', {
       const res = await $api(`/auth/impersonate/${userId}`, { method: 'POST' })
       const { user, userAbilityRules, menus, uiSettings } = res
 
-      useCookie('userAbilityRules').value = userAbilityRules || []
-      ability.update(userAbilityRules || [])
+      const impersonatedRules = expandAbilityRules(userAbilityRules)
+
+      useCookie('userAbilityRules').value = impersonatedRules
+      ability.update(impersonatedRules)
 
       useCookie('userData').value = user
       this.user = user
@@ -154,6 +180,43 @@ export const useAuthStore = defineStore('auth', {
       return this.formLayout
     },
 
+    async setTableCellBorders(value) {
+      const res = await $api('/auth/ui-settings', {
+        method: 'PUT',
+        body: { tableCellBorders: !!value },
+      })
+
+      this.applyUiSettings(res.uiSettings)
+
+      return this.tableCellBorders
+    },
+
+    async uploadAvatar(file) {
+      const form = new FormData()
+
+      form.append('avatar', file)
+
+      const res = await $api('/auth/avatar', { method: 'POST', body: form })
+
+      if (res.user) {
+        this.user = res.user
+        useCookie('userData').value = res.user
+      }
+
+      return res.user
+    },
+
+    async removeAvatar() {
+      const res = await $api('/auth/avatar', { method: 'DELETE' })
+
+      if (res.user) {
+        this.user = res.user
+        useCookie('userData').value = res.user
+      }
+
+      return res.user
+    },
+
     async switchCenter(centerId) {
       const res = await $api(`/auth/center/${centerId}`, { method: 'POST' })
 
@@ -178,7 +241,7 @@ export const useAuthStore = defineStore('auth', {
       this.activeCenterId = null
       this.menus = []
       this.error = null
-      this.uiSettings = { wrapTableText: false, tableRowDensity: 'default', formLayout: 'default' }
+      this.uiSettings = { wrapTableText: false, employeeNameDetail: 'code', tableRowDensity: 'default', formLayout: 'default', tableCellBorders: true }
 
       // Fire the backend logout in the background (best-effort); do not block
       // the redirect on it.

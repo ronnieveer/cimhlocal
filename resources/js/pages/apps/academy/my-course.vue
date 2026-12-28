@@ -22,6 +22,24 @@ import singingCoursePoster from '@images/pages/singing-course-poster.png'
 
 const academyCourseIllustration2 = useGenerateImageVariant(academyCourseIllustration2Light, academyCourseIllustration2Dark)
 const searchQuery = ref('')
+const activeVideo = ref(null)
+
+const freeCourses = [
+  {
+    key: 'singing',
+    title: 'Your First Singing Lesson',
+    description: 'In the same way as any other artistic domain, singing lends itself perfectly to self-teaching.',
+    poster: guitarCoursePoster,
+    src: '/videos/view-from-a-blue-moon-trailer-576p.mp4',
+  },
+  {
+    key: 'guitar',
+    title: 'Guitar for Beginners',
+    description: 'The Fender Acoustic Guitar is best choice for beginners and professionals.',
+    poster: singingCoursePoster,
+    src: '/videos/view-from-a-blue-moon-trailer-576p.mp4',
+  },
+]
 </script>
 
 <template>
@@ -165,6 +183,8 @@ const searchQuery = ref('')
             </div>
           </VCol>
           <VCol
+            v-for="course in freeCourses"
+            :key="course.key"
             cols="12"
             md="4"
             sm="6"
@@ -174,52 +194,51 @@ const searchQuery = ref('')
               border
             >
               <div class="px-2 pt-2">
-                <VVideo
-                  :image="guitarCoursePoster"
-                  src="/videos/view-from-a-blue-moon-trailer-576p.mp4"
-                  pills
-                  density="compact"
-                  :height="$vuetify.display.mdAndUp ? 200 : 150"
-                  elevation="0"
-                  rounded
-                />
+                <div
+                  class="position-relative overflow-hidden rounded cursor-pointer"
+                  :style="{ blockSize: $vuetify.display.mdAndUp ? '200px' : '150px' }"
+                  @click="activeVideo = course.key"
+                >
+                  <video
+                    v-if="activeVideo === course.key"
+                    :src="course.src"
+                    :poster="course.poster"
+                    class="w-100 h-100 d-block rounded"
+                    style="object-fit: cover; background: #000;"
+                    controls
+                    autoplay
+                    preload="metadata"
+                    playsinline
+                  />
+                  <template v-else>
+                    <VImg
+                      :src="course.poster"
+                      :height="$vuetify.display.mdAndUp ? 200 : 150"
+                      cover
+                      class="rounded"
+                      loading="lazy"
+                    />
+                    <div class="video-play-overlay d-flex align-center justify-center">
+                      <VAvatar
+                        color="rgba(0,0,0,0.55)"
+                        size="56"
+                      >
+                        <VIcon
+                          icon="tabler-player-play-filled"
+                          color="white"
+                          size="30"
+                        />
+                      </VAvatar>
+                    </div>
+                  </template>
+                </div>
               </div>
               <VCardText>
                 <h5 class="text-h5 mb-2">
-                  Your First Singing Lesson
+                  {{ course.title }}
                 </h5>
                 <p class="text-body-1 mb-0">
-                  In the same way as any other artistic domain, singing lends itself perfectly to self-teaching.
-                </p>
-              </VCardText>
-            </VCard>
-          </VCol>
-          <VCol
-            cols="12"
-            md="4"
-            sm="6"
-          >
-            <VCard
-              flat
-              border
-            >
-              <div class="px-2 pt-2">
-                <VVideo
-                  :image="singingCoursePoster"
-                  src="/videos/view-from-a-blue-moon-trailer-576p.mp4"
-                  pills
-                  density="compact"
-                  :height="$vuetify.display.mdAndUp ? 200 : 150"
-                  elevation="0"
-                  rounded
-                />
-              </div>
-              <VCardText>
-                <h5 class="text-h5 mb-2">
-                  Guitar for Beginners
-                </h5>
-                <p class="text-body-1 mb-0">
-                  The Fender Acoustic Guitar is best choice for beginners and professionals.
+                  {{ course.description }}
                 </p>
               </VCardText>
             </VCard>
@@ -241,5 +260,11 @@ const searchQuery = ref('')
   position: absolute;
   inset-block-start: 2rem;
   inset-inline-start: 2.5rem;
+}
+
+.video-play-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.18);
 }
 </style>

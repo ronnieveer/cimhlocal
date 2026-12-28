@@ -23,16 +23,20 @@ use App\Models\EmpEducationDetail;
 use App\Models\EmpFamilyDetail;
 use App\Models\EmpMaster;
 use App\Models\EmpPfdDetail;
+use App\Models\EmpSalary;
 use App\Models\EmpWorkDetail;
 use App\Models\GradeMaster;
 use App\Models\RelationMaster;
 use App\Models\StateMaster;
 use App\Services\ActivityLogger;
 use App\Services\AppSettings;
+use App\Services\CimhTableFilterFactory;
 use App\Services\CimhTableList;
 use App\Services\EmpAccountMasterSyncer;
 use App\Services\EmpSalaryProvisioner;
 use App\Services\OptimisticRecordUpdater;
+use App\Services\PermissionService;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
@@ -65,6 +69,7 @@ class SalaryEmployeeController extends Controller
         'EmpWorkDetail' => ['joiningDate'],
         'EmpPfdDetail' => ['PFEnrollmentDate'],
         'EmpContractDetail' => ['contractDate', 'contractStartDate', 'contractEndDate', 'incrementDate', 'contractRenewalDate', 'lastWorkingDate'],
+        'EmpSalary' => ['effectiveFrom'],
         'EmpDocDetail' => [],
         'EmpEducationDetail' => [],
         'EmpFamilyDetail' => [],
@@ -77,6 +82,7 @@ class SalaryEmployeeController extends Controller
             ->with([
                 'modifiedBy' => fn ($q) => $q->select('id', 'user_name'),
                 'workDetails' => fn ($q) => $q->select('empWorkDetailID', 'empID', 'centerID', 'departmentID', 'designationID', 'joiningDate'),
+                'contactDetails' => fn ($q) => $q->select('empContactDetailID', 'empID', 'emailID1', 'mobNo1'),
             ]);
 
         $payload = CimhTableList::make($builder, [
@@ -112,9 +118,21 @@ class SalaryEmployeeController extends Controller
                 'modifiedDateTime',
             ],
             'searchable' => ['empCode', 'empFirstName', 'empLastName', 'empFatherName'],
-            'filters' => [
-                'status' => fn ($q, $value) => $q->where('status', (int) $value),
-            ],
+            'filters' => array_merge(
+                CimhTableFilterFactory::make([
+                    'status' => ['type' => 'exact', 'column' => 'status'],
+                    'empID' => ['type' => 'text', 'column' => 'empID'],
+                    'employee' => ['type' => 'text', 'columns' => ['empCode', 'empFirstName', 'empLastName']],
+                    'modifiedUser' => ['type' => 'in', 'column' => 'modifiedUser'],
+                ]),
+                [
+                    'centerID' => fn ($q, $value) => self::filterWorkDetail($q, 'centerID', $value),
+                    'departmentID' => fn ($q, $value) => self::filterWorkDetail($q, 'departmentID', $value),
+                    'designationID' => fn ($q, $value) => self::filterWorkDetail($q, 'designationID', $value),
+                    'joiningDateFrom' => fn ($q, $value) => self::filterJoiningDate($q, '>=', $value),
+                    'joiningDateTo' => fn ($q, $value) => self::filterJoiningDate($q, '<=', $value),
+                ],
+            ),
         ])->respond($request);
 
         // EmpWorkDetail casts joiningDate to a date, and Eloquent serializes a
@@ -134,9 +152,56 @@ class SalaryEmployeeController extends Controller
         return response()->json($payload);
     }
 
-    public function show(EmpMaster $employee): JsonResponse
+    private static function filterWorkDetail(Builder $q, string $column, mixed $value): void
     {
-        return response()->json(['employee' => $this->payload($employee)]);
+        foreach ((array) $value as $item) {
+            if ($item === null || $item === '') {
+                continue;
+            }
+
+            $q->whereHas('workDetails', fn (Builder $wq) => $wq->where($column, (int) $item));
+        }
+    }
+
+    private static function filterJoiningDate(Builder $q, string $operator, mixed $value): void
+    {
+        foreach ((array) $value as $item) {
+            if ($item === null || $item === '') {
+                continue;
+            }
+
+            $q->whereHas('workDetails', fn (Builder $wq) => $wq->where('joiningDate', $operator, $item));
+        }
+    }
+
+    /**
+     * Lightweight employee choices for advance forms. Any user who can open
+     * either advance screen may load the list; the full employee master stays
+     * behind its own can:read,salary-emp-details gate.
+     */
+    public function options(Request $request): JsonResponse
+    {
+        $permissions = app(PermissionService::class);
+        $user = $request->user();
+
+        if (! $permissions->can($user, 'read', 'adv-scheduling')
+            && ! $permissions->can($user, 'read', 'emp-adv-return-voucher')) {
+            abort(403);
+        }
+
+        $employees = EmpMaster::query()
+            ->where('status', EmpMaster::STATUS_ACTIVE)
+            ->orderBy('empFirstName')
+            ->orderBy('empLastName')
+            ->orderBy('empID')
+            ->get(['empID', 'empCode', 'empFirstName', 'empLastName']);
+
+        return response()->json(['employees' => $employees]);
+    }
+
+    public function show(Request $request, EmpMaster $employee): JsonResponse
+    {
+        return response()->json(['employee' => $this->payload($employee, $request)]);
     }
 
     public function store(Request $request): JsonResponse
@@ -190,7 +255,7 @@ class SalaryEmployeeController extends Controller
 
         ActivityLogger::record('CREATE', 'EMP_MASTER', $request->user()->id, 'emp_master', $employee->empID, 'Employee '.$employee->empCode.' created');
 
-        return response()->json(['employee' => $this->payload($employee)], 201);
+        return response()->json(['employee' => $this->payload($employee, $request)], 201);
     }
 
     public function update(Request $request, EmpMaster $employee): JsonResponse
@@ -227,7 +292,7 @@ class SalaryEmployeeController extends Controller
         if ($result['conflict']) {
             return response()->json([
                 'message' => 'This record was modified by another user while you were editing it. Your changes were not saved.',
-                'employee' => $this->payload($employee->fresh()),
+                'employee' => $this->payload($employee->fresh(), $request),
             ], 409);
         }
 
@@ -247,7 +312,7 @@ class SalaryEmployeeController extends Controller
         $provisioner->syncStatus($employee, $request->user());
 
         if (! $result['changed']) {
-            return response()->json(['employee' => $this->payload($result['record']), 'changed' => false, 'message' => 'No changes to save.']);
+            return response()->json(['employee' => $this->payload($result['record'], $request), 'changed' => false, 'message' => 'No changes to save.']);
         }
 
         ActivityLogger::record(
@@ -261,7 +326,7 @@ class SalaryEmployeeController extends Controller
             $result['changes']['new'],
         );
 
-        return response()->json(['employee' => $this->payload($result['record'])]);
+        return response()->json(['employee' => $this->payload($result['record'], $request)]);
     }
 
     public function destroy(Request $request, EmpMaster $employee): JsonResponse
@@ -280,25 +345,49 @@ class SalaryEmployeeController extends Controller
         return response()->json(['message' => 'Employee record deleted.']);
     }
 
-    public function dependencies(): JsonResponse
+    public function dependencies(Request $request): JsonResponse
     {
-        return response()->json([
-            'centers' => Center::query()->where('status', Center::STATUS_ACTIVE)->orderBy('centerName')->get(['centerID', 'centerName', 'centerAddr', 'centerPincode', 'companyMasterID', 'status']),
-            'grades' => GradeMaster::query()->where('status', GradeMaster::STATUS_ACTIVE)->orderBy('gradeName')->get(['gradeID', 'gradeName', 'status']),
-            'states' => StateMaster::query()->where('status', StateMaster::STATUS_ACTIVE)->orderBy('stateName')->get(['stateID', 'stateName', 'status']),
-            'countries' => CountryMaster::query()->where('status', CountryMaster::STATUS_ACTIVE)->orderBy('countryName')->get(['countryID', 'countryName', 'status']),
-            'cities' => CityMaster::query()->where('status', CityMaster::STATUS_ACTIVE)->orderBy('cityName')->get(['cityID', 'cityName', 'status']),
-            'companies' => CompanyMaster::query()->where('status', CompanyMaster::STATUS_ACTIVE)->orderBy('companyShortName')->get(['companyID', 'companyShortName', 'status']),
-            'agencies' => AgencyMaster::query()->where('status', AgencyMaster::STATUS_ACTIVE)->orderBy('agencyName')->get(['agencyID', 'agencyName', 'status']),
-            'departments' => DepartmentMaster::query()->where('status', DepartmentMaster::STATUS_ACTIVE)->orderBy('departmentName')->get(['departmentID', 'departmentName', 'status']),
-            'designations' => DesignationMaster::query()->where('status', DesignationMaster::STATUS_ACTIVE)->orderBy('designationName')->get(['designationID', 'designationName', 'departmentID', 'addCLflag', 'status']),
-            'banks' => BankMaster::query()->where('status', BankMaster::STATUS_ACTIVE)->orderBy('bankName')->get(['bankID', 'bankName', 'status']),
-            'bloodGroups' => BloodGroupMaster::query()->where('status', BloodGroupMaster::STATUS_ACTIVE)->orderBy('bloodGroupName')->get(['bloodGroupID', 'bloodGroupName', 'status']),
-            'qualifications' => EducationTypeMaster::query()->where('status', EducationTypeMaster::STATUS_ACTIVE)->orderBy('educationTypeName')->get(['educationTypeID', 'educationTypeName', 'status']),
-            'educationTypes' => EducationTypeMaster::query()->where('status', EducationTypeMaster::STATUS_ACTIVE)->orderBy('educationTypeName')->get(['educationTypeID', 'educationTypeName', 'status']),
-            'docTypes' => DocTypeMaster::query()->where('status', DocTypeMaster::STATUS_ACTIVE)->orderBy('docTypeName')->get(['docTypeID', 'docTypeName', 'status']),
-            'relations' => RelationMaster::query()->where('status', RelationMaster::STATUS_ACTIVE)->orderBy('relationName')->get(['relationID', 'relationName', 'status']),
-        ]);
+        $skipCities = $request->boolean('skip_cities');
+        $cacheKey = 'salary_emp_dependencies:v2:'.($skipCities ? 'no_cities' : 'full');
+
+        // Cache plain arrays only: config/cache.php sets serializable_classes=false,
+        // so serializing Eloquent Collections turns them into __PHP_Incomplete_Class
+        // objects on read and leaves every dropdown empty.
+        $payload = cache()->remember($cacheKey, now()->addSeconds(60), function () use ($skipCities): array {
+            $educationTypes = EducationTypeMaster::query()
+                ->where('status', EducationTypeMaster::STATUS_ACTIVE)
+                ->orderBy('educationTypeName')
+                ->get(['educationTypeID', 'educationTypeName', 'status'])
+                ->toArray();
+
+            $data = [
+                'centers' => Center::query()->where('status', Center::STATUS_ACTIVE)->orderBy('centerName')->get(['centerID', 'centerName', 'centerAddr', 'centerPincode', 'companyMasterID', 'status'])->toArray(),
+                'grades' => GradeMaster::query()->where('status', GradeMaster::STATUS_ACTIVE)->orderBy('gradeName')->get(['gradeID', 'gradeName', 'status'])->toArray(),
+                'states' => StateMaster::query()->where('status', StateMaster::STATUS_ACTIVE)->orderBy('stateName')->get(['stateID', 'stateName', 'status'])->toArray(),
+                'countries' => CountryMaster::query()->where('status', CountryMaster::STATUS_ACTIVE)->orderBy('countryName')->get(['countryID', 'countryName', 'status'])->toArray(),
+                'companies' => CompanyMaster::query()->where('status', CompanyMaster::STATUS_ACTIVE)->orderBy('companyShortName')->get(['companyID', 'companyShortName', 'status'])->toArray(),
+                'agencies' => AgencyMaster::query()->where('status', AgencyMaster::STATUS_ACTIVE)->orderBy('agencyName')->get(['agencyID', 'agencyName', 'status'])->toArray(),
+                'departments' => DepartmentMaster::query()->where('status', DepartmentMaster::STATUS_ACTIVE)->orderBy('departmentName')->get(['departmentID', 'departmentName', 'status'])->toArray(),
+                'designations' => DesignationMaster::query()->where('status', DesignationMaster::STATUS_ACTIVE)->orderBy('designationName')->get(['designationID', 'designationName', 'departmentID', 'addCLflag', 'status'])->toArray(),
+                'banks' => BankMaster::query()->where('status', BankMaster::STATUS_ACTIVE)->orderBy('bankName')->get(['bankID', 'bankName', 'status'])->toArray(),
+                'bloodGroups' => BloodGroupMaster::query()->where('status', BloodGroupMaster::STATUS_ACTIVE)->orderBy('bloodGroupName')->get(['bloodGroupID', 'bloodGroupName', 'status'])->toArray(),
+                'qualifications' => $educationTypes,
+                'educationTypes' => $educationTypes,
+                'docTypes' => DocTypeMaster::query()->where('status', DocTypeMaster::STATUS_ACTIVE)->orderBy('docTypeName')->get(['docTypeID', 'docTypeName', 'status'])->toArray(),
+                'relations' => RelationMaster::query()->where('status', RelationMaster::STATUS_ACTIVE)->orderBy('relationName')->get(['relationID', 'relationName', 'status'])->toArray(),
+            ];
+
+            // The employee form never uses city_master; skipping 2,750 rows avoids
+            // shipping ~115 KB of unused options on every page load. Callers that
+            // need cities still receive them by default.
+            if (! $skipCities) {
+                $data['cities'] = CityMaster::query()->where('status', CityMaster::STATUS_ACTIVE)->orderBy('cityName')->get(['cityID', 'cityName', 'status'])->toArray();
+            }
+
+            return $data;
+        });
+
+        return response()->json($payload);
     }
 
     /**
@@ -651,6 +740,34 @@ class SalaryEmployeeController extends Controller
                     $data['contracts'][$index]['contractType'] = $contractType;
                     $data['contracts'][$index]['contractYear'] = $contractType;
                 }
+
+                // 1-year contracts cannot have a second-year increment.
+                if (($data['contracts'][$index]['contractType'] ?? null) === 1) {
+                    $data['contracts'][$index]['isIncrement'] = 0;
+                }
+
+                // Authoritative date derivation: final/renewal dates are calculated from
+                // start date + period so the frontend cannot persist inconsistent dates.
+                $startDate = $data['contracts'][$index]['contractStartDate'] ?? null;
+                $period = $data['contracts'][$index]['contractType'] ?? null;
+
+                if (is_string($startDate) && $startDate !== '' && in_array($period, [1, 2], true)) {
+                    try {
+                        $start = Carbon::createFromFormat('Y-m-d', $startDate)->startOfDay();
+                        $anniversary = $start->copy()->addYearsNoOverflow($period);
+                        $increment = $start->copy()->addYearNoOverflow();
+
+                        $data['contracts'][$index]['contractEndDate'] = $anniversary->copy()->subDay()->toDateString();
+                        $data['contracts'][$index]['contractRenewalDate'] = $anniversary->toDateString();
+
+                        $incrementDate = $data['contracts'][$index]['incrementDate'] ?? null;
+                        if (! is_string($incrementDate) || $incrementDate === '') {
+                            $data['contracts'][$index]['incrementDate'] = $increment->toDateString();
+                        }
+                    } catch (\Throwable) {
+                        // Leave submitted values for validation to report.
+                    }
+                }
             }
         }
 
@@ -833,7 +950,7 @@ class SalaryEmployeeController extends Controller
         return false;
     }
 
-    private function payload(EmpMaster $employee): array
+    private function payload(EmpMaster $employee, Request $request): array
     {
         $employee = $employee->fresh();
 
@@ -861,6 +978,16 @@ class SalaryEmployeeController extends Controller
             ->values()
             ->all();
         $payload['family'] = $employee->familyDetails->map(fn ($row) => $this->child($row))->values()->all();
+        $payload['salary'] = null;
+
+        if (app(PermissionService::class)->can($request->user(), 'read', 'salary-emp-salary-master')) {
+            $salary = $employee->salary()
+                ->where('status', '!=', EmpSalary::STATUS_DELETED)
+                ->orderByDesc('empSalMasterID')
+                ->first();
+
+            $payload['salary'] = $salary ? $this->child($salary) : null;
+        }
 
         $employee->setRelations([]);
 

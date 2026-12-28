@@ -1,8 +1,6 @@
 <script setup>
 import { Image } from '@tiptap/extension-image'
-import { Link } from '@tiptap/extension-link'
 import { Placeholder } from '@tiptap/extension-placeholder'
-import { Underline } from '@tiptap/extension-underline'
 import { StarterKit } from '@tiptap/starter-kit'
 import {
   EditorContent,
@@ -27,11 +25,11 @@ const handleDrawerModelValueUpdate = val => {
 const editor = useEditor({
   content: '',
   extensions: [
-    StarterKit,
+    StarterKit.configure({
+      link: { openOnClick: false },
+    }),
     Image,
     Placeholder.configure({ placeholder: 'Enter a category description...' }),
-    Underline,
-    Link.configure({ openOnClick: false }),
   ],
 })
 

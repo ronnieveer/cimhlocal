@@ -1,12 +1,10 @@
-<script setup>
-import { usePrecognitiveValidation } from '@/composables/usePrecognitiveValidation'
+﻿<script setup>
 import { PerfectScrollbar } from 'vue3-perfect-scrollbar'
 import { menuInfo } from '@/utils/menuInfo'
 import { useToast } from '@/composables/useToast'
+import { usePrecognitiveValidation } from '@/composables/usePrecognitiveValidation'
 import Swal from 'sweetalert2'
-import * as XLSX from 'xlsx'
-import { jsPDF } from 'jspdf'
-import autoTable from 'jspdf-autotable'
+import { computed, onBeforeUnmount, ref, watch } from 'vue'
 
 definePage({
   meta: {
@@ -18,9 +16,6 @@ definePage({
 const { success: toastSuccess, error: toastError } = useToast()
 
 const statusFilter = ref('active')
-
-// Full catalogue (active + inactive) used by the dialog's parent picker; the
-// table itself only renders the status-filtered slice.
 const menuCatalogue = ref([])
 
 const fetchMenus = async () => {
@@ -28,16 +23,18 @@ const fetchMenus = async () => {
 
   menuCatalogue.value = res.menus || []
 
+  const activeStatus = table?.statusFilter?.value ?? statusFilter.value
+
   const list = menuCatalogue.value
     .map(menu => ({
       ...menu,
       parentLabel: menu.parent?.menuName || '—',
     }))
     .filter(menu => {
-      if (statusFilter.value === 'all')
+      if (activeStatus === 'all')
         return true
 
-      return statusFilter.value === 'active'
+      return activeStatus === 'active'
         ? Number(menu.status) === 1
         : Number(menu.status) !== 1
     })
@@ -45,133 +42,56 @@ const fetchMenus = async () => {
   return { data: list, meta: { mode: 'local', total: list.length } }
 }
 
-const menuTable = useCimhTable({
+const table = useDataTable({
+  tableId: 'acl-menus',
   endpoint: '/menus',
   primaryKey: 'menuID',
   defaultSort: { key: 'menuID', order: 'desc' },
   searchMode: 'local',
   localSearchKeys: ['menuName', 'parentLabel', 'headingName', 'iconClass', 'hrefAction'],
-  serverParams: () => ({ status: statusFilter.value }),
   fetchFn: fetchMenus,
+  status: true,
+  defaultStatus: 'active',
+  columns: [
+    { title: '#', key: '__select', sortable: false },
+    { title: 'Menu', key: 'menuName', width: 220 },
+    { title: 'Parent', key: 'parentLabel', width: 180 },
+    { title: 'Heading', key: 'headingName', width: 160 },
+    { title: 'Icon', key: 'iconClass', sortable: false, align: 'center', width: 120 },
+    { title: 'Route / Action', key: 'hrefAction', width: 220 },
+    { title: 'Index', key: 'indexNo', align: 'center', width: 90 },
+    { title: 'Children', key: 'children_count', align: 'center', width: 100 },
+    { title: 'Status', key: 'status', align: 'center', width: 110, class: 'cimh-table__status-cell' },
+    { title: 'Actions', key: 'actions', sortable: false, align: 'left', width: 120, class: 'cimh-table__actions-cell' },
+  ],
+  filters: [
+    { key: 'menuName', label: 'Menu', type: 'text', accessor: row => row.menuName },
+    { key: 'parentLabel', label: 'Parent', type: 'text', accessor: row => row.parentLabel },
+    { key: 'headingName', label: 'Heading', type: 'text', accessor: row => row.headingName },
+    { key: 'hrefAction', label: 'Route / Action', type: 'text', accessor: row => row.hrefAction },
+  ],
+  searchPlaceholder: 'Search Menu',
+  reportTitle: 'Menu Report',
+  selectedReportTitle: 'Menu - Selected Records Report',
+  exportCellValue: (row, key) => {
+    if (key === 'menuName') return row.menuName || ''
+    if (key === 'parentLabel') return row.parentLabel || ''
+    if (key === 'headingName') return row.headingName || ''
+    if (key === 'iconClass') return row.iconClass || ''
+    if (key === 'hrefAction') return row.hrefAction || ''
+    if (key === 'indexNo') return row.indexNo ?? ''
+    if (key === 'children_count') return row.children_count ?? 0
+    if (key === 'status') return Number(row.status) === 1 ? 'Active' : 'Inactive'
+    
+    return row[key] ?? ''
+  },
 })
 
-const {
-  search,
-  sort,
-  setSort,
-  itemsPerPage,
-  page,
-  rows,
-  sortedLocal,
-  visibleTotal,
-  initialLoading,
-  refresh,
-} = menuTable
+const { refresh } = table
 
-onBeforeUnmount(() => menuTable.stop())
+watch(table.statusFilter, value => { statusFilter.value = value }, { immediate: true })
+onBeforeUnmount(() => table.table.stop())
 
-const allHeaders = [
-  { title: '#', key: '__select', sortable: false },
-  { title: 'Menu', key: 'menuName' },
-  { title: 'Parent', key: 'parentLabel' },
-  { title: 'Heading', key: 'headingName' },
-  { title: 'Icon', key: 'iconClass', sortable: false, align: 'center', width: 80 },
-  { title: 'Route / Action', key: 'hrefAction' },
-  { title: 'Index', key: 'indexNo', align: 'center', width: 90 },
-  { title: 'Children', key: 'children_count', align: 'center', width: 100 },
-  { title: 'Status', key: 'status', align: 'center', width: 110, class: 'cimh-table__status-cell' },
-  { title: 'Actions', key: 'actions', sortable: false, align: 'left', width: 140, class: 'cimh-table__actions-cell' },
-]
-
-const hiddenColumns = ref(['__select'])
-
-const visibleHeaders = computed(() =>
-  allHeaders.filter(h =>
-    h.key !== '__select' && !hiddenColumns.value.includes(h.key),
-  ),
-)
-
-const showSelectColumn = computed(() => !hiddenColumns.value.includes('__select'))
-
-
-const nativeColumns = computed(() =>
-  visibleHeaders.value.map(h => ({
-    key: h.key,
-    title: h.title,
-    sortable: h.sortable !== false,
-    ...(h.align ? { align: h.align } : {}),
-    ...(h.width ? { width: h.width } : {}),
-    ...(h.class ? { class: h.class } : {}),
-  })),
-)
-
-const toggleColumn = key => {
-  hiddenColumns.value = hiddenColumns.value.includes(key)
-    ? hiddenColumns.value.filter(k => k !== key)
-    : [...hiddenColumns.value, key]
-}
-
-const selectedIds = ref(new Set())
-
-const selectAllActive = ref(false)
-
-const allSelected = computed(() =>
-  rows.value.length > 0 && rows.value.every(r => selectedIds.value.has(r.menuID)),
-)
-
-const someSelected = computed(() =>
-  rows.value.some(r => selectedIds.value.has(r.menuID)),
-)
-
-const toggleRowSelect = row => {
-  const next = new Set(selectedIds.value)
-
-  if (next.has(row.menuID))
-    next.delete(row.menuID)
-  else
-    next.add(row.menuID)
-
-  selectedIds.value = next
-}
-
-const toggleSelectAll = checked => {
-  selectAllActive.value = checked
-
-  const next = new Set(selectedIds.value)
-
-  rows.value.forEach(r => {
-    if (checked)
-      next.add(r.menuID)
-    else
-      next.delete(r.menuID)
-  })
-
-  selectedIds.value = next
-}
-
-watch(showSelectColumn, visible => {
-  if (!visible) {
-    selectedIds.value = new Set()
-    selectAllActive.value = false
-  }
-})
-
-const colspanCount = computed(() =>
-  visibleHeaders.value.length + (showSelectColumn.value ? 1 : 0),
-)
-
-const errorText = computed(() => {
-  const e = menuTable.errorMessage.value
-
-  if (!e)
-    return ''
-
-  return e?.response?._data?.message || e?.message || String(e || '')
-})
-
-// ---------------------------------------------------------------------------
-// Add / edit menu dialog
-// ---------------------------------------------------------------------------
 const isMenuFormDialogVisible = ref(false)
 const isSavingMenu = ref(false)
 const menuBeingEdited = ref(null)
@@ -276,7 +196,6 @@ const saveMenu = async () => {
     return
 
   const { valid } = await menuFormRef.value?.validate()
-
   if (!valid)
     return
 
@@ -326,452 +245,86 @@ const removeMenu = async menu => {
     toastError(err?.response?._data?.message || 'Unable to delete menu.')
   }
 }
-
-const deleteSelected = async () => {
-  const ids = [...selectedIds.value]
-
-  if (!ids.length)
-    return
-
-  const { isConfirmed } = await Swal.fire({
-    zIndex: 100000,
-    title: 'Are you sure?',
-    text: `Delete ${ids.length} selected menu(s)?`,
-    icon: 'warning',
-    showCancelButton: true,
-    confirmButtonColor: '#ffffff',
-    cancelButtonColor: '#ffffff',
-    confirmButtonText: 'Yes, delete them!',
-  })
-
-  if (!isConfirmed)
-    return
-
-  const results = await Promise.allSettled(ids.map(id => $api(`/menus/${id}`, { method: 'DELETE' })))
-  const failed = results.filter(r => r.status === 'rejected').length
-  const deleted = results.length - failed
-
-  selectedIds.value = new Set()
-  selectAllActive.value = false
-
-  if (failed)
-    toastError(`Deleted ${deleted} menu(s). ${failed} failed.`)
-  else
-    toastSuccess(`Deleted ${deleted} menu(s) successfully.`)
-
-  await refresh()
-}
-
-// ---------------------------------------------------------------------------
-// Export (Excel / PDF) - mirrors the master pages
-// ---------------------------------------------------------------------------
-const exportCellValue = (row, key) => {
-  if (key === 'menuName') return row.menuName
-  if (key === 'parentLabel') return row.parentLabel
-  if (key === 'headingName') return row.headingName || ''
-  if (key === 'iconClass') return row.iconClass || ''
-  if (key === 'hrefAction') return row.hrefAction || ''
-  if (key === 'indexNo') return row.indexNo ?? ''
-  if (key === 'children_count') return row.children_count ?? 0
-  if (key === 'status') return Number(row.status) === 1 ? 'Active' : 'Inactive'
-
-  return row[key] ?? ''
-}
-
-const putExportShape = list => list.map(row => {
-  const shape = {}
-
-  visibleHeaders.value.forEach(header => {
-    if (header.key === 'actions') return
-    shape[header.title] = exportCellValue(row, header.key)
-  })
-
-  return shape
-})
-
-const exportRows = computed(() => putExportShape(sortedLocal.value))
-
-const selectedExportRows = computed(() => putExportShape(sortedLocal.value.filter(r => selectedIds.value.has(r.menuID))))
-
-const exportTimestamp = () => {
-  const now = new Date()
-  const pad = n => String(n).padStart(2, '0')
-
-  return `${now.getFullYear()}${pad(now.getMonth() + 1)}${pad(now.getDate())}_${pad(now.getHours())}${pad(now.getMinutes())}${pad(now.getSeconds())}`
-}
-
-const exportToExcel = (list = exportRows.value) => {
-  const worksheet = XLSX.utils.json_to_sheet(list)
-  const workbook = XLSX.utils.book_new()
-
-  XLSX.utils.book_append_sheet(workbook, worksheet, 'Menus')
-  XLSX.writeFile(workbook, `menu_report_${exportTimestamp()}.xlsx`)
-}
-
-const exportToPdf = (list = exportRows.value) => {
-  const doc = new jsPDF({ orientation: 'landscape' })
-  const head = list.length ? [Object.keys(list[0])] : []
-  const body = list.map(row => Object.values(row))
-
-  autoTable(doc, { head, body })
-  doc.save(`menu_report_${exportTimestamp()}.pdf`)
-}
 </script>
 
 <template>
   <VRow>
     <VCol cols="12">
-      <VCard>
-        <VCardText class="d-flex align-center flex-wrap gap-4">
-          <!-- 👉 Left: show/hide columns + rows per page + status filter -->
-          <div class="d-flex align-center flex-wrap gap-4">
-            <VMenu :close-on-content-click="false">
-              <template #activator="{ props: menuProps }">
-                <VTooltip
-                  location="top"
-                  open-delay="0"
-                >
-                  <template #activator="{ props: tooltipProps }">
-                    <IconBtn v-bind="{ ...menuProps, ...tooltipProps }">
-                      <VIcon
-                        size="22"
-                        icon="tabler-filter"
-                      />
-                    </IconBtn>
-                  </template>
-                  <span>Show / hide columns</span>
-                </VTooltip>
-              </template>
-
-              <PerfectScrollbar
-                :options="{ wheelPropagation: false }"
-                style="max-block-size: 12.5rem;"
-              >
-                <VList class="py-1">
-                  <VListItem
-                    v-for="header in allHeaders"
-                    :key="header.key"
-                    :title="header.title"
-                    :class="{ 'text-disabled': hiddenColumns.includes(header.key) }"
-                  >
-                    <template #prepend>
-                      <VCheckboxBtn
-                        :model-value="!hiddenColumns.includes(header.key)"
-                        @click.stop
-                        @update:model-value="toggleColumn(header.key)"
-                      />
-                    </template>
-                  </VListItem>
-                </VList>
-              </PerfectScrollbar>
-            </VMenu>
-
-            <PageTitle
-              no-margin
-              title="Menus"
-              :info="menuInfo('acl-menus')"
-            />
-          </div>
-
-          <VSpacer />
-
-          <div class="d-flex align-center flex-wrap gap-4 ms-auto">
-            <AppSelect
-              v-model="itemsPerPage"
-              :items="[5, 10, 25, 50, 100, { title: 'All', value: -1 }]"
-              hide-details
-              density="compact"
-              style="inline-size: 5.5rem;"
-            />
-
-            <AppSelect
-              v-model="statusFilter"
-              :items="[
-                { title: 'Active', value: 'active' },
-                { title: 'Inactive', value: 'inactive' },
-                { title: 'All', value: 'all' },
-              ]"
-              hide-details
-              density="compact"
-              style="inline-size: 7rem;"
-            />
-
-            <div
-              class="search-field"
-              style="inline-size: 17rem;"
-            >
-              <AppTextField
-                v-model="search"
-                density="compact"
-                prepend-inner-icon="tabler-search"
-                placeholder="Search Menu"
-              />
-            </div>
-
-            <!-- 👉 Action buttons on right side of search -->
-            <div class="d-flex align-center gap-2">
-              <VTooltip
-                v-if="$can('create', 'acl-menus')"
-                location="top"
-                open-delay="0"
-              >
-                <template #activator="{ props: tooltipProps }">
-                  <VBtn
-                    v-bind="tooltipProps"
-                    prepend-icon="tabler-plus"
-                    color="primary"
-                    @click="openAddMenuForm"
-                  >
-                    Add
-                  </VBtn>
-                </template>
-                <span>Add Menu</span>
-              </VTooltip>
-            </div>
-          </div>
-        </VCardText>
-
-
-
-        <VDivider />
-
-        <div class="cimh-table-wrap">
-          <table class="cimh-table">
-            <CimhTableHeader
-              :columns="nativeColumns"
-              :sort="sort"
-              :selectable="showSelectColumn"
-              :select-all-model="allSelected"
-              :select-all-indeterminate="someSelected && !allSelected"
-              @update:sort="setSort"
-              @update:select-all="toggleSelectAll"
-            />
-
-            <CimhTableBody
-              :empty="!rows.length && !initialLoading"
-              :error="errorText"
-              :colspan="colspanCount"
-              :columns="visibleHeaders"
-              :select-column="showSelectColumn"
-              @retry="refresh"
-            >
-              <template #default>
-                <tr
-                  v-for="menu in rows"
-                  :key="menu.menuID"
-                >
-                  <td
-                    v-show="showSelectColumn"
-                    class="cimh-table__select-cell"
-                  >
-                    <VCheckboxBtn
-                      :model-value="selectedIds.has(menu.menuID)"
-                      title="Select Row"
-                      @update:model-value="toggleRowSelect(menu)"
-                    />
-                  </td>
-
-                  <template
-                    v-for="column in visibleHeaders"
-                    :key="column.key"
-                  >
-                    <td v-if="column.key === 'menuName'">
-                      <span class="font-weight-medium">{{ menu.menuName }}</span>
-                    </td>
-
-                    <td v-else-if="column.key === 'parentLabel'">
-                      <span class="text-xs">{{ menu.parentLabel }}</span>
-                    </td>
-
-                    <td v-else-if="column.key === 'headingName'">
-                      <VChip
-                        v-if="menu.headingName"
-                        color="primary"
-                        variant="tonal"
-                        size="small"
-                      >
-                        {{ menu.headingName }}
-                      </VChip>
-                      <span v-else>&mdash;</span>
-                    </td>
-
-                    <td
-                      v-else-if="column.key === 'iconClass'"
-                      class="text-center"
-                    >
-                      <VIcon
-                        v-if="menu.iconClass"
-                        :icon="menu.iconClass"
-                        size="18"
-                      />
-                      <span v-else>&mdash;</span>
-                    </td>
-
-                    <td v-else-if="column.key === 'hrefAction'">
-                      <code class="text-xs">{{ menu.hrefAction || '—' }}</code>
-                    </td>
-
-                    <td
-                      v-else-if="column.key === 'indexNo'"
-                      class="text-center"
-                    >
-                      {{ menu.indexNo }}
-                    </td>
-
-                    <td
-                      v-else-if="column.key === 'children_count'"
-                      class="text-center"
-                    >
-                      {{ menu.children_count ?? 0 }}
-                    </td>
-
-                    <td
-                      v-else-if="column.key === 'status'"
-                      class="cimh-table__status-cell"
-                    >
-                      <VChip
-                        :color="Number(menu.status) === 1 ? 'success' : 'error'"
-                        size="small"
-                      >
-                        {{ Number(menu.status) === 1 ? 'Active' : 'Inactive' }}
-                      </VChip>
-                    </td>
-
-                    <td
-                      v-else-if="column.key === 'actions'"
-                      class="cimh-table__actions-cell"
-                    >
-                      <div class="d-flex align-center gap-x-1">
-                        <IconBtn
-                          v-if="$can('update', 'acl-menus')"
-                          title="Edit Menu"
-                          color="#00BAD1"
-                          @click="openEditMenuForm(menu)"
-                        >
-                          <VIcon
-                            size="22"
-                            icon="tabler-pencil"
-                          />
-                        </IconBtn>
-
-                        <IconBtn
-                          v-if="$can('delete', 'acl-menus')"
-                          title="Delete Menu"
-                          color="#FF4C51"
-                          @click="removeMenu(menu)"
-                        >
-                          <VIcon
-                            size="22"
-                            icon="tabler-trash"
-                          />
-                        </IconBtn>
-                      </div>
-                    </td>
-                  </template>
-                </tr>
-              </template>
-            </CimhTableBody>
-          </table>
-        </div>
-
-        <div class="position-relative">
-          <TablePagination
-            v-if="!menuTable.isScrollMode.value"
-            v-model:page="page"
-            compact
-            :items-per-page="itemsPerPage"
-            :total-items="visibleTotal"
-          />
-
-          <div
-            v-if="showSelectColumn && selectedIds.size"
-            class="position-absolute top-0 bottom-0 left-0 right-0 d-flex align-center justify-center flex-wrap gap-x-4 gap-y-2 px-4 pointer-events-none"
+      <CimhDataTable
+        :table="table"
+        title="Menus"
+        subject="acl-menus"
+        search-placeholder="Search Menu"
+      >
+        <template #toolbar-actions>
+          <VTooltip
+            v-if="$can('create', 'acl-menus')"
+            location="top"
+            open-delay="0"
           >
-            <VIcon
-              icon="tabler-checkbox-checked"
-              color="#545CD8"
-              size="20"
-            />
+            <template #activator="{ props: tooltipProps }">
+              <VBtn
+                v-bind="tooltipProps"
+                prepend-icon="tabler-plus"
+                color="primary"
+                @click="openAddMenuForm"
+              >
+                Add Menu
+              </VBtn>
+            </template>
+            <span>Add Menu</span>
+          </VTooltip>
+        </template>
 
-            <span class="text-body-2 font-weight-medium">
-              {{ selectedIds.size }} selected
-            </span>
-
-            <VMenu
-              location="top"
-              :close-on-content-click="false"
-            >
-              <template #activator="{ props: menuProps }">
-                <VBtn
-                  v-bind="menuProps"
-                  color="#545CD8"
-                  style="pointer-events: auto"
-                  prepend-icon="tabler-list-details"
-                  append-icon="tabler-chevron-down"
-                >
-                  Actions
-                </VBtn>
-              </template>
-
-              <VList class="py-1">
-                <VMenu
-                  v-if="$can('export', 'acl-menus')"
-                  location="right"
-                  open-on-hover
-                >
-                  <template #activator="{ props: subMenuProps }">
-                    <VListItem
-                      v-bind="subMenuProps"
-                      prepend-icon="tabler-file-export"
-                      title="Export"
-                    >
-                      <template #append>
-                        <VIcon
-                          icon="tabler-chevron-right"
-                          size="18"
-                        />
-                      </template>
-                    </VListItem>
-                  </template>
-
-                  <VList class="py-1">
-                    <VListItem
-                      prepend-icon="tabler-file-spreadsheet"
-                      title="Excel"
-                      @click="exportToExcel(selectedExportRows)"
-                    />
-                    <VListItem
-                      prepend-icon="tabler-file-type-pdf"
-                      title="PDF"
-                      @click="exportToPdf(selectedExportRows)"
-                    />
-                  </VList>
-                </VMenu>
-
-                <VListItem
-                  v-if="$can('delete', 'acl-menus')"
-                  @click="deleteSelected"
-                >
-                  <template #prepend>
-                    <VIcon
-                      icon="tabler-trash"
-                      color="#FF4C51"
-                    />
-                  </template>
-                  Delete
-                </VListItem>
-              </VList>
-            </VMenu>
+        <template #cell-menuName="{ row }">
+          <div class="d-flex flex-column">
+            <span class="font-weight-medium">{{ row.menuName }}</span>
+            <span class="text-xs text-disabled">ID: {{ row.menuID }}</span>
           </div>
-        </div>
-      </VCard>
+        </template>
+
+        <template #cell-iconClass="{ row }">
+          <VIcon
+            v-if="row.iconClass"
+            :icon="row.iconClass"
+            size="20"
+          />
+          <span v-else>—</span>
+        </template>
+
+        <template #cell-actions="{ row }">
+          <div class="d-flex align-center gap-x-1">
+            <IconBtn
+              v-if="$can('update', 'acl-menus')"
+              title="Edit Row"
+              color="#00BAD1"
+              @click="openEditMenuForm(row)"
+            >
+              <VIcon
+                size="22"
+                icon="tabler-pencil"
+              />
+            </IconBtn>
+            <IconBtn
+              v-if="$can('delete', 'acl-menus')"
+              title="Delete Row"
+              color="#FF4C51"
+              @click="removeMenu(row)"
+            >
+              <VIcon
+                size="22"
+                icon="tabler-trash"
+              />
+            </IconBtn>
+          </div>
+        </template>
+      </CimhDataTable>
     </VCol>
 
-    <!-- Add / Edit menu -->
     <VDialog
       v-model="isMenuFormDialogVisible"
       max-width="720"
-      :persistent="isMenuDirty"
+      :persistent="isMenuDirty && !!menuBeingEdited"
     >
       <VCard>
         <VCardItem>
@@ -783,7 +336,7 @@ const exportToPdf = (list = exportRows.value) => {
               rounded
             >
               <VIcon
-                icon="tabler-layout-list"
+                icon="tabler-layout-grid"
                 size="24"
               />
             </VAvatar>
@@ -967,10 +520,3 @@ const exportToPdf = (list = exportRows.value) => {
     </VDialog>
   </VRow>
 </template>
-
-<style scoped>
-.search-field :deep(.v-input__details) {
-  min-height: 18px;
-  padding-top: 0;
-}
-</style>

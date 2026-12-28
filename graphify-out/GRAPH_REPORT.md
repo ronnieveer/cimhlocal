@@ -1,29 +1,30 @@
-# Graph Report - cimhlocal  (2026-11-27)
+# Graph Report - cimhlocal  (2026-12-28)
 
 ## Corpus Check
-- 4315 files · ~1,870,461 words
+- 4437 files · ~1,956,544 words
 - Verdict: corpus is large enough that graph structure adds value.
-- Unclassified: 604 file(s) not represented in the graph (top: .scss 465, (none) 78, .code-snippets 20)
+- Unclassified: 605 file(s) not represented in the graph (top: .scss 465, (none) 79, .code-snippets 20)
 
 ## Summary
-- 26687 nodes · 40895 edges · 2565 communities (1291 shown, 1274 thin omitted)
-- Extraction: 98% EXTRACTED · 2% INFERRED · 0% AMBIGUOUS · INFERRED: 641 edges (avg confidence: 0.89)
+- 28736 nodes · 45894 edges · 2616 communities (1321 shown, 1295 thin omitted)
+- Extraction: 97% EXTRACTED · 3% INFERRED · 0% AMBIGUOUS · INFERRED: 1580 edges (avg confidence: 0.87)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `cdf81d67`
+- Built from commit: `4de469f8`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
 ## Community Hubs (Navigation)
 - Illuminate\Database\Eloquent\Relations\BelongsTo
-- Illuminate\Http\JsonResponse
-- User
-- App\Models\User
-- themeConfig.js
-- ref_vuetify
-- Controller
+- Illuminate\Foundation\Http\FormRequest
+- DesignationMasterTest
+- AIService
+- Illuminate\Support\Str
+- hexToRgb
+- starter-kit/resources/js/layouts/default.vue
 - themeConfig
+- SalaryExtraWorkReportService.php
 - full-version/resources/js/@layouts/utils.js
 - hexToRgb
 - full-version/resources/ts/@layouts/utils.ts
@@ -32,10 +33,10 @@
 - ref_vue
 - emp-extra-work.vue
 - new_folder_typescript_version_full_version_resources_images_avatars_avatar_1
-- useConfigStore
-- useConfigStore
+- themeConfig.js
+- MessengerConversation
 - resources_images_avatars_avatar_1
-- EmpMaster
+- boot.js
 - ts/views/apps/kanban/KanbanBoard.vue
 - ecommerce/db.ts
 - full-version/resources/ts/@core/components/TheCustomizer.vue
@@ -44,43 +45,43 @@
 - roles.vue
 - AITest
 - starter-kit/resources/ts/@layouts/types.ts
-- MonthlySalaryController.php
-- full-version/resources/js/@layouts/components/VerticalNavGroup.vue
+- package.json
+- full-version/resources/js/@layouts/utils.js
 - starter-kit/resources/js/@layouts/components/VerticalNavGroup.vue
-- full-version/resources/js/@core/components/TheCustomizer.vue
+- starter-kit/resources/ts/@core/stores/config.ts
 - ts/pages/apps/user/list/index.vue
 - Source PDF contents
 - resources/js/pages/apps/chat.vue
 - new_folder_javascript_version_full_version_resources_images_avatars_avatar_1
 - full-version/resources/ts/@core/types.ts
-- dependencies
-- resources/js/@core/components/TheCustomizer.vue
+- monthly-salary.vue
+- AiFileReader
 - full-version/resources/js/@core/libs/chartjs/chartjsConfig.js
 - dependencies
 - ts/pages/apps/chat.vue
 - dependencies
 - ts/pages/front-pages/landing-page/index.vue
 - ref_tiptap_extension_placeholder
-- ts/views/apps/email/EmailView.vue
-- full-version/resources/js/plugins/fake-api/index.js
+- ts/pages/apps/email/index.vue
+- $api
 - emp-salary-master.vue
 - pages-build/front-pages/checkout.vue
-- Illuminate\Database\Migrations\Migration
+- 2026_10_12_000001_add_effective_from_to_emp_salary_master_table.php
 - profile/db.ts
 - dependencies
 - dependencies
 - ts/pages/front-pages/checkout.vue
 - devDependencies
-- AiRequestType
+- starter-kit/resources/js/@core/components/TheCustomizer.vue
 - emp-leave-details.vue
-- Illuminate\Support\Facades\Schema
+- Illuminate\Database\Migrations\Migration
 - full-version/resources/js/plugins/fake-api/handlers/apps/ecommerce/db.js
 - full-version/resources/js/@core/libs/apex-chart/apexCharConfig.js
 - emp-separation.vue
-- ref_vuetify
+- ResilientRedisStore
 - emp-attendance.vue
 - emp-other-deduction.vue
-- ts/views/front-pages/front-page-navbar.vue
+- ts/pages/apps/permissions/index.vue
 - resources/js/views/demos/forms/form-wizard/form-wizard-icons/DemoFormWizardIconsValidation.vue
 - salary-remarks.vue
 - full-version/resources/js/components/dialogs/AddPaymentMethodDialog.vue
@@ -92,10 +93,10 @@
 - resources/js/layouts/components/DefaultLayoutWithHorizontalNav.vue
 - resources/js/views/demos/forms/form-wizard/form-wizard-numbered/DemoFormWizardNumberedValidation.vue
 - full-version/resources/js/pages/front-pages/checkout.vue
-- ref_msw
+- full-version/resources/js/views/front-pages/front-page-navbar.vue
 - devDependencies
 - ref_vue3_perfect_scrollbar
-- full-version/resources/js/views/apps/invoice/InvoiceEditable.vue
+- resources/js/views/apps/user/view/UserTabAccount.vue
 - devDependencies
 - full-version/resources/ts/components/dialogs/AddEditAddressDialog.vue
 - resources/js/views/dashboards/analytics/AnalyticsProjectTable.vue
@@ -104,166 +105,166 @@
 - javascript-version/starter-kit/composer.json
 - typescript-version/full-version/composer.json
 - typescript-version/starter-kit/composer.json
-- AIChatWindow.vue
-- CompanyMaster
-- full-version/resources/js/pages/login.vue
-- users.vue
+- BigPickleProvider
+- AiCacheVersion
+- ts/views/front-pages/front-page-navbar.vue
+- resources/js/pages/apps/user/list/index.vue
 - ts/views/apps/ecommerce/ECommerceAddCategoryDrawer.vue
-- Project Architecture Documentation
-- forms.vue
-- Dos and Don'ts
+- full-version/resources/js/plugins/fake-api/index.js
+- MessengerPopupChat.vue
 - datatable.ts
-- menus.vue
+- data
+- application-settings.vue
 - AGENTS.md
 - Performance
-- monthly-salary.vue
+- resources/js/pages/front-pages/landing-page/index.vue
 - resources/js/@core/libs/chartjs/chartjsConfig.js
 - ts/pages/pages/cards/card-advance.vue
 - starter-kit/resources/ts/@core/types.ts
-- buttons.vue
-- js/auth.js
-- full-version/resources/js/@layouts/stores/config.js
-- useAuthStore
-- resources/js/@core/utils/validators.js
-- SalaryDemoDataSeeder
-- full-version/resources/ts/layouts/components/NavSearchBar.vue
-- InventoryPurchaseHeader
-- full-version/resources/js/components/dialogs/AddEditAddressDialog.vue
-- full-version/resources/js/views/demos/forms/tables/data-table/datatable.js
+- AiRagPipelineTest
+- users.vue
+- Illuminate\Broadcasting\InteractsWithSockets
+- full-version/resources/js/pages/pages/cards/card-statistics.vue
+- RedisCircuitBreaker
+- resources/js/pages/pages/cards/card-statistics.vue
+- PayReceiveVoucherController.php
+- .remember
+- full-version/resources/js/pages/wizard-examples/property-listing.vue
+- MessengerPopupSidebar.vue
 - resources/js/views/demos/forms/tables/data-table/datatable.js
 - EmployeeDetailsModuleTest
-- AiFileReader
+- full-version/resources/js/pages/front-pages/landing-page/index.vue
 - Forms
 - full-version/resources/js/@core/utils/validators.js
-- full-version/resources/ts/@core/utils/validators.ts
-- BigPickleProvider
+- resources/js/views/apps/invoice/InvoiceEditable.vue
+- PatientMaster
 - Database Unavailable — Timeout Analysis (HTTP 503 after ~9s)
-- resources/js/views/pages/user-profile/profile/index.vue
+- ExtraWorkFilterReportTest
 - full-version/resources/ts/@core/libs/apex-chart/apexCharConfig.ts
-- package.json
-- useToast.js
+- doctor.vue
+- department.vue
 - Cloud CLI
-- AI Architecture
+- holiday.vue
 - Cloud CLI
 - Cloud CLI
 - academy/db.ts
 - ts/views/wizard-examples/create-deal/DealType.vue
 - starter-kit/resources/ts/components/dialogs/AddPaymentMethodDialog.vue
 - Cloud CLI
-- resources/js/pages/front-pages/landing-page/index.vue
+- Throwable
 - resources/js/pages/apps/email/index.vue
-- .create
-- resources/js/pages/pages/cards/card-statistics.vue
+- dischargesummary.vue
+- resources/js/views/apps/invoice/InvoiceSendInvoiceDrawer.vue
 - pages-build/pages/cards/card-advance.vue
 - Companion policies (deploy in parallel)
-- datatable/db.ts
-- Dos and Don'ts
+- resources/js/@core/components/TheCustomizer.vue
+- bootstrap/app.php
 - starter-kit/resources/ts/@core/components/TheCustomizer.vue
 - HTML
-- full-version/resources/js/pages/pages/cards/card-statistics.vue
-- leave.vue
+- useUserFilterOptions.js
+- Illuminate\Database\Eloquent\Builder
 - typescript-version/full-version/package.json
 - ts/views/apps/ecommerce/ECommerceAddCustomerDrawer.vue
-- ItemMasterTest
+- MessengerAuditService
 - typescript-version/starter-kit/package.json
-- resources/js/views/apps/roles/UserList.vue
-- useToast
-- company.vue
+- starter-kit/resources/ts/layouts/components/NavSearchBar.vue
+- MessengerNotification
+- full-version/resources/js/pages/apps/ecommerce/settings.vue
 - ApplicationRulesTest
 - AuthorizationTest
 - AuthTest
-- ExtraWorkFilterReportTest
+- usePrecognitiveValidation.js
 - Detailed Guidelines
-- ref_vueuse_core
+- App\Services\Messenger\MessengerConversationService
 - full-version/resources/js/pages/pages/cards/card-advance.vue
-- ts/pages/apps/ecommerce/product/add/index.vue
+- full-version/resources/js/pages/apps/ecommerce/product/add/index.vue
 - $api
 - starter-kit/resources/js/components/dialogs/AddPaymentMethodDialog.vue
-- receiptpaymentmode.vue
-- starter-kit/resources/js/@core/stores/config.js
+- agency.vue
+- resources/js/views/front-pages/front-page-navbar.vue
 - ts/views/apps/invoice/InvoiceEditable.vue
 - compilerOptions
 - compilerOptions
 - bank.vue
-- center.vue
+- EmployeeDocFileTest
 - medicinemaster.vue
 - salarymaster.vue
 - supplier.vue
 - javascript-version/full-version/package.json
 - full-version/resources/js/views/dashboards/analytics/AnalyticsProjectTable.vue
 - starter-kit/resources/ts/plugins/iconify/build-icons.ts
-- starter-kit/resources/js/layouts/default.vue
-- starter-kit/resources/js/@core/components/TheCustomizer.vue
-- menuInfo.js
+- full-version/resources/js/layouts/components/NavSearchBar.vue
+- NotifyMessageRecipients.php
+- $api
 - resources/js/views/apps/logistics/LogisticsOverviewTable.vue
-- ts/pages/pages/cards/card-widgets.vue
+- full-version/resources/js/pages/apps/calendar.vue
 - full-version/resources/js/views/pages/account-settings/AccountSettingsBillingAndPlans.vue
-- full-version/resources/js/layouts/components/DefaultLayoutWithVerticalNav.vue
-- full-version/resources/js/views/apps/logistics/LogisticsOverviewTable.vue
-- starter-kit/resources/ts/layouts/components/NavSearchBar.vue
-- resources/js/views/apps/invoice/InvoiceEditable.vue
+- advscheduling.vue
+- full-version/resources/js/pages/apps/logistics/dashboard.vue
+- starter-kit/resources/js/layouts/components/NavSearchBar.vue
+- ts/views/apps/logistics/LogisticsOverviewTable.vue
 - resources/js/pages/apps/ecommerce/customer/details/[id].vue
-- resources/js/main.js
+- resources/js/pages/apps/academy/dashboard.vue
 - useUserFilterOptions.js
 - dctreference.vue
 - designation.vue
 - item.vue
 - vehicle.vue
 - Dark mode
-- SalaryExtraWorkReportService.php
+- starter-kit/resources/js/@layouts/components/VerticalNav.vue
 - full-version/resources/js/views/apps/ecommerce/customer/view/CustomerOrderTable.vue
-- full-version/resources/js/views/wizard-examples/create-deal/DealType.vue
+- full-version/resources/js/pages/wizard-examples/create-deal.vue
 - javascript-version/starter-kit/package.json
-- mcp
+- starter-kit/resources/js/@core/components/app-form-elements/AppDateTimePicker.vue
 - Deep Code Audit Report
 - sweetalert2
-- agency.vue
+- MessengerPruneCommand.php
 - location.vue
 - full-version/resources/ts/layouts/components/DefaultLayoutWithVerticalNav.vue
-- full-version/resources/js/layouts/components/NavSearchBar.vue
-- starter-kit/resources/js/layouts/components/NavSearchBar.vue
+- MessengerMessageService.php
+- Performance Audit Report
 - starter-kit/resources/js/@core/libs/apex-chart/apexCharConfig.js
-- starter-kit/resources/ts/plugins/1.router/index.ts
+- ref_vuetify
 - full-version/resources/ts/@core/libs/chartjs/chartjsConfig.ts
 - starter-kit/resources/ts/@core/libs/apex-chart/apexCharConfig.ts
 - resources/js/components/dialogs/AddPaymentMethodDialog.vue
 - city.vue
 - contacttype.vue
 - country.vue
-- doctor.vue
+- ts/pages/apps/invoice/list/index.vue
 - doctype.vue
 - educationtype.vue
 - grade.vue
-- holiday.vue
+- CashInHandBookMaster
 - itemcategory.vue
 - medicinecategory.vue
 - medicinetype.vue
-- patientexpenses.vue
+- Phase B — Messenger Implementation Plan (Phase C Sequence)
 - referenceby.vue
 - relation.vue
 - state.vue
 - titleprefix.vue
 - voucherparticular.vue
 - vouchertype.vue
-- UserController.php
+- starter-kit/resources/js/pages/login.vue
 - starter-kit/resources/js/@core/utils/validators.js
 - ts/pages/dashboards/analytics.vue
-- SalaryEmployeeController
+- ts/pages/pages/cards/card-statistics.vue
 - starter-kit/resources/ts/@core/utils/validators.ts
 - Development Workflow
 - Project Audit Report
 - AiControlledToolsTest
-- EmpSalaryProvisioningTest
+- ts/views/dashboards/ecommerce/EcommerceInvoiceTable.vue
 - How to implement
 - ref_casl_vue
 - full-version/resources/js/pages/apps/logistics/fleet.vue
 - resources/js/views/apps/academy/AcademyMyCourses.vue
-- Illuminate\Support\Collection
+- Phase B — Discord-Backed Messenger Architecture
 - 3. Heal
-- walk
+- Closure
 - details.vue
 - full-version/resources/js/views/front-pages/landing-page/customers-review.vue
-- Closure
+- starter-kit/resources/js/plugins/vuetify/index.js
 - starter-kit/resources/ts/@core/composable/useCookie.ts
 - full-version/resources/js/pages/apps/user/list/index.vue
 - ts/views/front-pages/landing-page/customers-review.vue
@@ -271,16 +272,17 @@
 - starter-kit/resources/ts/components/dialogs/ShareProjectDialog.vue
 - resources/js/plugins/fake-api/handlers/pages/datatable/db.js
 - resources/js/views/front-pages/landing-page/customers-review.vue
-- resources/js/pages/apps/user/list/index.vue
-- resources/js/views/apps/user/view/UserTabSecurity.vue
+- @antfu/utils@0.7.10
+- full-version/resources/ts/components/dialogs/ReferAndEarnDialog.vue
 - EmployeeMasterModel
 - AiDocumentApiTest
 - CSS: Modern Architecture
 - How to implement
 - Agentic JavaScript Tools
-- starter-kit/resources/js/pages/login.vue
+- EmpSalaryProvisioningTest
+- resources/js/pages/apps/ecommerce/referrals.vue
 - full-version/resources/js/pages/apps/email/index.vue
-- Illuminate\Foundation\Application
+- .create
 - full-version/resources/js/views/demos/forms/form-layout/DemoFormLayoutFormWithTabs.vue
 - ts/views/demos/forms/form-layout/DemoFormLayoutFormWithTabs.vue
 - Module Architecture Review
@@ -289,128 +291,128 @@
 - resources/js/components/dialogs/AddEditAddressDialog.vue
 - resources/js/views/demos/forms/form-layout/DemoFormLayoutFormWithTabs.vue
 - Guidelines
-- full-version/resources/js/pages/apps/ecommerce/referrals.vue
+- center.vue
 - Illuminate\Support\ServiceProvider
 - AiPhase01Test
 - paths
 - full-version/resources/js/views/apps/academy/AcademyMyCourses.vue
 - full-version/resources/js/pages/apps/ecommerce/product/list/index.vue
 - full-version/resources/js/views/apps/kanban/KanbanBoard.vue
-- Illuminate\Database\Eloquent\Factories\Factory
-- titleOf
+- resources/js/views/apps/roles/UserList.vue
+- Discord-Only Messenger Architecture — PRE-PHASE B Validation Report
 - CimhTableVirtualRows.vue
 - resources/js/@core/libs/chartjs/chartjsConfig.js
-- Database performance best practices
+- patientexpenses.vue
 - resources/js/pages/apps/ecommerce/product/list/index.vue
-- starter-kit/resources/js/plugins/vuetify/index.js
-- loadIntoForm
+- story.mjs
+- Controller
 - Browser Session Management
-- ts/views/dashboards/analytics/AnalyticsSalesByCountries.vue
+- ts/pages/apps/ecommerce/manage-review.vue
 - Mail best practices
 - paths
-- full-version/resources/js/pages/apps/ecommerce/settings.vue
+- resources/js/pages/apps/invoice/edit/[id].vue
 - full-version/resources/js/views/apps/roles/UserList.vue
 - paths
 - ts/pages/apps/ecommerce/settings.vue
+- starter-kit/resources/ts/layouts/default.vue
+- 3. Phase sequence
 - full-version/resources/ts/@core/components/app-form-elements/AppDateTimePicker.vue
-- ts/pages/apps/permissions/index.vue
-- full-version/resources/ts/components/dialogs/AddPaymentMethodDialog.vue
-- resources/js/pages/apps/ecommerce/order/details/[id].vue
+- resources/js/views/dashboards/analytics/AnalyticsSalesByCountries.vue
 - purchase.vue
-- save
+- AuthController.php
 - resources/js/views/apps/kanban/KanbanBoard.vue
 - Implementation with `<dialog>`
 - Storage Management
 - routes/web.php
-- full-version/resources/js/pages/wizard-examples/create-deal.vue
+- resources/js/pages/login.vue
 - full-version/resources/js/pages/apps/user/view/[id].vue
-- full-version/resources/js/views/pages/account-settings/AccountSettingsSecurity.vue
+- PermissionService
 - full-version/resources/js/views/apps/kanban/KanbanItems.vue
 - starter-kit/resources/js/components/dialogs/ShareProjectDialog.vue
-- full-version/resources/js/pages/pages/cards/card-widgets.vue
-- ts/pages/apps/invoice/list/index.vue
+- empadvancereturnvoucher.vue
+- full-version/resources/js/pages/apps/ecommerce/referrals.vue
 - voucher.vue
 - Form Design Standards
-- Performance Audit Report
+- full-version/resources/js/@core/components/app-form-elements/AppDateTimePicker.vue
 - AIMessage.vue
-- ts/pages/apps/ecommerce/product/list/index.vue
+- Illuminate\Http\JsonResponse
 - resources/js/views/demos/components/swiper/demoCodeSwiper.js
 - resources/js/views/apps/kanban/KanbanItems.vue
-- ApplicationSettingsTest
-- EmployeeDocFileTest
+- PHPUnit\Framework\TestCase
+- Project Architecture Documentation
 - How to implement
 - Using and managing icons
 - Fallback strategies
 - Implementation
 - Tabbed interfaces
 - playwright-cli/SKILL.md
-- sweetalert2
-- full-version/resources/js/@core/components/app-form-elements/AppDateTimePicker.vue
+- ts/pages/apps/ecommerce/referrals.vue
+- return.vue
 - full-version/resources/js/pages/extensions/swiper.vue
-- starter-kit/resources/js/@core/components/app-form-elements/AppDateTimePicker.vue
-- resources/js/views/dashboards/analytics/AnalyticsSalesByCountries.vue
-- ts/pages/apps/logistics/dashboard.vue
+- MessengerPopupProfileDrawer.vue
+- company.vue
+- 2026_11_27_000001_create_messenger_module_tables.php
 - ts/pages/extensions/swiper.vue
-- starter-kit/resources/ts/@core/components/app-form-elements/AppDateTimePicker.vue
-- ts/views/dashboards/ecommerce/EcommerceInvoiceTable.vue
-- application-settings.vue
+- useMessengerEcho.js
+- MessengerSearchService.php
+- resources/js/views/apps/user/list/AddNewUserDrawer.vue
 - Key Findings So Far
-- Employee Module Migration Analysis
+- full-version/resources/js/views/apps/ecommerce/ECommerceAddCategoryDrawer.vue
 - Quality Gates
-- resources/js/@core/components/app-form-elements/AppDateTimePicker.vue
+- ts/views/dashboards/analytics/AnalyticsProjectTable.vue
 - resources/js/views/demos/components/button/demoCodeButton.js
 - resources/js/views/demos/forms/form-elements/textfield/demoCodeTextfield.js
-- ts/pages/apps/chat.vue
-- full-version/resources/js/pages/apps/calendar.vue
+- Calculate With Intrinsic Sizes
+- MessengerMessage
 - Tracing
-- Illuminate\Foundation\Inspiring
+- ts/pages/apps/logistics/dashboard.vue
 - full-version/resources/js/pages/apps/ecommerce/manage-review.vue
 - full-version/resources/js/pages/apps/ecommerce/order/list/index.vue
-- App\Http\Controllers\Controller
+- resources/js/views/apps/ecommerce/ECommerceAddCategoryDrawer.vue
 - full-version/resources/js/pages/apps/invoice/list/index.vue
 - full-version/resources/js/pages/components/button.vue
 - full-version/resources/js/pages/forms/textfield.vue
 - full-version/resources/js/views/apps/ecommerce/ECommerceAddCustomerDrawer.vue
 - full-version/resources/js/views/apps/user/list/AddNewUserDrawer.vue
-- ts/views/apps/calendar/CalendarEventHandler.vue
+- App\Http\Controllers\Api\MonthlySalaryController
 - ts/views/dashboards/crm/CrmRecentTransactions.vue
 - resources/js/@core/utils/validators.js
 - ts/pages/components/button.vue
 - ts/pages/forms/textfield.vue
-- issue.vue
+- resources/js/views/wizard-examples/create-deal/DealType.vue
 - request.vue
 - resources/js/views/pages/cards/card-basic/CardBasic.vue
 - resources/js/pages/apps/ecommerce/manage-review.vue
 - resources/js/pages/apps/ecommerce/order/list/index.vue
 - resources/js/pages/apps/invoice/list/index.vue
-- return.vue
+- AI Setup
 - admission.vue
 - receipt.vue
 - resources/js/views/apps/ecommerce/ECommerceAddCustomerDrawer.vue
-- resources/js/views/apps/user/list/AddNewUserDrawer.vue
+- Build a toolbar
 - Consistent Cross-Document Transitions
 - Fallback strategies
 - CimhTableInfiniteLoader.vue
 - Build a carousel
 - Fallback strategies
-- Build a toolbar
+- SalaryModuleTest
 - Custom text decorations
-- TitlePrefixMasterTest
+- journalvoucher.vue
 - full-version/resources/js/pages/apps/ecommerce/order/details/[id].vue
 - full-version/resources/js/views/apps/user/view/UserTabConnections.vue
 - full-version/resources/js/views/dashboards/ecommerce/EcommerceInvoiceTable.vue
-- PHPUnit\Framework\TestCase
+- ts/views/pages/account-settings/BillingHistoryTable.vue
 - javascript-version/full-version/typed-router.d.ts
 - ts/views/apps/user/view/UserTabConnections.vue
 - ts/pages/pages/faq.vue
 - useCalendar.ts
-- ts/views/apps/user/view/UserInvoiceTable.vue
+- messengerDelivery.js
 - ts/views/pages/account-settings/AccountSettingsBillingAndPlans.vue
-- ts/views/pages/account-settings/BillingHistoryTable.vue
+- resources/js/components/dialogs/ReferAndEarnDialog.vue
 - resources/js/views/apps/user/view/UserTabConnections.vue
 - useTableFilters.js
-- dischargesummary.vue
-- resources/js/views/dashboards/ecommerce/EcommercePopularProducts.vue
+- MessengerTest
+- auth/types.ts
 - resources/js/views/demos/components/alert/demoCodeAlert.js
 - resources/js/views/demos/forms/form-elements/slider/demoCodeSlider.js
 - Implementation Steps
@@ -420,7 +422,7 @@
 - Accordion
 - Build a popup menu
 - Browser Automation with playwright-cli
-- journalvoucher.vue
+- PatientVoucherMaster
 - full-version/resources/js/pages/apps/permissions/index.vue
 - full-version/resources/js/pages/components/alert.vue
 - full-version/resources/js/pages/forms/slider.vue
@@ -429,11 +431,11 @@
 - full-version/resources/js/views/pages/account-settings/BillingHistoryTable.vue
 - rules
 - rules
-- ts/views/apps/kanban/KanbanBoardEditDrawer.vue
-- resources/js/pages/apps/calendar.vue
-- cashinhand.vue
-- ts/views/pages/account-settings/AccountSettingsSecurity.vue
-- full-version/resources/ts/components/dialogs/AddEditRoleDialog.vue
+- Messenger / Ticket Platform — Implementation Plan
+- starter-kit/resources/ts/@core/components/app-form-elements/AppDateTimePicker.vue
+- MessengerDemoDataSeeder
+- ts/pages/apps/academy/dashboard.vue
+- ts/views/apps/user/view/UserInvoiceTable.vue
 - ts/pages/components/alert.vue
 - ts/pages/forms/slider.vue
 - MASTER SYSTEM PROMPT — HOSPITAL AI ASSISTANT
@@ -443,33 +445,33 @@
 - rules
 - Current Implementation Status
 - resources/js/pages/apps/permissions/index.vue
-- AdvSchedulingMaster
+- resources/js/components/dialogs/AddEditAddressDialog.vue
 - resources/js/views/demos/components/tabs/demoCodeTabs.js
 - resources/js/views/demos/forms/form-elements/file-input/demoCodeFileInput.js
 - resources/js/views/apps/user/view/UserInvoiceTable.vue
 - resources/js/views/pages/account-settings/AccountSettingsBillingAndPlans.vue
 - resources/js/views/pages/account-settings/BillingHistoryTable.vue
 - rules
-- Calculate With Intrinsic Sizes
+- stores/messenger.js
 - CSS Layouts and Responsive Design
 - Required Field Feedback
 - Out-of-Order (OOO) HTML Streaming
 - Responsive Site Navigation
-- bootstrap/app.php
-- AiRagPipelineTest
-- LocalModelProvider.php
+- EmpMaster
+- ts/views/apps/calendar/CalendarEventHandler.vue
+- MessengerThread.vue
 - full-version/resources/js/views/pages/cards/card-basic/CardBasic.vue
 - full-version/resources/js/pages/components/tabs.vue
 - full-version/resources/js/pages/forms/file-input.vue
-- full-version/resources/js/views/apps/calendar/CalendarEventHandler.vue
+- SalaryEmployeeController
 - full-version/resources/js/views/apps/kanban/KanbanBoardEditDrawer.vue
 - full-version/resources/js/views/demos/forms/form-validation/DemoFormValidationValidationTypes.vue
-- Employee Module Migration Test Report
-- advscheduling.vue
+- additional-routes.ts
+- ts/views/apps/kanban/KanbanBoardEditDrawer.vue
 - ts/pages/apps/user/view/[id].vue
 - ts/pages/components/tabs.vue
 - ts/pages/forms/file-input.vue
-- fake-api/index.ts
+- setup.js
 - Bank Master Form
 - Findings
 - OWASP Top 10
@@ -477,7 +479,7 @@
 - resources/js/views/demos/forms/form-elements/autocomplete/demoCodeAutocomplete.js
 - resources/js/views/demos/forms/form-layout/demoCodeFormLayout.js
 - resources/js/views/demos/forms/form-elements/textarea/demoCodeTextarea.js
-- empadvancereturnvoucher.vue
+- sweetalert2
 - resources/js/views/apps/calendar/CalendarEventHandler.vue
 - resources/js/views/apps/kanban/KanbanBoardEditDrawer.vue
 - resources/js/views/demos/forms/form-validation/DemoFormValidationValidationTypes.vue
@@ -502,14 +504,14 @@
 - Build a Styled Progress Bar
 - Running Custom Playwright Code
 - verify-vendor-assets.py
-- full-version/resources/js/views/dashboards/crm/CrmRecentTransactions.vue
+- full-version/resources/js/views/apps/invoice/InvoiceEditable.vue
 - full-version/resources/js/pages/components/list.vue
 - ref_vue_shepherd
 - full-version/resources/js/pages/forms/autocomplete.vue
 - full-version/resources/js/views/demos/forms/form-layout/demoCodeFormLayout.js
 - full-version/resources/js/pages/forms/textarea.vue
 - EmployeeMaster
-- ts/pages/apps/invoice/edit/[id].vue
+- full-version/resources/ts/@core/utils/validators.ts
 - ts/pages/components/list.vue
 - ts/pages/forms/autocomplete.vue
 - demoCodeFormLayout.ts
@@ -517,19 +519,19 @@
 - ts/views/apps/invoice/InvoiceAddPaymentDrawer.vue
 - starter-kit/resources/ts/components/dialogs/AddEditAddressDialog.vue
 - Security Standards (OWASP)
-- resources/js/views/apps/user/view/UserTabBillingsPlans.vue
-- auth/types.ts
+- ChaitanyaLegacyAccessSeeder
+- Common Issues
 - AIConversationList.vue
 - resources/js/views/demos/components/badge/demoCodeBadge.js
 - resources/js/views/demos/components/chip/demoCodeChip.js
 - resources/js/views/demos/components/pagination/demoCodePagination.js
 - resources/js/views/demos/forms/form-elements/rating/demoCodeRating.js
 - resources/js/views/demos/forms/tables/data-table/demoCodeDataTable.js
-- full-version/resources/js/views/front-pages/front-page-navbar.vue
+- 2. Core tables
 - AiFailureScenariosTest
-- Detection checklist
+- resources/js/pages/apps/calendar.vue
 - Process
-- .agents/skills/laravel-best-practices/SKILL.md
+- PatientDischargeSummary
 - Translator
 - Style a Form Group When a Field Is Invalid with :has
 - Passkey Reauthentication
@@ -547,19 +549,19 @@
 - Compiling C and C++ to WebAssembly with Emscripten
 - Agentic Forms
 - Commands
-- ts/views/apps/user/view/UserTabBillingsPlans.vue
-- Detection checklist
+- MessengerPopupComposer.vue
+- full-version/resources/js/views/apps/email/EmailView.vue
 - Process
-- .cursor/skills/laravel-best-practices/SKILL.md
+- redis-failover.md
 - Vibe Coding: From Demo to Production
-- Detection checklist
-- Process
-- Architecture best practices
 - full-version/resources/js/views/dashboards/ecommerce/EcommercePopularProducts.vue
+- Process
+- RedisResilienceServiceProvider.php
+- InventoryPurchaseHeader
 - PrecognitionTest
-- ts/pages/apps/ecommerce/manage-review.vue
-- full-version/resources/js/@layouts/components/HorizontalNavPopper.vue
-- full-version/resources/js/plugins/1.router/additional-routes.js
+- full-version/resources/js/views/pages/account-settings/AccountSettingsSecurity.vue
+- full-version/resources/js/views/dashboards/crm/CrmActiveProject.vue
+- LazyRedisFileHandler
 - full-version/resources/js/pages/components/badge.vue
 - full-version/resources/js/pages/components/chip.vue
 - full-version/resources/js/pages/components/pagination.vue
@@ -570,9 +572,9 @@
 - full-version/resources/js/views/pages/account-settings/AccountSettingsAccount.vue
 - full-version/resources/js/views/pages/user-profile/profile/index.vue
 - starter-kit/resources/js/components/dialogs/CreateAppDialog.vue
-- resources/js/views/dashboards/crm/CrmRecentTransactions.vue
-- full-version/resources/js/views/apps/email/EmailView.vue
-- $api
+- ResilientCacheLock
+- full-version/resources/ts/layouts/components/NavSearchBar.vue
+- full-version/resources/js/pages/apps/academy/dashboard.vue
 - full-version/resources/ts/@core/components/cards/AppCardActions.vue
 - full-version/resources/ts/@layouts/components/HorizontalNavPopper.vue
 - ts/pages/components/badge.vue
@@ -582,17 +584,17 @@
 - ts/pages/pages/dialog-examples/index.vue
 - ts/pages/tables/data-table.vue
 - CenterMasterTest
-- resources/js/views/dashboards/crm/CrmActiveProject.vue
+- 2. Core schema
 - ts/views/pages/account-settings/AccountSettingsAccount.vue
 - starter-kit/resources/ts/components/dialogs/CreateAppDialog.vue
 - starter-kit/resources/ts/@core/components/cards/AppCardActions.vue
-- MenuController
+- RedisHttpFailoverTest
 - Configured MCP Servers
-- Detection checklist
+- ts/pages/apps/ecommerce/product/list/index.vue
 - Process
-- full-version/resources/js/views/apps/email/ComposeDialog.vue
-- starter-kit/resources/js/@layouts/components/HorizontalNavPopper.vue
-- ts/views/apps/invoice/InvoiceSendInvoiceDrawer.vue
+- ts/pages/apps/invoice/edit/[id].vue
+- full-version/resources/js/pages/apps/ecommerce/customer/list/index.vue
+- PatientAdmission
 - resources/js/views/demos/forms/form-elements/checkbox/demoCodeCheckbox.js
 - resources/js/views/demos/forms/form-elements/select/demoCodeSelect.js
 - ts/views/pages/cards/card-basic/CardBasic.vue
@@ -600,10 +602,10 @@
 - resources/js/views/apps/ecommerce/customer/view/CustomerOrderTable.vue
 - resources/js/views/pages/account-settings/AccountSettingsAccount.vue
 - resources/js/views/pages/account-settings/AccountSettingsSecurity.vue
-- LocationMasterTest
+- ts/views/apps/user/view/UserTabBillingsPlans.vue
 - MedicineMasterTest
 - 41. OPENCODE SKILLS, MCP SERVERS AND PROJECT ARCHITECTURE
-- Architecture best practices
+- Illuminate\Foundation\Testing\TestCase
 - Accessibility Coding Guidelines
 - Implementation
 - How to implement
@@ -615,20 +617,20 @@
 - Scoped Component Transitions
 - Search hidden content
 - Implementation
-- Security best practices
-- Architecture best practices
-- full-version/resources/js/pages/apps/academy/dashboard.vue
+- ApplicationSettingsTest
+- resources/js/views/apps/user/view/UserTabBillingsPlans.vue
+- SystemSetupService
 - empmasterform.php
 - full-version/resources/js/components/dialogs/AddEditRoleDialog.vue
-- full-version/resources/js/pages/apps/ecommerce/customer/list/index.vue
+- full-version/resources/js/views/demos/forms/tables/data-table/datatable.js
 - full-version/resources/js/pages/forms/checkbox.vue
 - full-version/resources/js/pages/forms/select.vue
-- resources/js/components/dialogs/CreateAppDialog.vue
-- Laravel Security Standards
+- PatientReceiptHeader
+- Messenger / Ticket Platform — Architecture Audit (Phase 1)
 - starter-kit/resources/js/components/dialogs/AddEditRoleDialog.vue
 - SupplierMasterTest
 - 8. Form Field Inventory
-- VehicleMasterTest
+- ts/views/apps/invoice/InvoiceSendInvoiceDrawer.vue
 - full-version/resources/ts/components/dialogs/UserInfoEditDialog.vue
 - full-version/resources/ts/@core/components/AppStepper.vue
 - ts/pages/forms/checkbox.vue
@@ -636,31 +638,30 @@
 - resources/js/pages/apps/ecommerce/settings.vue
 - starter-kit/resources/ts/components/dialogs/UserInfoEditDialog.vue
 - starter-kit/resources/ts/@core/components/AppStepper.vue
-- full-version/resources/ts/components/dialogs/CreateAppDialog.vue
+- resources/js/views/pages/user-profile/profile/index.vue
 - Debugging and Code Quality Standards
 - DevOps and Deployment Standards
 - Laravel API Development Standards
-- Architecture best practices
+- InventoryRequestHeader
 - Laravel Development Standards
 - resources/js/views/dashboards/ecommerce/EcommerceInvoiceTable.vue
 - Vue + Inertia.js Development Standards
-- Security best practices
-- resources/js/views/demos/components/timeline/TimelineWithIcons.vue
+- starter-kit/resources/js/@layouts/stores/config.js
+- full-version/resources/js/views/apps/calendar/CalendarEventHandler.vue
 - resources/js/components/dialogs/AddEditRoleDialog.vue
+- CimhTableInfiniteLoader.vue
 - InventoryIssueHeader
-- full-version/resources/js/views/apps/academy/AcademyCourseTable.vue
-- resources/js/views/apps/logistics/LogisticsOverviewTable.vue
+- Phase B — Chatify Feasibility Assessment (Actual Source Code)
 - resources/js/views/demos/components/dialog/demoCodeDialog.js
 - resources/js/views/demos/components/snackbar/demoCodeSnackbar.js
 - resources/js/views/demos/forms/form-elements/date-time-picker/demoCodeDateTimePicker.js
-- App\Services\AI\BigPickleProvider
-- MonthwiseHolidayMaster
-- DesignationMasterTest
-- SalaryMasterTest
-- BloodGroupMasterTest
+- textCase.js
+- ts/views/dashboards/crm/CrmActiveProject.vue
+- Security best practices
+- PatientDemoDataSeeder
+- resources/js/views/apps/email/EmailView.vue
 - Advanced query best practices
-- Events and notifications best practices
-- Migration best practices
+- .agents/skills/laravel-best-practices/SKILL.md
 - Queue and job best practices
 - Brand-Consistent Forms
 - Brand-Consistent Range Slider
@@ -683,11 +684,11 @@
 - Video Recording
 - services
 - Advanced query best practices
-- Events and notifications best practices
-- Migration best practices
+- .github/skills/laravel-best-practices/SKILL.md
+- starter-kit/resources/ts/components/dialogs/ReferAndEarnDialog.vue
 - Queue and job best practices
-- Advanced query best practices
-- Events and notifications best practices
+- Components
+- Detection checklist
 - Migration best practices
 - Queue and job best practices
 - services
@@ -696,8 +697,8 @@
 - full-version/resources/js/pages/components/dialog.vue
 - full-version/resources/js/pages/components/snackbar.vue
 - full-version/resources/js/pages/forms/date-time-picker.vue
-- Security best practices
-- Security best practices
+- InventoryDemoDataSeeder
+- full-version/resources/js/views/apps/email/ComposeDialog.vue
 - full-version/resources/js/views/demos/components/snackbar/DemoSnackbarPosition.vue
 - services
 - starter-kit/resources/js/components/dialogs/AddEditAddressDialog.vue
@@ -709,20 +710,20 @@
 - ts/pages/components/dialog.vue
 - ts/pages/components/snackbar.vue
 - ts/pages/forms/date-time-picker.vue
-- full-version/resources/ts/@core/components/cards/AppCardCode.vue
+- Phase B — Decision Summary and Required Approvals
 - ts/views/apps/invoice/InvoiceProductEdit.vue
 - ts/views/demos/components/snackbar/DemoSnackbarPosition.vue
 - services
 - resources/js/views/apps/ecommerce/customer/view/CustomerTabAddressAndBilling.vue
 - starter-kit/resources/ts/components/dialogs/ConfirmDialog.vue
 - starter-kit/resources/ts/components/dialogs/TwoFactorAuthDialog.vue
-- full-version/resources/js/views/dashboards/crm/CrmActiveProject.vue
+- EmpSalaryFilterReportTest
 - Review Checklist
 - MySQL Database Standards
 - Documentation Maintenance Standards
 - Frontend UI Architecture Standards
 - Advanced query best practices
-- Events and notifications best practices
+- starter-kit/resources/js/@layouts/components/HorizontalNavPopper.vue
 - Migration best practices
 - Queue and job best practices
 - Laravel Database Design Standards
@@ -731,21 +732,21 @@
 - resources/js/pages/wizard-examples/create-deal.vue
 - resources/js/@core/components/cards/AppCardActions.vue
 - ts/views/demos/forms/form-validation/DemoFormValidationValidationTypes.vue
-- VoucherParticularMasterTest
-- ts/views/dashboards/ecommerce/EcommercePopularProducts.vue
+- CountryMaster
+- full-version/resources/ts/components/dialogs/CreateAppDialog.vue
 - resources/js/views/demos/components/avatar/demoCodeAvatar.js
 - resources/js/views/demos/components/expansion-panel/demoCodeExpansionPanel.js
 - resources/js/views/demos/components/progress-linear/demoCodeProgressLinear.js
 - resources/js/views/demos/forms/form-elements/radio/demoCodeRadio.js
 - resources/js/views/demos/forms/form-elements/switch/demoCodeSwitch.js
-- Throwable
+- Unslop
 - resources/js/views/demos/components/snackbar/DemoSnackbarPosition.vue
-- AgencyMasterTest
-- starter-kit/resources/js/@layouts/components/VerticalNavLayout.vue
-- CimhTableColumnFiltersTest
-- MonthwiseHolidayMasterTest
-- Caching best practices
-- full-version/resources/ts/@core/components/DropZone.vue
+- starter-kit/resources/ts/@layouts/components/VerticalNavLayout.vue
+- MessengerComposer.vue
+- AiDemoDataSeeder
+- LocationMaster
+- notificationPresenter.js
+- resources/js/views/dashboards/crm/CrmRecentTransactions.vue
 - Eloquent best practices
 - Language Detection
 - Fallback strategies
@@ -762,16 +763,17 @@
 - Equal-Width Text Lines
 - Shaped Cutouts
 - Cookies
-- calendar/db.ts
-- AIAssistant.vue
+- ref_vue3_perfect_scrollbar
+- resources/js/views/dashboards/ecommerce/EcommercePopularProducts.vue
 - compose.yaml
 - composer.json
 - require-dev
-- Caching best practices
-- Eloquent best practices
-- Frontend Performance
-- Caching best practices
-- QdrantClient
+- resources/js/views/apps/email/ComposeDialog.vue
+- FinanceDemoDataSeeder
+- SalaryMasterTest
+- redis-monitoring.md
+- Messenger UI Verification / Test Infra Report (2026-11-28)
+- useToast
 - Eloquent best practices
 - javascript-version/full-version/compose.yaml
 - full-version/resources/js/components/AppLoadingIndicator.vue
@@ -782,7 +784,7 @@
 - full-version/resources/js/pages/forms/radio.vue
 - full-version/resources/js/pages/forms/switch.vue
 - ref_webfontloader
-- full-version/resources/js/views/apps/email/EmailLeftSidebarContent.vue
+- app-bar-search/index.ts
 - full-version/resources/js/views/demos/components/dialog/DemoDialogForm.vue
 - javascript-version/starter-kit/compose.yaml
 - starter-kit/resources/js/components/AppLoadingIndicator.vue
@@ -805,26 +807,26 @@
 - starter-kit/resources/ts/components/dialogs/EnableOneTimePasswordDialog.vue
 - starter-kit/resources/ts/components/dialogs/UserUpgradePlanDialog.vue
 - Debugging Standards
-- Caching best practices
+- VehicleMasterTest
 - Eloquent best practices
 - Performance Optimization Standards
 - Refactoring and Maintenance Standards
 - Testing Standards (PHPUnit)
-- resources/js/views/wizard-examples/create-deal/DealType.vue
-- resources/js/views/apps/email/ComposeDialog.vue
+- App\Http\Controllers\Api\SalaryExtraWorkController
+- full-version/resources/js/views/apps/academy/AcademyCourseTable.vue
 - resources/js/components/AppLoadingIndicator.vue
 - resources/js/views/demos/components/menu/demoCodeMenu.js
 - resources/js/views/demos/components/tooltip/demoCodeTooltip.js
 - resources/js/views/demos/forms/form-elements/combobox/demoCodeCombobox.js
 - resources/js/views/demos/forms/form-elements/custom-input/demoCodeCustomInput.js
 - resources/js/views/demos/forms/form-elements/range-slider/demoCodeRangeSlider.js
-- full-version/resources/js/main.js
+- full-version/resources/ts/components/dialogs/AddEditRoleDialog.vue
 - resources/js/views/demos/components/dialog/DemoDialogForm.vue
-- Form-Associated Custom Elements
+- full-version/resources/ts/components/dialogs/AddPaymentMethodDialog.vue
 - Laravel Boost Guidelines
-- Blade and view best practices
+- JournalVoucherHeader
 - Error handling best practices
-- Task scheduling best practices
+- Detection checklist
 - Animate to Intrinsic Sizes
 - Detecting support for at-rules when `@supports at-rule()` isn’t appropriate { #detecting-at-rules-without-supports-at-rule }
 - Implementation
@@ -853,14 +855,14 @@
 - environment
 - require
 - scripts
-- Blade and view best practices
-- HandleInlinePrecognitiveRequests
-- Error handling best practices
-- Task scheduling best practices
+- resources/js/components/dialogs/CreateAppDialog.vue
+- Laravel Security Standards
+- Migration best practices
+- systemNotifications.js
 - Endpoint tests
 - Blade and view best practices
-- Error handling best practices
-- Task scheduling best practices
+- ref_tiptap_extension_underline
+- Security best practices
 - Endpoint tests
 - environment
 - vue
@@ -872,7 +874,7 @@
 - full-version/resources/js/pages/forms/combobox.vue
 - full-version/resources/js/pages/forms/custom-input.vue
 - full-version/resources/js/pages/forms/range-slider.vue
-- resolutions
+- Master Table Blueprint
 - full-version/resources/js/views/demos/components/chip/DemoChipClosable.vue
 - full-version/resources/js/views/demos/components/swiper/DemoSwiperVirtualSlides.vue
 - full-version/resources/js/views/demos/forms/form-elements/otp-input/DemoOtpInputFinish.vue
@@ -883,7 +885,7 @@
 - starter-kit/resources/js/components/dialogs/ConfirmDialog.vue
 - starter-kit/resources/js/components/dialogs/TwoFactorAuthDialog.vue
 - starter-kit/resources/js/components/dialogs/UserInfoEditDialog.vue
-- @casl/vue@2.2.2
+- resources/js/views/dashboards/crm/CrmActiveProject.vue
 - environment
 - scripts
 - vue
@@ -894,8 +896,8 @@
 - ts/pages/forms/combobox.vue
 - ts/pages/forms/custom-input.vue
 - ts/pages/forms/range-slider.vue
-- resources/js/views/pages/user-profile/profile/index.vue
-- chart.js@4.5.1
+- resources/js/views/apps/academy/AcademyCourseTable.vue
+- 2026_09_16_000103_drop_indexes_from_department_master_table.php
 - ts/views/demos/components/chip/DemoChipClosable.vue
 - ts/views/demos/components/swiper/DemoSwiperVirtualSlides.vue
 - ts/views/demos/forms/form-elements/otp-input/DemoOtpInputFinish.vue
@@ -908,15 +910,15 @@
 - starter-kit/resources/ts/components/dialogs/AddEditPermissionDialog.vue
 - Git Workflow Standards
 - Blade and view best practices
-- prismjs@1.30.0
-- Error handling best practices
-- Task scheduling best practices
+- AdvanceSchedulingTest
+- ContactTypeMaster
+- AgencyMasterTest
 - Playwright E2E Testing Standards
 - Endpoint tests
 - Vue Testing Standards
 - vue
-- Configuration best practices
-- AppRulesBtn.vue
+- BloodGroupMasterTest
+- DctReferenceListTest
 - resources/js/components/dialogs/ConfirmDialog.vue
 - resources/js/components/dialogs/TwoFactorAuthDialog.vue
 - resources/js/components/dialogs/UserInfoEditDialog.vue
@@ -929,13 +931,13 @@
 - resources/js/views/demos/forms/form-elements/textfield/DemoTextfieldIconEvents.vue
 - resources/js/views/demos/forms/form-layout/DemoFormLayoutMultipleColumn.vue
 - Laravel Boost
-- @sindresorhus/is@7.1.0
-- Collection best practices
-- @tiptap/extension-link@^2.27.1
-- Mail best practices
-- Routing and controller best practices
-- Convention and style best practices
-- Validation and forms best practices
+- Detection checklist
+- MonthwiseHolidayMasterTest
+- 2026_09_16_000502_add_version_to_educationtype_master_table.php
+- MedicineTypeMaster
+- MonthwiseHolidayMaster
+- starter-kit/resources/ts/@layouts/components/HorizontalNavPopper.vue
+- 2026_11_18_000000_add_table_row_density_to_users_table.php
 - 1. Content Navigability and Structure
 - 5. Keyboard and Focus Management
 - Semantic Component Adaptation
@@ -951,60 +953,61 @@
 - Implementation Steps
 - Implementation Steps
 - Declarative Dialog and Popover Control
-- Triggering Effects After Programmatic Scrolling Completes
+- TitlePrefixMaster
 - Scroll Snap State Sync
-- Fallback strategies
+- ts/views/apps/email/ComposeDialog.vue
 - Build a Scrollspy Navigation
 - Apply WebGL shaders to HTML content
 - Accessible color
 - Implementation
 - Soft Edge Content Fade
 - WebMCP
-- @tiptap/starter-kit@^2.27.1
-- .FetchEmpDetails
-- @tiptap/vue-3@^2.27.1
-- xlsx-js-style
-- applyContractDates
+- Routing and controller best practices
+- ts/pages/forms/form-wizard-numbered.vue
+- resources/js/pages/apps/ecommerce/order/details/[id].vue
+- calendar/db.ts
+- AI Architecture
 - laravel.test
 - config
-- eslint-plugin-case-police@0.6.1
-- Collection best practices
-- eslint-plugin-promise@6.6.0
-- Mail best practices
-- Routing and controller best practices
-- Convention and style best practices
-- Validation and forms best practices
-- Assertions
+- DocTypeMaster
+- ts/views/demos/forms/form-wizard/form-wizard-numbered/DemoFormWizardNumberedBasic.vue
+- Tokens
+- ts/views/demos/forms/form-wizard/form-wizard-numbered/DemoFormWizardNumberedModernBasic.vue
+- MessengerConversationList.vue
+- resources/js/pages/apps/user/view/[id].vue
+- ts/views/demos/forms/form-wizard/form-wizard-numbered/DemoFormWizardNumberedModernVertical.vue
 - .cursor/skills/testing-best-practices/SKILL.md
-- Fakes, mocks, and determinism
-- Test suite performance
-- Reviewing tests
+- typescript-version/starter-kit/database/migrations/0001_01_01_000001_create_cache_table.php
+- NewMessageNotification
+- full-version/resources/js/plugins/1.router/additional-routes.js
+- Form-Associated Custom Elements
 - 2026_08_25_000001_enforce_menu_parent_href_rule.php
-- 2026_10_11_000001_create_emp_doc_files_table.php
+- 2026_11_08_000001_remove_import_button.php
 - vendor-assets-manifest.json
-- Collection best practices
-- HTTP client best practices
-- Routing and controller best practices
-- Convention and style best practices
-- Validation and forms best practices
-- @fullcalendar/list@6.1.19
-- postcss-scss@4.0.9
-- HTTP client best practices
-- @stylistic/stylelint-config@1.0.1
+- 2026_09_16_000101_create_department_master_table.php
+- ts/views/demos/forms/form-wizard/form-wizard-numbered/DemoFormWizardNumberedVertical.vue
+- resources/js/plugins/1.router/additional-routes.js
+- RelationMaster
+- resources/js/views/apps/email/EmailLeftSidebarContent.vue
+- User
+- VoucherParticularMaster
+- Execution Patterns
+- Events and notifications best practices
+- resources/js/views/demos/components/timeline/TimelineWithIcons.vue
 - laravel.test
 - scripts
 - full-version/resources/js/layouts/components/NavBarNotifications.vue
-- Configuration best practices
+- ReferenceByMasterTest
 - full-version/resources/js/components/AppPricing.vue
 - full-version/resources/js/components/dialogs/AddAuthenticatorAppDialog.vue
 - full-version/resources/js/components/dialogs/EnableOneTimePasswordDialog.vue
 - full-version/resources/js/components/dialogs/UserUpgradePlanDialog.vue
 - full-version/resources/js/@core/components/AppStepper.vue
-- full-version/resources/js/@core/components/Notifications.vue
-- full-version/resources/js/pages/forms/form-wizard-numbered.vue
+- Validation and forms best practices
+- Database performance best practices
 - full-version/resources/js/pages/tables/simple-table.vue
 - ref_ofetch
-- tsx@4.20.6
+- Events and notifications best practices
 - full-version/resources/js/views/demos/components/badge/DemoBadgeShowOnHover.vue
 - full-version/resources/js/views/demos/forms/form-elements/autocomplete/DemoAutocompleteAsyncItems.vue
 - full-version/resources/js/views/demos/forms/form-elements/slider/DemoSliderAppendAndPrepend.vue
@@ -1012,10 +1015,10 @@
 - full-version/resources/js/views/demos/forms/form-layout/DemoFormLayoutFormHint.vue
 - full-version/resources/js/views/demos/forms/form-layout/DemoFormLayoutFormValidation.vue
 - full-version/resources/js/views/demos/forms/form-wizard/form-wizard-icons/DemoFormWizardIconsModernVertical.vue
-- full-version/resources/js/views/demos/forms/form-wizard/form-wizard-numbered/DemoFormWizardNumberedBasic.vue
-- full-version/resources/js/views/demos/forms/form-wizard/form-wizard-numbered/DemoFormWizardNumberedModernBasic.vue
-- full-version/resources/js/views/demos/forms/form-wizard/form-wizard-numbered/DemoFormWizardNumberedModernVertical.vue
-- full-version/resources/js/views/demos/forms/form-wizard/form-wizard-numbered/DemoFormWizardNumberedVertical.vue
+- AiConcurrencyTest
+- BankMasterTest
+- ContactTypeMasterTest
+- DoctorMasterTest
 - full-version/resources/js/views/demos/forms/tables/data-table/DemoDataTableKitchenSink.vue
 - laravel.test
 - scripts
@@ -1024,13 +1027,13 @@
 - starter-kit/resources/js/components/dialogs/EnableOneTimePasswordDialog.vue
 - starter-kit/resources/js/components/dialogs/UserUpgradePlanDialog.vue
 - starter-kit/resources/js/@core/components/AppStepper.vue
-- Assertions
-- laravel.test
-- Configuration best practices
 - .agents/skills/testing-best-practices/SKILL.md
-- vite@7.1.12
-- ts/pages/forms/form-wizard-numbered.vue
-- Fakes, mocks, and determinism
+- laravel.test
+- Fallback strategies
+- RedisCircuitBreaker.php
+- full-version/resources/js/plugins/fake-api/handlers/apps/calendar/index.js
+- GradeMasterTest
+- full-version/resources/js/views/demos/forms/form-validation/DemoFormValidationValidatingMultipleRules.vue
 - ts/pages/tables/simple-table.vue
 - Test suite performance
 - ts/views/demos/components/badge/DemoBadgeShowOnHover.vue
@@ -1039,37 +1042,37 @@
 - ts/views/demos/forms/form-layout/DemoFormLayoutCollapsible.vue
 - ts/views/demos/forms/form-layout/DemoFormLayoutFormHint.vue
 - ts/views/demos/forms/form-wizard/form-wizard-icons/DemoFormWizardIconsModernVertical.vue
-- ts/views/demos/forms/form-wizard/form-wizard-numbered/DemoFormWizardNumberedBasic.vue
-- ts/views/demos/forms/form-wizard/form-wizard-numbered/DemoFormWizardNumberedModernBasic.vue
-- ts/views/demos/forms/form-wizard/form-wizard-numbered/DemoFormWizardNumberedModernVertical.vue
-- ts/views/demos/forms/form-wizard/form-wizard-numbered/DemoFormWizardNumberedVertical.vue
+- ItemMasterTest
+- LeaveTypeMasterTest
+- MedicineCategoryMasterTest
+- starter-kit/resources/js/components/dialogs/ReferAndEarnDialog.vue
 - laravel.test
 - Dependency Security Standards
-- .opencode/skills/laravel-best-practices/SKILL.md
-- Collection best practices
+- 2026_09_23_000002_create_patient_expenses_master_table.php
+- ts/views/demos/forms/form-validation/DemoFormValidationValidatingMultipleRules.vue
+- resources/js/views/demos/forms/form-validation/DemoFormValidationValidatingMultipleRules.vue
+- Blade and view best practices
+- RelationMasterTest
 - HTTP client best practices
-- Mail best practices
-- Routing and controller best practices
-- Convention and style best practices
-- Validation and forms best practices
-- Assertions
+- CimhTableColumnFiltersTest
 - .opencode/skills/testing-best-practices/SKILL.md
-- Fakes, mocks, and determinism
-- Test suite performance
-- Reviewing tests
+- Signs of slop
+- RedisSessionFailoverTest.php
+- 2026_09_25_000015_create_emp_work_details_table.php
+- Error handling best practices
 - scripts
 - resources/js/layouts/components/NavBarNotifications.vue
 - resources/js/components/AppPricing.vue
 - resources/js/pages/apps/academy/course-details.vue
 - resources/js/components/dialogs/AddAuthenticatorAppDialog.vue
-- Reviewing tests
-- vite-plugin-pwa
+- 3. Chatify v2 feature reassessment (requested inspection areas)
+- Error handling best practices
 - resources/js/components/dialogs/EnableOneTimePasswordDialog.vue
 - resources/js/components/dialogs/UserUpgradePlanDialog.vue
 - resources/js/@core/components/AppStepper.vue
 - resources/js/views/demos/components/progress-circular/demoCodeProgressCircular.js
-- HTTP client best practices
-- Assertions
+- Typography
+- .make
 - resources/js/views/demos/components/badge/DemoBadgeShowOnHover.vue
 - resources/js/views/demos/forms/form-elements/autocomplete/DemoAutocompleteAsyncItems.vue
 - resources/js/views/demos/forms/form-elements/slider/DemoSliderAppendAndPrepend.vue
@@ -1078,7 +1081,8 @@
 - resources/js/views/demos/forms/form-layout/DemoFormLayoutFormValidation.vue
 - resources/js/views/demos/forms/form-wizard/form-wizard-icons/DemoFormWizardIconsModernVertical.vue
 - resources/js/views/demos/forms/tables/data-table/DemoDataTableKitchenSink.vue
-- Configuration best practices
+- Security best practices
+- 2026_11_20_000001_create_inventory_issue_return_tables.php
 - Styling siblings based on count and index
 - Individual Transform Properties
 - Accessible Web Components
@@ -1109,18 +1113,18 @@
 - Scrollytelling
 - Adapt scrollbar to high-contrast preferences
 - Export HTML content from canvas
-- Typography
+- Security best practices
 - Visual effects
 - Visually Stable Mixed Fonts
 - .github/skills/testing-best-practices/SKILL.md
 - environment
 - starter-kit/resources/js/@core/components/Notifications.vue
-- Naming and structure
-- 2026_10_12_000001_add_effective_from_to_emp_salary_master_table.php
-- Fakes, mocks, and determinism
+- resources/js/pages/apps/kanban/index.vue
+- full-version/resources/js/views/apps/ecommerce/customer/view/CustomerTabSecurity.vue
+- full-version/resources/ts/layouts/components/NavBarNotifications.vue
 - environment
-- javascript-version/full-version/database/migrations/0001_01_01_000000_create_users_table.php
-- @vitejs/plugin-vue@6.0.1
+- Validation and forms best practices
+- ts/pages/pages/account-settings/[tab].vue
 - full-version/resources/js/views/demos/forms/form-elements/custom-input/DemoCustomInputCustomCheckboxesWithImage.vue
 - full-version/resources/js/views/demos/forms/form-elements/custom-input/DemoCustomInputCustomRadiosWithImage.vue
 - full-version/resources/js/components/dialogs/AddEditPermissionDialog.vue
@@ -1135,13 +1139,13 @@
 - environment
 - starter-kit/resources/js/components/dialogs/AddEditPermissionDialog.vue
 - starter-kit/resources/js/components/dialogs/CardAddEditDialog.vue
-- starter-kit/resources/js/main.js
+- App\Http\Middleware\HandleInlinePrecognitiveRequests
 - environment
 - typescript-version/full-version/database/migrations/0001_01_01_000002_create_jobs_table.php
 - ts/views/demos/forms/form-elements/custom-input/DemoCustomInputCustomCheckboxesWithImage.vue
 - ts/views/demos/forms/form-elements/custom-input/DemoCustomInputCustomRadiosWithImage.vue
 - full-version/resources/ts/components/dialogs/PricingPlanDialog.vue
-- full-version/resources/js/pages/front-pages/landing-page/index.vue
+- full-version/resources/js/@layouts/stores/config.js
 - ts/pages/components/progress-circular.vue
 - views/apps/ecommerce/types.ts
 - ts/views/demos/components/snackbar/DemoSnackbarVariants.vue
@@ -1152,15 +1156,15 @@
 - ts/views/demos/forms/form-layout/DemoFormLayoutVerticalFormWithIcons.vue
 - environment
 - starter-kit/resources/ts/components/dialogs/PricingPlanDialog.vue
-- Test suite performance
-- Reviewing tests
-- Naming and structure
+- ts/views/demos/components/timeline/TimelineWithIcons.vue
+- 2026_09_25_000014_create_emp_contract_details_table.php
+- 2026_11_21_192138_create_journal_voucher_tables.php
 - resources/js/views/demos/forms/form-elements/custom-input/DemoCustomInputCustomCheckboxesWithImage.vue
 - resources/js/views/demos/forms/form-elements/custom-input/DemoCustomInputCustomRadiosWithImage.vue
 - resources/js/components/dialogs/AddEditPermissionDialog.vue
 - resources/js/components/dialogs/CardAddEditDialog.vue
-- UserRequest
-- contractRules
+- 2026_11_27_000002_create_messenger_governance_tables.php
+- Fakes, mocks, and determinism
 - 2026_11_25_083535_create_account_master_table.php
 - resources/js/views/demos/forms/form-validation/demoCodeFormValidation.js
 - resources/js/views/demos/components/snackbar/DemoSnackbarVariants.vue
@@ -1177,67 +1181,69 @@
 - Conditional Async Dependencies
 - Theming browser-generated UI
 - Customize the color or thickness of a scrollbar
-- Master Table Blueprint
-- Naming and structure
+- LocationMasterTest
+- ts/views/apps/user/view/UserBioPanel.vue
 - build
 - healthcheck
 - mysql
 - redis
 - psr-4
-- Factories and test data
-- Testing best practices
-- database/migrations/0001_01_01_000001_create_cache_table.php
-- 2026_08_20_000001_add_auth_fields_to_users_table.php
+- Assertions
+- Reviewing tests
+- ts/views/demos/forms/form-layout/DemoFormLayoutFormValidation.vue
+- MessengerUserPicker.vue
 - 2026_08_24_000001_add_main_center_to_users_table.php
-- 2026_08_24_000002_add_description_to_menu_master.php
+- 2026_09_25_000019_create_emp_family_details_table.php
 - resources/js/pages/apps/ecommerce/customer/list/index.vue
-- full-version/resources/js/views/apps/ecommerce/customer/view/CustomerTabSecurity.vue
-- DctReferenceListTest
+- Configuration best practices
+- resources/js/pages/pages/account-settings/[tab].vue
 - 2026_09_12_000002_add_version_to_country_master_table.php
-- 2026_09_12_000003_add_indexes_to_country_master_table.php
-- ContactTypeMasterTest
-- 2026_09_15_000002_add_version_to_city_master_table.php
-- ts/pages/pages/account-settings/[tab].vue
-- 2026_09_15_000102_add_version_to_state_master_table.php
-- 2026_09_15_000103_drop_indexes_from_state_master_table.php
+- 2026_11_25_100628_create_ai_usage_events_table.php
+- Fakes, mocks, and determinism
+- javascript-version/starter-kit/database/migrations/0001_01_01_000002_create_jobs_table.php
+- Reviewing tests
+- typescript-version/full-version/database/migrations/0001_01_01_000000_create_users_table.php
+- Blade and view best practices
 - 2026_09_16_000002_add_version_to_location_master_table.php
-- EducationTypeMasterTest
-- 2026_09_16_000103_drop_indexes_from_department_master_table.php
+- typescript-version/starter-kit/database/migrations/0001_01_01_000002_create_jobs_table.php
+- resources/js/views/apps/user/view/UserTabSecurity.vue
 - 2026_09_16_000202_add_version_to_voucher_type_master_table.php
-- 2026_09_16_000302_add_version_to_designation_master_table.php
-- PatientExpensesMasterTest
-- 2026_09_16_000403_drop_indexes_from_relation_master_table.php
-- ts/views/apps/user/view/UserBioPanel.vue
-- 2026_09_16_000503_drop_indexes_from_educationtype_master_table.php
+- Naming and structure
+- 2026_08_20_000001_add_auth_fields_to_users_table.php
+- 2026_08_21_000001_widen_menu_href_action.php
+- Naming and structure
+- Database performance best practices
+- Test suite performance
 - 2026_09_16_000603_drop_indexes_from_doctype_master_table.php
 - 2026_09_16_000702_add_version_to_bloodgroup_master_table.php
-- ReferenceByMasterTest
+- Events and notifications best practices
 - 2026_09_16_000802_add_version_to_titleprefix_master_table.php
-- 2026_09_16_000803_drop_indexes_from_titleprefix_master_table.php
-- 2026_09_16_001102_add_version_to_center_master_table.php
-- 2026_09_16_001701_add_version_to_grade_master_table.php
-- 2026_09_16_001702_drop_indexes_from_grade_master_table.php
-- AiExportService.php
-- 2026_09_16_001802_drop_indexes_from_leavetype_master_table.php
-- 2026_09_17_002300_widen_voucher_particular_name.php
-- 2026_10_02_000001_add_add_cl_flag_to_emp_work_details_table.php
-- 2026_10_02_000002_add_add_cl_flag_to_designation_master_table.php
-- javascript-version/starter-kit/database/factories/UserFactory.php
-- typescript-version/full-version/database/factories/UserFactory.php
-- typescript-version/starter-kit/database/factories/UserFactory.php
+- Advanced query best practices
+- 2026_09_15_000002_add_version_to_city_master_table.php
+- full-version/resources/js/views/apps/email/EmailLeftSidebarContent.vue
+- `EmployeeMaster.php` controller
+- full-version/resources/js/pages/forms/form-wizard-numbered.vue
+- ts/views/pages/cards/card-widgets/CardWidgetsTotalEarning.vue
+- 2026_09_16_000402_add_version_to_relation_master_table.php
+- 2026_09_16_000403_drop_indexes_from_relation_master_table.php
+- 2026_09_16_000503_drop_indexes_from_educationtype_master_table.php
+- full-version/resources/js/views/demos/forms/form-wizard/form-wizard-numbered/DemoFormWizardNumberedBasic.vue
+- Responsive design
+- full-version/resources/js/views/demos/forms/form-wizard/form-wizard-numbered/DemoFormWizardNumberedModernBasic.vue
 - 2026_10_13_100000_create_pay_receive_voucher_tables.php
 - 2026_10_14_144036_add_notes_column_to_report_layouts.php
-- 2026_11_14_210554_add_wrap_table_text_to_application_settings_table.php
-- 2026_11_18_000000_add_table_row_density_to_users_table.php
+- 2026_09_16_001102_add_version_to_center_master_table.php
+- full-version/resources/js/views/demos/forms/form-wizard/form-wizard-numbered/DemoFormWizardNumberedModernVertical.vue
 - 2026_11_19_000001_add_form_layout_to_users_table.php
-- resources/js/views/pages/cards/card-widgets/CardWidgetsTotalEarning.vue
-- .github/skills/laravel-best-practices/SKILL.md
+- full-version/resources/js/views/demos/forms/form-wizard/form-wizard-numbered/DemoFormWizardNumberedVertical.vue
+- Supporting Global Calendar Systems with Temporal
 - build
 - healthcheck
 - mysql
 - redis
 - full-version/resources/js/pages/forms/form-validation.vue
-- full-version/resources/js/views/apps/kanban/KanbanCard.vue
+- messenger-echo.js
+- 2026_09_16_001701_add_version_to_grade_master_table.php
 - full-version/resources/js/views/demos/components/expansion-panel/DemoExpansionPanelModel.vue
 - full-version/resources/js/views/demos/components/progress-linear/DemoProgressLinearBuffering.vue
 - full-version/resources/js/views/demos/components/tabs/DemoTabsProgrammaticNavigation.vue
@@ -1253,9 +1259,13 @@
 - healthcheck
 - mysql
 - redis
-- full-version/resources/js/plugins/fake-api/handlers/apps/calendar/index.js
+- full-version/resources/js/views/apps/kanban/KanbanCard.vue
+- Illuminate\Support\Facades\Schema
 - full-version/resources/ts/@core/components/TablePagination.vue
-- isCellChecked
+- 2026_09_16_001801_add_version_to_leavetype_master_table.php
+- resources/js/views/apps/kanban/KanbanCard.vue
+- ref_vueuse_core
+- Task scheduling best practices
 - ts/pages/forms/form-validation.vue
 - ts/views/demos/components/expansion-panel/DemoExpansionPanelModel.vue
 - ts/views/demos/components/list/DemoListProgressList.vue
@@ -1271,13 +1281,16 @@
 - redis
 - starter-kit/resources/ts/@core/components/TablePagination.vue
 - Form Layouts + Row Density change — revert pack
-- Factories and test data
-- Testing best practices
+- 2026_09_16_001802_drop_indexes_from_leavetype_master_table.php
+- 2026_09_16_002100_add_import_export_buttons.php
 - resources/js/@core/components/TablePagination.vue
+- 2026_10_11_000002_add_filter_indexes_to_emp_extra_work_details_table.php
+- 2026_11_21_172602_create_patient_voucher_tables.php
+- 2026_11_22_055753_create_adv_scheduling_tables.php
 - resources/js/views/demos/forms/form-elements/editor/demoCodeEditor.js
-- Naming and structure
-- resources/js/plugins/fake-api/handlers/auth/index.js
-- resources/js/views/apps/kanban/KanbanCard.vue
+- unslop/SKILL.md
+- HTTP client best practices
+- Eloquent best practices
 - resources/js/views/demos/components/expansion-panel/DemoExpansionPanelModel.vue
 - resources/js/views/demos/components/progress-linear/DemoProgressLinearBuffering.vue
 - resources/js/views/demos/components/tabs/DemoTabsProgrammaticNavigation.vue
@@ -1291,9 +1304,9 @@
 - 8. Live Regions
 - Child State Based Styling
 - Content Based Styling
-- Responsive design
+- resources/js/views/pages/cards/card-widgets/CardWidgetsTotalEarning.vue
 - Form Fields Automatically Fit Contents
-- ts/views/apps/ecommerce/customer/view/CustomerTabSecurity.vue
+- 2026_11_28_194630_add_mentions_to_messenger_messages_table.php
 - Calculate total foreground time
 - Deliver Optimized Decorative Images
 - Detect Initial Visibility State
@@ -1301,56 +1314,59 @@
 - Schedule Tasks By Priority
 - Creating a stagger animation
 - Persistent Top Layer UI
-- resources/js/views/apps/ecommerce/customer/view/CustomerTabSecurity.vue
-- 2026_08_20_000002_create_activity_logs_table.php
+- Convention and style best practices
+- HTTP client best practices
 - 2026_09_06_000014_add_pin_archive_to_ai_conversations_table.php
+- Right to left
 - 2026_09_06_000010_create_ai_conversations_table.php
-- 2026_09_06_000011_create_ai_messages_table.php
-- Factories and test data
-- resources/js/pages/forms/form-wizard-numbered.vue
-- 2026_09_06_000016_create_ai_documents_table.php
-- 2026_09_06_000017_create_ai_document_versions_table.php
-- 2026_09_06_000019_create_ai_document_jobs_table.php
-- 2026_09_15_000101_create_state_master_table.php
-- applyCell
-- 2026_09_16_000401_create_relation_master_table.php
-- 2026_09_16_000501_create_educationtype_master_table.php
-- 2026_09_16_000601_create_doctype_master_table.php
+- 2026_12_24_000001_add_employee_name_details_to_application_settings_table.php
+- Error handling best practices
+- Mail best practices
+- Task scheduling best practices
+- Routing and controller best practices
+- .cursor/skills/laravel-best-practices/SKILL.md
+- Convention and style best practices
+- 2026_10_11_000001_create_emp_doc_files_table.php
+- SalaryDemoDataSeeder
+- 2026_11_21_003323_add_performance_indexes_to_master_tables.php
+- Routing and controller best practices
+- typescript-version/full-version/database/migrations/0001_01_01_000001_create_cache_table.php
 - 2026_09_16_000701_create_bloodgroup_master_table.php
-- resources/js/views/demos/forms/form-wizard/form-wizard-numbered/DemoFormWizardNumberedBasic.vue
-- 2026_09_16_001001_create_doctor_master_table.php
-- resetRoleForm
-- 2026_09_16_001201_create_itemcategory_master_table.php
-- 2026_09_16_001501_create_referenceby_master_table.php
-- resources/js/views/demos/forms/form-wizard/form-wizard-numbered/DemoFormWizardNumberedModernBasic.vue
+- Convention and style best practices
+- 2026_08_25_000002_allow_parent_menu_routes.php
+- 2026_09_06_000011_create_ai_messages_table.php
+- 2026_09_06_000015_create_ai_attachments_table.php
+- 2026_09_10_000001_create_sessions_table.php
+- 2026_09_15_000001_create_city_master_table.php
 - 2026_09_16_002051_make_supplier_optional_fields_nullable.php
-- 2026_09_16_001750_create_leavetype_master_table.php
-- resources/js/views/demos/forms/form-wizard/form-wizard-numbered/DemoFormWizardNumberedModernVertical.vue
-- putExportShape
-- resources/js/views/demos/forms/form-wizard/form-wizard-numbered/DemoFormWizardNumberedVertical.vue
+- 2026_09_15_000101_create_state_master_table.php
+- Task scheduling best practices
+- Frontend Performance
+- 2026_09_16_000001_create_location_master_table.php
+- Configuration best practices
+- 2026_09_16_000601_create_doctype_master_table.php
+- 2026_09_16_001101_create_center_master_table.php
+- database/migrations/0001_01_01_000000_create_users_table.php
+- 2026_09_16_001501_create_referenceby_master_table.php
+- Effects
+- 2026_09_16_001650_create_grade_master_table.php
+- Visuals
+- starter-kit/resources/js/@core/components/ProductDescriptionEditor.vue
+- 2026_09_16_002050_create_supplier_master_table.php
+- Collection best practices
+- starter-kit/resources/js/main.js
+- 2026_09_16_002060_create_voucher_particular_master_table.php
+- typescript-version/starter-kit/database/migrations/0001_01_01_000000_create_users_table.php
+- resources/js/views/apps/ecommerce/customer/view/CustomerBioPanel.vue
+- 2026_09_16_002200_create_contacttype_master_table.php
 - 2026_09_16_002210_create_agency_master_table.php
 - 2026_09_16_002220_create_monthwise_holiday_master_table.php
-- 2026_09_16_002230_create_dct_reference_list_table.php
-- 2026_09_23_000001_create_medicine_master_table.php
-- 2026_11_21_151148_create_patient_admission_tables.php
-- Supporting Global Calendar Systems with Temporal
-- database/migrations/0001_01_01_000002_create_jobs_table.php
-- 2026_09_25_000003_create_emp_seperation_master_table.php
-- 2026_09_25_000005_create_leave_details_table.php
-- 2026_09_16_001103_drop_indexes_from_center_master_table.php
-- javascript-version/starter-kit/typed-router.d.ts
-- 2026_11_21_003323_add_performance_indexes_to_master_tables.php
-- typescript-version/full-version/typed-router.d.ts
-- 2026_09_25_000010_create_emp_salary_remarks_table.php
-- 2026_09_25_000011_create_monthly_salary_transaction_master_table.php
-- 2026_09_25_000012_create_emp_contact_details_table.php
-- 2026_09_25_000016_create_emp_pf_details_table.php
 - 2026_09_25_000017_create_emp_doc_details_table.php
-- typescript-version/starter-kit/typed-router.d.ts
+- Task scheduling best practices
 - 2026_09_30_000001_widen_emp_master_emp_code.php
-- 2026_10_14_135645_create_report_layouts_table.php
-- 2026_11_19_051929_create_patient_master_table.php
-- 2026_11_19_051931_create_patient_psychiatric_details_table.php
+- Collection best practices
+- full-version/resources/js/@core/components/Notifications.vue
+- 2026_08_24_000002_add_description_to_menu_master.php
 - Frontend Testing
 - full-version/resources/js/pages/apps/academy/course-details.vue
 - full-version/resources/js/components/dialogs/PricingPlanDialog.vue
@@ -1364,7 +1380,7 @@
 - full-version/resources/js/layouts/blank.vue
 - full-version/resources/js/pages/forms/editors.vue
 - full-version/resources/js/pages/pages/cards/card-actions.vue
-- Testing best practices
+- 2026_09_12_000003_add_indexes_to_country_master_table.php
 - full-version/resources/js/views/demos/components/dialog/DemoDialogScrollable.vue
 - full-version/resources/js/views/demos/components/list/DemoListSubGroup.vue
 - full-version/resources/js/views/demos/components/pagination/DemoPaginationColor.vue
@@ -1434,11 +1450,11 @@
 - resources/js/@core/components/app-form-elements/CustomRadiosWithIcon.vue
 - resources/js/@core/components/app-form-elements/CustomRadiosWithImage.vue
 - resources/js/layouts/blank.vue
-- Factories and test data
+- 2026_09_12_000004_drop_indexes_from_country_master_table.php
 - resources/js/pages/pages/cards/card-actions.vue
-- exportTimestamp
+- @playwright/test
 - 2026_09_16_001901_create_item_master_table.php
-- typed-router.d.ts
+- 2026_09_24_000001_create_salary_master_table.php
 - resources/js/views/demos/components/dialog/DemoDialogScrollable.vue
 - resources/js/views/demos/components/list/DemoListSubGroup.vue
 - resources/js/views/demos/components/pagination/DemoPaginationColor.vue
@@ -1467,6 +1483,7 @@
 - Accessible generated content
 - Anchor Positioning Tab Underline
 - Platform Controls Dismiss Dialog
+- 2026_09_25_000001_create_emp_master_table.php
 - autoload-dev
 - extra
 - laravel-boost
@@ -1600,7 +1617,7 @@
 - starter-kit/resources/ts/@core/components/DialogCloseBtn.vue
 - starter-kit/resources/ts/@core/components/MoreBtn.vue
 - overrides
-- Testing best practices
+- 2026_09_16_000803_drop_indexes_from_titleprefix_master_table.php
 - resources/js/components/AppSearchHeader.vue
 - CimhTableExportMenu.vue
 - resources/js/@core/components/app-form-elements/AppAutocomplete.vue
@@ -1611,8 +1628,8 @@
 - resources/js/@core/components/AppDrawerHeaderSection.vue
 - resources/js/@core/components/BuyNow.vue
 - resources/js/@core/components/I18n.vue
-- javascript-version/starter-kit/database/migrations/0001_01_01_000000_create_users_table.php
-- 2026_09_25_000004_create_leave_application_details_table.php
+- 2026_09_25_000002_create_emp_extra_work_details_table.php
+- 2026_09_25_000003_create_emp_seperation_master_table.php
 - resources/js/views/demos/components/button/DemoButtonLoaders.vue
 - resources/js/views/demos/components/chip/DemoChipInSelects.vue
 - resources/js/views/demos/components/dialog/DemoDialogNesting.vue
@@ -1654,6 +1671,7 @@
 - resources/js/views/demos/forms/form-elements/switch/DemoSwitchTrueAndFalseValue.vue
 - resources/js/views/demos/forms/form-elements/textarea/DemoTextareaValidation.vue
 - PROJECT DEVELOPMENT RULES
+- 2026_08_24_000004_add_heading_name_to_menu_master.php
 - external-assets-inventory.md
 - external-assets-migration-report.md
 - third-party-licenses.md
@@ -1998,26 +2016,30 @@
 - starter-kit/resources/ts/layouts/components/NavbarShortcuts.vue
 - starter-kit/resources/ts/plugins/iconify/package.json
 - starter-kit/resources/ts/utils/constants.ts
-- apexcharts@3.54.1
-- javascript-version/starter-kit/database/migrations/0001_01_01_000002_create_jobs_table.php
-- 2026_09_25_000015_create_emp_work_details_table.php
-- @floating-ui/dom@1.6.8
-- 2026_11_19_051932_create_patient_nominee_details_table.php
+- 2026_09_08_000001_add_feedback_to_ai_messages_table.php
+- 2026_09_25_000005_create_leave_details_table.php
+- 2026_09_16_001702_drop_indexes_from_grade_master_table.php
+- 2026_09_16_000102_add_version_to_department_master_table.php
+- 2026_09_25_000007_create_emp_attendance_master_table.php
+- 2026_09_16_000602_add_version_to_doctype_master_table.php
+- 2026_09_16_000703_drop_indexes_from_bloodgroup_master_table.php
+- 2026_09_25_000016_create_emp_pf_details_table.php
+- 2026_09_30_000002_create_application_settings_table.php
 - 2026_09_15_000003_drop_indexes_from_city_master_table.php
-- applyLinkedSelection
-- isContractLocked
-- eslint-plugin-sonarjs@0.24.0
-- @fullcalendar/daygrid@6.1.19
-- 2026_09_16_000502_add_version_to_educationtype_master_table.php
-- exportTimestamp
+- 2026_11_19_051932_create_patient_nominee_details_table.php
+- 2026_11_28_194529_add_type_to_messenger_notifications_table.php
+- 2026_09_17_002300_widen_voucher_particular_name.php
+- 2026_10_02_000002_add_add_cl_flag_to_designation_master_table.php
+- interface
+- 2026_11_14_210554_add_wrap_table_text_to_application_settings_table.php
 - 2026_10_02_000003_add_contract_year_to_emp_contract_details_table.php
-- @tiptap/extension-underline@^2.27.1
+- 2026_11_21_152259_create_patient_receipt_tables.php
 - 2026_10_04_000001_add_country_to_emp_contact_details_table.php
-- typescript-version/full-version/database/migrations/0001_01_01_000001_create_cache_table.php
-- 2026_08_24_000003_create_user_shortcut_details_table.php
-- 2026_09_06_000001_create_country_master_table.php
-- @vitejs/plugin-vue-jsx@5.1.1
-- vue-shepherd@3.0.0
+- 2026_11_21_230200_create_emp_adv_return_voucher_table.php
+- 5. Message lifecycle
+- 2026_12_01_141828_add_avatar_path_to_users_table.php
+- .FetchEmpDetails
+- javascript-version/starter-kit/typed-router.d.ts
 - OfficeModuleMigration.md
 - resources/js/components/ErrorHeader.vue
 - resources/js/@core/components/cards/CardStatisticsHorizontal.vue
@@ -2026,7 +2048,7 @@
 - resources/js/@core/components/CustomizerSection.vue
 - resources/js/@core/components/DialogCloseBtn.vue
 - resources/js/@core/components/MoreBtn.vue
-- resources/js/views/apps/user/view/UserBioPanel.vue
+- typescript-version/full-version/typed-router.d.ts
 - resources/js/pages/pages/icons.vue
 - resources/js/plugins/iconify/package.json
 - resources/js/utils/constants.js
@@ -2120,72 +2142,103 @@
 - resources/js/views/demos/forms/tables/simple-table/DemoSimpleTableHeight.vue
 - resources/js/views/demos/forms/tables/simple-table/DemoSimpleTableTheme.vue
 - document-worker
-- 2026_09_16_000201_create_voucher_type_master_table.php
-- 2026_08_21_000001_widen_menu_href_action.php
-- 2026_11_21_152259_create_patient_receipt_tables.php
-- 2026_11_21_172602_create_patient_voucher_tables.php
-- 2026_11_22_055753_create_adv_scheduling_tables.php
-- 2026_09_16_001650_create_grade_master_table.php
-- javascript-version/full-version/database/migrations/0001_01_01_000001_create_cache_table.php
-- javascript-version/starter-kit/database/migrations/0001_01_01_000001_create_cache_table.php
-- 2026_09_24_000001_create_salary_master_table.php
-- typescript-version/starter-kit/database/migrations/0001_01_01_000001_create_cache_table.php
-- 2026_09_25_000001_create_emp_master_table.php
-- 2026_09_25_000002_create_emp_extra_work_details_table.php
+- typescript-version/starter-kit/typed-router.d.ts
+- typed-router.d.ts
+- starter-kit/resources/js/@core/components/TiptapEditor.vue
+- 2026_09_16_000901_create_bank_master_table.php
+- 2026_08_20_000002_create_activity_logs_table.php
+- Validation and forms best practices
+- Collection best practices
+- 2026_08_24_000003_create_user_shortcut_details_table.php
+- 2026_09_16_001301_create_vehicle_master_table.php
+- 2026_09_06_000001_create_country_master_table.php
+- full-version/resources/ts/@core/components/ProductDescriptionEditor.vue
+- 2026_09_06_000012_create_ai_audit_logs_table.php
+- 2026_09_06_000013_create_ai_downloads_table.php
+- starter-kit/resources/ts/@core/components/ProductDescriptionEditor.vue
+- 2026_09_16_001601_create_company_master_table.php
+- 2026_09_06_000017_create_ai_document_versions_table.php
 - 2026_09_06_000018_create_ai_document_chunks_table.php
+- starter-kit/resources/ts/@core/components/TiptapEditor.vue
+- ChaitanyaMenuLayoutSeederTest
+- @fullcalendar/core@6.1.19
 - 2026_09_12_000001_create_idempotency_keys_table.php
-- 2026_09_16_000001_create_location_master_table.php
-- 2026_09_16_000101_create_department_master_table.php
+- happy-dom@^21.0.4
+- Validation and forms best practices
+- 2026_09_16_000201_create_voucher_type_master_table.php
 - 2026_09_16_000301_create_designation_master_table.php
-- 2026_09_16_000801_create_titleprefix_master_table.php
-- 2026_09_25_000006_create_emp_salary_master_table.php
-- 2026_09_16_001401_create_medicinetype_master_table.php
-- 2026_09_16_002070_create_medicine_category_master_table.php
-- 2026_09_25_000018_create_emp_education_details_table.php
-- 2026_09_30_000002_create_application_settings_table.php
-- 2026_10_10_000001_create_application_rules_table.php
-- 2026_11_19_051930_create_patient_family_details_table.php
-- 2026_09_25_000007_create_emp_attendance_master_table.php
-- 2026_09_25_000008_create_emp_attendance_details_table.php
-- 2026_09_25_000014_create_emp_contract_details_table.php
-- 2026_11_21_154302_create_patient_receipt_type_master_table.php
-- 2026_11_21_195957_create_cash_in_hand_book_master_table.php
-- 2026_11_21_230200_create_emp_adv_return_voucher_table.php
+- 2026_09_16_000401_create_relation_master_table.php
 - ErrorState.vue
 - stock.vue
 - EmptyState.vue
 - FormActions.vue
 - FormSection.vue
 - LoadingState.vue
+- 4. Native Overlays: Dialogs and Popovers
+- 2026_09_16_000501_create_educationtype_master_table.php
+- 2026_09_16_000801_create_titleprefix_master_table.php
+- 2026_09_16_001001_create_doctor_master_table.php
+- .opencode/skills/laravel-best-practices/SKILL.md
+- HTTP client best practices
+- Routing and controller best practices
+- resources/js/pages/forms/form-wizard-numbered.vue
+- resources/js/views/demos/forms/form-wizard/form-wizard-numbered/DemoFormWizardNumberedBasic.vue
+- resources/js/views/demos/forms/form-wizard/form-wizard-numbered/DemoFormWizardNumberedModernBasic.vue
+- resources/js/views/demos/forms/form-wizard/form-wizard-numbered/DemoFormWizardNumberedModernVertical.vue
+- resources/js/views/demos/forms/form-wizard/form-wizard-numbered/DemoFormWizardNumberedVertical.vue
+- 2026_09_16_001201_create_itemcategory_master_table.php
+- 2026_09_16_001401_create_medicinetype_master_table.php
+- 2026_09_16_001750_create_leavetype_master_table.php
+- 2026_09_16_002230_create_dct_reference_list_table.php
+- 1. Fundamental Semantics and Validation
+- 2. Content Grouping and Attribution
+- 2026_09_23_000001_create_medicine_master_table.php
+- 2026_12_01_141828_add_message_retention_days_to_messenger_conversations_table.php
+- 5. Disclosures: Details and Summary
+- 6. Focus Boundaries and Visibility
+- 8. Native Media Elements
+- Registration and Lifecycle
+- resources/js/plugins/fake-api/handlers/auth/index.js
+- In-Page Agents and Testing (`getTools` and `executeTool`)
+- 2026_09_25_000010_create_emp_salary_remarks_table.php
+- 2026_09_25_000011_create_monthly_salary_transaction_master_table.php
+- 2026_09_25_000012_create_emp_contact_details_table.php
+- 2026_09_25_000013_create_emp_bank_details_table.php
+- 2026_09_25_000018_create_emp_education_details_table.php
+- 2026_10_10_000001_create_application_rules_table.php
+- 2026_10_14_135645_create_report_layouts_table.php
+- 2026_11_19_051929_create_patient_master_table.php
+- 2026_11_21_154302_create_patient_receipt_type_master_table.php
+- 2026_11_21_195957_create_cash_in_hand_book_master_table.php
 
 ## God Nodes (most connected - your core abstractions)
-1. `User` - 260 edges
-2. `Auditable` - 118 edges
-3. `TestCase` - 116 edges
-4. `Controller` - 99 edges
-5. `CimhTableList` - 83 edges
-6. `useToast()` - 83 edges
-7. `Role` - 80 edges
-8. `AITest` - 77 edges
-9. `sweetalert2` - 69 edges
-10. `usePrecognitiveValidation()` - 68 edges
+1. `User` - 376 edges
+2. `$api` - 197 edges
+3. `Auditable` - 192 edges
+4. `Controller` - 139 edges
+5. `TestCase` - 130 edges
+6. `CimhTableList` - 100 edges
+7. `MessengerConversation` - 94 edges
+8. `Role` - 89 edges
+9. `useToast()` - 88 edges
+10. `EmpMaster` - 81 edges
 
 ## Surprising Connections (you probably didn't know these)
-- `1. Database` --references--> `Auditable`  [INFERRED]
-  plan/MasterTableBlueprint.md → app/Traits/Auditable.php
 - `3. Controller (`app/Http/Controllers/Api/<Entity>MasterController.php`)` --references--> `Auditable`  [INFERRED]
   plan/MasterTableBlueprint.md → app/Traits/Auditable.php
-- `emp_master — Column Mapping` --references--> `EmpMaster`  [INFERRED]
-  docs/migration/employee-database-mapping.md → app/Models/EmpMaster.php
-- `Relationships (Eloquent)` --references--> `EmpMaster`  [INFERRED]
-  docs/migration/employee-database-mapping.md → app/Models/EmpMaster.php
-- `1. Migration Status Overview` --references--> `SalaryEmployeeController`  [INFERRED]
-  docs/migration/employee-migration-test-report.md → app/Http/Controllers/Api/SalaryEmployeeController.php
+- `STEP 17 - failure scenarios (verified)` --references--> `AiServiceException`  [INFERRED]
+  docs/AI_SETUP.md → app/Services/AI/Exceptions/AiServiceException.php
+- `Current Setup` --references--> `DocumentProcessingJob`  [INFERRED]
+  .opencode/performance-audit.md → app/Jobs/DocumentProcessingJob.php
+- `Duplicate Job Prevention` --references--> `NotifyMessageRecipients`  [INFERRED]
+  docs/redis-failover.md → app/Jobs/Messenger/NotifyMessageRecipients.php
+- `6. Duplicate job execution` --references--> `NotifyMessageRecipients`  [INFERRED]
+  docs/redis-troubleshooting.md → app/Jobs/Messenger/NotifyMessageRecipients.php
 
 ## Import Cycles
 - 2-file cycle: `resources/js/@layouts/stores/config.js -> resources/js/@layouts/utils.js -> resources/js/@layouts/stores/config.js`
-- 2-file cycle: `New folder/javascript-version/full-version/resources/js/@layouts/stores/config.js -> New folder/javascript-version/full-version/resources/js/@layouts/utils.js -> New folder/javascript-version/full-version/resources/js/@layouts/stores/config.js`
 - 2-file cycle: `New folder/typescript-version/full-version/resources/ts/@layouts/stores/config.ts -> New folder/typescript-version/full-version/resources/ts/@layouts/utils.ts -> New folder/typescript-version/full-version/resources/ts/@layouts/stores/config.ts`
+- 2-file cycle: `New folder/javascript-version/full-version/resources/js/@layouts/stores/config.js -> New folder/javascript-version/full-version/resources/js/@layouts/utils.js -> New folder/javascript-version/full-version/resources/js/@layouts/stores/config.js`
 - 2-file cycle: `New folder/typescript-version/starter-kit/resources/ts/@layouts/stores/config.ts -> New folder/typescript-version/starter-kit/resources/ts/@layouts/utils.ts -> New folder/typescript-version/starter-kit/resources/ts/@layouts/stores/config.ts`
 - 2-file cycle: `New folder/javascript-version/starter-kit/resources/js/@layouts/stores/config.js -> New folder/javascript-version/starter-kit/resources/js/@layouts/utils.js -> New folder/javascript-version/starter-kit/resources/js/@layouts/stores/config.js`
 - 3-file cycle: `New folder/typescript-version/starter-kit/resources/ts/@layouts/components.ts -> New folder/typescript-version/starter-kit/resources/ts/@layouts/components/HorizontalNavLink.vue -> New folder/typescript-version/starter-kit/resources/ts/@layouts/index.ts -> New folder/typescript-version/starter-kit/resources/ts/@layouts/components.ts`
@@ -2194,69 +2247,69 @@
 - 3-file cycle: `New folder/javascript-version/starter-kit/resources/js/@layouts/components.js -> New folder/javascript-version/starter-kit/resources/js/@layouts/components/HorizontalNavLink.vue -> New folder/javascript-version/starter-kit/resources/js/@layouts/index.js -> New folder/javascript-version/starter-kit/resources/js/@layouts/components.js`
 - 3-file cycle: `New folder/javascript-version/starter-kit/resources/js/@layouts/components.js -> New folder/javascript-version/starter-kit/resources/js/@layouts/components/VerticalNavLink.vue -> New folder/javascript-version/starter-kit/resources/js/@layouts/index.js -> New folder/javascript-version/starter-kit/resources/js/@layouts/components.js`
 - 3-file cycle: `New folder/javascript-version/starter-kit/resources/js/@layouts/components.js -> New folder/javascript-version/starter-kit/resources/js/@layouts/components/VerticalNavSectionTitle.vue -> New folder/javascript-version/starter-kit/resources/js/@layouts/index.js -> New folder/javascript-version/starter-kit/resources/js/@layouts/components.js`
-- 3-file cycle: `New folder/typescript-version/full-version/resources/ts/@layouts/components.ts -> New folder/typescript-version/full-version/resources/ts/@layouts/components/HorizontalNavLink.vue -> New folder/typescript-version/full-version/resources/ts/@layouts/index.ts -> New folder/typescript-version/full-version/resources/ts/@layouts/components.ts`
-- 3-file cycle: `New folder/typescript-version/full-version/resources/ts/@layouts/components.ts -> New folder/typescript-version/full-version/resources/ts/@layouts/components/VerticalNavLink.vue -> New folder/typescript-version/full-version/resources/ts/@layouts/index.ts -> New folder/typescript-version/full-version/resources/ts/@layouts/components.ts`
-- 3-file cycle: `New folder/typescript-version/full-version/resources/ts/@layouts/components.ts -> New folder/typescript-version/full-version/resources/ts/@layouts/components/VerticalNavSectionTitle.vue -> New folder/typescript-version/full-version/resources/ts/@layouts/index.ts -> New folder/typescript-version/full-version/resources/ts/@layouts/components.ts`
 - 3-file cycle: `New folder/javascript-version/full-version/resources/js/@layouts/components.js -> New folder/javascript-version/full-version/resources/js/@layouts/components/HorizontalNavLink.vue -> New folder/javascript-version/full-version/resources/js/@layouts/index.js -> New folder/javascript-version/full-version/resources/js/@layouts/components.js`
 - 3-file cycle: `New folder/javascript-version/full-version/resources/js/@layouts/components.js -> New folder/javascript-version/full-version/resources/js/@layouts/components/VerticalNavLink.vue -> New folder/javascript-version/full-version/resources/js/@layouts/index.js -> New folder/javascript-version/full-version/resources/js/@layouts/components.js`
 - 3-file cycle: `New folder/javascript-version/full-version/resources/js/@layouts/components.js -> New folder/javascript-version/full-version/resources/js/@layouts/components/VerticalNavSectionTitle.vue -> New folder/javascript-version/full-version/resources/js/@layouts/index.js -> New folder/javascript-version/full-version/resources/js/@layouts/components.js`
+- 3-file cycle: `New folder/typescript-version/full-version/resources/ts/@layouts/components.ts -> New folder/typescript-version/full-version/resources/ts/@layouts/components/HorizontalNavLink.vue -> New folder/typescript-version/full-version/resources/ts/@layouts/index.ts -> New folder/typescript-version/full-version/resources/ts/@layouts/components.ts`
+- 3-file cycle: `New folder/typescript-version/full-version/resources/ts/@layouts/components.ts -> New folder/typescript-version/full-version/resources/ts/@layouts/components/VerticalNavLink.vue -> New folder/typescript-version/full-version/resources/ts/@layouts/index.ts -> New folder/typescript-version/full-version/resources/ts/@layouts/components.ts`
+- 3-file cycle: `New folder/typescript-version/full-version/resources/ts/@layouts/components.ts -> New folder/typescript-version/full-version/resources/ts/@layouts/components/VerticalNavSectionTitle.vue -> New folder/typescript-version/full-version/resources/ts/@layouts/index.ts -> New folder/typescript-version/full-version/resources/ts/@layouts/components.ts`
 - 3-file cycle: `resources/js/@layouts/components.js -> resources/js/@layouts/components/HorizontalNavLink.vue -> resources/js/@layouts/index.js -> resources/js/@layouts/components.js`
 - 3-file cycle: `resources/js/@layouts/components.js -> resources/js/@layouts/components/VerticalNavLink.vue -> resources/js/@layouts/index.js -> resources/js/@layouts/components.js`
 - 3-file cycle: `resources/js/@layouts/components.js -> resources/js/@layouts/components/VerticalNavSectionTitle.vue -> resources/js/@layouts/index.js -> resources/js/@layouts/components.js`
 
-## Communities (2565 total, 1274 thin omitted)
+## Communities (2616 total, 1295 thin omitted)
 
 ### Community 0 - "Illuminate\Database\Eloquent\Relations\BelongsTo"
 Cohesion: 0.01
-Nodes (74): {closure#5}(), SalaryLeaveDetailsController, AccountMaster, ActivityLog, AdvSchedulingDetail, AgencyMaster, AiAuditLog, AiDocumentJob (+66 more)
+Nodes (63): {closure#5}(), AccountMaster, ActivityLog, AdvSchedulingDetail, AiAuditLog, AiDocumentJob, AiUsageEvent, ApplicationSetting (+55 more)
 
-### Community 1 - "Illuminate\Http\JsonResponse"
+### Community 1 - "Illuminate\Foundation\Http\FormRequest"
+Cohesion: 0.03
+Nodes (21): {closure#2}(), LoginRequest, MessengerAddParticipantsRequest, MessengerEditMessageRequest, MessengerForwardMessageRequest, MessengerMarkReadRequest, MessengerPinRequest, MessengerPresenceRequest (+13 more)
+
+### Community 3 - "AIService"
+Cohesion: 0.04
+Nodes (23): AIController, AiAttachment, AiConversation, AiDownload, AiMessage, AiContextBuilder, {closure#1}(), {closure#2}() (+15 more)
+
+### Community 4 - "Illuminate\Support\Str"
+Cohesion: 0.09
+Nodes (5): UserFactory, UserFactory, UserFactory, UserFactory, UserFactory
+
+### Community 5 - "hexToRgb"
 Cohesion: 0.02
-Nodes (65): AgencyMasterController, AIController, BankMasterController, BloodGroupMasterController, ButtonController, CashInHandController, CenterMasterController, CityMasterController (+57 more)
+Nodes (100): hexToRgb(), simpleStatisticsDemoCards, chartOptions, earningsReports, moreList, series, vuetifyTheme, chartOptions (+92 more)
 
-### Community 2 - "User"
-Cohesion: 0.01
-Nodes (60): {closure#1}(), FormController, {closure#1}(), {closure#2}(), AiDocumentChunk, AiDocumentVersion, Center, Form (+52 more)
-
-### Community 3 - "App\Models\User"
-Cohesion: 0.07
-Nodes (13): {closure#3}(), {closure#4}(), {closure#6}(), UserController, AiContextBuilder, {closure#1}(), {closure#2}(), AiPromptRepository (+5 more)
-
-### Community 4 - "themeConfig.js"
-Cohesion: 0.02
-Nodes (103): router, props, useGenerateImageVariant(), defineThemeConfig(), VNodeRenderer, AppContentLayoutNav, ContentWidth, FooterType (+95 more)
-
-### Community 5 - "ref_vuetify"
-Cohesion: 0.02
-Nodes (89): hexToRgb(), simpleStatisticsDemoCards, chartOptions, earningsReports, moreList, series, vuetifyTheme, chartOptions (+81 more)
-
-### Community 6 - "Controller"
-Cohesion: 0.02
-Nodes (46): DepartmentMasterController, ItemCategoryMasterController, {closure#5}(), {closure#7}(), DepartmentMaster, ItemCategoryMaster, ActivityLogger, {closure#1}() (+38 more)
+### Community 6 - "starter-kit/resources/js/layouts/default.vue"
+Cohesion: 0.12
+Nodes (10): { locale }, props, themes, configStore, DefaultLayoutWithHorizontalNav, DefaultLayoutWithVerticalNav, isFallbackStateActive, { layoutAttrs, injectSkinClasses } (+2 more)
 
 ### Community 7 - "themeConfig"
 Cohesion: 0.02
 Nodes (89): useGenerateImageVariant(), VNodeRenderer, { data: invoiceData }, invoice, isAddPaymentSidebarVisible, isSendPaymentSidebarVisible, paymentDetails, purchasedProducts (+81 more)
 
+### Community 8 - "SalaryExtraWorkReportService.php"
+Cohesion: 0.09
+Nodes (6): {closure#2}(), {closure#4}(), {closure#3}(), {closure#4}(), {closure#7}(), SalaryExtraWorkReportService
+
 ### Community 9 - "full-version/resources/js/@layouts/utils.js"
 Cohesion: 0.02
-Nodes (97): hexToRgb(), isNavGroupActive(), isNavLinkActive(), resolveNavLinkRouteName(), simpleStatisticsDemoCards, chartOptions, earningsReports, moreList (+89 more)
+Nodes (110): hexToRgb(), simpleStatisticsDemoCards, chartOptions, earningsReports, moreList, series, vuetifyTheme, chartOptions (+102 more)
 
 ### Community 10 - "hexToRgb"
 Cohesion: 0.02
-Nodes (100): hexToRgb(), simpleStatisticsDemoCards, chartOptions, moreList, series, supportTicket, vuetifyTheme, chartOptions (+92 more)
+Nodes (105): hexToRgb(), isNavGroupActive(), isNavLinkActive(), resolveNavLinkRouteName(), simpleStatisticsDemoCards, chartOptions, earningsReports, moreList (+97 more)
 
 ### Community 11 - "full-version/resources/ts/@layouts/utils.ts"
-Cohesion: 0.05
-Nodes (69): configStore, isGroupActive, Props, props, route, router, configStore, Props (+61 more)
+Cohesion: 0.04
+Nodes (73): defineThemeConfig(), resolveVuetifyTheme(), configStore, isGroupActive, Props, props, route, router (+65 more)
 
 ### Community 12 - "Illuminate\Database\Schema\Blueprint"
 Cohesion: 0.03
-Nodes (63): {closure#1}(), {closure#2}(), {closure#3}(), {closure#1}(), {closure#10}(), {closure#2}(), {closure#3}(), {closure#4}() (+55 more)
+Nodes (62): {closure#1}(), {closure#2}(), {closure#1}(), {closure#2}(), {closure#3}(), {closure#1}(), {closure#10}(), {closure#2}() (+54 more)
 
 ### Community 13 - "resources/js/@layouts/utils.js"
-Cohesion: 0.04
-Nodes (70): resolveVuetifyTheme(), props, configStore, isGroupActive, props, route, router, configStore (+62 more)
+Cohesion: 0.03
+Nodes (83): authStore, configStore, DENSITY_CLASSES, FORM_LAYOUT_CLASSES, { global }, { injectSkinClasses }, { y }, resetCustomizer() (+75 more)
 
 ### Community 14 - "ref_vue"
 Cohesion: 0.03
@@ -2264,71 +2317,77 @@ Nodes (31): vue, ComponentCustomProperties, GlobalComponents, vue, ComponentCust
 
 ### Community 15 - "emp-extra-work.vue"
 Cohesion: 0.03
-Nodes (75): How to Implement, allHeaders, allSelected, calculateExtraWorkAmount(), centerFilter, centerOptions, centerTitleById(), changedFields (+67 more)
+Nodes (72): How to Implement, allHeaders, allSelected, calculateExtraWorkAmount(), centerFilter, centerOptions, centerTitleById(), changedFields (+64 more)
 
 ### Community 16 - "new_folder_typescript_version_full_version_resources_images_avatars_avatar_1"
-Cohesion: 0.03
-Nodes (60): dialogVisibleUpdate(), Emit, emit, Member, membersList, Permission, Props, props (+52 more)
+Cohesion: 0.05
+Nodes (40): dialogVisibleUpdate(), Emit, emit, Member, membersList, Permission, Props, props (+32 more)
 
-### Community 17 - "useConfigStore"
-Cohesion: 0.04
-Nodes (43): authStore, configStore, DENSITY_CLASSES, FORM_LAYOUT_CLASSES, { global }, { injectSkinClasses }, { y }, configStore (+35 more)
+### Community 17 - "themeConfig.js"
+Cohesion: 0.02
+Nodes (91): router, useGenerateImageVariant(), VNodeRenderer, { data: invoiceData }, invoice, isAddPaymentSidebarVisible, isSendPaymentSidebarVisible, paymentDetails (+83 more)
 
-### Community 18 - "useConfigStore"
-Cohesion: 0.04
-Nodes (42): configStore, { global }, dialogVisibleUpdate(), Emit, emit, Props, props, referAndEarnSteps (+34 more)
+### Community 18 - "MessengerConversation"
+Cohesion: 0.12
+Nodes (10): MessengerConversation, MessengerAccessService, {closure#10}(), {closure#16}(), {closure#17}(), {closure#20}(), {closure#9}(), MessengerConversationService (+2 more)
 
 ### Community 19 - "resources_images_avatars_avatar_1"
-Cohesion: 0.05
-Nodes (38): dialogVisibleUpdate(), emit, membersList, props, dayBeforePreviousDay, db, previousDay, db (+30 more)
+Cohesion: 0.07
+Nodes (24): dialogVisibleUpdate(), emit, membersList, props, dayBeforePreviousDay, db, previousDay, db (+16 more)
 
-### Community 20 - "EmpMaster"
-Cohesion: 0.03
-Nodes (13): ReportLayoutController, {closure#13}(), {closure#16}(), {closure#17}(), SalaryMasterController, EmpMaster, EmpSalary, PatientMaster (+5 more)
+### Community 20 - "boot.js"
+Cohesion: 0.05
+Nodes (44): useApi, handlerAppsAcademy, handlerAppsCalendar, handlerAppsChat, handlerAppsEcommerce, handlerAppsInvoice, handlerAppsUsers, handlerDashboard (+36 more)
 
 ### Community 21 - "ts/views/apps/kanban/KanbanBoard.vue"
 Cohesion: 0.05
 Nodes (55): addNewBoard(), addNewItem(), { data: kanban, execute: refetchKanban }, deleteBoard(), deleteItemFn(), editItemFn(), renameTheBoard(), updateBoardState() (+47 more)
 
 ### Community 22 - "ecommerce/db.ts"
-Cohesion: 0.03
-Nodes (45): customerData, { data }, isAddCustomerDrawerOpen, route, tabs, userTab, currentBillingAddress, { data } (+37 more)
+Cohesion: 0.04
+Nodes (22): categoryData, headers, isAddProductDrawerOpen, itemsPerPage, page, searchQuery, db, domesticTableData (+14 more)
 
 ### Community 23 - "full-version/resources/ts/@core/components/TheCustomizer.vue"
-Cohesion: 0.04
-Nodes (48): configStore, { global }, { y }, colors, configStore, contentWidth, currentDir, currentLayout (+40 more)
+Cohesion: 0.05
+Nodes (28): colors, configStore, contentWidth, currentDir, currentLayout, customPrimaryColor, direction, isActiveLangRTL (+20 more)
 
 ### Community 24 - "emp-details.vue"
 Cohesion: 0.02
-Nodes (67): activeTab, agencyOptionsRef, allHeaders, allSelected, { authorized: pageAuthorized, reason: pageAuthReason }, bankOptions, bloodGroupOptions, canToggleContractEdit() (+59 more)
+Nodes (138): activeTab, addContract(), addDoc(), addEducation(), addFamily(), addYearsToDate(), agencyOptionsRef, agencyTitleById() (+130 more)
 
 ### Community 25 - "full-version/themeConfig.js"
-Cohesion: 0.04
-Nodes (48): defineThemeConfig(), VNodeRenderer, AppContentLayoutNav, ContentWidth, FooterType, HorizontalNavType, NavbarType, invoice (+40 more)
+Cohesion: 0.02
+Nodes (102): useGenerateImageVariant(), defineThemeConfig(), VNodeRenderer, AppContentLayoutNav, ContentWidth, FooterType, HorizontalNavType, NavbarType (+94 more)
 
 ### Community 26 - "roles.vue"
-Cohesion: 0.04
-Nodes (38): allHeaders, allocByForm, allSelected, buttonList, checked, colspanCount, copyFrom, copyOptions (+30 more)
+Cohesion: 0.05
+Nodes (52): allocationId(), allocByForm, applyCell(), buttonList, checked, copyFrom, copyOptions, {
+  errors: precogErrors,
+  validate: validatePrecog,
+  clearErrors: clearPrecogErrors,
+  setErrors: setPrecogErrors,
+  cancelPending: cancelPrecog,
+} (+44 more)
 
 ### Community 28 - "starter-kit/resources/ts/@layouts/types.ts"
-Cohesion: 0.04
-Nodes (85): vue-router, RouteMeta, vue-router, RouteMeta, defineThemeConfig(), resolveVuetifyTheme(), configStore, isGroupActive (+77 more)
+Cohesion: 0.06
+Nodes (48): configStore, isGroupActive, Props, props, route, router, configStore, Props (+40 more)
 
-### Community 29 - "MonthlySalaryController.php"
-Cohesion: 0.05
-Nodes (5): MonthlySalaryController, MonthlySalaryTransaction, {closure#1}(), {closure#6}(), MonthlySalaryGenerator
+### Community 29 - "package.json"
+Cohesion: 0.03
+Nodes (86): dependencies, apexcharts@3.54.1, @casl/ability@6.7.5, @casl/vue@2.2.2, chart.js@4.5.1, cookie-es@1.2.2, destr@2.0.5, eslint-plugin-regexp@2.10.0 (+78 more)
 
-### Community 30 - "full-version/resources/js/@layouts/components/VerticalNavGroup.vue"
+### Community 30 - "full-version/resources/js/@layouts/utils.js"
 Cohesion: 0.05
-Nodes (46): props, configStore, isGroupActive, props, route, router, configStore, props (+38 more)
+Nodes (62): props, configStore, isGroupActive, props, route, router, configStore, props (+54 more)
 
 ### Community 31 - "starter-kit/resources/js/@layouts/components/VerticalNavGroup.vue"
-Cohesion: 0.06
-Nodes (46): props, configStore, isGroupActive, props, route, router, configStore, props (+38 more)
+Cohesion: 0.07
+Nodes (37): props, configStore, isGroupActive, props, route, router, configStore, props (+29 more)
 
-### Community 32 - "full-version/resources/js/@core/components/TheCustomizer.vue"
-Cohesion: 0.05
-Nodes (26): colors, configStore, contentWidth, currentDir, currentLayout, customPrimaryColor, direction, isActiveLangRTL (+18 more)
+### Community 32 - "starter-kit/resources/ts/@core/stores/config.ts"
+Cohesion: 0.07
+Nodes (28): configStore, { global }, { y }, resetCustomizer(), setPrimaryColor, configStore, props, selectedItem (+20 more)
 
 ### Community 33 - "ts/pages/apps/user/list/index.vue"
 Cohesion: 0.03
@@ -2343,52 +2402,52 @@ Cohesion: 0.06
 Nodes (38): chatContentContainerBg, chatLogPS, isActiveChatUserProfileSidebarOpen, { isLeftSidebarOpen }, isUserProfileSidebarOpen, msg, { name }, openChatOfContact() (+30 more)
 
 ### Community 36 - "new_folder_javascript_version_full_version_resources_images_avatars_avatar_1"
-Cohesion: 0.06
-Nodes (31): dialogVisibleUpdate(), emit, membersList, props, dayBeforePreviousDay, previousDay, currentMonth, now (+23 more)
+Cohesion: 0.05
+Nodes (35): dialogVisibleUpdate(), emit, membersList, props, dayBeforePreviousDay, previousDay, currentMonth, now (+27 more)
 
 ### Community 37 - "full-version/resources/ts/@core/types.ts"
-Cohesion: 0.04
-Nodes (56): Emit, emit, Props, props, updateSelectedOption(), Emit, emit, Props (+48 more)
+Cohesion: 0.05
+Nodes (51): Emit, emit, Props, props, updateSelectedOption(), Emit, emit, Props (+43 more)
 
-### Community 38 - "dependencies"
-Cohesion: 0.03
-Nodes (64): dependencies, @casl/ability@6.7.3, cookie-es@1.2.2, destr@2.0.5, eslint-plugin-regexp@2.10.0, @formkit/drag-and-drop@0.1.6, jwt-decode@4.0.0, mapbox-gl@3.5.2 (+56 more)
+### Community 38 - "monthly-salary.vue"
+Cohesion: 0.05
+Nodes (55): openAddForm(), openReportDialog(), reportPeriodLabel, buildReportRows(), centerOptions, closeForm(), columns, companyOptions (+47 more)
 
-### Community 39 - "resources/js/@core/components/TheCustomizer.vue"
-Cohesion: 0.06
-Nodes (28): authStore, colors, configStore, contentWidth, currentDir, currentLayout, customPrimaryColor, direction (+20 more)
+### Community 39 - "AiFileReader"
+Cohesion: 0.11
+Nodes (5): AiConvertService, AiFileReader, PhpDocumentWorker, PythonDocumentWorker, AiDocumentWorkerTest
 
 ### Community 40 - "full-version/resources/js/@core/libs/chartjs/chartjsConfig.js"
-Cohesion: 0.05
-Nodes (45): colorVariables(), getBubbleChartConfig(), getHorizontalBarChartConfig(), getLatestBarChartConfig(), getLineAreaChartConfig(), getLineChartConfig(), getPolarChartConfig(), getRadarChartConfig() (+37 more)
+Cohesion: 0.06
+Nodes (41): colorVariables(), getBubbleChartConfig(), getHorizontalBarChartConfig(), getLatestBarChartConfig(), getLineAreaChartConfig(), getLineChartConfig(), getPolarChartConfig(), getRadarChartConfig() (+33 more)
 
 ### Community 41 - "dependencies"
 Cohesion: 0.03
 Nodes (63): dependencies, apexcharts@3.54.1, @casl/ability@6.7.3, @casl/vue@2.2.2, chart.js@4.5.1, cookie-es@1.2.2, destr@2.0.5, eslint-plugin-regexp@2.10.0 (+55 more)
 
 ### Community 42 - "ts/pages/apps/chat.vue"
-Cohesion: 0.09
-Nodes (36): dayBeforePreviousDay, DB, db, previousDay, handlerAppsChat, Chat, ChatContact, ChatContactWithChat (+28 more)
+Cohesion: 0.06
+Nodes (50): chatContentContainerBg, chatLogPS, isActiveChatUserProfileSidebarOpen, { isLeftSidebarOpen }, isUserProfileSidebarOpen, msg, { name }, openChatOfContact() (+42 more)
 
 ### Community 43 - "dependencies"
 Cohesion: 0.03
 Nodes (63): dependencies, apexcharts@3.54.1, @casl/ability@6.7.3, @casl/vue@2.2.2, chart.js@4.5.1, cookie-es@1.2.2, destr@2.0.5, eslint-plugin-regexp@2.10.0 (+55 more)
 
 ### Community 44 - "ts/pages/front-pages/landing-page/index.vue"
-Cohesion: 0.04
-Nodes (30): dialogVisibleUpdate(), Emit, emit, Props, props, referAndEarnSteps, donutChartColors, timeSpendingChartConfig (+22 more)
+Cohesion: 0.05
+Nodes (19): activeSectionId, refContact, refFaq, refFeatures, refHome, refTeam, store, email (+11 more)
 
 ### Community 45 - "ref_tiptap_extension_placeholder"
+Cohesion: 0.13
+Nodes (15): editor, editorRef, emit, props, editor, editor, editor, editorRef (+7 more)
+
+### Community 46 - "ts/pages/apps/email/index.vue"
 Cohesion: 0.06
-Nodes (43): editor, editorRef, emit, props, editor, editorRef, emit, props (+35 more)
+Nodes (40): { data: emailData, execute: fetchEmails }, emails, emailsMeta, emailViewMeta, handleActionClick(), isAllMarkRead, isComposeDialogVisible, { isLeftSidebarOpen } (+32 more)
 
-### Community 46 - "ts/views/apps/email/EmailView.vue"
+### Community 47 - "$api"
 Cohesion: 0.03
-Nodes (60): { data: emailData, execute: fetchEmails }, emails, emailsMeta, emailViewMeta, handleActionClick(), isAllMarkRead, isComposeDialogVisible, { isLeftSidebarOpen } (+52 more)
-
-### Community 47 - "full-version/resources/js/plugins/fake-api/index.js"
-Cohesion: 0.05
-Nodes (34): db, handlerAppBarSearch, db, handlerAppsAcademy, db, handlerAppsChat, db, handlerAppsEcommerce (+26 more)
+Nodes (65): isDialogVisible, isLoading, loadError, loadRules(), openRules(), props, rules, config (+57 more)
 
 ### Community 48 - "emp-salary-master.vue"
 Cohesion: 0.04
@@ -2398,13 +2457,9 @@ Nodes (54): allHeaders, allSelected, centerFilter, centerOptions, changedFields,
 Cohesion: 0.05
 Nodes (36): checkoutData, checkoutSteps, currentStep, store, checkoutData, checkoutSteps, currentStep, checkoutAddressDataLocal (+28 more)
 
-### Community 50 - "Illuminate\Database\Migrations\Migration"
-Cohesion: 0.03
-Nodes (15): triggerSql(), up(), {closure#1}(), {closure#1}(), {closure#2}(), {closure#1}(), {closure#1}(), {closure#2}() (+7 more)
-
 ### Community 51 - "profile/db.ts"
-Cohesion: 0.05
-Nodes (40): activeTab, route, tabs, DataType, DB, ConnectionsTab, ProfileAvatarGroup, ProfileChip (+32 more)
+Cohesion: 0.06
+Nodes (39): activeTab, route, tabs, DataType, ConnectionsTab, ProfileAvatarGroup, ProfileChip, ProfileConnections (+31 more)
 
 ### Community 52 - "dependencies"
 Cohesion: 0.04
@@ -2419,48 +2474,48 @@ Cohesion: 0.06
 Nodes (42): checkoutData, checkoutSteps, currentStep, store, checkoutData, checkoutSteps, currentStep, checkoutAddressDataLocal (+34 more)
 
 ### Community 55 - "devDependencies"
-Cohesion: 0.04
-Nodes (57): devDependencies, @antfu/eslint-config-vue@0.43.1, @antfu/utils@0.7.10, eslint-import-resolver-typescript@3.10.1, eslint-plugin-import@2.32.0, eslint-plugin-regex@1.10.0, eslint-plugin-unicorn@51.0.1, eslint-plugin-vue@9.33.0 (+49 more)
+Cohesion: 0.02
+Nodes (89): devDependencies, @antfu/eslint-config-vue@0.43.1, eslint@8.57.1, eslint-config-airbnb-base@15.0.0, eslint-import-resolver-typescript@3.10.1, eslint-plugin-case-police@0.6.1, eslint-plugin-promise@6.6.0, eslint-plugin-regex@1.10.0 (+81 more)
 
-### Community 56 - "AiRequestType"
+### Community 56 - "starter-kit/resources/js/@core/components/TheCustomizer.vue"
 Cohesion: 0.07
-Nodes (16): {closure#2}(), {closure#4}(), AiCacheVersion, AiRequestType, HospitalData, HospitalKnowledge, NormalChat, AiResponseCache (+8 more)
+Nodes (24): colors, configStore, contentWidth, currentDir, currentLayout, customPrimaryColor, direction, isActiveLangRTL (+16 more)
 
 ### Community 57 - "emp-leave-details.vue"
 Cohesion: 0.05
 Nodes (50): allHeaders, allSelected, changedFields, cimhTableWrapRef, closeForm(), colspanCount, deleteRecord(), deleteSelected() (+42 more)
 
-### Community 58 - "Illuminate\Support\Facades\Schema"
+### Community 58 - "Illuminate\Database\Migrations\Migration"
 Cohesion: 0.03
-Nodes (14): {closure#1}(), {closure#1}(), {closure#1}(), {closure#2}(), {closure#1}(), {closure#1}(), {closure#1}(), {closure#1}() (+6 more)
+Nodes (16): {closure#1}(), {closure#1}(), {closure#1}(), {closure#2}(), {closure#1}(), {closure#1}(), {closure#1}(), {closure#1}() (+8 more)
 
 ### Community 59 - "full-version/resources/js/plugins/fake-api/handlers/apps/ecommerce/db.js"
-Cohesion: 0.04
-Nodes (18): categoryData, headers, isAddProductDrawerOpen, itemsPerPage, page, searchQuery, domesticTableData, InternationalTableData (+10 more)
+Cohesion: 0.05
+Nodes (14): categoryData, headers, isAddProductDrawerOpen, itemsPerPage, page, searchQuery, domesticTableData, InternationalTableData (+6 more)
 
 ### Community 60 - "full-version/resources/js/@core/libs/apex-chart/apexCharConfig.js"
 Cohesion: 0.06
-Nodes (41): colorVariables(), getAreaChartSplineConfig(), getBarChartConfig(), getCandlestickChartConfig(), getColumnChartConfig(), getDonutChartConfig(), getHeatMapChartConfig(), getLineChartSimpleConfig() (+33 more)
+Nodes (45): colorVariables(), getAreaChartSplineConfig(), getBarChartConfig(), getCandlestickChartConfig(), getColumnChartConfig(), getDonutChartConfig(), getHeatMapChartConfig(), getLineChartSimpleConfig() (+37 more)
 
 ### Community 61 - "emp-separation.vue"
 Cohesion: 0.05
-Nodes (48): allHeaders, allSelected, changedFields, cimhTableWrapRef, closeForm(), colspanCount, deleteRecord(), deleteSelected() (+40 more)
+Nodes (50): jspdf-autotable@^5.0.8, jspdf-autotable, allHeaders, allSelected, changedFields, cimhTableWrapRef, closeForm(), colspanCount (+42 more)
 
-### Community 62 - "ref_vuetify"
-Cohesion: 0.02
-Nodes (77): websiteAnalytics, email, firstName, refForm, confirmPassword, email, isConfirmPasswordVisible, isPasswordVisible (+69 more)
+### Community 62 - "ResilientRedisStore"
+Cohesion: 0.10
+Nodes (17): {closure#1}(), {closure#10}(), {closure#11}(), {closure#12}(), {closure#13}(), {closure#14}(), {closure#2}(), {closure#3}() (+9 more)
 
 ### Community 63 - "emp-attendance.vue"
 Cohesion: 0.05
-Nodes (47): allHeaders, allSelected, attendanceTable, changedFields, cimhTableWrapRef, closeForm(), colspanCount, deleteRecord() (+39 more)
+Nodes (49): xlsx-js-style@^1.2.0, xlsx-js-style, allHeaders, allSelected, attendanceTable, changedFields, cimhTableWrapRef, closeForm() (+41 more)
 
 ### Community 64 - "emp-other-deduction.vue"
 Cohesion: 0.05
-Nodes (48): allHeaders, allSelected, changedFields, cimhTableWrapRef, closeForm(), colspanCount, deductionTable, deleteRecord() (+40 more)
+Nodes (49): allHeaders, allSelected, changedFields, cimhTableWrapRef, closeForm(), colspanCount, deductionTable, deleteRecord() (+41 more)
 
-### Community 65 - "ts/views/front-pages/front-page-navbar.vue"
-Cohesion: 0.06
-Nodes (33): themes, ThemeSwitcherTheme, articleData, store, apiData, ApiDataType, store, DB (+25 more)
+### Community 65 - "ts/pages/apps/permissions/index.vue"
+Cohesion: 0.11
+Nodes (17): colors, { data: permissionsData }, headers, isAddPermissionDialogVisible, isPermissionDialogVisible, itemsPerPage, orderBy, page (+9 more)
 
 ### Community 66 - "resources/js/views/demos/forms/form-wizard/form-wizard-icons/DemoFormWizardIconsValidation.vue"
 Cohesion: 0.05
@@ -2468,7 +2523,7 @@ Nodes (33): basic, modernBasic, modernVertical, validation, vertical, currentSte
 
 ### Community 67 - "salary-remarks.vue"
 Cohesion: 0.05
-Nodes (47): allHeaders, allSelected, changedFields, cimhTableWrapRef, closeForm(), colspanCount, deleteRecord(), deleteSelected() (+39 more)
+Nodes (49): jspdf@^4.2.1, jspdf, allHeaders, allSelected, changedFields, cimhTableWrapRef, closeForm(), colspanCount (+41 more)
 
 ### Community 68 - "full-version/resources/js/components/dialogs/AddPaymentMethodDialog.vue"
 Cohesion: 0.05
@@ -2496,7 +2551,7 @@ Nodes (12): categoryData, headers, isAddProductDrawerOpen, itemsPerPage, page, s
 
 ### Community 74 - "resources/js/layouts/components/DefaultLayoutWithHorizontalNav.vue"
 Cohesion: 0.05
-Nodes (26): hasPrepend, slots, authStore, navItems, route, showFooter, showNavbar, authStore (+18 more)
+Nodes (31): authStore, navItems, route, showFooter, showNavbar, authStore, navItems, route (+23 more)
 
 ### Community 75 - "resources/js/views/demos/forms/form-wizard/form-wizard-numbered/DemoFormWizardNumberedValidation.vue"
 Cohesion: 0.13
@@ -2506,9 +2561,9 @@ Nodes (11): accountForm, currentStep, isCPasswordVisible, isCurrentStepValid, is
 Cohesion: 0.05
 Nodes (36): checkoutData, checkoutSteps, currentStep, store, checkoutData, checkoutSteps, currentStep, checkoutAddressDataLocal (+28 more)
 
-### Community 77 - "ref_msw"
-Cohesion: 0.09
-Nodes (28): worker, db, handlerAppBarSearch, handlerAppsAcademy, date, db, nextDay, handlerAppsCalendar (+20 more)
+### Community 77 - "full-version/resources/js/views/front-pages/front-page-navbar.vue"
+Cohesion: 0.05
+Nodes (25): { locale }, props, shortcuts, themes, ability, router, userData, userProfileList (+17 more)
 
 ### Community 78 - "devDependencies"
 Cohesion: 0.04
@@ -2516,11 +2571,11 @@ Nodes (49): devDependencies, @antfu/eslint-config-vue@0.43.1, eslint-plugin-case
 
 ### Community 79 - "ref_vue3_perfect_scrollbar"
 Cohesion: 0.05
-Nodes (35): codeSnippet, { copy, copied }, isCodeShown, preferredCodeLanguage, props, props, router, codeSnippet (+27 more)
+Nodes (31): codeSnippet, { copy, copied }, isCodeShown, preferredCodeLanguage, props, codeSnippet, { copy, copied }, isCodeShown (+23 more)
 
-### Community 80 - "full-version/resources/js/views/apps/invoice/InvoiceEditable.vue"
-Cohesion: 0.04
-Nodes (49): clientNotes, invoiceData, isSendPaymentSidebarVisible, paymentMethods, paymentStub, paymentTerms, selectedPaymentMethod, clientNotes (+41 more)
+### Community 80 - "resources/js/views/apps/user/view/UserTabAccount.vue"
+Cohesion: 0.09
+Nodes (14): db, db, moreList, options, projects, projectTableHeaders, search, groupBy (+6 more)
 
 ### Community 81 - "devDependencies"
 Cohesion: 0.04
@@ -2532,7 +2587,7 @@ Nodes (36): addressTypes, BillingAddress, billingAddress, Emit, emit, onFormSubm
 
 ### Community 83 - "resources/js/views/dashboards/analytics/AnalyticsProjectTable.vue"
 Cohesion: 0.06
-Nodes (26): chartOptions, series, vuetifyTheme, chartOptions, earningsReports, moreList, series, vuetifyTheme (+18 more)
+Nodes (24): chartOptions, series, vuetifyTheme, monthlyCampaignState, moreList, { data: projectsData }, itemsPerPage, moreList (+16 more)
 
 ### Community 84 - "javascript-version/full-version/composer.json"
 Cohesion: 0.04
@@ -2554,64 +2609,54 @@ Nodes (47): pestphp/pest-plugin, php-http/discovery, autoload, autoload-dev, psr
 Cohesion: 0.04
 Nodes (47): pestphp/pest-plugin, php-http/discovery, autoload, autoload-dev, psr-4, psr-4, config, allow-plugins (+39 more)
 
-### Community 89 - "AIChatWindow.vue"
+### Community 89 - "BigPickleProvider"
+Cohesion: 0.03
+Nodes (24): {closure#2}(), {closure#4}(), AIGenerationContext, AiRequestType, HospitalData, HospitalKnowledge, NormalChat, AiRouteDecision (+16 more)
+
+### Community 90 - "AiCacheVersion"
+Cohesion: 0.14
+Nodes (8): Use `Cache::remember()` for cache-aside reads, AiCacheVersion, AiResponseCache, {closure#1}(), AiSemanticCache, Use `Cache::remember()` for cache-aside reads, Use `Cache::remember()` for cache-aside reads, Use `Cache::remember()` for cache-aside reads
+
+### Community 91 - "ts/views/front-pages/front-page-navbar.vue"
 Cohesion: 0.05
-Nodes (36): abilities, activeConversation, ALLOWED_ATTACHMENT_EXTENSIONS, archiveConversation(), askSuggestion(), attachmentError, chatBackground, chatBackgroundStyle (+28 more)
+Nodes (47): configStore, { global }, { y }, configStore, props, selectedItem, useSkins(), _handleSkinChanges() (+39 more)
 
-### Community 90 - "CompanyMaster"
-Cohesion: 0.13
-Nodes (3): CompanyMasterController, SalaryExtraWorkController, CompanyMaster
-
-### Community 91 - "full-version/resources/js/pages/login.vue"
-Cohesion: 0.04
-Nodes (44): CookieDefaults, serializeCookie(), useCookie(), useGenerateImageVariant(), logout(), authThemeMask, authThemeImg, authThemeMask (+36 more)
-
-### Community 92 - "users.vue"
-Cohesion: 0.05
-Nodes (39): allHeaders, allSelected, authStore, centerLabel(), centers, colspanCount, emptyForm(), {
-  errors: userErrors,
-  validating: isValidatingUser,
-  validate: validateUserField,
-  clearErrors: clearUserErrors,
-  setErrors: setUserErrors,
-  cancelPending: cancelUserValidation,
-} (+31 more)
+### Community 92 - "resources/js/pages/apps/user/list/index.vue"
+Cohesion: 0.08
+Nodes (18): {
+  data: usersData,
+  execute: fetchUsers,
+}, headers, isAddNewUserDrawerVisible, itemsPerPage, orderBy, page, plans, roles (+10 more)
 
 ### Community 93 - "ts/views/apps/ecommerce/ECommerceAddCategoryDrawer.vue"
-Cohesion: 0.05
-Nodes (35): categoryImg, categorySlug, categoryTitle, editor, emit, handleDrawerModelValueUpdate(), parentCategory, parentStatus (+27 more)
+Cohesion: 0.14
+Nodes (13): categoryImg, categorySlug, categoryTitle, editor, Emit, emit, handleDrawerModelValueUpdate(), parentCategory (+5 more)
 
-### Community 94 - "Project Architecture Documentation"
-Cohesion: 0.11
-Nodes (17): 10. Controllers and Routes, 12. Vue Component Organization, 13. State Management, 14. Validation Strategy, 15. Error Handling, 16. Testing Architecture, 17. Security Architecture, 18. Deployment and Environment Configuration (+9 more)
+### Community 94 - "full-version/resources/js/plugins/fake-api/index.js"
+Cohesion: 0.03
+Nodes (34): db, handlerAppBarSearch, db, handlerAppsAcademy, db, handlerAppsChat, db, handlerAppsEcommerce (+26 more)
 
-### Community 95 - "forms.vue"
-Cohesion: 0.05
-Nodes (35): xlsx@^0.18.5, xlsx, allHeaders, allSelected, colspanCount, emptyForm(), {
-  errors: precogErrors,
-  validate: validatePrecog,
-  clearErrors: clearPrecogErrors,
-  setErrors: setPrecogErrors,
-  cancelPending: cancelPrecog,
-}, errorText (+27 more)
+### Community 95 - "MessengerPopupChat.vue"
+Cohesion: 0.03
+Nodes (50): assignPickerUsers(), authStore, avatarText(), bodySegments(), bubbleStyle(), canManage, conversationTitle, currentUser (+42 more)
 
-### Community 96 - "Dos and Don'ts"
-Cohesion: 0.06
-Nodes (30): 1. Getting Started and Hardware Requirements, 2. Core Prompting Capabilities, 3. Advanced Session Management, 4. Structured Output with JSON Schema, 5. Best Practices and Safety, 6. Fallback strategies, Align with the user's mental model of time and work, Allow users to quickly navigate and undo AI edits (+22 more)
-
-### Community 97 - "datatable.ts"
+### Community 96 - "datatable.ts"
 Cohesion: 0.06
 Nodes (26): Buyer, Data, Payment, Product, data, headers, headers, headers (+18 more)
 
-### Community 98 - "menus.vue"
-Cohesion: 0.05
-Nodes (35): jspdf@^4.2.1, jspdf, allHeaders, allSelected, colspanCount, emptyForm(), {
+### Community 97 - "data"
+Cohesion: 0.06
+Nodes (6): DB, SalesDetails, categoryIcons, { data: productList, error }, headers, search
+
+### Community 98 - "application-settings.vue"
+Cohesion: 0.06
+Nodes (48): authStore, baseModuleByKey, clearModuleTables(), codePreview, currentTab, employeeNameDetailOptions, ensureModuleSelected(), {
   errors: precogErrors,
   validate: validatePrecog,
   clearErrors: clearPrecogErrors,
   setErrors: setPrecogErrors,
   cancelPending: cancelPrecog,
-}, errorText (+27 more)
+} (+40 more)
 
 ### Community 99 - "AGENTS.md"
 Cohesion: 0.05
@@ -2621,9 +2666,9 @@ Nodes (42): 10. RESPONSIVE DESIGN, 11. AUTHENTICATION, 12. AUTHORIZATION, 13. DA
 Cohesion: 0.05
 Nodes (42): Code Examples, Code Examples, Code Examples, Code Examples, Code Examples, Code Examples, Code Examples, Code Examples (+34 more)
 
-### Community 101 - "monthly-salary.vue"
+### Community 101 - "resources/js/pages/front-pages/landing-page/index.vue"
 Cohesion: 0.05
-Nodes (55): openAddForm(), openReportDialog(), reportPeriodLabel, buildReportRows(), centerOptions, closeForm(), columns, companyOptions (+47 more)
+Nodes (19): activeSectionId, refContact, refFaq, refFeatures, refHome, refTeam, store, email (+11 more)
 
 ### Community 102 - "resources/js/@core/libs/chartjs/chartjsConfig.js"
 Cohesion: 0.05
@@ -2631,51 +2676,66 @@ Nodes (45): colorVariables(), getBubbleChartConfig(), getHorizontalBarChartConfi
 
 ### Community 103 - "ts/pages/pages/cards/card-advance.vue"
 Cohesion: 0.05
-Nodes (18): activeProjects, moreList, activeProjects, moreList, assignmentData, browserStates, moreList, deliveryData (+10 more)
+Nodes (18): moreList, popularProducts, assignmentData, browserStates, moreList, deliveryData, monthlyCampaignState, moreList (+10 more)
 
 ### Community 104 - "starter-kit/resources/ts/@core/types.ts"
-Cohesion: 0.07
-Nodes (37): Emit, emit, Props, props, updateSelectedOption(), Emit, emit, Props (+29 more)
+Cohesion: 0.08
+Nodes (35): Emit, emit, Props, props, updateSelectedOption(), Emit, emit, Props (+27 more)
 
-### Community 105 - "buttons.vue"
-Cohesion: 0.05
-Nodes (33): jspdf-autotable@^5.0.8, jspdf-autotable, allHeaders, allSelected, buttonBeingEdited, buttonFormModel, buttonFormRef, buttonOriginal (+25 more)
-
-### Community 106 - "js/auth.js"
-Cohesion: 0.05
-Nodes (20): store, store, store, LocaleMessage, vue-i18n, DefineLocaleMessage, store, app (+12 more)
-
-### Community 107 - "full-version/resources/js/@layouts/stores/config.js"
-Cohesion: 0.07
-Nodes (33): configStore, { global }, { y }, resetCustomizer(), setPrimaryColor, configStore, props, selectedItem (+25 more)
-
-### Community 108 - "useAuthStore"
+### Community 105 - "AiRagPipelineTest"
 Cohesion: 0.03
-Nodes (66): 1. Stack & conventions actually in use, 2. Inventory, 3.1 Strengths (keep), 3.2 Gaps / risks, 3.3 Duplicates, 3.4 Accessibility / UX, 3. Findings, 4. Milestone 1 deliverables (this pass) (+58 more)
+Nodes (14): AiDocument, AiDocumentChunk, AiDocumentVersion, AiDocumentService, DocumentProcessor, DocumentWorkerInterface, EmbeddingService, AiServiceException (+6 more)
 
-### Community 109 - "resources/js/@core/utils/validators.js"
-Cohesion: 0.12
-Nodes (13): formatDateToMonthShort(), prefixWithPlus(), isToday(), chartOptions, moreList, projectStatus, series, vuetifyTheme (+5 more)
+### Community 106 - "users.vue"
+Cohesion: 0.08
+Nodes (21): authStore, centerLabel(), centers, emptyForm(), {
+  errors: userErrors,
+  validating: isValidatingUser,
+  validate: validateUserField,
+  clearErrors: clearUserErrors,
+  setErrors: setUserErrors,
+  cancelPending: cancelUserValidation,
+}, fetchUsers(), isSavingUser, isUserDirty (+13 more)
 
-### Community 111 - "full-version/resources/ts/layouts/components/NavSearchBar.vue"
-Cohesion: 0.09
-Nodes (23): clearSearchAndCloseDialog(), { ctrl_k, meta_k }, dialogModelValueUpdate(), Emit, emit, Props, props, refSearchInput (+15 more)
+### Community 107 - "Illuminate\Broadcasting\InteractsWithSockets"
+Cohesion: 0.07
+Nodes (12): ConversationUpdated, MessageCreated, MessageDeleted, MessageUpdated, MessengerPresenceUpdated, NotificationCreated, PreferenceUpdated, ReactionUpdated (+4 more)
 
-### Community 113 - "full-version/resources/js/components/dialogs/AddEditAddressDialog.vue"
+### Community 108 - "full-version/resources/js/pages/pages/cards/card-statistics.vue"
 Cohesion: 0.06
+Nodes (21): simpleStatisticsDemoCards, statisticsHorizontal, statisticsVertical, statisticsVerticalSimple, vuetifyTheme, chartOptions, series, vuetifyTheme (+13 more)
+
+### Community 109 - "RedisCircuitBreaker"
+Cohesion: 0.12
+Nodes (5): {closure#3}(), RedisCircuitBreaker, ResilientSessionHandler, Cache Failover (`app/Services/Redis/ResilientRedisStore.php`), RedisCircuitBreakerTest
+
+### Community 110 - "resources/js/pages/pages/cards/card-statistics.vue"
+Cohesion: 0.06
+Nodes (21): simpleStatisticsDemoCards, statisticsHorizontal, statisticsVertical, statisticsVerticalSimple, vuetifyTheme, chartOptions, series, vuetifyTheme (+13 more)
+
+### Community 111 - "PayReceiveVoucherController.php"
+Cohesion: 0.11
+Nodes (8): DoctorMasterController, {closure#2}(), {closure#3}(), {closure#4}(), {closure#6}(), SupplierMasterController, DoctorMaster, SupplierMaster
+
+### Community 112 - ".remember"
+Cohesion: 0.04
+Nodes (40): Use atomic locks for race conditions, Caching best practices, Configure failover cache stores in production, Consider `Cache::flexible()` for stale-while-revalidate, Use `Cache::add()` for atomic conditional writes, Use `Cache::memo()` to avoid redundant hits within an execution, Use cache tags to invalidate related groups, Use `once()` for in-process memoization (+32 more)
+
+### Community 113 - "full-version/resources/js/pages/wizard-examples/property-listing.vue"
+Cohesion: 0.05
 Nodes (27): addressTypes, billingAddress, emit, onFormSubmit(), props, resetForm(), selectedAddress, currentStep (+19 more)
 
-### Community 114 - "full-version/resources/js/views/demos/forms/tables/data-table/datatable.js"
-Cohesion: 0.06
-Nodes (22): data, headers, headers, headers, headers, headers, options, userList (+14 more)
+### Community 114 - "MessengerPopupSidebar.vue"
+Cohesion: 0.09
+Nodes (26): 5. Frontend page (`resources/js/pages/masters/<entity>.vue`), headerAvatar, activeFilterIndex, asObject(), avatarColor(), avatarText(), conversationTitle(), currentUserAvatar (+18 more)
 
 ### Community 115 - "resources/js/views/demos/forms/tables/data-table/datatable.js"
 Cohesion: 0.06
 Nodes (22): data, headers, headers, headers, headers, headers, options, userList (+14 more)
 
-### Community 117 - "AiFileReader"
-Cohesion: 0.08
-Nodes (8): AiAttachment, AiConvertService, AiFileReader, DocumentWorkerInterface, PhpDocumentWorker, PythonDocumentWorker, Backend, AiDocumentWorkerTest
+### Community 117 - "full-version/resources/js/pages/front-pages/landing-page/index.vue"
+Cohesion: 0.05
+Nodes (20): dialogVisibleUpdate(), emit, props, referAndEarnSteps, activeSectionId, refContact, refFaq, refFeatures (+12 more)
 
 ### Community 118 - "Forms"
 Cohesion: 0.05
@@ -2685,31 +2745,29 @@ Nodes (36): 10. Usability Testing and Analytics, 11. Multi-Page Forms, 1. Semant
 Cohesion: 0.08
 Nodes (24): formatDateToMonthShort(), prefixWithPlus(), isEmpty(), isEmptyArray(), isNullOrUndefined(), isToday(), alphaDashValidator(), alphaValidator() (+16 more)
 
-### Community 120 - "full-version/resources/ts/@core/utils/validators.ts"
-Cohesion: 0.08
-Nodes (24): formatDateToMonthShort(), prefixWithPlus(), isEmpty(), isEmptyArray(), isNullOrUndefined(), isToday(), alphaDashValidator(), alphaValidator() (+16 more)
-
-### Community 121 - "BigPickleProvider"
-Cohesion: 0.07
-Nodes (6): AIGenerationContext, AiUsageAwareProvider, BigPickleProvider, LocalModelProvider, retrieve(), retrieve()
+### Community 120 - "resources/js/views/apps/invoice/InvoiceEditable.vue"
+Cohesion: 0.09
+Nodes (21): useApi, fetchResults(), articleData, store, addItem(), clients, emit, fetchClients() (+13 more)
 
 ### Community 122 - "Database Unavailable — Timeout Analysis (HTTP 503 after ~9s)"
-Cohesion: 0.09
-Nodes (21): 10. Redis / Valkey, 11. Retries, 13. Web server, 14. PHP configuration, 15. Request lifecycle / where the DB connection is first attempted, 16. Measured timings, 17. Root cause, 18. Evidence summary (+13 more)
-
-### Community 123 - "resources/js/views/pages/user-profile/profile/index.vue"
-Cohesion: 0.10
-Nodes (15): activeTab, route, tabs, connectionData, fetchProjectData(), router, fetchProjectData(), moreList (+7 more)
+Cohesion: 0.07
+Nodes (26): DatabaseFailure, {closure#3}(), 10. Redis / Valkey, 11. Retries, 12. Custom 503 handling, 13. Web server, 14. PHP configuration, 15. Request lifecycle / where the DB connection is first attempted (+18 more)
 
 ### Community 124 - "full-version/resources/ts/@core/libs/apex-chart/apexCharConfig.ts"
-Cohesion: 0.06
-Nodes (42): colorVariables(), getAreaChartSplineConfig(), getBarChartConfig(), getCandlestickChartConfig(), getColumnChartConfig(), getDonutChartConfig(), getHeatMapChartConfig(), getLineChartSimpleConfig() (+34 more)
+Cohesion: 0.05
+Nodes (46): colorVariables(), getAreaChartSplineConfig(), getBarChartConfig(), getCandlestickChartConfig(), getColumnChartConfig(), getDonutChartConfig(), getHeatMapChartConfig(), getLineChartSimpleConfig() (+38 more)
 
-### Community 125 - "package.json"
-Cohesion: 0.06
-Nodes (34): eslint@8.57.1, eslint-config-airbnb-base@15.0.0, @fullcalendar/vue3@6.1.19, @iconify-json/fa@1.2.2, @iconify-json/tabler@1.2.23, @intlify/unplugin-vue-i18n@11.0.1, postcss-html@1.8.0, @tiptap/extension-subscript@^2.27.1 (+26 more)
+### Community 125 - "doctor.vue"
+Cohesion: 0.11
+Nodes (25): closeRelationForm(), columns, deleteRelation(), editableRelationFields, {
+  errors: precogErrors,
+  validate: validatePrecog,
+  clearErrors: clearPrecogErrors,
+  setErrors: setPrecogErrors,
+  cancelPending: cancelPrecog,
+}, fireErrorAlert(), fireSuccessAlert(), handleRelationConflict() (+17 more)
 
-### Community 126 - "useToast.js"
+### Community 126 - "department.vue"
 Cohesion: 0.11
 Nodes (25): closeDepartmentForm(), columns, deleteDepartment(), departmentBeingEdited, departmentChangedFields, departmentFormModel, departmentFormRef, departmentOriginal (+17 more)
 
@@ -2717,9 +2775,15 @@ Nodes (25): closeDepartmentForm(), columns, deleteDepartment(), departmentBeingE
 Cohesion: 0.06
 Nodes (32): Adding a cache to an existing environment, Adding a database to an existing environment, Checklists for Multi-Step Operations, Custom domain setup, Full environment setup (app + database + cache + domain), New app from scratch, Sending email with Resend, Application Setup (+24 more)
 
-### Community 128 - "AI Architecture"
-Cohesion: 0.22
-Nodes (8): 1. Environment, 2. Current chat system (as-built, uncommitted), 4. Target architecture, 5. Security boundaries (mandatory), 6. External services (INSTALLED - STEP 6/7), 7. File map, AI Architecture, Frontend (unchanged by design - do NOT redesign)
+### Community 128 - "holiday.vue"
+Cohesion: 0.11
+Nodes (25): closeHolidayForm(), columns, deleteHoliday(), editableHolidayFields, {
+  errors: precogErrors,
+  validate: validatePrecog,
+  clearErrors: clearPrecogErrors,
+  setErrors: setPrecogErrors,
+  cancelPending: cancelPrecog,
+}, fireErrorAlert(), fireSuccessAlert(), handleHolidayConflict() (+17 more)
 
 ### Community 129 - "Cloud CLI"
 Cohesion: 0.06
@@ -2734,8 +2798,8 @@ Cohesion: 0.07
 Nodes (18): courseDetails, { data, error }, panelStatus, DB, db, Course, CourseContent, CourseDetails (+10 more)
 
 ### Community 132 - "ts/views/wizard-examples/create-deal/DealType.vue"
-Cohesion: 0.07
-Nodes (23): createDealData, createDealSteps, currentStep, emit, formData, offeredItems, props, emit (+15 more)
+Cohesion: 0.10
+Nodes (18): createDealData, createDealSteps, currentStep, emit, formData, offeredItems, props, emit (+10 more)
 
 ### Community 133 - "starter-kit/resources/ts/components/dialogs/AddPaymentMethodDialog.vue"
 Cohesion: 0.08
@@ -2745,21 +2809,30 @@ Nodes (22): americanEx, dc, dialogVisibleUpdate(), emit, Emit, jcb, masterCard, 
 Cohesion: 0.06
 Nodes (32): Adding a cache to an existing environment, Adding a database to an existing environment, Checklists for Multi-Step Operations, Custom domain setup, Full environment setup (app + database + cache + domain), New app from scratch, Sending email with Resend, Application Setup (+24 more)
 
-### Community 135 - "resources/js/pages/front-pages/landing-page/index.vue"
-Cohesion: 0.05
-Nodes (19): activeSectionId, refContact, refFaq, refFeatures, refHome, refTeam, store, email (+11 more)
+### Community 135 - "Throwable"
+Cohesion: 0.17
+Nodes (5): {closure#1}(), RedisFailoverMiddleware, {closure#4}(), {closure#5}(), RedisLogger
 
 ### Community 136 - "resources/js/pages/apps/email/index.vue"
-Cohesion: 0.05
-Nodes (34): emails, emailsMeta, emailViewMeta, handleActionClick(), isAllMarkRead, isComposeDialogVisible, { isLeftSidebarOpen }, isSelectAllEmailCheckboxIndeterminate (+26 more)
+Cohesion: 0.09
+Nodes (17): {
+  data: emailData,
+  execute: fetchEmails,
+}, emails, emailsMeta, emailViewMeta, handleActionClick(), isAllMarkRead, isComposeDialogVisible, { isLeftSidebarOpen } (+9 more)
 
-### Community 137 - ".create"
-Cohesion: 0.05
-Nodes (12): ApplicationRuleController, {closure#3}(), ApplicationSettingController, AiDownload, ApplicationRule, AiDownloadService, AiExportService, BackupService (+4 more)
+### Community 137 - "dischargesummary.vue"
+Cohesion: 0.09
+Nodes (25): closeForm(), columns, { confirmLeave }, deleteSummary(), doctorOptions, empOptions, {
+  errors: precogErrors,
+  validate: validatePrecog,
+  clearErrors: clearPrecogErrors,
+  setErrors: setPrecogErrors,
+  cancelPending: cancelPrecog,
+}, fireErrorAlert() (+17 more)
 
-### Community 138 - "resources/js/pages/pages/cards/card-statistics.vue"
-Cohesion: 0.06
-Nodes (21): simpleStatisticsDemoCards, statisticsHorizontal, statisticsVertical, statisticsVerticalSimple, vuetifyTheme, chartOptions, series, vuetifyTheme (+13 more)
+### Community 138 - "resources/js/views/apps/invoice/InvoiceSendInvoiceDrawer.vue"
+Cohesion: 0.12
+Nodes (15): clientNotes, invoiceData, isSendPaymentSidebarVisible, paymentMethods, paymentStub, paymentTerms, selectedPaymentMethod, emailFrom (+7 more)
 
 ### Community 139 - "pages-build/pages/cards/card-advance.vue"
 Cohesion: 0.07
@@ -2769,73 +2842,85 @@ Nodes (14): assignmentData, browserStates, moreList, deliveryData, monthlyCampai
 Cohesion: 0.06
 Nodes (31): 1.1 Secure Contexts, 1.2 Avoid Dangerous DOM Sinks, 1.3 Secure Cookies, 1.4 Clickjacking Protection (Frame-Ancestors & X-Frame-Options), 1.5 Secure Window Messaging (postMessage), 2.1 Inspect the Application, 2.2 Deploy Report-Only Policies, 2.3 Data Hygiene for Reports (+23 more)
 
-### Community 141 - "datatable/db.ts"
-Cohesion: 0.06
-Nodes (6): DB, SalesDetails, categoryIcons, { data: productList, error }, headers, search
+### Community 141 - "resources/js/@core/components/TheCustomizer.vue"
+Cohesion: 0.03
+Nodes (49): LocaleMessage, vue-i18n, DefineLocaleMessage, app, cookieThemeValues, vuetify, props, authStore (+41 more)
 
-### Community 142 - "Dos and Don'ts"
-Cohesion: 0.06
-Nodes (30): 1. Getting Started and Hardware Requirements, 2. Core Prompting Capabilities, 3. Advanced Session Management, 4. Structured Output with JSON Schema, 5. Best Practices and Safety, 6. Fallback strategies, Align with the user's mental model of time and work, Allow users to quickly navigate and undo AI edits (+22 more)
+### Community 142 - "bootstrap/app.php"
+Cohesion: 0.15
+Nodes (10): {closure#1}(), {closure#2}(), {closure#1}(), {closure#2}(), {closure#1}(), {closure#2}(), {closure#1}(), {closure#2}() (+2 more)
 
 ### Community 143 - "starter-kit/resources/ts/@core/components/TheCustomizer.vue"
-Cohesion: 0.08
-Nodes (21): colors, configStore, contentWidth, currentDir, currentLayout, customPrimaryColor, direction, isActiveLangRTL (+13 more)
+Cohesion: 0.05
+Nodes (27): colors, configStore, contentWidth, currentDir, currentLayout, customPrimaryColor, direction, isActiveLangRTL (+19 more)
 
 ### Community 144 - "HTML"
-Cohesion: 0.06
-Nodes (30): 1. Fundamental Semantics and Validation, 2. Content Grouping and Attribution, 3. Resource Prioritization and Performance, 4. Native Overlays: Dialogs and Popovers, 5. Disclosures: Details and Summary, 6. Focus Boundaries and Visibility, 7. HTML APIs and Forms Grouping, 8. Native Media Elements (+22 more)
+Cohesion: 0.22
+Nodes (8): 3. Resource Prioritization and Performance, 7. HTML APIs and Forms Grouping, Code Example, Code Example, Guidelines, Guidelines, HTML, Table of Contents
 
-### Community 145 - "full-version/resources/js/pages/pages/cards/card-statistics.vue"
+### Community 145 - "useUserFilterOptions.js"
 Cohesion: 0.06
-Nodes (21): simpleStatisticsDemoCards, statisticsHorizontal, statisticsVertical, statisticsVerticalSimple, vuetifyTheme, chartOptions, series, vuetifyTheme (+13 more)
-
-### Community 146 - "leave.vue"
-Cohesion: 0.10
-Nodes (23): columns, { confirmLeave }, deleteLeave(), {
+Nodes (45): useUserFilterOptions(), closeForm(), columns, { confirmLeave }, deleteType(), {
   errors: precogErrors,
   validate: validatePrecog,
   clearErrors: clearPrecogErrors,
   setErrors: setPrecogErrors,
   cancelPending: cancelPrecog,
-}, fireErrorAlert(), fireSuccessAlert(), formModel, formRef (+15 more)
+}, fireErrorAlert(), fireSuccessAlert() (+37 more)
+
+### Community 146 - "Illuminate\Database\Eloquent\Builder"
+Cohesion: 0.05
+Nodes (24): AdvSchedulingController, {closure#5}(), AdvSchedulingMaster, {closure#1}(), {closure#2}(), {closure#1}(), {closure#2}(), {closure#5}() (+16 more)
 
 ### Community 147 - "typescript-version/full-version/package.json"
 Cohesion: 0.06
 Nodes (30): eslint-plugin-promise@6.6.0, @fullcalendar/core@6.1.19, @fullcalendar/interaction@6.1.19, @iconify/tools@4.1.4, postcss-scss@4.0.9, stylelint-use-logical-spec@5.0.1, @types/mapbox-gl@3.4.1, @typescript-eslint/eslint-plugin@7.18.0 (+22 more)
 
 ### Community 148 - "ts/views/apps/ecommerce/ECommerceAddCustomerDrawer.vue"
-Cohesion: 0.07
-Nodes (28): customers, { data: customerData }, headers, isAddCustomerDrawerOpen, itemsPerPage, orderBy, page, searchQuery (+20 more)
+Cohesion: 0.12
+Nodes (18): addressline1, addressline2, closeNavigationDrawer(), country, email, Emit, emit, handleDrawerModelValueUpdate() (+10 more)
+
+### Community 149 - "MessengerAuditService"
+Cohesion: 0.08
+Nodes (7): MessengerAuditService, MessengerNotificationService, MessengerPreferenceService, {closure#3}(), MessengerPresenceService, MessengerReadStateService, MessengerRetentionService
 
 ### Community 150 - "typescript-version/starter-kit/package.json"
 Cohesion: 0.06
 Nodes (30): eslint-plugin-promise@6.6.0, @fullcalendar/core@6.1.19, @fullcalendar/interaction@6.1.19, @iconify/tools@4.1.4, postcss-scss@4.0.9, stylelint-use-logical-spec@5.0.1, @types/mapbox-gl@3.4.1, @typescript-eslint/eslint-plugin@7.18.0 (+22 more)
 
-### Community 151 - "resources/js/views/apps/roles/UserList.vue"
-Cohesion: 0.10
-Nodes (16): addNewUser(), deleteUser(), headers, isAddNewUserDrawerVisible, itemsPerPage, orderBy, page, roles (+8 more)
-
-### Community 152 - "useToast"
-Cohesion: 0.04
-Nodes (50): Components, Design System, Forms, Principles, Theming, Tokens, Adding a new module, Common components (+42 more)
-
-### Community 153 - "company.vue"
+### Community 151 - "starter-kit/resources/ts/layouts/components/NavSearchBar.vue"
 Cohesion: 0.09
-Nodes (31): closeCompanyForm(), columns, companyBeingEdited, companyChangedFields, companyFormModel, companyFormRef, companyImageInput, companyOriginal (+23 more)
+Nodes (23): clearSearchAndCloseDialog(), { ctrl_k, meta_k }, dialogModelValueUpdate(), Emit, emit, Props, props, refSearchInput (+15 more)
+
+### Community 152 - "MessengerNotification"
+Cohesion: 0.19
+Nodes (3): SystemNotificationController, SystemNotification, SystemNotificationService
+
+### Community 153 - "full-version/resources/js/pages/apps/ecommerce/settings.vue"
+Cohesion: 0.10
+Nodes (13): activeTab, tabsData, addressLine, companyName, contactMethod, fullName, shippingAddress, isFullfilOnline (+5 more)
+
+### Community 155 - "AuthorizationTest"
+Cohesion: 0.06
+Nodes (35): Composer analysis (verified, not yet applied), Composer update result (applied), Final NPM verification, Independent build-plugin upgrades, Messenger / Ticket Platform — Implementation Report, NPM baseline remediation (applied), Phase 0 — Pre-install verification, Phase A gate verdict (+27 more)
+
+### Community 157 - "usePrecognitiveValidation.js"
+Cohesion: 0.02
+Nodes (65): activeFilterKeys, config, filterKeys, props, selectable, wrap, usePrecognitiveValidation(), buttonBeingEdited (+57 more)
 
 ### Community 158 - "Detailed Guidelines"
 Cohesion: 0.07
 Nodes (29): 1. Data Minimization and Purpose Limitation, 2. Transparency and Trust, 3. Security and Data Handling for Privacy, 4. Third-Party Audits and Mitigations, 5. Privacy-Preserving Headers, 6. Fingerprinting and User-Agent Reduction, 7. Data Rights and User Control, Code Examples: (+21 more)
 
-### Community 159 - "ref_vueuse_core"
+### Community 159 - "App\Services\Messenger\MessengerConversationService"
 Cohesion: 0.07
-Nodes (22): dropZoneRef, fileData, { open, onChange }, dropZoneRef, fileData, { open, onChange }, defineThemeConfig(), AppContentLayoutNav (+14 more)
+Nodes (17): MessengerParticipant, MessengerReadState, {closure#1}(), {closure#11}(), {closure#12}(), {closure#13}(), {closure#2}(), {closure#25}() (+9 more)
 
 ### Community 160 - "full-version/resources/js/pages/pages/cards/card-advance.vue"
-Cohesion: 0.07
-Nodes (14): assignmentData, browserStates, moreList, deliveryData, monthlyCampaignState, moreList, currentTab, tabsData (+6 more)
+Cohesion: 0.05
+Nodes (20): lastTransitions, moreList, resolveStatus, assignmentData, browserStates, moreList, deliveryData, lastTransitions (+12 more)
 
-### Community 161 - "ts/pages/apps/ecommerce/product/add/index.vue"
+### Community 161 - "full-version/resources/js/pages/apps/ecommerce/product/add/index.vue"
 Cohesion: 0.06
 Nodes (27): activeTab, content, deliveryType, inventoryTabsData, isTaxChargeToProduct, optionCounter, selectedAttrs, shippingList (+19 more)
 
@@ -2847,19 +2932,13 @@ Nodes (24): addNewBoard(), addNewItem(), deleteBoard(), deleteItemFn(), editItem
 Cohesion: 0.09
 Nodes (18): americanEx, dc, dialogVisibleUpdate(), emit, jcb, masterCard, paymentMethodsData, props (+10 more)
 
-### Community 164 - "receiptpaymentmode.vue"
-Cohesion: 0.11
-Nodes (22): closeForm(), columns, { confirmLeave }, deleteMode(), {
-  errors: precogErrors,
-  validate: validatePrecog,
-  clearErrors: clearPrecogErrors,
-  setErrors: setPrecogErrors,
-  cancelPending: cancelPrecog,
-}, fireErrorAlert(), fireSuccessAlert(), formModel (+14 more)
+### Community 164 - "agency.vue"
+Cohesion: 0.09
+Nodes (31): agencyBeingEdited, agencyChangedFields, agencyFormModel, agencyFormRef, agencyOriginal, agencySnapshotOf(), agencySubmitKey, agencyVersion (+23 more)
 
-### Community 165 - "starter-kit/resources/js/@core/stores/config.js"
-Cohesion: 0.12
-Nodes (19): configStore, { global }, { y }, resetCustomizer(), setPrimaryColor, configStore, props, selectedItem (+11 more)
+### Community 165 - "resources/js/views/front-pages/front-page-navbar.vue"
+Cohesion: 0.06
+Nodes (27): configStore, props, selectedItem, activeTheme, configStore, isTemplatePreview, preferredColorScheme, route (+19 more)
 
 ### Community 166 - "ts/views/apps/invoice/InvoiceEditable.vue"
 Cohesion: 0.10
@@ -2882,10 +2961,6 @@ Nodes (27): closeRelationForm(), columns, deleteRelation(), editableRelationFiel
   setErrors: setPrecogErrors,
   cancelPending: cancelPrecog,
 }, fireErrorAlert(), fireSuccessAlert(), handleRelationConflict() (+19 more)
-
-### Community 170 - "center.vue"
-Cohesion: 0.09
-Nodes (28): centerBeingEdited, centerChangedFields, centerFormModel, centerFormRef, centerOriginal, centerSnapshotOf(), centerSubmitKey, centerVersion (+20 more)
 
 ### Community 171 - "medicinemaster.vue"
 Cohesion: 0.09
@@ -2922,70 +2997,76 @@ Cohesion: 0.07
 Nodes (28): @antfu/utils@0.7.10, eslint@8.57.1, eslint-import-resolver-typescript@3.10.1, eslint-plugin-sonarjs@0.24.0, @iconify/tools@4.1.4, @iconify/utils@2.3.0, laravel-vite-plugin@2.0.0, stylelint@16.8.0 (+20 more)
 
 ### Community 175 - "full-version/resources/js/views/dashboards/analytics/AnalyticsProjectTable.vue"
-Cohesion: 0.07
-Nodes (21): chartOptions, series, vuetifyTheme, monthlyCampaignState, moreList, itemsPerPage, moreList, orderBy (+13 more)
+Cohesion: 0.06
+Nodes (23): chartOptions, series, vuetifyTheme, monthlyCampaignState, moreList, itemsPerPage, moreList, orderBy (+15 more)
 
 ### Community 176 - "starter-kit/resources/ts/plugins/iconify/build-icons.ts"
-Cohesion: 0.08
-Nodes (21): require, sources, target, require, sources, target, BundleScriptConfig, BundleScriptCustomJSONConfig (+13 more)
+Cohesion: 0.06
+Nodes (29): require, sources, target, require, sources, target, BundleScriptConfig, BundleScriptCustomJSONConfig (+21 more)
 
-### Community 177 - "starter-kit/resources/js/layouts/default.vue"
+### Community 177 - "full-version/resources/js/layouts/components/NavSearchBar.vue"
+Cohesion: 0.07
+Nodes (27): useApi, clearSearchAndCloseDialog(), { ctrl_k, meta_k }, dialogModelValueUpdate(), emit, props, refSearchInput, refSearchList (+19 more)
+
+### Community 178 - "NotifyMessageRecipients.php"
 Cohesion: 0.09
-Nodes (14): dialogVisibleUpdate(), emit, props, referAndEarnSteps, { locale }, props, themes, configStore (+6 more)
+Nodes (10): DocumentProcessingJob, {closure#3}(), {closure#5}(), NotifyMessageRecipients, MessengerNotification, MessengerUserPreference, {closure#1}(), {closure#1}() (+2 more)
 
-### Community 178 - "starter-kit/resources/js/@core/components/TheCustomizer.vue"
-Cohesion: 0.08
-Nodes (19): colors, configStore, contentWidth, currentDir, currentLayout, customPrimaryColor, direction, isActiveLangRTL (+11 more)
-
-### Community 179 - "menuInfo.js"
+### Community 179 - "$api"
 Cohesion: 0.04
-Nodes (45): capitalFirstName(), cellText(), config, props, selectable, allHeaders, buttonOptions, cimhTableWrapRef (+37 more)
+Nodes (44): abilities, activeConversation, ALLOWED_ATTACHMENT_EXTENSIONS, archiveConversation(), askSuggestion(), attachmentError, chatBackground, chatBackgroundStyle (+36 more)
 
 ### Community 180 - "resources/js/views/apps/logistics/LogisticsOverviewTable.vue"
-Cohesion: 0.11
-Nodes (11): logisticData, chartColors, deliveryExceptionsChartConfig, deliveryExceptionsChartSeries, deliveryData, currentTab, tabsData, chartColors (+3 more)
-
-### Community 181 - "ts/pages/pages/cards/card-widgets.vue"
 Cohesion: 0.07
-Nodes (21): chartOptions, colors, moreList, series, chartColors, deliveryExceptionsChartConfig, deliveryExceptionsChartSeries, chartConfigs (+13 more)
+Nodes (19): logisticData, chartColors, deliveryExceptionsChartConfig, deliveryExceptionsChartSeries, deliveryData, currentTab, tabsData, { data: vehiclesData } (+11 more)
+
+### Community 181 - "full-version/resources/js/pages/apps/calendar.vue"
+Cohesion: 0.17
+Nodes (9): checkAll, event, isEventHandlerSidebarActive, { isLeftSidebarOpen }, { refCalendar, calendarOptions, addEvent, updateEvent, removeEvent, jumpToDate }, store, blankEvent, useCalendar() (+1 more)
 
 ### Community 182 - "full-version/resources/js/views/pages/account-settings/AccountSettingsBillingAndPlans.vue"
 Cohesion: 0.07
 Nodes (20): creditCards, currentAddress, currentBillingAddress, currentCardDetails, isCardAddDialogVisible, isCardEditDialogVisible, isEditAddressDialogVisible, isUpgradePlanDialogVisible (+12 more)
 
-### Community 183 - "full-version/resources/js/layouts/components/DefaultLayoutWithVerticalNav.vue"
-Cohesion: 0.06
-Nodes (15): { locale }, props, shortcuts, themes, ability, router, userData, userProfileList (+7 more)
-
-### Community 184 - "full-version/resources/js/views/apps/logistics/LogisticsOverviewTable.vue"
-Cohesion: 0.07
-Nodes (18): logisticData, chartColors, deliveryExceptionsChartConfig, deliveryExceptionsChartSeries, deliveryData, currentTab, tabsData, headers (+10 more)
-
-### Community 185 - "starter-kit/resources/ts/layouts/components/NavSearchBar.vue"
-Cohesion: 0.05
-Nodes (25): Options, clearSearchAndCloseDialog(), { ctrl_k, meta_k }, dialogModelValueUpdate(), Emit, emit, Props, props (+17 more)
-
-### Community 186 - "resources/js/views/apps/invoice/InvoiceEditable.vue"
-Cohesion: 0.04
-Nodes (49): clientNotes, invoiceData, isSendPaymentSidebarVisible, paymentMethods, paymentStub, paymentTerms, selectedPaymentMethod, clientNotes (+41 more)
-
-### Community 187 - "resources/js/pages/apps/ecommerce/customer/details/[id].vue"
-Cohesion: 0.13
-Nodes (10): customerData, isAddCustomerDrawerOpen, route, tabs, userTab, customerData, isUpgradePlanDialogVisible, isUserInfoEditDialogVisible (+2 more)
-
-### Community 188 - "resources/js/main.js"
-Cohesion: 0.13
-Nodes (21): clearActiveTimer(), prune(), startActive(), states, stopActive(), teardown(), useCimhHBar(), useDatePickerOnFocus() (+13 more)
-
-### Community 189 - "useUserFilterOptions.js"
-Cohesion: 0.10
-Nodes (26): useUserFilterOptions(), closeRelationForm(), columns, deleteRelation(), editableRelationFields, {
+### Community 183 - "advscheduling.vue"
+Cohesion: 0.08
+Nodes (30): advanceHistory, advanceMonth, closeForm(), columns, { confirmLeave }, deleteSchedule(), empOptions, {
   errors: precogErrors,
   validate: validatePrecog,
   clearErrors: clearPrecogErrors,
   setErrors: setPrecogErrors,
   cancelPending: cancelPrecog,
-}, fireErrorAlert(), fireSuccessAlert() (+18 more)
+} (+22 more)
+
+### Community 184 - "full-version/resources/js/pages/apps/logistics/dashboard.vue"
+Cohesion: 0.07
+Nodes (18): logisticData, chartColors, deliveryExceptionsChartConfig, deliveryExceptionsChartSeries, deliveryData, currentTab, tabsData, headers (+10 more)
+
+### Community 185 - "starter-kit/resources/js/layouts/components/NavSearchBar.vue"
+Cohesion: 0.11
+Nodes (19): clearSearchAndCloseDialog(), { ctrl_k, meta_k }, dialogModelValueUpdate(), emit, props, refSearchInput, refSearchList, searchQueryLocal (+11 more)
+
+### Community 186 - "ts/views/apps/logistics/LogisticsOverviewTable.vue"
+Cohesion: 0.14
+Nodes (12): DB, db, handlerAppLogistics, Vehicle, { data: vehiclesData }, headers, itemsPerPage, orderBy (+4 more)
+
+### Community 187 - "resources/js/pages/apps/ecommerce/customer/details/[id].vue"
+Cohesion: 0.12
+Nodes (13): customerData, { data }, isAddCustomerDrawerOpen, route, tabs, userTab, notifications, isConfirmPasswordVisible (+5 more)
+
+### Community 188 - "resources/js/pages/apps/academy/dashboard.vue"
+Cohesion: 0.15
+Nodes (8): donutChartColors, timeSpendingChartConfig, timeSpendingChartSeries, assignmentData, coursesData, topicsChartConfig, topicsChartSeries, topicsData
+
+### Community 189 - "useUserFilterOptions.js"
+Cohesion: 0.11
+Nodes (25): closeRelationForm(), columns, deleteRelation(), editableRelationFields, {
+  errors: precogErrors,
+  validate: validatePrecog,
+  clearErrors: clearPrecogErrors,
+  setErrors: setPrecogErrors,
+  cancelPending: cancelPrecog,
+}, fireErrorAlert(), fireSuccessAlert(), handleRelationConflict() (+17 more)
 
 ### Community 190 - "dctreference.vue"
 Cohesion: 0.10
@@ -3019,25 +3100,25 @@ Nodes (26): centerOptions, closeVehicleForm(), columns, deleteVehicle(), editabl
 Cohesion: 0.07
 Nodes (24): 1. Declare supported schemes in HTML, 2. Apply page-wide color scheme to CSS :root or html, 3. Define light and dark color tokens, 4. Varying images for light and dark mode, Alternative: one custom property per image, Dark mode, Fallback strategies, Fallbacks & browser support for accent-color (+16 more)
 
-### Community 195 - "SalaryExtraWorkReportService.php"
-Cohesion: 0.12
-Nodes (4): {closure#3}(), {closure#4}(), {closure#7}(), MonthYear
+### Community 195 - "starter-kit/resources/js/@layouts/components/VerticalNav.vue"
+Cohesion: 0.10
+Nodes (15): configStore, hideTitleAndIcon, isHovered, isVerticalNavScrolled, props, refNav, route, configStore (+7 more)
 
 ### Community 197 - "full-version/resources/js/views/apps/ecommerce/customer/view/CustomerOrderTable.vue"
 Cohesion: 0.07
 Nodes (19): customerData, isAddCustomerDrawerOpen, route, tabs, userTab, customerData, isUpgradePlanDialogVisible, isUserInfoEditDialogVisible (+11 more)
 
-### Community 198 - "full-version/resources/js/views/wizard-examples/create-deal/DealType.vue"
-Cohesion: 0.07
-Nodes (17): dialogVisibleUpdate(), emit, props, referAndEarnSteps, activeQuestion, activeTab, contactUs, faqs (+9 more)
+### Community 198 - "full-version/resources/js/pages/wizard-examples/create-deal.vue"
+Cohesion: 0.11
+Nodes (13): createDealData, createDealSteps, currentStep, emit, formData, offeredItems, props, emit (+5 more)
 
 ### Community 199 - "javascript-version/starter-kit/package.json"
 Cohesion: 0.07
 Nodes (26): eslint-plugin-case-police@0.6.1, eslint-plugin-promise@6.6.0, eslint-plugin-sonarjs@0.24.0, @fullcalendar/interaction@6.1.19, @iconify-json/fa@1.2.2, @iconify/utils@2.3.0, stylelint-config-idiomatic-order@10.0.0, @tiptap/extension-placeholder@^2.27.1 (+18 more)
 
-### Community 201 - "mcp"
-Cohesion: 0.07
-Nodes (26): enabled, headers, type, url, command, enabled, type, command (+18 more)
+### Community 201 - "starter-kit/resources/js/@core/components/app-form-elements/AppDateTimePicker.vue"
+Cohesion: 0.06
+Nodes (32): attrs, configStore, elementId, emit, emitModelValue(), fieldProps, { focused }, inputProps (+24 more)
 
 ### Community 202 - "Deep Code Audit Report"
 Cohesion: 0.07
@@ -3053,9 +3134,9 @@ Nodes (25): closeLeaveTypeForm(), columns, deleteLeaveType(), editableLeaveTypeF
   cancelPending: cancelPrecog,
 }, fireErrorAlert(), fireSuccessAlert(), handleLeaveTypeConflict() (+17 more)
 
-### Community 205 - "agency.vue"
-Cohesion: 0.10
-Nodes (28): agencyBeingEdited, agencyChangedFields, agencyFormModel, agencyFormRef, agencyOriginal, agencySnapshotOf(), agencySubmitKey, agencyVersion (+20 more)
+### Community 205 - "MessengerPruneCommand.php"
+Cohesion: 0.08
+Nodes (8): {closure#10}(), {closure#12}(), {closure#5}(), {closure#6}(), {closure#8}(), MessengerPruneCommand, MessengerAuditLog, MessengerRetentionPolicy
 
 ### Community 206 - "location.vue"
 Cohesion: 0.10
@@ -3068,28 +3149,28 @@ Nodes (26): closeLocationForm(), columns, deleteLocation(), editableLocationFiel
 }, fireErrorAlert(), fireSuccessAlert(), handleLocationConflict() (+18 more)
 
 ### Community 207 - "full-version/resources/ts/layouts/components/DefaultLayoutWithVerticalNav.vue"
+Cohesion: 0.06
+Nodes (19): { locale }, Props, props, shortcuts, themes, ability, logout(), router (+11 more)
+
+### Community 208 - "MessengerMessageService.php"
 Cohesion: 0.08
-Nodes (18): CookieDefaults, _CookieOptions, CookieOptions, CookieRef, serializeCookie(), useCookie(), shortcuts, ability (+10 more)
+Nodes (16): MessengerAttachment, MessengerAttachmentService, {closure#1}(), {closure#11}(), {closure#12}(), {closure#13}(), {closure#16}(), {closure#19}() (+8 more)
 
-### Community 208 - "full-version/resources/js/layouts/components/NavSearchBar.vue"
+### Community 209 - "Performance Audit Report"
 Cohesion: 0.09
-Nodes (22): useApi, clearSearchAndCloseDialog(), { ctrl_k, meta_k }, dialogModelValueUpdate(), emit, props, refSearchInput, refSearchList (+14 more)
-
-### Community 209 - "starter-kit/resources/js/layouts/components/NavSearchBar.vue"
-Cohesion: 0.09
-Nodes (21): useApi, clearSearchAndCloseDialog(), { ctrl_k, meta_k }, dialogModelValueUpdate(), emit, props, refSearchInput, refSearchList (+13 more)
+Nodes (21): Asset Loading, Bundle Size, Caching, Current Setup, Current Setup, Database Performance, Frontend Performance, Indexing (+13 more)
 
 ### Community 210 - "starter-kit/resources/js/@core/libs/apex-chart/apexCharConfig.js"
 Cohesion: 0.14
 Nodes (21): colorVariables(), getAreaChartSplineConfig(), getBarChartConfig(), getCandlestickChartConfig(), getColumnChartConfig(), getDonutChartConfig(), getHeatMapChartConfig(), getLineChartSimpleConfig() (+13 more)
 
-### Community 211 - "starter-kit/resources/ts/plugins/1.router/index.ts"
-Cohesion: 0.38
-Nodes (4): recursiveLayouts(), router, recursiveLayouts(), router
+### Community 211 - "ref_vuetify"
+Cohesion: 0.04
+Nodes (35): email, firstName, refForm, chartOptions, series, vuetifyTheme, configStore, { global } (+27 more)
 
 ### Community 212 - "full-version/resources/ts/@core/libs/chartjs/chartjsConfig.ts"
-Cohesion: 0.05
-Nodes (53): colorVariables(), getBubbleChartConfig(), getHorizontalBarChartConfig(), getLatestBarChartConfig(), getLineAreaChartConfig(), getLineChartConfig(), getPolarChartConfig(), getRadarChartConfig() (+45 more)
+Cohesion: 0.06
+Nodes (49): colorVariables(), getBubbleChartConfig(), getHorizontalBarChartConfig(), getLatestBarChartConfig(), getLineAreaChartConfig(), getLineChartConfig(), getPolarChartConfig(), getRadarChartConfig() (+41 more)
 
 ### Community 213 - "starter-kit/resources/ts/@core/libs/apex-chart/apexCharConfig.ts"
 Cohesion: 0.14
@@ -3111,15 +3192,9 @@ Nodes (25): closeContacttypeForm(), columns, contacttypeBeingEdited, contacttype
 Cohesion: 0.11
 Nodes (25): closeCountryForm(), columns, countryBeingEdited, countryChangedFields, countryFormModel, countryFormRef, countryOriginal, countrySnapshotOf() (+17 more)
 
-### Community 218 - "doctor.vue"
+### Community 218 - "ts/pages/apps/invoice/list/index.vue"
 Cohesion: 0.11
-Nodes (25): closeRelationForm(), columns, deleteRelation(), editableRelationFields, {
-  errors: precogErrors,
-  validate: validatePrecog,
-  clearErrors: clearPrecogErrors,
-  setErrors: setPrecogErrors,
-  cancelPending: cancelPrecog,
-}, fireErrorAlert(), fireSuccessAlert(), handleRelationConflict() (+17 more)
+Nodes (15): computedMoreList, { data: invoiceData, execute: fetchInvoices }, deleteInvoice(), headers, invoices, invoiceStatus, itemsPerPage, orderBy (+7 more)
 
 ### Community 219 - "doctype.vue"
 Cohesion: 0.11
@@ -3151,16 +3226,6 @@ Nodes (25): closeGradeForm(), columns, deleteGrade(), editableGradeFields, {
   cancelPending: cancelPrecog,
 }, fireErrorAlert(), fireSuccessAlert(), gradeBeingEdited (+17 more)
 
-### Community 222 - "holiday.vue"
-Cohesion: 0.11
-Nodes (25): closeHolidayForm(), columns, deleteHoliday(), editableHolidayFields, {
-  errors: precogErrors,
-  validate: validatePrecog,
-  clearErrors: clearPrecogErrors,
-  setErrors: setPrecogErrors,
-  cancelPending: cancelPrecog,
-}, fireErrorAlert(), fireSuccessAlert(), handleHolidayConflict() (+17 more)
-
 ### Community 223 - "itemcategory.vue"
 Cohesion: 0.11
 Nodes (25): categoryBeingEdited, categoryChangedFields, categoryFormModel, categoryFormRef, categoryOriginal, categorySnapshotOf(), categorySubmitKey, categoryVersion (+17 more)
@@ -3185,15 +3250,9 @@ Nodes (25): closeMedicineTypeForm(), columns, deleteMedicineType(), editableMedi
   cancelPending: cancelPrecog,
 }, fireErrorAlert(), fireSuccessAlert(), handleMedicineTypeConflict() (+17 more)
 
-### Community 226 - "patientexpenses.vue"
+### Community 226 - "Phase B — Messenger Implementation Plan (Phase C Sequence)"
 Cohesion: 0.11
-Nodes (25): closePatientExpenseForm(), columns, deletePatientExpense(), editablePatientExpenseFields, {
-  errors: precogErrors,
-  validate: validatePrecog,
-  clearErrors: clearPrecogErrors,
-  setErrors: setPrecogErrors,
-  cancelPending: cancelPrecog,
-}, fireErrorAlert(), fireSuccessAlert(), handlePatientExpenseConflict() (+17 more)
+Nodes (18): 1. Guiding constraints, 2. Phase C sequence and exit criteria, 3. Dependencies and installation order, 4. Discord bot configuration requirements (Phase C), 5. Backend / frontend implementation sequence, 6. Testing strategy, 7. Rollback plan, 8. Known limitations and risks (+10 more)
 
 ### Community 227 - "referenceby.vue"
 Cohesion: 0.11
@@ -3255,21 +3314,21 @@ Nodes (25): closeVoucherTypeForm(), columns, deleteVoucherType(), editableVouche
   cancelPending: cancelPrecog,
 }, fireErrorAlert(), fireSuccessAlert(), handleVoucherTypeConflict() (+17 more)
 
-### Community 233 - "UserController.php"
-Cohesion: 0.08
-Nodes (6): AuthController, {closure#1}(), LoginRequest, UpdateUiSettingsRequest, {closure#1}(), UserCenterAccess
+### Community 233 - "starter-kit/resources/js/pages/login.vue"
+Cohesion: 0.12
+Nodes (8): VNodeRenderer, authThemeMask, authThemeImg, authThemeMask, form, isPasswordVisible, authProviders, { global }
 
 ### Community 234 - "starter-kit/resources/js/@core/utils/validators.js"
 Cohesion: 0.13
 Nodes (13): formatDateToMonthShort(), isEmpty(), isEmptyArray(), isNullOrUndefined(), isToday(), alphaDashValidator(), alphaValidator(), emailValidator() (+5 more)
 
 ### Community 235 - "ts/pages/dashboards/analytics.vue"
-Cohesion: 0.09
-Nodes (14): chartOptions, series, vuetifyTheme, monthlyCampaignState, moreList, moreList, sourceVisits, chartOptions (+6 more)
+Cohesion: 0.07
+Nodes (19): chartOptions, series, vuetifyTheme, monthlyCampaignState, moreList, moreList, sourceVisits, chartOptions (+11 more)
 
-### Community 236 - "SalaryEmployeeController"
-Cohesion: 0.05
-Nodes (19): DoctorMasterController, {closure#2}(), {closure#3}(), {closure#4}(), {closure#6}(), PayReceiveVoucherController, {closure#10}(), {closure#11}() (+11 more)
+### Community 236 - "ts/pages/pages/cards/card-statistics.vue"
+Cohesion: 0.06
+Nodes (21): simpleStatisticsDemoCards, statisticsHorizontal, statisticsVertical, statisticsVerticalSimple, vuetifyTheme, chartOptions, series, vuetifyTheme (+13 more)
 
 ### Community 237 - "starter-kit/resources/ts/@core/utils/validators.ts"
 Cohesion: 0.13
@@ -3284,8 +3343,12 @@ Cohesion: 0.08
 Nodes (24): 10. Outstanding Issues, 1. Project Overview, 2. Architecture Summary, 3. Existing Implementation, 4. Security Posture, 5. Testing Coverage, 6. Performance Considerations, 7. MCP Servers Configured (+16 more)
 
 ### Community 240 - "AiControlledToolsTest"
-Cohesion: 0.10
-Nodes (4): AiRequestRouter, AIToolRunner, {closure#2}(), AiControlledToolsTest
+Cohesion: 0.12
+Nodes (4): AIToolRunner, {closure#3}(), {closure#6}(), AiControlledToolsTest
+
+### Community 241 - "ts/views/dashboards/ecommerce/EcommerceInvoiceTable.vue"
+Cohesion: 0.11
+Nodes (14): computedMoreList, { data: invoiceData, execute: fetchInvoices }, deleteInvoice(), headers, invoices, invoiceStatus, itemsPerPage, orderBy (+6 more)
 
 ### Community 242 - "How to implement"
 Cohesion: 0.08
@@ -3300,16 +3363,20 @@ Cohesion: 0.05
 Nodes (27): activeIndex, carImgs, geojson, { isLeftSidebarOpen }, map, refCars, showPanel, vehicleTrackingData (+19 more)
 
 ### Community 245 - "resources/js/views/apps/academy/AcademyMyCourses.vue"
-Cohesion: 0.10
-Nodes (11): academyCourseIllustration2, searchQuery, courses, hideCompleted, itemsPerPage, label, orderBy, page (+3 more)
+Cohesion: 0.08
+Nodes (14): academyCourseIllustration2, activeVideo, freeCourses, searchQuery, courses, { data: coursesData, isFetching: isCoursesLoading }, hideCompleted, itemsPerPage (+6 more)
+
+### Community 246 - "Phase B — Discord-Backed Messenger Architecture"
+Cohesion: 0.06
+Nodes (30): 1. Confirmed project baseline, 2.1 Diagram, 2.2 Component responsibilities, 2.3 Provider boundary rule, 2. End-to-end architecture, 3.1 Guild and parent-channel topology, 3.2 Conversation type mapping, 3.3 Conversation lifecycle rules (+22 more)
 
 ### Community 247 - "3. Heal"
 Cohesion: 0.09
 Nodes (23): 0. How generation works, 1.1 Prerequisite: workspace, 1.2 Prerequisite: seed test, 1.3 Explore the app, 1.4 Write the spec file, 1. Planning, 2.1 Inputs, 2.2 Generate one scenario (+15 more)
 
-### Community 248 - "walk"
-Cohesion: 0.67
-Nodes (3): extname(), getUsedTablerIcons(), walk()
+### Community 248 - "Closure"
+Cohesion: 0.13
+Nodes (8): CanAction, CanonicalizeWebUrl, DatabaseReachability, EnsureIdempotency, EnsureUserIsActive, SecurityHeaders, 2.2 Backend, Middleware Security
 
 ### Community 249 - "details.vue"
 Cohesion: 0.06
@@ -3319,13 +3386,13 @@ Nodes (35): activeTab, addFamilyRow(), addNomineeRow(), addPsychiatricRow(), blo
 Cohesion: 0.09
 Nodes (7): brandLogo1, brandLogo2, brandLogo3, brandLogo4, brandLogo5, customerReviewSwiper, reviewData
 
-### Community 251 - "Closure"
-Cohesion: 0.20
-Nodes (3): EnsureIdempotency, EnsureUserIsActive, SecurityHeaders
+### Community 251 - "starter-kit/resources/js/plugins/vuetify/index.js"
+Cohesion: 0.13
+Nodes (8): aliases, customIcons, iconify, icons, staticPrimaryColor, staticPrimaryDarkenColor, themes, themeConfig
 
 ### Community 252 - "starter-kit/resources/ts/@core/composable/useCookie.ts"
-Cohesion: 0.13
-Nodes (12): CookieDefaults, serializeCookie(), useCookie(), CookieDefaults, _CookieOptions, CookieOptions, CookieRef, serializeCookie() (+4 more)
+Cohesion: 0.07
+Nodes (22): CookieDefaults, serializeCookie(), useCookie(), logout(), CookieDefaults, serializeCookie(), useCookie(), CookieDefaults (+14 more)
 
 ### Community 253 - "full-version/resources/js/pages/apps/user/list/index.vue"
 Cohesion: 0.09
@@ -3347,13 +3414,13 @@ Nodes (20): dialogVisibleUpdate(), Emit, emit, Member, membersList, Permission, 
 Cohesion: 0.09
 Nodes (7): brandLogo1, brandLogo2, brandLogo3, brandLogo4, brandLogo5, customerReviewSwiper, reviewData
 
-### Community 259 - "resources/js/pages/apps/user/list/index.vue"
-Cohesion: 0.09
-Nodes (19): addNewUser(), deleteUser(), headers, isAddNewUserDrawerVisible, itemsPerPage, orderBy, page, plans (+11 more)
+### Community 259 - "@antfu/utils@0.7.10"
+Cohesion: 0.05
+Nodes (20): @antfu/utils@0.7.10, eslint-plugin-import@2.32.0, @fullcalendar/interaction@6.1.19, @iconify-json/tabler@1.2.23, @intlify/unplugin-vue-i18n@11.0.1, stylelint-config-idiomatic-order@10.0.0, unplugin-vue-router@0.8.8, vite-svg-loader@5.1.0 (+12 more)
 
-### Community 260 - "resources/js/views/apps/user/view/UserTabSecurity.vue"
-Cohesion: 0.15
-Nodes (10): route, tabs, userTab, notifications, isConfirmPasswordVisible, isNewPasswordVisible, isTwoFactorDialogOpen, recentDeviceHeader (+2 more)
+### Community 260 - "full-version/resources/ts/components/dialogs/ReferAndEarnDialog.vue"
+Cohesion: 0.08
+Nodes (16): dialogVisibleUpdate(), Emit, emit, Props, props, referAndEarnSteps, donutChartColors, timeSpendingChartConfig (+8 more)
 
 ### Community 263 - "CSS: Modern Architecture"
 Cohesion: 0.09
@@ -3364,20 +3431,20 @@ Cohesion: 0.09
 Nodes (21): Allow password pasting, Build a sign-in form that follows best practice, Don't double up inputs, Enable the browser to suggest a strong password, Fallback strategies, Give mobile users the right keyboard, Help save users from accidentally missing inputs, Help users avoid re-entering sign-in data (+13 more)
 
 ### Community 265 - "Agentic JavaScript Tools"
-Cohesion: 0.09
-Nodes (21): Agentic JavaScript Tools, API Notes, Cancelling in-flight executions, Controlling cross-origin tool exposure with `exposedTo`, Defining Parameters, Discovering available tools with `getTools()`, Execution Patterns, Fallback strategies (+13 more)
+Cohesion: 0.18
+Nodes (10): Agentic JavaScript Tools, API Notes, Defining Parameters, Fallback strategies, Flagging Consequential Tools, Flagging Debugging Tools, Framework support, Tool Factory Pattern (+2 more)
 
-### Community 266 - "starter-kit/resources/js/pages/login.vue"
-Cohesion: 0.12
-Nodes (8): VNodeRenderer, authThemeMask, authThemeImg, authThemeMask, form, isPasswordVisible, authProviders, { global }
+### Community 267 - "resources/js/pages/apps/ecommerce/referrals.vue"
+Cohesion: 0.11
+Nodes (13): { data: referralData }, headers, itemsPerPage, orderBy, page, paperIcon, referrals, rocketIcon (+5 more)
 
 ### Community 268 - "full-version/resources/js/pages/apps/email/index.vue"
 Cohesion: 0.10
 Nodes (16): emails, emailsMeta, emailViewMeta, handleActionClick(), isAllMarkRead, isComposeDialogVisible, { isLeftSidebarOpen }, isSelectAllEmailCheckboxIndeterminate (+8 more)
 
-### Community 269 - "Illuminate\Foundation\Application"
-Cohesion: 0.16
-Nodes (9): {closure#2}(), {closure#1}(), {closure#2}(), {closure#1}(), {closure#2}(), {closure#1}(), {closure#2}(), {closure#1}() (+1 more)
+### Community 269 - ".create"
+Cohesion: 0.03
+Nodes (60): 1. Getting Started and Hardware Requirements, 2. Core Prompting Capabilities, 3. Advanced Session Management, 4. Structured Output with JSON Schema, 5. Best Practices and Safety, 6. Fallback strategies, Align with the user's mental model of time and work, Allow users to quickly navigate and undo AI edits (+52 more)
 
 ### Community 270 - "full-version/resources/js/views/demos/forms/form-layout/DemoFormLayoutFormWithTabs.vue"
 Cohesion: 0.09
@@ -3392,16 +3459,16 @@ Cohesion: 0.09
 Nodes (21): 1. Authentication Module, 2. Bank Master Module, 3. AI Assistant Module, 4. ACL Module, 5. Salary Module, 6. Master Data Modules (35+), 7. Pay/Receive Voucher Module, Architecture Patterns (+13 more)
 
 ### Community 273 - "resources/js/layouts/components/NavSearchBar.vue"
-Cohesion: 0.09
-Nodes (22): useApi, clearSearchAndCloseDialog(), { ctrl_k, meta_k }, dialogModelValueUpdate(), emit, props, refSearchInput, refSearchList (+14 more)
+Cohesion: 0.10
+Nodes (19): clearSearchAndCloseDialog(), { ctrl_k, meta_k }, dialogModelValueUpdate(), emit, props, refSearchInput, refSearchList, searchQueryLocal (+11 more)
 
 ### Community 274 - "resources/js/@core/components/Shortcuts.vue"
 Cohesion: 0.11
 Nodes (19): availableCatalog, CATALOG, emptySlotCount, filteredCatalog, isDirty, isPickerOpen, loading, loadShortcuts() (+11 more)
 
 ### Community 275 - "resources/js/components/dialogs/AddEditAddressDialog.vue"
-Cohesion: 0.05
-Nodes (27): addressTypes, billingAddress, emit, onFormSubmit(), props, resetForm(), selectedAddress, currentStep (+19 more)
+Cohesion: 0.08
+Nodes (16): currentStep, propertyListingData, propertyListingSteps, emit, formData, props, emit, formData (+8 more)
 
 ### Community 276 - "resources/js/views/demos/forms/form-layout/DemoFormLayoutFormWithTabs.vue"
 Cohesion: 0.09
@@ -3411,9 +3478,9 @@ Nodes (21): birthDate, country, countryList, cPassword, email, facebookLink, fir
 Cohesion: 0.10
 Nodes (20): Accessibility, Accessible name and initial focus, Backdrop and styling, Choose how it can be dismissed, Choose the overlay type, `closedby` (`dialog-closedby`), Closing, Dialog (+12 more)
 
-### Community 278 - "full-version/resources/js/pages/apps/ecommerce/referrals.vue"
-Cohesion: 0.04
-Nodes (37): headers, itemsPerPage, orderBy, page, paperIcon, referrals, rocketIcon, sortBy (+29 more)
+### Community 278 - "center.vue"
+Cohesion: 0.09
+Nodes (28): centerBeingEdited, centerChangedFields, centerFormModel, centerFormRef, centerOriginal, centerSnapshotOf(), centerSubmitKey, centerVersion (+20 more)
 
 ### Community 279 - "Illuminate\Support\ServiceProvider"
 Cohesion: 0.08
@@ -3435,9 +3502,16 @@ Nodes (17): categories, deleteProduct(), headers, itemsPerPage, orderBy, page, p
 Cohesion: 0.13
 Nodes (16): addNewBoard(), addNewItem(), boardTitle, deleteBoard(), deleteKanbanItemFn(), editKanbanItem, emit, emitUpdatedTaskFn() (+8 more)
 
-### Community 287 - "titleOf"
-Cohesion: 0.11
-Nodes (20): agencyTitleById(), bankTitleById(), bloodGroupTitleById(), centerTitleById(), companyTitleById(), ddmmyyyy(), departmentTitleById(), designationTitleById() (+12 more)
+### Community 286 - "resources/js/views/apps/roles/UserList.vue"
+Cohesion: 0.10
+Nodes (15): {
+  data: usersData,
+  execute: fetchUsers,
+}, headers, isAddNewUserDrawerVisible, itemsPerPage, orderBy, page, roles, searchQuery (+7 more)
+
+### Community 287 - "Discord-Only Messenger Architecture — PRE-PHASE B Validation Report"
+Cohesion: 0.07
+Nodes (29): 1. Scope, method, and headline conclusion, 2.1 Responsibility split, 2.2 Delivery rule, 2. Architecture diagram and provider boundary, 3. Chatify decision, 4.1 Transient payload caveat, 4. Metadata-only schema coverage, 5.1 Policy and permissibility (+21 more)
 
 ### Community 288 - "CimhTableVirtualRows.vue"
 Cohesion: 0.12
@@ -3447,29 +3521,38 @@ Nodes (19): authStore, bottomSpacer, clamp(), dataRows, endGlobal, isVirtual, ke
 Cohesion: 0.06
 Nodes (41): colorVariables(), getAreaChartSplineConfig(), getBarChartConfig(), getCandlestickChartConfig(), getColumnChartConfig(), getDonutChartConfig(), getHeatMapChartConfig(), getLineChartSimpleConfig() (+33 more)
 
-### Community 290 - "Database performance best practices"
-Cohesion: 0.05
-Nodes (32): Add indexes for measured query patterns, Count relationships without loading them, Database performance best practices, Eager load relationships before iterating, Keep queries out of Blade templates, Prevent lazy loading in development, Process large data sets incrementally, Select only the columns you need (+24 more)
+### Community 290 - "patientexpenses.vue"
+Cohesion: 0.11
+Nodes (25): closePatientExpenseForm(), columns, deletePatientExpense(), editablePatientExpenseFields, {
+  errors: precogErrors,
+  validate: validatePrecog,
+  clearErrors: clearPrecogErrors,
+  setErrors: setPrecogErrors,
+  cancelPending: cancelPrecog,
+}, fireErrorAlert(), fireSuccessAlert(), handlePatientExpenseConflict() (+17 more)
 
 ### Community 291 - "resources/js/pages/apps/ecommerce/product/list/index.vue"
-Cohesion: 0.10
-Nodes (17): categories, deleteProduct(), headers, itemsPerPage, orderBy, page, products, searchQuery (+9 more)
+Cohesion: 0.09
+Nodes (17): categories, {
+  data: productsData,
+  execute: fetchProducts,
+}, headers, itemsPerPage, orderBy, page, products, searchQuery (+9 more)
 
-### Community 292 - "starter-kit/resources/js/plugins/vuetify/index.js"
-Cohesion: 0.14
-Nodes (7): aliases, customIcons, iconify, icons, staticPrimaryColor, staticPrimaryDarkenColor, themes
+### Community 292 - "story.mjs"
+Cohesion: 0.07
+Nodes (21): args, chrome, file, frame, frames, [frameX, frameY, frameWidth], html, [input, out] (+13 more)
 
-### Community 293 - "loadIntoForm"
-Cohesion: 0.13
-Nodes (19): addContract(), addDoc(), addEducation(), addFamily(), createContractRow(), loadIntoForm(), markContractAsNew(), newBank() (+11 more)
+### Community 293 - "Controller"
+Cohesion: 0.02
+Nodes (18): {closure#3}(), ButtonController, InventoryStockController, ActivityLogger, CimhTableFilterFactory, CimhTableList, OptimisticRecordUpdater, Controller (+10 more)
 
 ### Community 294 - "Browser Session Management"
 Cohesion: 0.10
 Nodes (20): 1. Name Browser Sessions Semantically, 2. Always Clean Up, 3. Delete Stale Browser Data, A/B Testing Sessions, Attach by channel name, Attach via browser extension, Attach via CDP endpoint, Attaching to a Running Browser (+12 more)
 
-### Community 295 - "ts/views/dashboards/analytics/AnalyticsSalesByCountries.vue"
-Cohesion: 0.18
-Nodes (8): domesticTableData, InternationalTableData, moreList, salesByCountries, moreList, salesByCountries, moreList, salesByCountries
+### Community 295 - "ts/pages/apps/ecommerce/manage-review.vue"
+Cohesion: 0.03
+Nodes (70): customerData, { data }, isAddCustomerDrawerOpen, route, tabs, userTab, customers, { data: customerData } (+62 more)
 
 ### Community 296 - "Mail best practices"
 Cohesion: 0.29
@@ -3479,9 +3562,9 @@ Nodes (6): Assert the delivery mode, Dispatch queued mail after commit, Mail bes
 Cohesion: 0.10
 Nodes (19): compilerOptions, baseUrl, jsx, module, moduleResolution, paths, target, types (+11 more)
 
-### Community 298 - "full-version/resources/js/pages/apps/ecommerce/settings.vue"
-Cohesion: 0.10
-Nodes (13): activeTab, tabsData, addressLine, companyName, contactMethod, fullName, shippingAddress, isFullfilOnline (+5 more)
+### Community 298 - "resources/js/pages/apps/invoice/edit/[id].vue"
+Cohesion: 0.09
+Nodes (19): clientNotes, { data: invoiceDetails }, invoiceData, isAddPaymentSidebarActive, isSendSidebarActive, paymentMethods, paymentStub, paymentTerms (+11 more)
 
 ### Community 299 - "full-version/resources/js/views/apps/roles/UserList.vue"
 Cohesion: 0.10
@@ -3495,29 +3578,29 @@ Nodes (19): compilerOptions, baseUrl, jsx, module, moduleResolution, paths, targ
 Cohesion: 0.10
 Nodes (13): activeTab, tabsData, addressLine, companyName, contactMethod, fullName, shippingAddress, isFullfilOnline (+5 more)
 
-### Community 302 - "full-version/resources/ts/@core/components/app-form-elements/AppDateTimePicker.vue"
+### Community 302 - "starter-kit/resources/ts/layouts/default.vue"
+Cohesion: 0.09
+Nodes (24): { locale }, Props, props, defineThemeConfig(), themes, configStore, DefaultLayoutWithHorizontalNav, DefaultLayoutWithVerticalNav (+16 more)
+
+### Community 303 - "3. Phase sequence"
+Cohesion: 0.11
+Nodes (17): 1. Constraints governing every phase, 2. Foundation decision gate (C0), 3. Phase sequence, 4. Dependency and installation order (all future work), 5. Testing strategy, 6. Rollback plan, 7. Known limitations and risks, 8. Completion statement (+9 more)
+
+### Community 304 - "full-version/resources/ts/@core/components/app-form-elements/AppDateTimePicker.vue"
 Cohesion: 0.12
 Nodes (17): attrs, configStore, elementId, emit, Emit, emitModelValue(), fieldProps, { focused } (+9 more)
 
-### Community 303 - "ts/pages/apps/permissions/index.vue"
-Cohesion: 0.11
-Nodes (17): colors, { data: permissionsData }, headers, isAddPermissionDialogVisible, isPermissionDialogVisible, itemsPerPage, orderBy, page (+9 more)
-
-### Community 304 - "full-version/resources/ts/components/dialogs/AddPaymentMethodDialog.vue"
-Cohesion: 0.03
-Nodes (55): americanEx, dc, dialogVisibleUpdate(), emit, Emit, jcb, masterCard, paymentMethodsData (+47 more)
-
-### Community 305 - "resources/js/pages/apps/ecommerce/order/details/[id].vue"
-Cohesion: 0.12
-Nodes (9): currentBillingAddress, headers, isConfirmDialogVisible, isEditAddressDialogVisible, isUserInfoEditDialogVisible, orderData, orderDetail, route (+1 more)
+### Community 305 - "resources/js/views/dashboards/analytics/AnalyticsSalesByCountries.vue"
+Cohesion: 0.18
+Nodes (8): domesticTableData, InternationalTableData, moreList, salesByCountries, moreList, salesByCountries, moreList, salesByCountries
 
 ### Community 306 - "purchase.vue"
 Cohesion: 0.08
 Nodes (28): addDetailRow(), centerOptions, closeForm(), columns, { confirmLeave }, deletePurchase(), departmentOptions, emptyDetail() (+20 more)
 
-### Community 307 - "save"
-Cohesion: 0.18
-Nodes (20): cleanRow(), cleanValue(), contractPayload(), deleteRecord(), deleteSelected(), docFiles(), downloadDocFile(), fireErrorAlert() (+12 more)
+### Community 307 - "AuthController.php"
+Cohesion: 0.04
+Nodes (11): AgencyMasterController, ApplicationSettingController, {closure#1}(), {closure#5}(), EmpAdvReturnVoucherController, Controller, AgencyMaster, EmpAdvReturnVoucher (+3 more)
 
 ### Community 308 - "resources/js/views/apps/kanban/KanbanBoard.vue"
 Cohesion: 0.14
@@ -3531,17 +3614,17 @@ Nodes (18): 1. Markup, 2. Styles, 3. Open and close the drawer, 4. Detect open a
 Cohesion: 0.11
 Nodes (18): Authentication State Reuse, Clear sessionStorage, Common Patterns, Delete Database, Delete Single Item, Get Single Value, IndexedDB, List All sessionStorage Items (+10 more)
 
-### Community 313 - "full-version/resources/js/pages/wizard-examples/create-deal.vue"
-Cohesion: 0.11
-Nodes (13): createDealData, createDealSteps, currentStep, emit, formData, offeredItems, props, emit (+5 more)
+### Community 313 - "resources/js/pages/login.vue"
+Cohesion: 0.12
+Nodes (18): boxEdge(), center, connection(), coreEdge(), iconPaths, modules, paths, props (+10 more)
 
 ### Community 314 - "full-version/resources/js/pages/apps/user/view/[id].vue"
 Cohesion: 0.11
 Nodes (14): route, tabs, userTab, isUpgradePlanDialogVisible, isUserInfoEditDialogVisible, props, standardPlan, notifications (+6 more)
 
-### Community 315 - "full-version/resources/js/views/pages/account-settings/AccountSettingsSecurity.vue"
-Cohesion: 0.11
-Nodes (16): activeTab, route, tabs, recentDevices, selectedNotification, confirmPassword, currentPassword, isConfirmPasswordVisible (+8 more)
+### Community 315 - "PermissionService"
+Cohesion: 0.04
+Nodes (34): {closure#3}(), {closure#4}(), {closure#6}(), UserController, StoreUserRequest, UpdateUserRequest, UserRequest, UserCenterAccess (+26 more)
 
 ### Community 316 - "full-version/resources/js/views/apps/kanban/KanbanItems.vue"
 Cohesion: 0.13
@@ -3551,13 +3634,19 @@ Nodes (15): addNewItem(), boardActions, deleteItem(), emit, handleEnterKeydown()
 Cohesion: 0.13
 Nodes (7): dialogVisibleUpdate(), emit, membersList, props, handleNotificationClick(), markRead(), notifications
 
-### Community 318 - "full-version/resources/js/pages/pages/cards/card-widgets.vue"
+### Community 318 - "empadvancereturnvoucher.vue"
 Cohesion: 0.09
-Nodes (16): chartOptions, colors, moreList, series, chartColors, deliveryExceptionsChartConfig, deliveryExceptionsChartSeries, topicsChartConfig (+8 more)
+Nodes (27): closeForm(), columns, { confirmLeave }, deleteVoucher(), employeePendingAdvance, empOptions, {
+  errors: precogErrors,
+  validate: validatePrecog,
+  clearErrors: clearPrecogErrors,
+  setErrors: setPrecogErrors,
+  cancelPending: cancelPrecog,
+}, fireErrorAlert() (+19 more)
 
-### Community 319 - "ts/pages/apps/invoice/list/index.vue"
-Cohesion: 0.11
-Nodes (15): computedMoreList, { data: invoiceData, execute: fetchInvoices }, deleteInvoice(), headers, invoices, invoiceStatus, itemsPerPage, orderBy (+7 more)
+### Community 319 - "full-version/resources/js/pages/apps/ecommerce/referrals.vue"
+Cohesion: 0.12
+Nodes (12): headers, itemsPerPage, orderBy, page, paperIcon, referrals, rocketIcon, sortBy (+4 more)
 
 ### Community 320 - "voucher.vue"
 Cohesion: 0.09
@@ -3573,17 +3662,17 @@ Nodes (28): addDetailRow(), centerOptions, closeForm(), columns, { confirmLeave 
 Cohesion: 0.11
 Nodes (18): 10. Destructive Actions, 11. File Uploads, 12. Responsive Design, 13. Component Reuse, 1. Field Labels and Help Text, 2. Required and Optional Fields, 3. Field Grouping, 4. Input Types (+10 more)
 
-### Community 322 - "Performance Audit Report"
-Cohesion: 0.09
-Nodes (21): Asset Loading, Bundle Size, Caching, Current Setup, Current Setup, Database Performance, Frontend Performance, Indexing (+13 more)
+### Community 322 - "full-version/resources/js/@core/components/app-form-elements/AppDateTimePicker.vue"
+Cohesion: 0.12
+Nodes (16): attrs, configStore, elementId, emit, emitModelValue(), fieldProps, { focused }, inputProps (+8 more)
 
 ### Community 323 - "AIMessage.vue"
 Cohesion: 0.12
-Nodes (15): dompurify@^3.4.15, marked@^18.0.11, dompurify, marked, attachments, copyMessage(), copyText(), downloadFile() (+7 more)
+Nodes (16): dompurify@^3.4.17, marked@^18.0.11, dompurify, marked, attachments, copyMessage(), copyText(), downloadFile() (+8 more)
 
-### Community 324 - "ts/pages/apps/ecommerce/product/list/index.vue"
-Cohesion: 0.09
-Nodes (18): categories, { data: productsData, execute: fetchProducts }, deleteProduct(), headers, itemsPerPage, orderBy, page, products (+10 more)
+### Community 324 - "Illuminate\Http\JsonResponse"
+Cohesion: 0.02
+Nodes (47): ApplicationRuleController, AuthController, BankMasterController, BloodGroupMasterController, CashDenominationController, CenterMasterController, CityMasterController, DctReferenceListController (+39 more)
 
 ### Community 325 - "resources/js/views/demos/components/swiper/demoCodeSwiper.js"
 Cohesion: 0.22
@@ -3593,9 +3682,13 @@ Nodes (16): autoplay, basic, centeredSlidesOption1, centeredSlidesOption2, cover
 Cohesion: 0.13
 Nodes (15): addNewItem(), boardActions, deleteItem(), emit, handleEnterKeydown(), isAddNewFormVisible, isBoardNameEditing, localBoardName (+7 more)
 
-### Community 328 - "EmployeeDocFileTest"
-Cohesion: 0.09
-Nodes (11): emp_contract_details — Column Mapping, emp_doc_details + emp_doc_files, emp_master — Column Mapping, emp_work_details — Column Mapping, Employee Database Mapping, Migration Status, Relationships (Eloquent), Table Inventory (+3 more)
+### Community 327 - "PHPUnit\Framework\TestCase"
+Cohesion: 0.07
+Nodes (7): ExampleTest, ExampleTest, ExampleTest, ExampleTest, ExampleTest, ArraySessionHandler, ResilientSessionHandlerTest
+
+### Community 328 - "Project Architecture Documentation"
+Cohesion: 0.11
+Nodes (17): 10. Controllers and Routes, 12. Vue Component Organization, 13. State Management, 14. Validation Strategy, 15. Error Handling, 16. Testing Architecture, 17. Security Architecture, 18. Deployment and Environment Configuration (+9 more)
 
 ### Community 329 - "How to implement"
 Cohesion: 0.11
@@ -3621,73 +3714,67 @@ Nodes (17): Basic markup, Fades, or shadows on any background: `IntersectionObse
 Cohesion: 0.14
 Nodes (9): Examples, Inspecting Element Attributes, Debugging Playwright Tests, Running Playwright Tests, Attaching Screenshots and Videos to Pull Requests, From a local session, From CI, Limits (+1 more)
 
-### Community 335 - "sweetalert2"
-Cohesion: 0.06
-Nodes (45): sweetalert2, useUnsavedChangesGuard(), closeForm(), columns, { confirmLeave }, deleteType(), {
+### Community 335 - "ts/pages/apps/ecommerce/referrals.vue"
+Cohesion: 0.11
+Nodes (13): { data: referralData }, headers, itemsPerPage, orderBy, page, paperIcon, referrals, rocketIcon (+5 more)
+
+### Community 336 - "return.vue"
+Cohesion: 0.10
+Nodes (26): addDetailRow(), centerOptions, closeForm(), columns, { confirmLeave }, deleteReturn(), emptyDetail(), {
   errors: precogErrors,
   validate: validatePrecog,
   clearErrors: clearPrecogErrors,
   setErrors: setPrecogErrors,
   cancelPending: cancelPrecog,
-}, fireErrorAlert() (+37 more)
-
-### Community 336 - "full-version/resources/js/@core/components/app-form-elements/AppDateTimePicker.vue"
-Cohesion: 0.12
-Nodes (16): attrs, configStore, elementId, emit, emitModelValue(), fieldProps, { focused }, inputProps (+8 more)
+} (+18 more)
 
 ### Community 337 - "full-version/resources/js/pages/extensions/swiper.vue"
 Cohesion: 0.22
 Nodes (16): autoplay, basic, centeredSlidesOption1, centeredSlidesOption2, coverflowEffect, cubeEffect, fade, gallery (+8 more)
 
-### Community 338 - "starter-kit/resources/js/@core/components/app-form-elements/AppDateTimePicker.vue"
-Cohesion: 0.12
-Nodes (16): attrs, configStore, elementId, emit, emitModelValue(), fieldProps, { focused }, inputProps (+8 more)
+### Community 338 - "MessengerPopupProfileDrawer.vue"
+Cohesion: 0.07
+Nodes (29): activeParticipants, admins, asObject(), avatarInput, creator, descriptionModel, displayName, displayRole (+21 more)
 
-### Community 339 - "resources/js/views/dashboards/analytics/AnalyticsSalesByCountries.vue"
-Cohesion: 0.18
-Nodes (8): domesticTableData, InternationalTableData, moreList, salesByCountries, moreList, salesByCountries, moreList, salesByCountries
+### Community 339 - "company.vue"
+Cohesion: 0.09
+Nodes (31): closeCompanyForm(), columns, companyBeingEdited, companyChangedFields, companyFormModel, companyFormRef, companyImageInput, companyOriginal (+23 more)
 
-### Community 340 - "ts/pages/apps/logistics/dashboard.vue"
-Cohesion: 0.08
-Nodes (18): canNavigate(), emailRouteComponent(), redirects, routes, setupGuards(), recursiveLayouts(), router, logisticData (+10 more)
+### Community 340 - "2026_11_27_000001_create_messenger_module_tables.php"
+Cohesion: 0.20
+Nodes (15): auditColumns(), {closure#1}(), {closure#10}(), {closure#11}(), {closure#12}(), {closure#13}(), {closure#14}(), {closure#2}() (+7 more)
 
 ### Community 341 - "ts/pages/extensions/swiper.vue"
 Cohesion: 0.22
 Nodes (16): autoplay, basic, centeredSlidesOption1, centeredSlidesOption2, coverflowEffect, cubeEffect, fade, gallery (+8 more)
 
-### Community 342 - "starter-kit/resources/ts/@core/components/app-form-elements/AppDateTimePicker.vue"
-Cohesion: 0.12
-Nodes (17): attrs, configStore, elementId, emit, Emit, emitModelValue(), fieldProps, { focused } (+9 more)
+### Community 342 - "useMessengerEcho.js"
+Cohesion: 0.34
+Nodes (15): canUseEcho(), disconnect(), EVENT_MAP, joinPresence(), leaveAllConversations(), leaveConversation(), leavePresence(), normalizeConversationId() (+7 more)
 
-### Community 343 - "ts/views/dashboards/ecommerce/EcommerceInvoiceTable.vue"
-Cohesion: 0.11
-Nodes (14): computedMoreList, { data: invoiceData, execute: fetchInvoices }, deleteInvoice(), headers, invoices, invoiceStatus, itemsPerPage, orderBy (+6 more)
+### Community 343 - "MessengerSearchService.php"
+Cohesion: 0.17
+Nodes (3): {closure#2}(), {closure#4}(), MessengerSearchService
 
-### Community 344 - "application-settings.vue"
-Cohesion: 0.12
-Nodes (19): usePrecognitiveValidation(), authStore, codePreview, {
-  errors: precogErrors,
-  validate: validatePrecog,
-  clearErrors: clearPrecogErrors,
-  setErrors: setPrecogErrors,
-  cancelPending: cancelPrecog,
-}, fireErrorAlert(), fireSuccessAlert(), form, formLayout (+11 more)
+### Community 344 - "resources/js/views/apps/user/list/AddNewUserDrawer.vue"
+Cohesion: 0.14
+Nodes (16): closeNavigationDrawer(), company, contact, country, email, emit, fullName, handleDrawerModelValueUpdate() (+8 more)
 
 ### Community 345 - "Key Findings So Far"
 Cohesion: 0.11
 Nodes (17): 1. Consistent CRUD Pattern (All Master Controllers), 2. Performance Issue: PayReceiveVoucherController, 3. Security: AuthController, 4. Security: RoleController, 5. Security: UserController, 6. AI Controller, 7. Permission System, 8. Idempotency Middleware (+9 more)
 
-### Community 346 - "Employee Module Migration Analysis"
-Cohesion: 0.12
-Nodes (15): {closure#6}(), 10. Business Logic Documentation, 12. Session / Authentication Dependencies, 13. Reports / Exports / Print, 14. DataTables / AJAX Endpoints, 1. Original MVC Directory Structure (CodeIgniter), 3. Model and Method Inventory, 4. View Inventory (+7 more)
+### Community 346 - "full-version/resources/js/views/apps/ecommerce/ECommerceAddCategoryDrawer.vue"
+Cohesion: 0.15
+Nodes (11): categoryImg, categorySlug, categoryTitle, editor, emit, handleDrawerModelValueUpdate(), parentCategory, parentStatus (+3 more)
 
 ### Community 347 - "Quality Gates"
 Cohesion: 0.11
 Nodes (17): Backend, Backend Quality Gates, Build, Code Formatting, Coverage Targets, Dependency Audit, E2E, Frontend (+9 more)
 
-### Community 348 - "resources/js/@core/components/app-form-elements/AppDateTimePicker.vue"
-Cohesion: 0.12
-Nodes (16): attrs, configStore, elementId, emit, emitModelValue(), fieldProps, { focused }, inputProps (+8 more)
+### Community 348 - "ts/views/dashboards/analytics/AnalyticsProjectTable.vue"
+Cohesion: 0.14
+Nodes (12): DB, ProjectAnalytics, { data: projectsData }, itemsPerPage, moreList, orderBy, page, projects (+4 more)
 
 ### Community 349 - "resources/js/views/demos/components/button/demoCodeButton.js"
 Cohesion: 0.23
@@ -3697,17 +3784,21 @@ Nodes (15): block, colors, flat, group, icon, iconOnly, link, loaders (+7 more)
 Cohesion: 0.23
 Nodes (15): basic, clearable, counter, customColors, density, iconEvents, icons, iconSlots (+7 more)
 
-### Community 351 - "ts/pages/apps/chat.vue"
-Cohesion: 0.13
-Nodes (15): chatContentContainerBg, chatLogPS, isActiveChatUserProfileSidebarOpen, { isLeftSidebarOpen }, isUserProfileSidebarOpen, msg, { name }, openChatOfContact() (+7 more)
+### Community 351 - "Calculate With Intrinsic Sizes"
+Cohesion: 0.14
+Nodes (13): Animating to and from Intrinsic Sizes, Animation and Transition Fallbacks, Applying Constraints to Intrinsic Sizes, Basic Syntax, Calculate With Intrinsic Sizes, Choosing the Right Tool for Animations, Critical Considerations, Fallback strategies (+5 more)
 
-### Community 352 - "full-version/resources/js/pages/apps/calendar.vue"
-Cohesion: 0.17
-Nodes (9): checkAll, event, isEventHandlerSidebarActive, { isLeftSidebarOpen }, { refCalendar, calendarOptions, addEvent, updateEvent, removeEvent, jumpToDate }, store, blankEvent, useCalendar() (+1 more)
+### Community 352 - "MessengerMessage"
+Cohesion: 0.13
+Nodes (6): MessengerMessage, {closure#10}(), {closure#2}(), {closure#5}(), {closure#7}(), MessengerMessageService
 
 ### Community 353 - "Tracing"
 Cohesion: 0.12
 Nodes (16): 1. Start Tracing Before the Problem, 2. Clean Up Old Traces, Analyzing Performance, Basic Usage, Best Practices, Capturing Evidence, Debugging Failed Actions, Limitations (+8 more)
+
+### Community 354 - "ts/pages/apps/logistics/dashboard.vue"
+Cohesion: 0.11
+Nodes (11): logisticData, chartColors, deliveryExceptionsChartConfig, deliveryExceptionsChartSeries, deliveryData, currentTab, tabsData, chartColors (+3 more)
 
 ### Community 356 - "full-version/resources/js/pages/apps/ecommerce/manage-review.vue"
 Cohesion: 0.12
@@ -3717,9 +3808,9 @@ Nodes (15): config, deleteReview(), headers, itemsPerPage, orderBy, page, review
 Cohesion: 0.12
 Nodes (13): deleteOrder(), headers, itemsPerPage, mastercard, orderBy, orders, page, paypal (+5 more)
 
-### Community 358 - "App\Http\Controllers\Controller"
-Cohesion: 0.02
-Nodes (16): CashDenominationController, InventoryStockController, JournalVoucherController, PatientLeaveController, PatientReceiptController, PatientVoucherMasterController, Controller, CashDenominationMaster (+8 more)
+### Community 358 - "resources/js/views/apps/ecommerce/ECommerceAddCategoryDrawer.vue"
+Cohesion: 0.15
+Nodes (11): categoryImg, categorySlug, categoryTitle, editor, emit, handleDrawerModelValueUpdate(), parentCategory, parentStatus (+3 more)
 
 ### Community 359 - "full-version/resources/js/pages/apps/invoice/list/index.vue"
 Cohesion: 0.12
@@ -3741,17 +3832,17 @@ Nodes (16): addressline1, addressline2, closeNavigationDrawer(), country, email,
 Cohesion: 0.14
 Nodes (16): closeNavigationDrawer(), company, contact, country, email, emit, fullName, handleDrawerModelValueUpdate() (+8 more)
 
-### Community 364 - "ts/views/apps/calendar/CalendarEventHandler.vue"
-Cohesion: 0.18
-Nodes (13): dialogModelValueUpdate(), emit, endDateTimePickerConfig, event, guestsOptions, handleSubmit(), onCancel(), Props (+5 more)
+### Community 364 - "App\Http\Controllers\Api\MonthlySalaryController"
+Cohesion: 0.04
+Nodes (8): PruneRedisLogsCommand, MonthlySalaryController, EmpContractDetail, EmpSalary, MonthlySalaryTransaction, {closure#1}(), {closure#6}(), MonthlySalaryGenerator
 
 ### Community 366 - "ts/views/dashboards/crm/CrmRecentTransactions.vue"
 Cohesion: 0.13
 Nodes (10): lastTransitions, moreList, resolveStatus, Status, Transition, lastTransitions, moreList, resolveStatus (+2 more)
 
 ### Community 367 - "resources/js/@core/utils/validators.js"
-Cohesion: 0.19
-Nodes (13): isEmpty(), isEmptyArray(), isNullOrUndefined(), alphaDashValidator(), alphaNumericSpaceValidator(), alphaSpaceValidator(), alphaValidator(), emailValidator() (+5 more)
+Cohesion: 0.06
+Nodes (35): formatDateToMonthShort(), prefixWithPlus(), isEmpty(), isEmptyArray(), isNullOrUndefined(), isToday(), aadhaarValidator(), alphaDashValidator() (+27 more)
 
 ### Community 368 - "ts/pages/components/button.vue"
 Cohesion: 0.23
@@ -3761,15 +3852,9 @@ Nodes (15): block, colors, flat, group, icon, iconOnly, link, loaders (+7 more)
 Cohesion: 0.23
 Nodes (15): basic, clearable, counter, customColors, density, iconEvents, icons, iconSlots (+7 more)
 
-### Community 370 - "issue.vue"
-Cohesion: 0.10
-Nodes (26): addDetailRow(), centerOptions, closeForm(), columns, { confirmLeave }, deleteIssue(), emptyDetail(), {
-  errors: precogErrors,
-  validate: validatePrecog,
-  clearErrors: clearPrecogErrors,
-  setErrors: setPrecogErrors,
-  cancelPending: cancelPrecog,
-} (+18 more)
+### Community 370 - "resources/js/views/wizard-examples/create-deal/DealType.vue"
+Cohesion: 0.12
+Nodes (11): activeQuestion, activeTab, contactUs, faqs, faqSearchQuery, fetchFaqs(), createDealBackground, discountOffers (+3 more)
 
 ### Community 371 - "request.vue"
 Cohesion: 0.10
@@ -3786,36 +3871,39 @@ Cohesion: 0.14
 Nodes (5): avatars, isCardDetailsVisible, navigationTab, navigationTab2, tabItems
 
 ### Community 374 - "resources/js/pages/apps/ecommerce/manage-review.vue"
-Cohesion: 0.12
-Nodes (15): config, deleteReview(), headers, itemsPerPage, orderBy, page, reviewCardData, reviews (+7 more)
+Cohesion: 0.11
+Nodes (15): config, {
+  data: ReviewData,
+  execute: fetchReviews,
+}, headers, itemsPerPage, orderBy, page, reviewCardData, reviews (+7 more)
 
 ### Community 375 - "resources/js/pages/apps/ecommerce/order/list/index.vue"
-Cohesion: 0.12
-Nodes (13): deleteOrder(), headers, itemsPerPage, mastercard, orderBy, orders, page, paypal (+5 more)
+Cohesion: 0.11
+Nodes (13): {
+  data: ordersData,
+  execute: fetchOrders,
+}, headers, itemsPerPage, mastercard, orderBy, orders, page, paypal (+5 more)
 
 ### Community 376 - "resources/js/pages/apps/invoice/list/index.vue"
-Cohesion: 0.12
-Nodes (13): computedMoreList, deleteInvoice(), headers, invoices, itemsPerPage, orderBy, page, searchQuery (+5 more)
+Cohesion: 0.11
+Nodes (13): computedMoreList, {
+  data: invoiceData,
+  execute: fetchInvoices,
+}, headers, invoices, itemsPerPage, orderBy, page, searchQuery (+5 more)
 
-### Community 377 - "return.vue"
-Cohesion: 0.10
-Nodes (26): addDetailRow(), centerOptions, closeForm(), columns, { confirmLeave }, deleteReturn(), emptyDetail(), {
-  errors: precogErrors,
-  validate: validatePrecog,
-  clearErrors: clearPrecogErrors,
-  setErrors: setPrecogErrors,
-  cancelPending: cancelPrecog,
-} (+18 more)
+### Community 377 - "AI Setup"
+Cohesion: 0.12
+Nodes (15): 1. Current requirements, 2. Environment variables, 3. Ollama (INSTALLED - STEP 6 done), 4. Qdrant (INSTALLED - STEP 7 done), 5. Python (optional, default OFF) `[DONE - STEP 13]`, 6. Indexing documents `[API added - STEP 14]`, 7. Health checks `[PENDING]`, 8. Switching provider / rollback (implemented, STEP 3/4) (+7 more)
 
 ### Community 378 - "admission.vue"
 Cohesion: 0.09
-Nodes (26): accomodationOptions, centerOptions, closeForm(), columns, { confirmLeave }, deleteAdmission(), doctorOptions, {
+Nodes (27): accomodationOptions, centerOptions, closeForm(), columns, { confirmLeave }, deleteAdmission(), doctorOptions, {
   errors: precogErrors,
   validate: validatePrecog,
   clearErrors: clearPrecogErrors,
   setErrors: setPrecogErrors,
   cancelPending: cancelPrecog,
-} (+18 more)
+} (+19 more)
 
 ### Community 379 - "receipt.vue"
 Cohesion: 0.10
@@ -3831,9 +3919,9 @@ Nodes (26): addDetailRow(), centerOptions, closeForm(), columns, { confirmLeave 
 Cohesion: 0.14
 Nodes (16): addressline1, addressline2, closeNavigationDrawer(), country, email, emit, handleDrawerModelValueUpdate(), isBillingAddress (+8 more)
 
-### Community 381 - "resources/js/views/apps/user/list/AddNewUserDrawer.vue"
-Cohesion: 0.14
-Nodes (16): closeNavigationDrawer(), company, contact, country, email, emit, fullName, handleDrawerModelValueUpdate() (+8 more)
+### Community 381 - "Build a toolbar"
+Cohesion: 0.13
+Nodes (14): Action buttons and feedback, Build a toolbar, Fallback strategies, Fallbacks & browser support for Anchor positioning, Fallbacks & browser support for Clipboard API, Fallbacks & browser support for `focusgroup`, Fallbacks & browser support for Interest invokers, Fallbacks & browser support for Popover (+6 more)
 
 ### Community 382 - "Consistent Cross-Document Transitions"
 Cohesion: 0.12
@@ -3844,8 +3932,8 @@ Cohesion: 0.12
 Nodes (15): Accessibility, Accessibility Constraints (WCAG 1.4.13), Creating the tooltip, CSS Polyfill Caveats, Fallback strategies, Fallbacks & browser support for Anchor positioning, Fallbacks & browser support for Interest invokers, Fallbacks & browser support for Popover (+7 more)
 
 ### Community 384 - "CimhTableInfiniteLoader.vue"
-Cohesion: 0.17
-Nodes (13): Accessible Focus Management, Core Architectural Principles, Keypress Integration & Scroll Cooperation, Spatial Navigation (Directional Keypad Focus), Visual Candidate Selection, attachScroll(), checkFraction(), checkVisibility() (+5 more)
+Cohesion: 0.11
+Nodes (20): Accessibility considerations, Constraints & Best Practices, Fallback strategies, Implementation, Interrupted Scrolls & Focus Management, Triggering Effects After Programmatic Scrolling Completes, Accessible Focus Management, Core Architectural Principles (+12 more)
 
 ### Community 385 - "Build a carousel"
 Cohesion: 0.12
@@ -3855,13 +3943,19 @@ Nodes (15): Build a carousel, Controls, Controls and status updates, Example: ho
 Cohesion: 0.12
 Nodes (15): 1. Triggering the hovercard, 2. Positioning with Anchor Positioning, 3. Animating entry and exit, 4. OPTIONAL: Seamlessly morphing to the next page, Accessibility, Build an interactive hovercard, CSS Polyfill Caveats, Fallback strategies (+7 more)
 
-### Community 387 - "Build a toolbar"
-Cohesion: 0.12
-Nodes (15): Action buttons and feedback, Build a toolbar, Fallback strategies, Fallbacks & browser support for Anchor positioning, Fallbacks & browser support for Clipboard API, Fallbacks & browser support for `focusgroup`, Fallbacks & browser support for Interest invokers, Fallbacks & browser support for Popover (+7 more)
-
 ### Community 388 - "Custom text decorations"
 Cohesion: 0.12
 Nodes (15): Border area, Border shape, Choose a technique, Control where the line is skipped, Custom text decorations, Draw a custom line with a pseudo-element, Fallback Strategies, Ink skipping (+7 more)
+
+### Community 389 - "journalvoucher.vue"
+Cohesion: 0.10
+Nodes (25): closeForm(), columns, { confirmLeave }, deleteVoucher(), {
+  errors: precogErrors,
+  validate: validatePrecog,
+  clearErrors: clearPrecogErrors,
+  setErrors: setPrecogErrors,
+  cancelPending: cancelPrecog,
+}, fireErrorAlert(), fireSuccessAlert(), formModel (+17 more)
 
 ### Community 390 - "full-version/resources/js/pages/apps/ecommerce/order/details/[id].vue"
 Cohesion: 0.12
@@ -3875,9 +3969,9 @@ Nodes (4): connectedAccounts, socialAccounts, connectedAccounts, socialAccounts
 Cohesion: 0.12
 Nodes (12): computedMoreList, deleteInvoice(), headers, invoices, itemsPerPage, orderBy, page, searchQuery (+4 more)
 
-### Community 393 - "PHPUnit\Framework\TestCase"
-Cohesion: 0.17
-Nodes (5): ExampleTest, ExampleTest, ExampleTest, ExampleTest, ExampleTest
+### Community 393 - "ts/views/pages/account-settings/BillingHistoryTable.vue"
+Cohesion: 0.12
+Nodes (12): { data: invoiceData, execute: fetchInvoices }, deleteInvoice(), headers, invoices, itemsPerPage, orderBy, page, searchQuery (+4 more)
 
 ### Community 395 - "ts/views/apps/user/view/UserTabConnections.vue"
 Cohesion: 0.20
@@ -3891,39 +3985,29 @@ Nodes (11): activeQuestion, activeTab, contactUs, faqs, faqSearchQuery, fetchFaq
 Cohesion: 0.19
 Nodes (12): checkAll, event, isEventHandlerSidebarActive, { isLeftSidebarOpen }, { refCalendar, calendarOptions, addEvent, updateEvent, removeEvent, jumpToDate }, store, props, Event (+4 more)
 
-### Community 398 - "ts/views/apps/user/view/UserInvoiceTable.vue"
-Cohesion: 0.12
-Nodes (13): computedMoreList, { data: invoiceData, execute: fetchInvoices }, deleteInvoice(), headers, invoices, isLoading, itemsPerPage, orderBy (+5 more)
+### Community 398 - "messengerDelivery.js"
+Cohesion: 0.27
+Nodes (12): deliveryFor(), activeRecipients(), asArray(), asObject(), DELIVERY_STATES, hasSeen(), normalizeDeliveryReceipts(), resolveMessageDelivery() (+4 more)
 
 ### Community 399 - "ts/views/pages/account-settings/AccountSettingsBillingAndPlans.vue"
 Cohesion: 0.12
 Nodes (13): cardCvv, CardDetails, cardExpiryDate, cardName, cardNumber, countryList, creditCards, currentCardDetails (+5 more)
 
-### Community 400 - "ts/views/pages/account-settings/BillingHistoryTable.vue"
-Cohesion: 0.12
-Nodes (12): { data: invoiceData, execute: fetchInvoices }, deleteInvoice(), headers, invoices, itemsPerPage, orderBy, page, searchQuery (+4 more)
+### Community 400 - "resources/js/components/dialogs/ReferAndEarnDialog.vue"
+Cohesion: 0.17
+Nodes (6): dialogVisibleUpdate(), emit, props, referAndEarnSteps, featuresData, statData
 
 ### Community 401 - "resources/js/views/apps/user/view/UserTabConnections.vue"
 Cohesion: 0.20
 Nodes (4): connectedAccounts, socialAccounts, connectedAccounts, socialAccounts
 
 ### Community 402 - "useTableFilters.js"
-Cohesion: 0.25
+Cohesion: 0.21
 Nodes (12): isRange(), props, defaultStateValue(), trim(), useTableFilters(), dateConditionMatches(), isRangeFilterOperator(), numberConditionMatches() (+4 more)
 
-### Community 403 - "dischargesummary.vue"
-Cohesion: 0.09
-Nodes (25): closeForm(), columns, { confirmLeave }, deleteSummary(), doctorOptions, empOptions, {
-  errors: precogErrors,
-  validate: validatePrecog,
-  clearErrors: clearPrecogErrors,
-  setErrors: setPrecogErrors,
-  cancelPending: cancelPrecog,
-}, fireErrorAlert() (+17 more)
-
-### Community 404 - "resources/js/views/dashboards/ecommerce/EcommercePopularProducts.vue"
-Cohesion: 0.24
-Nodes (4): moreList, popularProducts, moreList, popularProducts
+### Community 404 - "auth/types.ts"
+Cohesion: 0.21
+Nodes (10): DB, db, handlerAuth, Actions, LoginResponse, RegisterResponse, Subjects, User (+2 more)
 
 ### Community 405 - "resources/js/views/demos/components/alert/demoCodeAlert.js"
 Cohesion: 0.26
@@ -3961,16 +4045,6 @@ Nodes (14): Align menu item content, Animate open and close, Build a popup menu,
 Cohesion: 0.13
 Nodes (15): Attaching screenshots and videos to pull requests, Browser Automation with playwright-cli, Browser Sessions, Example: Debugging with DevTools, Example: Form submission, Example: Interactive session, Example: Multi-tab workflow, Installation (+7 more)
 
-### Community 414 - "journalvoucher.vue"
-Cohesion: 0.10
-Nodes (25): closeForm(), columns, { confirmLeave }, deleteVoucher(), {
-  errors: precogErrors,
-  validate: validatePrecog,
-  clearErrors: clearPrecogErrors,
-  setErrors: setPrecogErrors,
-  cancelPending: cancelPrecog,
-}, fireErrorAlert(), fireSuccessAlert(), formModel (+17 more)
-
 ### Community 415 - "full-version/resources/js/pages/apps/permissions/index.vue"
 Cohesion: 0.13
 Nodes (12): colors, headers, isAddPermissionDialogVisible, isPermissionDialogVisible, itemsPerPage, orderBy, page, permissionName (+4 more)
@@ -4003,31 +4077,21 @@ Nodes (14): extends, stylelint-config-idiomatic-order, stylelint-config-standard
 Cohesion: 0.13
 Nodes (14): extends, stylelint-config-idiomatic-order, stylelint-config-standard-scss, @stylistic/stylelint-config, overrides, plugins, rules, annotation-no-unknown (+6 more)
 
-### Community 423 - "ts/views/apps/kanban/KanbanBoardEditDrawer.vue"
-Cohesion: 0.16
-Nodes (14): config, deleteKanbanItem(), editor, Emit, emit, fileAttached, handleDrawerModelValueUpdate(), labelOptions (+6 more)
+### Community 423 - "Messenger / Ticket Platform — Implementation Plan"
+Cohesion: 0.13
+Nodes (14): Final architecture, Messenger / Ticket Platform — Implementation Plan, Phase 0 — Pre-install verification (complete, no changes made), Phase 10 — Documentation and handoff, Phase 1 — Install Chatify v2 headless, Phase 2 — Application wrapper and Vuetify standard messenger, Phase 3 — Tenant model and authorization, Phase 4 — Reverb + Echo real-time layer (+6 more)
 
-### Community 424 - "resources/js/pages/apps/calendar.vue"
-Cohesion: 0.19
-Nodes (9): checkAll, event, isEventHandlerSidebarActive, { isLeftSidebarOpen }, { refCalendar, calendarOptions, addEvent, updateEvent, removeEvent, jumpToDate }, store, blankEvent, useCalendar() (+1 more)
+### Community 424 - "starter-kit/resources/ts/@core/components/app-form-elements/AppDateTimePicker.vue"
+Cohesion: 0.12
+Nodes (17): attrs, configStore, elementId, emit, Emit, emitModelValue(), fieldProps, { focused } (+9 more)
 
-### Community 425 - "cashinhand.vue"
-Cohesion: 0.10
-Nodes (24): centerOptions, closeForm(), columns, { confirmLeave }, deleteEntry(), {
-  errors: precogErrors,
-  validate: validatePrecog,
-  clearErrors: clearPrecogErrors,
-  setErrors: setPrecogErrors,
-  cancelPending: cancelPrecog,
-}, fireErrorAlert(), fireSuccessAlert() (+16 more)
-
-### Community 426 - "ts/views/pages/account-settings/AccountSettingsSecurity.vue"
+### Community 426 - "ts/pages/apps/academy/dashboard.vue"
 Cohesion: 0.13
 Nodes (11): confirmPassword, currentPassword, isConfirmPasswordVisible, isCurrentPasswordVisible, isNewPasswordVisible, isOneTimePasswordDialogVisible, newPassword, passwordRequirements (+3 more)
 
-### Community 427 - "full-version/resources/ts/components/dialogs/AddEditRoleDialog.vue"
-Cohesion: 0.15
-Nodes (14): checkedCount, Emit, emit, isIndeterminate, isSelectAll, onReset(), onSubmit(), Permission (+6 more)
+### Community 427 - "ts/views/apps/user/view/UserInvoiceTable.vue"
+Cohesion: 0.12
+Nodes (13): computedMoreList, { data: invoiceData, execute: fetchInvoices }, deleteInvoice(), headers, invoices, isLoading, itemsPerPage, orderBy (+5 more)
 
 ### Community 428 - "ts/pages/components/alert.vue"
 Cohesion: 0.26
@@ -4062,8 +4126,12 @@ Cohesion: 0.13
 Nodes (14): 1. Multi-Select Status Filter, 2. Date Range Filter, 3. Relationship-Based Filter (Modified By), 4. Column Visibility in URL, 5. Filter Panel, Backend Changes Needed, Current Implementation Status, Files to Modify (+6 more)
 
 ### Community 436 - "resources/js/pages/apps/permissions/index.vue"
-Cohesion: 0.13
-Nodes (12): colors, headers, isAddPermissionDialogVisible, isPermissionDialogVisible, itemsPerPage, orderBy, page, permissionName (+4 more)
+Cohesion: 0.12
+Nodes (13): colors, { data: permissionsData }, headers, isAddPermissionDialogVisible, isPermissionDialogVisible, itemsPerPage, orderBy, page (+5 more)
+
+### Community 437 - "resources/js/components/dialogs/AddEditAddressDialog.vue"
+Cohesion: 0.15
+Nodes (11): addressTypes, billingAddress, emit, onFormSubmit(), props, resetForm(), selectedAddress, emit (+3 more)
 
 ### Community 438 - "resources/js/views/demos/components/tabs/demoCodeTabs.js"
 Cohesion: 0.27
@@ -4074,24 +4142,30 @@ Cohesion: 0.27
 Nodes (12): accept, basic, chips, counter, density, loading, multiple, prependIcon (+4 more)
 
 ### Community 440 - "resources/js/views/apps/user/view/UserInvoiceTable.vue"
-Cohesion: 0.13
-Nodes (12): computedMoreList, deleteInvoice(), headers, invoices, isLoading, itemsPerPage, orderBy, page (+4 more)
+Cohesion: 0.12
+Nodes (12): computedMoreList, {
+  data: invoiceData,
+  execute: fetchInvoices,
+}, headers, invoices, isLoading, itemsPerPage, orderBy, page (+4 more)
 
 ### Community 441 - "resources/js/views/pages/account-settings/AccountSettingsBillingAndPlans.vue"
 Cohesion: 0.13
 Nodes (12): cardCvv, cardExpiryDate, cardName, cardNumber, countryList, creditCards, currentCardDetails, isCardDetailSaveBilling (+4 more)
 
 ### Community 442 - "resources/js/views/pages/account-settings/BillingHistoryTable.vue"
-Cohesion: 0.13
-Nodes (11): deleteInvoice(), headers, invoices, itemsPerPage, orderBy, page, searchQuery, selectedRows (+3 more)
+Cohesion: 0.12
+Nodes (11): {
+  data: invoiceData,
+  execute: fetchInvoices,
+}, headers, invoices, itemsPerPage, orderBy, page, searchQuery, selectedRows (+3 more)
 
 ### Community 443 - "rules"
 Cohesion: 0.13
 Nodes (14): extends, stylelint-config-idiomatic-order, stylelint-config-standard-scss, @stylistic/stylelint-config, overrides, plugins, rules, annotation-no-unknown (+6 more)
 
-### Community 444 - "Calculate With Intrinsic Sizes"
-Cohesion: 0.14
-Nodes (13): Animating to and from Intrinsic Sizes, Animation and Transition Fallbacks, Applying Constraints to Intrinsic Sizes, Basic Syntax, Calculate With Intrinsic Sizes, Choosing the Right Tool for Animations, Critical Considerations, Fallback strategies (+5 more)
+### Community 444 - "stores/messenger.js"
+Cohesion: 0.12
+Nodes (21): store, store, store, store, store, aiService, useAIStore, asArray() (+13 more)
 
 ### Community 445 - "CSS Layouts and Responsive Design"
 Cohesion: 0.14
@@ -4109,17 +4183,17 @@ Nodes (13): 1. Declarative HTML Markers, 2. Imperative JS Streaming, Accessibili
 Cohesion: 0.14
 Nodes (13): Core Markup, Fallbacks, Fallbacks & browser support for Anchor positioning, Fallbacks & browser support for Popover, Hover preview, Indicating the Current Page, Narrow Layout: Popover Navigation, Nested Site Navigation (+5 more)
 
-### Community 449 - "bootstrap/app.php"
-Cohesion: 0.16
-Nodes (6): CanAction, CanonicalizeWebUrl, DatabaseReachability, {closure#1}(), 12. Custom 503 handling, Middleware Security
+### Community 449 - "EmpMaster"
+Cohesion: 0.03
+Nodes (16): SalaryMasterController, EmpMaster, SalaryMaster, User, EmpSalaryProvisioner, emp_contract_details — Column Mapping, emp_doc_details + emp_doc_files, emp_master — Column Mapping (+8 more)
 
-### Community 450 - "AiRagPipelineTest"
-Cohesion: 0.09
-Nodes (5): EmbeddingService, KnowledgeAuthorization, QdrantKnowledgeRetriever, SparseKeywordRetriever, AiRagPipelineTest
+### Community 450 - "ts/views/apps/calendar/CalendarEventHandler.vue"
+Cohesion: 0.18
+Nodes (13): dialogModelValueUpdate(), emit, endDateTimePickerConfig, event, guestsOptions, handleSubmit(), onCancel(), Props (+5 more)
 
-### Community 451 - "LocalModelProvider.php"
+### Community 451 - "MessengerThread.vue"
 Cohesion: 0.06
-Nodes (16): AiServiceException, {closure#3}(), AIAuditLogger, 1. Current requirements, 2. Environment variables, 3. Ollama (INSTALLED - STEP 6 done), 4. Qdrant (INSTALLED - STEP 7 done), 5. Python (optional, default OFF) `[DONE - STEP 13]` (+8 more)
+Nodes (28): emit, iconFor(), isImage(), props, avatarColor(), avatarText(), bubbleStyle(), conversationSubtitle (+20 more)
 
 ### Community 452 - "full-version/resources/js/views/pages/cards/card-basic/CardBasic.vue"
 Cohesion: 0.14
@@ -4133,9 +4207,9 @@ Nodes (12): alignment, basic, basicPill, customIcons, dynamic, fixed, grow, pagi
 Cohesion: 0.27
 Nodes (12): accept, basic, chips, counter, density, loading, multiple, prependIcon (+4 more)
 
-### Community 455 - "full-version/resources/js/views/apps/calendar/CalendarEventHandler.vue"
-Cohesion: 0.20
-Nodes (13): dialogModelValueUpdate(), emit, endDateTimePickerConfig, event, guestsOptions, handleSubmit(), onCancel(), props (+5 more)
+### Community 455 - "SalaryEmployeeController"
+Cohesion: 0.03
+Nodes (54): {closure#10}(), {closure#11}(), {closure#12}(), {closure#14}(), {closure#15}(), {closure#16}(), {closure#18}(), {closure#19}() (+46 more)
 
 ### Community 456 - "full-version/resources/js/views/apps/kanban/KanbanBoardEditDrawer.vue"
 Cohesion: 0.18
@@ -4145,19 +4219,13 @@ Nodes (13): config, deleteKanbanItem(), editor, emit, fileAttached, handleDrawer
 Cohesion: 0.14
 Nodes (13): digits, email, matchRegularEx, numberBetween10to20, onlyAlphabeticCharacters, onlyAlphabeticNumbersDashesUnderscores, onlyConsistNumber, password (+5 more)
 
-### Community 458 - "Employee Module Migration Test Report"
-Cohesion: 0.14
-Nodes (13): 10. Next Steps (Verification), 1. Migration Status Overview, 2. Completed Features, 3. Pending Features, 4. Failed Tests, 5. Known Limitations, 6. Database Differences, 7. Performance Observations (+5 more)
-
-### Community 459 - "advscheduling.vue"
+### Community 458 - "additional-routes.ts"
 Cohesion: 0.11
-Nodes (23): closeForm(), columns, { confirmLeave }, deleteSchedule(), empOptions, {
-  errors: precogErrors,
-  validate: validatePrecog,
-  clearErrors: clearPrecogErrors,
-  setErrors: setPrecogErrors,
-  cancelPending: cancelPrecog,
-}, fireErrorAlert(), fireSuccessAlert() (+15 more)
+Nodes (15): recursiveLayouts(), router, vue-router, RouteMeta, canNavigate(), emailRouteComponent(), redirects, routes (+7 more)
+
+### Community 459 - "ts/views/apps/kanban/KanbanBoardEditDrawer.vue"
+Cohesion: 0.16
+Nodes (14): config, deleteKanbanItem(), editor, Emit, emit, fileAttached, handleDrawerModelValueUpdate(), labelOptions (+6 more)
 
 ### Community 460 - "ts/pages/apps/user/view/[id].vue"
 Cohesion: 0.14
@@ -4171,9 +4239,9 @@ Nodes (12): alignment, basic, basicPill, customIcons, dynamic, fixed, grow, pagi
 Cohesion: 0.27
 Nodes (12): accept, basic, chips, counter, density, loading, multiple, prependIcon (+4 more)
 
-### Community 463 - "fake-api/index.ts"
-Cohesion: 0.07
-Nodes (30): DB, db, handlerAppBarSearch, SearchItem, SearchResults, handlerAppsAcademy, handlerAppsCalendar, handlerAppsEcommerce (+22 more)
+### Community 463 - "setup.js"
+Cohesion: 0.09
+Nodes (20): vitest, @vue/test-utils, mountWithPlugins(), vuetify, mountInput(), conversations, mocks, mountChat() (+12 more)
 
 ### Community 464 - "Bank Master Form"
 Cohesion: 0.14
@@ -4203,15 +4271,9 @@ Nodes (11): collapsible, formHint, formSticky, formValidation, formWithTabs, hor
 Cohesion: 0.29
 Nodes (11): autoGrow, basic, browserAutocomplete, clearable, counter, icons, noResize, rows (+3 more)
 
-### Community 471 - "empadvancereturnvoucher.vue"
-Cohesion: 0.11
-Nodes (23): closeForm(), columns, { confirmLeave }, deleteVoucher(), empOptions, {
-  errors: precogErrors,
-  validate: validatePrecog,
-  clearErrors: clearPrecogErrors,
-  setErrors: setPrecogErrors,
-  cancelPending: cancelPrecog,
-}, fireErrorAlert(), fireSuccessAlert() (+15 more)
+### Community 471 - "sweetalert2"
+Cohesion: 0.03
+Nodes (75): sweetalert2, useUnsavedChangesGuard(), addDetailRow(), centerOptions, closeForm(), columns, { confirmLeave }, deleteIssue() (+67 more)
 
 ### Community 472 - "resources/js/views/apps/calendar/CalendarEventHandler.vue"
 Cohesion: 0.20
@@ -4301,9 +4363,9 @@ Nodes (13): Clipboard, Complex Workflows, Error Handling, File Downloads, Frames
 Cohesion: 0.27
 Nodes (4): extract_pdf_text(), main(), main(), sha256()
 
-### Community 496 - "full-version/resources/js/views/dashboards/crm/CrmRecentTransactions.vue"
-Cohesion: 0.18
-Nodes (6): lastTransitions, moreList, resolveStatus, lastTransitions, moreList, resolveStatus
+### Community 496 - "full-version/resources/js/views/apps/invoice/InvoiceEditable.vue"
+Cohesion: 0.04
+Nodes (49): clientNotes, invoiceData, isSendPaymentSidebarVisible, paymentMethods, paymentStub, paymentTerms, selectedPaymentMethod, clientNotes (+41 more)
 
 ### Community 497 - "full-version/resources/js/pages/components/list.vue"
 Cohesion: 0.29
@@ -4325,13 +4387,9 @@ Nodes (11): collapsible, formHint, formSticky, formValidation, formWithTabs, hor
 Cohesion: 0.29
 Nodes (11): autoGrow, basic, browserAutocomplete, clearable, counter, icons, noResize, rows (+3 more)
 
-### Community 502 - "EmployeeMaster"
-Cohesion: 0.10
-Nodes (4): 16. Missing or Unclear Functionality, 2. Controller and Function Inventory, `EmployeeMaster.php` controller, EmployeeMaster
-
-### Community 503 - "ts/pages/apps/invoice/edit/[id].vue"
-Cohesion: 0.15
-Nodes (10): clientNotes, { data: invoiceDetails }, invoiceData, isAddPaymentSidebarActive, isSendSidebarActive, paymentMethods, paymentStub, paymentTerms (+2 more)
+### Community 503 - "full-version/resources/ts/@core/utils/validators.ts"
+Cohesion: 0.08
+Nodes (24): formatDateToMonthShort(), prefixWithPlus(), isEmpty(), isEmptyArray(), isNullOrUndefined(), isToday(), alphaDashValidator(), alphaValidator() (+16 more)
 
 ### Community 504 - "ts/pages/components/list.vue"
 Cohesion: 0.29
@@ -4361,13 +4419,9 @@ Nodes (10): addressTypes, BillingAddress, billingAddress, Emit, emit, onFormSubm
 Cohesion: 0.15
 Nodes (12): API Security, Authentication, Authorization, CSRF Protection, Error Handling, File Upload Security, IDOR Prevention, Project Context (+4 more)
 
-### Community 511 - "resources/js/views/apps/user/view/UserTabBillingsPlans.vue"
+### Community 512 - "Common Issues"
 Cohesion: 0.15
-Nodes (8): creditCards, currentAddress, currentBillingAddress, currentCardDetails, isCardAddDialogVisible, isCardEditDialogVisible, isEditAddressDialogVisible, isUpgradePlanDialogVisible
-
-### Community 512 - "auth/types.ts"
-Cohesion: 0.21
-Nodes (10): DB, db, handlerAuth, Actions, LoginResponse, RegisterResponse, Subjects, User (+2 more)
+Nodes (12): 3. Jobs not processed during Redis outage, 5. Circuit breaker stuck open, 6. Duplicate job execution, 7. Health reports fallback_active=true while Redis connected, 8. Requests hang or hit "Maximum execution time" when Redis is hung, Checking Redis Status, Common Issues, Emergency Procedures (+4 more)
 
 ### Community 513 - "AIConversationList.vue"
 Cohesion: 0.19
@@ -4393,21 +4447,17 @@ Nodes (10): basic, clearable, colors, density, hover, incremented, itemSlot, len
 Cohesion: 0.32
 Nodes (10): basic, cellSlot, dense, expandableRows, externalPagination, fixedHeader, groupingRows, kitchenSink (+2 more)
 
-### Community 519 - "full-version/resources/js/views/front-pages/front-page-navbar.vue"
-Cohesion: 0.17
-Nodes (11): display, isCurrentRoute(), isMegaMenuOpen, isMenuOpen, isPageActive, menuItems, props, route (+3 more)
+### Community 519 - "2. Core tables"
+Cohesion: 0.09
+Nodes (22): 1. Design rules, 2.1 `messenger_conversations`, 2.2 `messenger_participants`, 2.3 `messenger_messages`, 2.4 `messenger_attachments`, 2.5 `messenger_read_states`, 2.6 `messenger_user_preferences`, 2.7 `messenger_sync_jobs` (+14 more)
 
-### Community 521 - "Detection checklist"
-Cohesion: 0.17
-Nodes (11): A. Validation & HTTP input, B. Controllers & routing, C. Authorization, D. Eloquent & models, Detection checklist, E. Architecture & organization, F. Frontend & views, G. Database & migrations (+3 more)
+### Community 521 - "resources/js/pages/apps/calendar.vue"
+Cohesion: 0.19
+Nodes (9): checkAll, event, isEventHandlerSidebarActive, { isLeftSidebarOpen }, { refCalendar, calendarOptions, addEvent, updateEvent, removeEvent, jumpToDate }, store, blankEvent, useCalendar() (+1 more)
 
 ### Community 522 - "Process"
 Cohesion: 0.17
 Nodes (11): Edge cases, Glob mapping, Ground rules (read before you start), Infer conventions, Process, Step 0: Orient, Step 1: Predefined sweep, Step 2: Open-ended pass (+3 more)
-
-### Community 523 - ".agents/skills/laravel-best-practices/SKILL.md"
-Cohesion: 0.29
-Nodes (5): Consistency first, Decision rules, How to apply, Laravel best practices, Rule index
 
 ### Community 524 - "Translator"
 Cohesion: 0.17
@@ -4470,60 +4520,52 @@ Cohesion: 0.17
 Nodes (11): 1. Recommended Emscripten Compilation Flags, 2. JavaScript-WebAssembly Boundary Efficiency, 3. Avoid Blocking the Main Thread, 4. Test Runtime Execution and Memory Limits, 5. Avoid Dynamic Linking if Possible, 6. Porting Existing C/C++ Libraries and Build Integration, Autoconf / Make Projects, CMake Projects (+3 more)
 
 ### Community 539 - "Agentic Forms"
-Cohesion: 0.18
+Cohesion: 0.17
 Nodes (10): Agentic Forms, Example, Fallback strategies, Form Attributes, Form Suitability (When to Avoid), Handling Submissions in JavaScript, Lifecycle Events, Visual Feedback (CSS) (+2 more)
 
 ### Community 540 - "Commands"
 Cohesion: 0.17
 Nodes (12): Commands, Core, DevTools, Emulation, Keyboard, Mouse, Navigation, Network (+4 more)
 
-### Community 541 - "ts/views/apps/user/view/UserTabBillingsPlans.vue"
-Cohesion: 0.14
-Nodes (9): CardDetail, creditCards, currentAddress, currentBillingAddress, currentCardDetails, isCardAddDialogVisible, isCardEditDialogVisible, isEditAddressDialogVisible (+1 more)
+### Community 541 - "MessengerPopupComposer.vue"
+Cohesion: 0.12
+Nodes (21): activeMentionIndex, canSend, composerRef, eligibleParticipants, emit, fileAccept, fileInput, insertMention() (+13 more)
 
-### Community 542 - "Detection checklist"
-Cohesion: 0.17
-Nodes (11): A. Validation & HTTP input, B. Controllers & routing, C. Authorization, D. Eloquent & models, Detection checklist, E. Architecture & organization, F. Frontend & views, G. Database & migrations (+3 more)
+### Community 542 - "full-version/resources/js/views/apps/email/EmailView.vue"
+Cohesion: 0.21
+Nodes (10): emailReply, emit, handleMoveMailsTo(), { labels, resolveLabelColor, emailMoveToFolderActions, shallShowMoveToActionFor, moveSelectedEmailTo }, props, showReplyBox, showReplyCard, { updateEmailLabels } (+2 more)
 
 ### Community 543 - "Process"
 Cohesion: 0.17
 Nodes (11): Edge cases, Glob mapping, Ground rules (read before you start), Infer conventions, Process, Step 0: Orient, Step 1: Predefined sweep, Step 2: Open-ended pass (+3 more)
 
-### Community 544 - ".cursor/skills/laravel-best-practices/SKILL.md"
-Cohesion: 0.29
-Nodes (5): Consistency first, Decision rules, How to apply, Laravel best practices, Rule index
+### Community 544 - "redis-failover.md"
+Cohesion: 0.15
+Nodes (12): After Redis outage:, Cache, Development (Windows/EnvKit), Duplicate Job Prevention, Failover Behavior by Component, Production (Linux / systemd), Queue, Queue Failover Status (+4 more)
 
 ### Community 545 - "Vibe Coding: From Demo to Production"
 Cohesion: 0.17
 Nodes (11): Backend, database and scale, Before coding, Code quality and delivery, Instructions for OpenCode, Project-stack translation guide, Release gate, Required response format for implementation tasks, Reusable OpenCode prompt (+3 more)
 
-### Community 546 - "Detection checklist"
-Cohesion: 0.17
-Nodes (11): A. Validation & HTTP input, B. Controllers & routing, C. Authorization, D. Eloquent & models, Detection checklist, E. Architecture & organization, F. Frontend & views, G. Database & migrations (+3 more)
+### Community 546 - "full-version/resources/js/views/dashboards/ecommerce/EcommercePopularProducts.vue"
+Cohesion: 0.24
+Nodes (4): moreList, popularProducts, moreList, popularProducts
 
 ### Community 547 - "Process"
 Cohesion: 0.17
 Nodes (11): Edge cases, Glob mapping, Ground rules (read before you start), Infer conventions, Process, Step 0: Orient, Step 1: Predefined sweep, Step 2: Open-ended pass (+3 more)
 
-### Community 548 - "Architecture best practices"
-Cohesion: 0.18
-Nodes (11): Architecture best practices, Depend on contracts at boundaries, Extract focused business operations, Follow framework conventions, Inject required dependencies, Specify a deterministic sort order, Use atomic locks for race conditions, Use `Concurrency::run()` for parallel execution (+3 more)
+### Community 548 - "RedisResilienceServiceProvider.php"
+Cohesion: 0.07
+Nodes (11): PruneIdempotencyKeys, QueueFailoverStatus, RedisHealthCommand, RedisRestoreHealthCommand, {closure#1}(), {closure#2}(), {closure#3}(), {closure#6}() (+3 more)
 
-### Community 549 - "full-version/resources/js/views/dashboards/ecommerce/EcommercePopularProducts.vue"
-Cohesion: 0.24
-Nodes (4): moreList, popularProducts, moreList, popularProducts
-
-### Community 551 - "ts/pages/apps/ecommerce/manage-review.vue"
+### Community 551 - "full-version/resources/js/views/pages/account-settings/AccountSettingsSecurity.vue"
 Cohesion: 0.11
-Nodes (16): config, { data: ReviewData, execute: fetchReviews }, deleteReview(), headers, itemsPerPage, orderBy, page, reviewCardData (+8 more)
+Nodes (16): activeTab, route, tabs, recentDevices, selectedNotification, confirmPassword, currentPassword, isConfirmPasswordVisible (+8 more)
 
-### Community 552 - "full-version/resources/js/@layouts/components/HorizontalNavPopper.vue"
-Cohesion: 0.20
-Nodes (9): configStore, isContentShown, popperContentStyles, props, refPopper, refPopperContainer, route, showContent() (+1 more)
-
-### Community 553 - "full-version/resources/js/plugins/1.router/additional-routes.js"
+### Community 552 - "full-version/resources/js/views/dashboards/crm/CrmActiveProject.vue"
 Cohesion: 0.24
-Nodes (7): canNavigate(), emailRouteComponent(), redirects, routes, setupGuards(), recursiveLayouts(), router
+Nodes (4): activeProjects, moreList, activeProjects, moreList
 
 ### Community 554 - "full-version/resources/js/pages/components/badge.vue"
 Cohesion: 0.32
@@ -4565,17 +4607,17 @@ Nodes (8): props, moreList, props, fetchAboutData(), profileTabData, router, mor
 Cohesion: 0.20
 Nodes (10): categories, createApp, createAppData, currentStep, databases, dialogVisibleUpdate(), emit, frameworks (+2 more)
 
-### Community 564 - "resources/js/views/dashboards/crm/CrmRecentTransactions.vue"
-Cohesion: 0.18
-Nodes (6): lastTransitions, moreList, resolveStatus, lastTransitions, moreList, resolveStatus
+### Community 564 - "ResilientCacheLock"
+Cohesion: 0.26
+Nodes (3): {closure#1}(), ResilientCacheLock, 2. Cache lock fails when Redis is down
 
-### Community 565 - "full-version/resources/js/views/apps/email/EmailView.vue"
-Cohesion: 0.21
-Nodes (10): emailReply, emit, handleMoveMailsTo(), { labels, resolveLabelColor, emailMoveToFolderActions, shallShowMoveToActionFor, moveSelectedEmailTo }, props, showReplyBox, showReplyCard, { updateEmailLabels } (+2 more)
+### Community 565 - "full-version/resources/ts/layouts/components/NavSearchBar.vue"
+Cohesion: 0.06
+Nodes (25): clearSearchAndCloseDialog(), { ctrl_k, meta_k }, dialogModelValueUpdate(), Emit, emit, Props, props, refSearchInput (+17 more)
 
-### Community 566 - "$api"
-Cohesion: 0.24
-Nodes (12): onFilesSelected(), pinConversation(), saveRename(), addNewBoard(), addNewItem(), deleteBoard(), deleteItemFn(), editItemFn() (+4 more)
+### Community 566 - "full-version/resources/js/pages/apps/academy/dashboard.vue"
+Cohesion: 0.08
+Nodes (18): categories, createApp, createAppData, currentStep, databases, dialogVisibleUpdate(), emit, frameworks (+10 more)
 
 ### Community 567 - "full-version/resources/ts/@core/components/cards/AppCardActions.vue"
 Cohesion: 0.23
@@ -4609,9 +4651,9 @@ Nodes (11): isAddPaymentMethodsDialogVisible, isCardAddDialogVisible, isCreateAp
 Cohesion: 0.32
 Nodes (10): basic, cellSlot, dense, expandableRows, externalPagination, fixedHeader, groupingRows, kitchenSink (+2 more)
 
-### Community 576 - "resources/js/views/dashboards/crm/CrmActiveProject.vue"
-Cohesion: 0.25
-Nodes (4): activeProjects, moreList, activeProjects, moreList
+### Community 576 - "2. Core schema"
+Cohesion: 0.10
+Nodes (20): 1. Design rules and verified constraints, 2.10 `messenger_sync_jobs`, 2.11 `messenger_audit_logs`, 2.12 Governance tables, 2.1 `messenger_conversations`, 2.2 `messenger_participants`, 2.3 `messenger_group_permissions`, 2.4 `messenger_messages` (+12 more)
 
 ### Community 577 - "ts/views/pages/account-settings/AccountSettingsAccount.vue"
 Cohesion: 0.17
@@ -4629,25 +4671,21 @@ Nodes (11): Emit, emit, isCardRemoved, isContentCollapsed, _loading, Props, prop
 Cohesion: 0.17
 Nodes (11): 1. Laravel Boost (Active), 2. Context7 (Active), 3. Playwright (Active), 4. Chrome DevTools (Active), Configured MCP Servers, Database MCP (Requires Manual Setup), GitHub MCP (Requires Manual Setup), MCP Server Setup Guide (+3 more)
 
-### Community 582 - "Detection checklist"
-Cohesion: 0.17
-Nodes (11): A. Validation & HTTP input, B. Controllers & routing, C. Authorization, D. Eloquent & models, Detection checklist, E. Architecture & organization, F. Frontend & views, G. Database & migrations (+3 more)
+### Community 582 - "ts/pages/apps/ecommerce/product/list/index.vue"
+Cohesion: 0.09
+Nodes (18): categories, { data: productsData, execute: fetchProducts }, deleteProduct(), headers, itemsPerPage, orderBy, page, products (+10 more)
 
 ### Community 583 - "Process"
 Cohesion: 0.17
 Nodes (11): Edge cases, Glob mapping, Ground rules (read before you start), Infer conventions, Process, Step 0: Orient, Step 1: Predefined sweep, Step 2: Open-ended pass (+3 more)
 
-### Community 584 - "full-version/resources/js/views/apps/email/ComposeDialog.vue"
+### Community 584 - "ts/pages/apps/invoice/edit/[id].vue"
+Cohesion: 0.15
+Nodes (10): clientNotes, { data: invoiceDetails }, invoiceData, isAddPaymentSidebarActive, isSendSidebarActive, paymentMethods, paymentStub, paymentTerms (+2 more)
+
+### Community 585 - "full-version/resources/js/pages/apps/ecommerce/customer/list/index.vue"
 Cohesion: 0.18
-Nodes (9): bcc, cc, content, emit, isEmailBcc, isEmailCc, message, subject (+1 more)
-
-### Community 585 - "starter-kit/resources/js/@layouts/components/HorizontalNavPopper.vue"
-Cohesion: 0.20
-Nodes (9): configStore, isContentShown, popperContentStyles, props, refPopper, refPopperContainer, route, showContent() (+1 more)
-
-### Community 586 - "ts/views/apps/invoice/InvoiceSendInvoiceDrawer.vue"
-Cohesion: 0.20
-Nodes (11): emailFrom, emailTo, Emit, emit, handleDrawerModelValueUpdate(), invoiceSubject, onSubmit(), paymentMessage (+3 more)
+Nodes (9): customers, headers, isAddCustomerDrawerOpen, itemsPerPage, orderBy, page, searchQuery, sortBy (+1 more)
 
 ### Community 587 - "resources/js/views/demos/forms/form-elements/checkbox/demoCodeCheckbox.js"
 Cohesion: 0.35
@@ -4666,24 +4704,31 @@ Cohesion: 0.17
 Nodes (11): isAddPaymentMethodsDialogVisible, isCardAddDialogVisible, isCreateAppVisible, isEditAddressDialogVisible, isPaymentProvidersDialogVisible, isPricingPlanDialogVisible, isReferAndEarnDialogVisible, isShareProjectDialogVisible (+3 more)
 
 ### Community 591 - "resources/js/views/apps/ecommerce/customer/view/CustomerOrderTable.vue"
-Cohesion: 0.17
-Nodes (9): deleteOrder(), headers, itemsPerPage, orderBy, orders, page, searchQuery, sortBy (+1 more)
+Cohesion: 0.15
+Nodes (9): {
+  data: ordersData,
+  execute: fetchOrders,
+}, headers, itemsPerPage, orderBy, orders, page, searchQuery, sortBy (+1 more)
 
 ### Community 592 - "resources/js/views/pages/account-settings/AccountSettingsAccount.vue"
-Cohesion: 0.11
-Nodes (13): activeTab, route, tabs, accountData, accountDataLocal, currencies, isAccountDeactivated, isConfirmDialogOpen (+5 more)
+Cohesion: 0.17
+Nodes (8): accountData, accountDataLocal, currencies, isAccountDeactivated, isConfirmDialogOpen, refInputEl, timezones, validateAccountDeactivation
 
 ### Community 593 - "resources/js/views/pages/account-settings/AccountSettingsSecurity.vue"
-Cohesion: 0.13
-Nodes (11): confirmPassword, currentPassword, isConfirmPasswordVisible, isCurrentPasswordVisible, isNewPasswordVisible, isOneTimePasswordDialogVisible, newPassword, passwordRequirements (+3 more)
+Cohesion: 0.12
+Nodes (14): confirmPassword, currentPassword, isChangingPassword, isConfirmPasswordVisible, isCurrentPasswordVisible, isNewPasswordVisible, isOneTimePasswordDialogVisible, newPassword (+6 more)
+
+### Community 594 - "ts/views/apps/user/view/UserTabBillingsPlans.vue"
+Cohesion: 0.14
+Nodes (9): CardDetail, creditCards, currentAddress, currentBillingAddress, currentCardDetails, isCardAddDialogVisible, isCardEditDialogVisible, isEditAddressDialogVisible (+1 more)
 
 ### Community 596 - "41. OPENCODE SKILLS, MCP SERVERS AND PROJECT ARCHITECTURE"
 Cohesion: 0.18
 Nodes (11): 41. OPENCODE SKILLS, MCP SERVERS AND PROJECT ARCHITECTURE, Active, Available Skills (22 total), Custom Skills, Documentation, Important Project Notes, Laravel Boost Skills, MCP Servers Configured (+3 more)
 
-### Community 597 - "Architecture best practices"
-Cohesion: 0.18
-Nodes (11): Architecture best practices, Depend on contracts at boundaries, Extract focused business operations, Follow framework conventions, Inject required dependencies, Specify a deterministic sort order, Use atomic locks for race conditions, Use `Concurrency::run()` for parallel execution (+3 more)
+### Community 597 - "Illuminate\Foundation\Testing\TestCase"
+Cohesion: 0.16
+Nodes (5): AuditAdminUser, TestCase, TestCase, TestCase, TestCase
 
 ### Community 598 - "Accessibility Coding Guidelines"
 Cohesion: 0.18
@@ -4729,25 +4774,17 @@ Nodes (10): Best practices for `hidden="until-found"`, Browser support and fallb
 Cohesion: 0.18
 Nodes (10): Adapt to the form factor, Balance headings and prettify body text, Fallback strategies, Implementation, Keep content inside its box, Keep UI clear of notches and system bars, Label icon-only buttons, Let components respond to their container (+2 more)
 
-### Community 609 - "Security best practices"
-Cohesion: 0.17
-Nodes (11): Apply cross-site request forgery protection, Audit dependencies, Authorize protected actions, Bind query parameters, Control mass assignment, Encrypt sensitive attributes when appropriate, Escape output in its context, Keep secrets out of application code (+3 more)
-
-### Community 610 - "Architecture best practices"
-Cohesion: 0.18
-Nodes (11): Architecture best practices, Depend on contracts at boundaries, Extract focused business operations, Follow framework conventions, Inject required dependencies, Specify a deterministic sort order, Use atomic locks for race conditions, Use `Concurrency::run()` for parallel execution (+3 more)
-
-### Community 611 - "full-version/resources/js/pages/apps/academy/dashboard.vue"
-Cohesion: 0.08
-Nodes (18): categories, createApp, createAppData, currentStep, databases, dialogVisibleUpdate(), emit, frameworks (+10 more)
+### Community 610 - "resources/js/views/apps/user/view/UserTabBillingsPlans.vue"
+Cohesion: 0.15
+Nodes (8): creditCards, currentAddress, currentBillingAddress, currentCardDetails, isCardAddDialogVisible, isCardEditDialogVisible, isEditAddressDialogVisible, isUpgradePlanDialogVisible
 
 ### Community 613 - "full-version/resources/js/components/dialogs/AddEditRoleDialog.vue"
 Cohesion: 0.22
 Nodes (10): checkedCount, emit, isIndeterminate, isSelectAll, onReset(), onSubmit(), permissions, props (+2 more)
 
-### Community 614 - "full-version/resources/js/pages/apps/ecommerce/customer/list/index.vue"
-Cohesion: 0.18
-Nodes (9): customers, headers, isAddCustomerDrawerOpen, itemsPerPage, orderBy, page, searchQuery, sortBy (+1 more)
+### Community 614 - "full-version/resources/js/views/demos/forms/tables/data-table/datatable.js"
+Cohesion: 0.06
+Nodes (22): data, headers, headers, headers, headers, headers, options, userList (+14 more)
 
 ### Community 615 - "full-version/resources/js/pages/forms/checkbox.vue"
 Cohesion: 0.35
@@ -4757,13 +4794,9 @@ Nodes (9): basic, checkboxValue, colors, density, icon, inlineTextField, labelSl
 Cohesion: 0.35
 Nodes (9): basic, chips, customTextAndValue, density, icons, menuProps, multiple, selectionSlot (+1 more)
 
-### Community 617 - "resources/js/components/dialogs/CreateAppDialog.vue"
-Cohesion: 0.22
-Nodes (10): categories, createApp, createAppData, currentStep, databases, dialogVisibleUpdate(), emit, frameworks (+2 more)
-
-### Community 618 - "Laravel Security Standards"
-Cohesion: 0.18
-Nodes (10): Authentication, Authorization, Eloquent Security, File Upload Security, Form Request Security, IDOR Prevention, Laravel Security Standards, Policies and Gates (+2 more)
+### Community 618 - "Messenger / Ticket Platform — Architecture Audit (Phase 1)"
+Cohesion: 0.12
+Nodes (15): 1. Executive summary and blockers, 2.1 Platform and dependencies, 2.3 Frontend, 2.4 Inertia question, 2. Existing application architecture, 4. Database assessment, 5.1 Version and stack verification (official sources), 5.2 Evaluation against the Discord-first requirements (+7 more)
 
 ### Community 619 - "starter-kit/resources/js/components/dialogs/AddEditRoleDialog.vue"
 Cohesion: 0.22
@@ -4772,6 +4805,10 @@ Nodes (10): checkedCount, emit, isIndeterminate, isSelectAll, onReset(), onSubmi
 ### Community 621 - "8. Form Field Inventory"
 Cohesion: 0.20
 Nodes (10): 8. Form Field Inventory, Bank Details, Contact Details, Contract Grid (repeated), Document Upload, Education Grid (repeated), Family Grid (repeated), Personal Details (`empmasterform`) (+2 more)
+
+### Community 622 - "ts/views/apps/invoice/InvoiceSendInvoiceDrawer.vue"
+Cohesion: 0.20
+Nodes (11): emailFrom, emailTo, Emit, emit, handleDrawerModelValueUpdate(), invoiceSubject, onSubmit(), paymentMessage (+3 more)
 
 ### Community 623 - "full-version/resources/ts/components/dialogs/UserInfoEditDialog.vue"
 Cohesion: 0.24
@@ -4801,9 +4838,9 @@ Nodes (10): dialogModelValueUpdate(), Emit, emit, isUseAsBillingAddress, onFormR
 Cohesion: 0.18
 Nodes (10): activeOrCompletedStepsClasses, currentStep, Direction, Emit, emit, isHorizontalAndNotLastStep, isValidationEnabled, Item (+2 more)
 
-### Community 630 - "full-version/resources/ts/components/dialogs/CreateAppDialog.vue"
-Cohesion: 0.22
-Nodes (10): categories, createApp, createAppData, currentStep, databases, dialogVisibleUpdate(), emit, frameworks (+2 more)
+### Community 630 - "resources/js/views/pages/user-profile/profile/index.vue"
+Cohesion: 0.06
+Nodes (24): activeTab, route, tabs, connectionData, fetchProjectData(), router, props, moreList (+16 more)
 
 ### Community 631 - "Debugging and Code Quality Standards"
 Cohesion: 0.18
@@ -4817,37 +4854,40 @@ Nodes (10): Backup and Recovery, Caching, Deployment Process, DevOps and Deploym
 Cohesion: 0.18
 Nodes (10): API Design, API Resources, Authentication, Authorization, Error Handling, Laravel API Development Standards, Pagination, Project Context (+2 more)
 
-### Community 634 - "Architecture best practices"
-Cohesion: 0.18
-Nodes (11): Architecture best practices, Depend on contracts at boundaries, Extract focused business operations, Follow framework conventions, Inject required dependencies, Specify a deterministic sort order, Use atomic locks for race conditions, Use `Concurrency::run()` for parallel execution (+3 more)
-
 ### Community 635 - "Laravel Development Standards"
 Cohesion: 0.18
 Nodes (10): Controllers, Error Handling, Events and Listeners, File Storage, Jobs and Queues, Laravel Development Standards, Middleware, Notifications (+2 more)
 
 ### Community 636 - "resources/js/views/dashboards/ecommerce/EcommerceInvoiceTable.vue"
 Cohesion: 0.12
-Nodes (12): computedMoreList, deleteInvoice(), headers, invoices, itemsPerPage, orderBy, page, searchQuery (+4 more)
+Nodes (12): computedMoreList, {
+  data: invoiceData,
+  execute: fetchInvoices,
+}, headers, invoices, itemsPerPage, orderBy, page, searchQuery (+4 more)
 
 ### Community 637 - "Vue + Inertia.js Development Standards"
 Cohesion: 0.18
 Nodes (10): Form Handling, Important Note, Inertia.js Overview, Inertia + Laravel Pattern, Key Concepts, Partial Reloads, Validation Errors, Vue + Inertia.js Development Standards (+2 more)
 
-### Community 638 - "Security best practices"
-Cohesion: 0.17
-Nodes (11): Apply cross-site request forgery protection, Audit dependencies, Authorize protected actions, Bind query parameters, Control mass assignment, Encrypt sensitive attributes when appropriate, Escape output in its context, Keep secrets out of application code (+3 more)
+### Community 638 - "starter-kit/resources/js/@layouts/stores/config.js"
+Cohesion: 0.38
+Nodes (7): defineThemeConfig(), AppContentLayoutNav, ContentWidth, FooterType, HorizontalNavType, NavbarType, layoutConfig
+
+### Community 639 - "full-version/resources/js/views/apps/calendar/CalendarEventHandler.vue"
+Cohesion: 0.20
+Nodes (13): dialogModelValueUpdate(), emit, endDateTimePickerConfig, event, guestsOptions, handleSubmit(), onCancel(), props (+5 more)
 
 ### Community 640 - "resources/js/components/dialogs/AddEditRoleDialog.vue"
 Cohesion: 0.22
 Nodes (10): checkedCount, emit, isIndeterminate, isSelectAll, onReset(), onSubmit(), permissions, props (+2 more)
 
-### Community 642 - "full-version/resources/js/views/apps/academy/AcademyCourseTable.vue"
-Cohesion: 0.20
-Nodes (8): courses, headers, itemsPerPage, orderBy, page, searchQuery, sortBy, totalCourse
+### Community 641 - "CimhTableInfiniteLoader.vue"
+Cohesion: 0.27
+Nodes (9): Visual Candidate Selection, attachScroll(), checkFraction(), checkVisibility(), detachScroll(), emit, props, requestChunk() (+1 more)
 
-### Community 643 - "resources/js/views/apps/logistics/LogisticsOverviewTable.vue"
-Cohesion: 0.20
-Nodes (7): headers, itemsPerPage, orderBy, page, sortBy, totalVehicles, vehicles
+### Community 643 - "Phase B — Chatify Feasibility Assessment (Actual Source Code)"
+Cohesion: 0.10
+Nodes (18): 1. Source investigated, 2. Executive decision, 3. Answers to the seven required questions, 4. Persistence compatibility summary, 5. Headless mode: what it actually does, 6. Extension points actually available, 7. Options A / B / C evaluation, 8. Risks if Chatify were installed anyway (+10 more)
 
 ### Community 644 - "resources/js/views/demos/components/dialog/demoCodeDialog.js"
 Cohesion: 0.38
@@ -4861,21 +4901,29 @@ Nodes (8): basic, multiLine, position, timeout, transition, variants, vertical, 
 Cohesion: 0.38
 Nodes (8): basic, dateAndTime, disabledRange, humanFriendly, inline, multipleDates, range, timePicker
 
-### Community 647 - "App\Services\AI\BigPickleProvider"
-Cohesion: 0.13
-Nodes (6): {closure#1}(), {closure#3}(), TestCase, TestCase, TestCase, TestCase
+### Community 647 - "textCase.js"
+Cohesion: 0.19
+Nodes (14): cellText(), employeeName(), runEmployeeSearch(), empCodeHint, withTitleCasedDropdownItems(), employeeLabel(), dropdownTextKeys, formatDropdownItem() (+6 more)
+
+### Community 648 - "ts/views/dashboards/crm/CrmActiveProject.vue"
+Cohesion: 0.24
+Nodes (4): activeProjects, moreList, activeProjects, moreList
+
+### Community 649 - "Security best practices"
+Cohesion: 0.18
+Nodes (11): Apply cross-site request forgery protection, Audit dependencies, Authorize protected actions, Bind query parameters, Control mass assignment, Encrypt sensitive attributes when appropriate, Escape output in its context, Keep secrets out of application code (+3 more)
+
+### Community 651 - "resources/js/views/apps/email/EmailView.vue"
+Cohesion: 0.21
+Nodes (10): emailReply, emit, handleMoveMailsTo(), { labels, resolveLabelColor, emailMoveToFolderActions, shallShowMoveToActionFor, moveSelectedEmailTo }, props, showReplyBox, showReplyCard, { updateEmailLabels } (+2 more)
 
 ### Community 652 - "Advanced query best practices"
 Cohesion: 0.20
 Nodes (9): Advanced query best practices, Combine related counts with conditional aggregates, Compare `whereHas()` with an `IN` subquery, Consider a correlated subquery for has-many ordering, Create dynamic relationships with a subquery foreign key, Design composite indexes for the query, Measure two simple queries against one complex query, Reuse loaded parent models with `setRelation()` (+1 more)
 
-### Community 653 - "Events and notifications best practices"
-Cohesion: 0.20
-Nodes (9): Cache event discovery during production deployment, Dispatch queued notifications after commit, Events and notifications best practices, Implement `HasLocalePreference` on notifiable models, Queue slow notifications, Rely on event discovery, Route notification channels to dedicated queues, Use on-demand notifications for non-user recipients (+1 more)
-
-### Community 654 - "Migration best practices"
-Cohesion: 0.20
-Nodes (9): Define foreign-key constraints deliberately, Design indexes for real queries, Generate migrations with Artisan, Keep migrations focused, Make rollbacks honest, Migration best practices, Mirror defaults only when unsaved models need them, Stage changes that affect existing rows (+1 more)
+### Community 654 - ".agents/skills/laravel-best-practices/SKILL.md"
+Cohesion: 0.06
+Nodes (25): Configuration best practices, Name repeated domain values, Protect production secrets, Read environment variables in configuration files, Use `App::environment()` for environment checks, Assert the delivery mode, Dispatch queued mail after commit, Mail best practices (+17 more)
 
 ### Community 655 - "Queue and job best practices"
 Cohesion: 0.20
@@ -4965,25 +5013,25 @@ Nodes (10): image, networks, ports, extra_hosts, image, networks, volumes, servi
 Cohesion: 0.20
 Nodes (9): Advanced query best practices, Combine related counts with conditional aggregates, Compare `whereHas()` with an `IN` subquery, Consider a correlated subquery for has-many ordering, Create dynamic relationships with a subquery foreign key, Design composite indexes for the query, Measure two simple queries against one complex query, Reuse loaded parent models with `setRelation()` (+1 more)
 
-### Community 677 - "Events and notifications best practices"
-Cohesion: 0.20
-Nodes (9): Cache event discovery during production deployment, Dispatch queued notifications after commit, Events and notifications best practices, Implement `HasLocalePreference` on notifiable models, Queue slow notifications, Rely on event discovery, Route notification channels to dedicated queues, Use on-demand notifications for non-user recipients (+1 more)
+### Community 677 - ".github/skills/laravel-best-practices/SKILL.md"
+Cohesion: 0.25
+Nodes (5): Consistency first, Decision rules, How to apply, Laravel best practices, Rule index
 
-### Community 678 - "Migration best practices"
-Cohesion: 0.20
-Nodes (9): Define foreign-key constraints deliberately, Design indexes for real queries, Generate migrations with Artisan, Keep migrations focused, Make rollbacks honest, Migration best practices, Mirror defaults only when unsaved models need them, Stage changes that affect existing rows (+1 more)
+### Community 678 - "starter-kit/resources/ts/components/dialogs/ReferAndEarnDialog.vue"
+Cohesion: 0.22
+Nodes (6): dialogVisibleUpdate(), Emit, emit, Props, props, referAndEarnSteps
 
 ### Community 679 - "Queue and job best practices"
 Cohesion: 0.20
 Nodes (9): Back off transient failures, Batch jobs for group coordination, Configure time-based retry limits deliberately, Handle terminal failure when needed, Keep reservation time longer than execution time, Queue and job best practices, Rate limit external calls, Use Horizon for Redis queue operations (+1 more)
 
-### Community 680 - "Advanced query best practices"
-Cohesion: 0.20
-Nodes (9): Advanced query best practices, Combine related counts with conditional aggregates, Compare `whereHas()` with an `IN` subquery, Consider a correlated subquery for has-many ordering, Create dynamic relationships with a subquery foreign key, Design composite indexes for the query, Measure two simple queries against one complex query, Reuse loaded parent models with `setRelation()` (+1 more)
+### Community 680 - "Components"
+Cohesion: 0.15
+Nodes (12): Circuit Breaker (`app/Services/Redis/RedisCircuitBreaker.php`), Components, EnvKit-Managed Redis (Development), How EnvKit manages Redis, Overview, Queue Failover, Redis Connection Details, Redis Error Logging (`app/Logging/LazyRedisFileHandler.php`) (+4 more)
 
-### Community 681 - "Events and notifications best practices"
-Cohesion: 0.20
-Nodes (9): Cache event discovery during production deployment, Dispatch queued notifications after commit, Events and notifications best practices, Implement `HasLocalePreference` on notifiable models, Queue slow notifications, Rely on event discovery, Route notification channels to dedicated queues, Use on-demand notifications for non-user recipients (+1 more)
+### Community 681 - "Detection checklist"
+Cohesion: 0.18
+Nodes (10): A. Validation & HTTP input, B. Controllers & routing, C. Authorization, D. Eloquent & models, Detection checklist, F. Frontend & views, G. Database & migrations, H. Testing (+2 more)
 
 ### Community 682 - "Migration best practices"
 Cohesion: 0.20
@@ -5013,13 +5061,9 @@ Nodes (8): basic, multiLine, position, timeout, transition, variants, vertical, 
 Cohesion: 0.38
 Nodes (8): basic, dateAndTime, disabledRange, humanFriendly, inline, multipleDates, range, timePicker
 
-### Community 690 - "Security best practices"
-Cohesion: 0.17
-Nodes (11): Apply cross-site request forgery protection, Audit dependencies, Authorize protected actions, Bind query parameters, Control mass assignment, Encrypt sensitive attributes when appropriate, Escape output in its context, Keep secrets out of application code (+3 more)
-
-### Community 691 - "Security best practices"
-Cohesion: 0.17
-Nodes (11): Apply cross-site request forgery protection, Audit dependencies, Authorize protected actions, Bind query parameters, Control mass assignment, Encrypt sensitive attributes when appropriate, Escape output in its context, Keep secrets out of application code (+3 more)
+### Community 691 - "full-version/resources/js/views/apps/email/ComposeDialog.vue"
+Cohesion: 0.18
+Nodes (9): bcc, cc, content, emit, isEmailBcc, isEmailCc, message, subject (+1 more)
 
 ### Community 692 - "full-version/resources/js/views/demos/components/snackbar/DemoSnackbarPosition.vue"
 Cohesion: 0.20
@@ -5065,9 +5109,9 @@ Nodes (8): basic, multiLine, position, timeout, transition, variants, vertical, 
 Cohesion: 0.38
 Nodes (8): basic, dateAndTime, disabledRange, humanFriendly, inline, multipleDates, range, timePicker
 
-### Community 703 - "full-version/resources/ts/@core/components/cards/AppCardCode.vue"
-Cohesion: 0.22
-Nodes (8): CodeLanguages, CodeProp, codeSnippet, { copy, copied }, isCodeShown, preferredCodeLanguage, Props, props
+### Community 703 - "Phase B — Decision Summary and Required Approvals"
+Cohesion: 0.18
+Nodes (10): 1. Recommended architecture, 2. Chatify decision, 3. Required dependencies (approval required before any installation), 4. Risks requiring approval, 5. Exact actions needed from you before implementation, 6. Current go/no-go position, 7. Verification of Phase B boundaries, A. Discord / policy confirmations (+2 more)
 
 ### Community 704 - "ts/views/apps/invoice/InvoiceProductEdit.vue"
 Cohesion: 0.22
@@ -5093,10 +5137,6 @@ Nodes (9): cancelled, Emit, emit, onCancel(), onConfirmation(), Props, props, un
 Cohesion: 0.22
 Nodes (9): authMethods, Emit, emit, isAuthAppDialogVisible, isSmsDialogVisible, openSelectedMethodDialog(), Props, props (+1 more)
 
-### Community 710 - "full-version/resources/js/views/dashboards/crm/CrmActiveProject.vue"
-Cohesion: 0.24
-Nodes (4): activeProjects, moreList, activeProjects, moreList
-
 ### Community 711 - "Review Checklist"
 Cohesion: 0.20
 Nodes (9): Architecture, Code Quality, Code Review Standards, Common Issues, Performance, Review Checklist, Review Process, Security (+1 more)
@@ -5117,9 +5157,9 @@ Nodes (9): Accessibility, Component Design, Component Maintainability, Design Sy
 Cohesion: 0.20
 Nodes (9): Advanced query best practices, Combine related counts with conditional aggregates, Compare `whereHas()` with an `IN` subquery, Consider a correlated subquery for has-many ordering, Create dynamic relationships with a subquery foreign key, Design composite indexes for the query, Measure two simple queries against one complex query, Reuse loaded parent models with `setRelation()` (+1 more)
 
-### Community 716 - "Events and notifications best practices"
-Cohesion: 0.20
-Nodes (9): Cache event discovery during production deployment, Dispatch queued notifications after commit, Events and notifications best practices, Implement `HasLocalePreference` on notifiable models, Queue slow notifications, Rely on event discovery, Route notification channels to dedicated queues, Use on-demand notifications for non-user recipients (+1 more)
+### Community 716 - "starter-kit/resources/js/@layouts/components/HorizontalNavPopper.vue"
+Cohesion: 0.18
+Nodes (9): configStore, isContentShown, popperContentStyles, props, refPopper, refPopperContainer, route, showContent() (+1 more)
 
 ### Community 717 - "Migration best practices"
 Cohesion: 0.20
@@ -5153,9 +5193,13 @@ Nodes (9): emit, isCardRemoved, isContentCollapsed, _loading, props, stopLoading
 Cohesion: 0.14
 Nodes (13): digits, email, matchRegularEx, numberBetween10to20, onlyAlphabeticCharacters, onlyAlphabeticNumbersDashesUnderscores, onlyConsistNumber, password (+5 more)
 
-### Community 726 - "ts/views/dashboards/ecommerce/EcommercePopularProducts.vue"
-Cohesion: 0.24
-Nodes (4): moreList, popularProducts, moreList, popularProducts
+### Community 725 - "CountryMaster"
+Cohesion: 0.25
+Nodes (3): CountryMasterController, CountryMaster, 2. Model (`app/Models/<Entity>Master.php`)
+
+### Community 726 - "full-version/resources/ts/components/dialogs/CreateAppDialog.vue"
+Cohesion: 0.22
+Nodes (10): categories, createApp, createAppData, currentStep, databases, dialogVisibleUpdate(), emit, frameworks (+2 more)
 
 ### Community 727 - "resources/js/views/demos/components/avatar/demoCodeAvatar.js"
 Cohesion: 0.42
@@ -5177,25 +5221,29 @@ Nodes (7): basic, colors, density, icon, inline, labelSlot, validation
 Cohesion: 0.42
 Nodes (7): basic, colors, inset, labelSlot, modelAsArray, states, trueAndFalseValue
 
-### Community 732 - "Throwable"
-Cohesion: 0.32
-Nodes (4): DatabaseFailure, {closure#3}(), 19. Recommended fix (implemented), 23. Final report
+### Community 732 - "Unslop"
+Cohesion: 0.12
+Nodes (16): 1. Spacing, 2. Color, 3. Icons, 4. Copy, 5. Type, 6. Layout, 7. Details, 8. Visuals (+8 more)
 
 ### Community 733 - "resources/js/views/demos/components/snackbar/DemoSnackbarPosition.vue"
 Cohesion: 0.20
 Nodes (9): isSnackbarBottomEndVisible, isSnackbarBottomStartVisible, isSnackbarBottomVisible, isSnackbarCenteredVisible, isSnackbarEndVisible, isSnackbarStartVisible, isSnackbarTopEndVisible, isSnackbarTopStartVisible (+1 more)
 
-### Community 735 - "starter-kit/resources/js/@layouts/components/VerticalNavLayout.vue"
-Cohesion: 0.25
-Nodes (7): configStore, isLayoutOverlayVisible, isOverlayNavActive, props, toggleIsOverlayNavActive, verticalNavAttrs, { width: windowWidth }
+### Community 734 - "starter-kit/resources/ts/@layouts/components/VerticalNavLayout.vue"
+Cohesion: 0.20
+Nodes (10): Props, configStore, isLayoutOverlayVisible, isOverlayNavActive, Props, props, toggleIsOverlayNavActive, verticalNavAttrs (+2 more)
 
-### Community 738 - "Caching best practices"
-Cohesion: 0.22
-Nodes (8): Caching best practices, Configure failover cache stores in production, Consider `Cache::flexible()` for stale-while-revalidate, Use `Cache::add()` for atomic conditional writes, Use `Cache::memo()` to avoid redundant hits within an execution, Use `Cache::remember()` for cache-aside reads, Use cache tags to invalidate related groups, Use `once()` for in-process memoization
+### Community 735 - "MessengerComposer.vue"
+Cohesion: 0.24
+Nodes (10): canSend, emit, fileInput, localValue, onFilesSelected(), onKeydown(), props, send() (+2 more)
 
-### Community 739 - "full-version/resources/ts/@core/components/DropZone.vue"
-Cohesion: 0.33
-Nodes (4): dropZoneRef, FileData, fileData, { open, onChange }
+### Community 738 - "notificationPresenter.js"
+Cohesion: 0.52
+Nodes (6): asObject(), formatNotificationTime(), presentChatNotification(), presentSystemNotification(), SYSTEM_TYPE_META, toDate()
+
+### Community 739 - "resources/js/views/dashboards/crm/CrmRecentTransactions.vue"
+Cohesion: 0.18
+Nodes (6): lastTransitions, moreList, resolveStatus, lastTransitions, moreList, resolveStatus
 
 ### Community 740 - "Eloquent best practices"
 Cohesion: 0.22
@@ -5261,13 +5309,13 @@ Nodes (8): Adjacent Element SVG Masking, Direct Element SVG Masking, Fallback st
 Cohesion: 0.22
 Nodes (9): Advanced: Multiple Cookies or Custom Options, Clear All Cookies, Cookies, Delete a Cookie, Filter Cookies by Domain, Filter Cookies by Path, Get Specific Cookie, List All Cookies (+1 more)
 
-### Community 756 - "calendar/db.ts"
-Cohesion: 0.40
-Nodes (4): date, db, nextDay, CalendarEvent
+### Community 756 - "ref_vue3_perfect_scrollbar"
+Cohesion: 0.07
+Nodes (22): props, router, props, router, Props, props, router, Shortcut (+14 more)
 
-### Community 757 - "AIAssistant.vue"
-Cohesion: 0.40
-Nodes (4): config, isWindowOpen, loadConfig(), visible
+### Community 757 - "resources/js/views/dashboards/ecommerce/EcommercePopularProducts.vue"
+Cohesion: 0.24
+Nodes (4): moreList, popularProducts, moreList, popularProducts
 
 ### Community 758 - "compose.yaml"
 Cohesion: 0.22
@@ -5281,25 +5329,21 @@ Nodes (8): description, keywords, license, minimum-stability, name, prefer-stabl
 Cohesion: 0.22
 Nodes (9): require-dev, fakerphp/faker, laravel/boost, laravel/pail, laravel/pint, laravel/sail, mockery/mockery, nunomaduro/collision (+1 more)
 
-### Community 762 - "Caching best practices"
-Cohesion: 0.22
-Nodes (8): Caching best practices, Configure failover cache stores in production, Consider `Cache::flexible()` for stale-while-revalidate, Use `Cache::add()` for atomic conditional writes, Use `Cache::memo()` to avoid redundant hits within an execution, Use `Cache::remember()` for cache-aside reads, Use cache tags to invalidate related groups, Use `once()` for in-process memoization
+### Community 761 - "resources/js/views/apps/email/ComposeDialog.vue"
+Cohesion: 0.18
+Nodes (9): bcc, cc, content, emit, isEmailBcc, isEmailCc, message, subject (+1 more)
 
-### Community 763 - "Eloquent best practices"
-Cohesion: 0.22
-Nodes (8): Apply global scopes sparingly, Cast date and time attributes, Define attribute casts, Define precise relationship types, Eloquent best practices, Keep application queries model-aware, Use local scopes for reusable queries, Use `whereBelongsTo()` for relationship queries
+### Community 764 - "redis-monitoring.md"
+Cohesion: 0.17
+Nodes (11): Behavior, Format, Health Check Command, Health Status Examples, Location, Log Retention, Output Fields, Queue Failover Status (+3 more)
 
-### Community 764 - "Frontend Performance"
-Cohesion: 0.29
-Nodes (6): Assets, Data & network, Frontend Performance, Known watch items, Measurement, Vue rendering
+### Community 765 - "Messenger UI Verification / Test Infra Report (2026-11-28)"
+Cohesion: 0.13
+Nodes (14): AI chat integration (this pass), Backend testing / DB isolation, Config/files changed, Confirmations, Frontend testing packages (devDependencies), Group member/admin/bot (codebase findings), Messenger UI Verification / Test Infra Report (2026-11-28), Missing / not implemented (+6 more)
 
-### Community 765 - "Caching best practices"
-Cohesion: 0.22
-Nodes (8): Caching best practices, Configure failover cache stores in production, Consider `Cache::flexible()` for stale-while-revalidate, Use `Cache::add()` for atomic conditional writes, Use `Cache::memo()` to avoid redundant hits within an execution, Use `Cache::remember()` for cache-aside reads, Use cache tags to invalidate related groups, Use `once()` for in-process memoization
-
-### Community 766 - "QdrantClient"
-Cohesion: 0.14
-Nodes (6): DocumentProcessingJob, DocumentProcessor, QdrantClient, TextChunker, 6. Indexing documents `[API added - STEP 14]`, Concurrency (STEP 16)
+### Community 766 - "useToast"
+Cohesion: 0.02
+Nodes (117): Components, Design System, Forms, Principles, Theming, Tokens, Adding a new module, Common components (+109 more)
 
 ### Community 767 - "Eloquent best practices"
 Cohesion: 0.22
@@ -5341,9 +5385,9 @@ Nodes (7): basic, colors, inset, labelSlot, modelAsArray, states, trueAndFalseVa
 Cohesion: 0.22
 Nodes (4): loadFonts(), loadFonts(), loadFonts(), loadFonts()
 
-### Community 777 - "full-version/resources/js/views/apps/email/EmailLeftSidebarContent.vue"
-Cohesion: 0.22
-Nodes (8): draftEmails, emit, folders, inboxEmails, labels, props, spamEmails, starredEmails
+### Community 777 - "app-bar-search/index.ts"
+Cohesion: 0.46
+Nodes (5): DB, db, handlerAppBarSearch, SearchItem, SearchResults
 
 ### Community 778 - "full-version/resources/js/views/demos/components/dialog/DemoDialogForm.vue"
 Cohesion: 0.22
@@ -5433,10 +5477,6 @@ Nodes (8): dialogModelValueUpdate(), Emit, emit, isConfirmDialogVisible, plansLi
 Cohesion: 0.22
 Nodes (8): Approach, Best Practices, Common Issues, Database Debugging, Debugging Standards, Frontend Debugging, Laravel Debugging, Tools
 
-### Community 800 - "Caching best practices"
-Cohesion: 0.22
-Nodes (8): Caching best practices, Configure failover cache stores in production, Consider `Cache::flexible()` for stale-while-revalidate, Use `Cache::add()` for atomic conditional writes, Use `Cache::memo()` to avoid redundant hits within an execution, Use `Cache::remember()` for cache-aside reads, Use cache tags to invalidate related groups, Use `once()` for in-process memoization
-
 ### Community 801 - "Eloquent best practices"
 Cohesion: 0.22
 Nodes (8): Apply global scopes sparingly, Cast date and time attributes, Define attribute casts, Define precise relationship types, Eloquent best practices, Keep application queries model-aware, Use local scopes for reusable queries, Use `whereBelongsTo()` for relationship queries
@@ -5453,13 +5493,13 @@ Nodes (8): Code Smells, Maintenance Tasks, Principles, Refactoring and Maintenan
 Cohesion: 0.22
 Nodes (8): API Testing, Best Practices, Feature Tests, Project Context, Table Endpoint Tests, Test Structure, Testing Standards (PHPUnit), Unit Tests
 
-### Community 805 - "resources/js/views/wizard-examples/create-deal/DealType.vue"
-Cohesion: 0.06
-Nodes (22): dialogVisibleUpdate(), emit, props, referAndEarnSteps, donutChartColors, timeSpendingChartConfig, timeSpendingChartSeries, assignmentData (+14 more)
+### Community 805 - "App\Http\Controllers\Api\SalaryExtraWorkController"
+Cohesion: 0.05
+Nodes (10): CompanyMasterController, ReportLayoutController, {closure#13}(), {closure#16}(), {closure#17}(), SalaryExtraWorkController, CompanyMaster, ReportLayout (+2 more)
 
-### Community 806 - "resources/js/views/apps/email/ComposeDialog.vue"
-Cohesion: 0.18
-Nodes (9): bcc, cc, content, emit, isEmailBcc, isEmailCc, message, subject (+1 more)
+### Community 806 - "full-version/resources/js/views/apps/academy/AcademyCourseTable.vue"
+Cohesion: 0.20
+Nodes (8): courses, headers, itemsPerPage, orderBy, page, searchQuery, sortBy, totalCourse
 
 ### Community 807 - "resources/js/components/AppLoadingIndicator.vue"
 Cohesion: 0.25
@@ -5485,29 +5525,29 @@ Nodes (6): customCheckboxes, customCheckboxesWithIcon, customCheckboxesWithImage
 Cohesion: 0.46
 Nodes (6): basic, color, disabled, step, thumbLabel, vertical
 
+### Community 813 - "full-version/resources/ts/components/dialogs/AddEditRoleDialog.vue"
+Cohesion: 0.15
+Nodes (14): checkedCount, Emit, emit, isIndeterminate, isSelectAll, onReset(), onSubmit(), Permission (+6 more)
+
 ### Community 814 - "resources/js/views/demos/components/dialog/DemoDialogForm.vue"
 Cohesion: 0.22
 Nodes (8): age, email, firstName, interest, isDialogVisible, lastName, middleName, password
 
-### Community 815 - "Form-Associated Custom Elements"
-Cohesion: 0.50
-Nodes (3): Accessibility considerations, Fallback strategies, Form-Associated Custom Elements
+### Community 815 - "full-version/resources/ts/components/dialogs/AddPaymentMethodDialog.vue"
+Cohesion: 0.03
+Nodes (55): americanEx, dc, dialogVisibleUpdate(), emit, Emit, jcb, masterCard, paymentMethodsData (+47 more)
 
 ### Community 816 - "Laravel Boost Guidelines"
 Cohesion: 0.25
 Nodes (8): Application Structure & Architecture, Conventions, Documentation Files, Foundational Context, Frontend Bundling, Laravel Boost Guidelines, Skills Activation, Verification Scripts
 
-### Community 817 - "Blade and view best practices"
-Cohesion: 0.25
-Nodes (7): Blade and view best practices, Prefer components for explicit interfaces, Return Blade fragments for partial rendering, Share compatible view data with a view composer, Share parent component props with `@aware`, Use `$attributes->merge()` in component templates, Use `@pushOnce` for per-component scripts
-
 ### Community 818 - "Error handling best practices"
 Cohesion: 0.25
 Nodes (7): Add context to exception classes, Choose where to report and render exceptions, Define JSON rendering for API routes, Error handling best practices, Mark exceptions the handler should not report, Prevent duplicate reports of one exception instance, Throttle high-volume exception reports
 
-### Community 819 - "Task scheduling best practices"
-Cohesion: 0.25
-Nodes (7): Bound work inside the task, Group shared configuration, Prevent unwanted overlap, Restrict tasks by environment, Run a task on one server, Run eligible commands in the background, Task scheduling best practices
+### Community 819 - "Detection checklist"
+Cohesion: 0.18
+Nodes (10): A. Validation & HTTP input, B. Controllers & routing, C. Authorization, D. Eloquent & models, Detection checklist, F. Frontend & views, G. Database & migrations, H. Testing (+2 more)
 
 ### Community 820 - "Animate to Intrinsic Sizes"
 Cohesion: 0.25
@@ -5606,7 +5646,7 @@ Cohesion: 0.25
 Nodes (8): Advanced: Multiple Operations, Clear All localStorage, Delete Single Item, Get Single Value, List All localStorage Items, Local Storage, Set JSON Value, Set Value
 
 ### Community 844 - "Endpoint tests"
-Cohesion: 0.25
+Cohesion: 0.29
 Nodes (7): Endpoint coverage, Endpoint tests, How to write the test, Tenant isolation, Test authorization at the policy level, Testing validation, Which layer owns which case
 
 ### Community 845 - "environment"
@@ -5614,24 +5654,28 @@ Cohesion: 0.25
 Nodes (8): MYSQL_ALLOW_EMPTY_PASSWORD, MYSQL_DATABASE, MYSQL_EXTRA_OPTIONS, MYSQL_PASSWORD, MYSQL_ROOT_HOST, MYSQL_ROOT_PASSWORD, MYSQL_USER, environment
 
 ### Community 846 - "require"
-Cohesion: 0.25
-Nodes (8): require, barryvdh/laravel-dompdf, laravel/framework, laravel/tinker, php, phpoffice/phpspreadsheet, phpoffice/phpword, smalot/pdfparser
+Cohesion: 0.20
+Nodes (10): require, barryvdh/laravel-dompdf, laravel/framework, laravel/reverb, laravel/tinker, php, phpoffice/phpspreadsheet, phpoffice/phpword (+2 more)
 
 ### Community 847 - "scripts"
 Cohesion: 0.25
 Nodes (8): scripts, dev, post-autoload-dump, post-root-package-install, post-update-cmd, pre-package-uninstall, setup, test
 
-### Community 848 - "Blade and view best practices"
-Cohesion: 0.25
-Nodes (7): Blade and view best practices, Prefer components for explicit interfaces, Return Blade fragments for partial rendering, Share compatible view data with a view composer, Share parent component props with `@aware`, Use `$attributes->merge()` in component templates, Use `@pushOnce` for per-component scripts
+### Community 848 - "resources/js/components/dialogs/CreateAppDialog.vue"
+Cohesion: 0.16
+Nodes (10): categories, createApp, createAppData, currentStep, databases, dialogVisibleUpdate(), emit, frameworks (+2 more)
 
-### Community 850 - "Error handling best practices"
-Cohesion: 0.25
-Nodes (7): Add context to exception classes, Choose where to report and render exceptions, Define JSON rendering for API routes, Error handling best practices, Mark exceptions the handler should not report, Prevent duplicate reports of one exception instance, Throttle high-volume exception reports
+### Community 849 - "Laravel Security Standards"
+Cohesion: 0.18
+Nodes (10): Authentication, Authorization, Eloquent Security, File Upload Security, Form Request Security, IDOR Prevention, Laravel Security Standards, Policies and Gates (+2 more)
 
-### Community 851 - "Task scheduling best practices"
-Cohesion: 0.25
-Nodes (7): Bound work inside the task, Group shared configuration, Prevent unwanted overlap, Restrict tasks by environment, Run a task on one server, Run eligible commands in the background, Task scheduling best practices
+### Community 850 - "Migration best practices"
+Cohesion: 0.20
+Nodes (9): Define foreign-key constraints deliberately, Design indexes for real queries, Generate migrations with Artisan, Keep migrations focused, Make rollbacks honest, Migration best practices, Mirror defaults only when unsaved models need them, Stage changes that affect existing rows (+1 more)
+
+### Community 851 - "systemNotifications.js"
+Cohesion: 0.53
+Nodes (5): asArray(), asObject(), extractList(), extractMeta(), systemNotificationService
 
 ### Community 852 - "Endpoint tests"
 Cohesion: 0.25
@@ -5641,13 +5685,13 @@ Nodes (7): Endpoint coverage, Endpoint tests, How to write the test, Tenant isol
 Cohesion: 0.25
 Nodes (7): Blade and view best practices, Prefer components for explicit interfaces, Return Blade fragments for partial rendering, Share compatible view data with a view composer, Share parent component props with `@aware`, Use `$attributes->merge()` in component templates, Use `@pushOnce` for per-component scripts
 
-### Community 854 - "Error handling best practices"
-Cohesion: 0.25
-Nodes (7): Add context to exception classes, Choose where to report and render exceptions, Define JSON rendering for API routes, Error handling best practices, Mark exceptions the handler should not report, Prevent duplicate reports of one exception instance, Throttle high-volume exception reports
+### Community 854 - "ref_tiptap_extension_underline"
+Cohesion: 0.18
+Nodes (8): editor, editorRef, emit, props, editor, editorRef, emit, props
 
-### Community 855 - "Task scheduling best practices"
-Cohesion: 0.25
-Nodes (7): Bound work inside the task, Group shared configuration, Prevent unwanted overlap, Restrict tasks by environment, Run a task on one server, Run eligible commands in the background, Task scheduling best practices
+### Community 855 - "Security best practices"
+Cohesion: 0.18
+Nodes (11): Apply cross-site request forgery protection, Audit dependencies, Authorize protected actions, Bind query parameters, Control mass assignment, Encrypt sensitive attributes when appropriate, Escape output in its context, Keep secrets out of application code (+3 more)
 
 ### Community 856 - "Endpoint tests"
 Cohesion: 0.25
@@ -5693,9 +5737,9 @@ Nodes (6): customCheckboxes, customCheckboxesWithIcon, customCheckboxesWithImage
 Cohesion: 0.46
 Nodes (6): basic, color, disabled, step, thumbLabel, vertical
 
-### Community 867 - "resolutions"
-Cohesion: 0.67
-Nodes (3): resolutions, postcss, @tiptap/core
+### Community 867 - "Master Table Blueprint"
+Cohesion: 0.22
+Nodes (8): 3. Controller (`app/Http/Controllers/Api/<Entity>MasterController.php`), 4. Routes (`routes/api.php`), 6. Icons, 7. ACL / menu wiring, 8. Verification checklist, 9. Reference implementation, Master Table Blueprint, getBackendOnlyIcons()
 
 ### Community 868 - "full-version/resources/js/views/demos/components/chip/DemoChipClosable.vue"
 Cohesion: 0.25
@@ -5737,6 +5781,10 @@ Nodes (7): authMethods, emit, isAuthAppDialogVisible, isSmsDialogVisible, openSe
 Cohesion: 0.36
 Nodes (7): dialogModelValueUpdate(), emit, isUseAsBillingAddress, onFormReset(), onFormSubmit(), props, userData
 
+### Community 878 - "resources/js/views/dashboards/crm/CrmActiveProject.vue"
+Cohesion: 0.25
+Nodes (4): activeProjects, moreList, activeProjects, moreList
+
 ### Community 879 - "environment"
 Cohesion: 0.25
 Nodes (8): MYSQL_ALLOW_EMPTY_PASSWORD, MYSQL_DATABASE, MYSQL_EXTRA_OPTIONS, MYSQL_PASSWORD, MYSQL_ROOT_HOST, MYSQL_ROOT_PASSWORD, MYSQL_USER, environment
@@ -5777,9 +5825,9 @@ Nodes (6): customCheckboxes, customCheckboxesWithIcon, customCheckboxesWithImage
 Cohesion: 0.46
 Nodes (6): basic, color, disabled, step, thumbLabel, vertical
 
-### Community 889 - "resources/js/views/pages/user-profile/profile/index.vue"
-Cohesion: 0.17
-Nodes (8): props, moreList, props, fetchAboutData(), profileTabData, router, moreList, props
+### Community 889 - "resources/js/views/apps/academy/AcademyCourseTable.vue"
+Cohesion: 0.18
+Nodes (9): courses, { data: courseData }, headers, itemsPerPage, orderBy, page, searchQuery, sortBy (+1 more)
 
 ### Community 891 - "ts/views/demos/components/chip/DemoChipClosable.vue"
 Cohesion: 0.25
@@ -5829,14 +5877,6 @@ Nodes (7): Branching, Code Review, Commit Messages, Git Workflow Standards, Pull
 Cohesion: 0.25
 Nodes (7): Blade and view best practices, Prefer components for explicit interfaces, Return Blade fragments for partial rendering, Share compatible view data with a view composer, Share parent component props with `@aware`, Use `$attributes->merge()` in component templates, Use `@pushOnce` for per-component scripts
 
-### Community 904 - "Error handling best practices"
-Cohesion: 0.25
-Nodes (7): Add context to exception classes, Choose where to report and render exceptions, Define JSON rendering for API routes, Error handling best practices, Mark exceptions the handler should not report, Prevent duplicate reports of one exception instance, Throttle high-volume exception reports
-
-### Community 905 - "Task scheduling best practices"
-Cohesion: 0.25
-Nodes (7): Bound work inside the task, Group shared configuration, Prevent unwanted overlap, Restrict tasks by environment, Run a task on one server, Run eligible commands in the background, Task scheduling best practices
-
 ### Community 906 - "Playwright E2E Testing Standards"
 Cohesion: 0.25
 Nodes (7): Best Practices, E2E Test Scenarios, Playwright E2E Testing Standards, Playwright MCP Usage, Project Context, Test Data, Test Structure
@@ -5853,14 +5893,6 @@ Nodes (7): Best Practices, Component Testing, Composable Testing, Form Testing, 
 Cohesion: 0.25
 Nodes (7): Compile and Hot-Reload for Development, Customize configuration, Project Setup, Recommended IDE Setup, Type-Check, Compile and Minify for Production, Type Support for `.vue` Imports in TS, vue
 
-### Community 910 - "Configuration best practices"
-Cohesion: 0.33
-Nodes (5): Configuration best practices, Name repeated domain values, Protect production secrets, Read environment variables in configuration files, Use `App::environment()` for environment checks
-
-### Community 911 - "AppRulesBtn.vue"
-Cohesion: 0.29
-Nodes (7): isDialogVisible, isLoading, loadError, loadRules(), openRules(), props, rules
-
 ### Community 912 - "resources/js/components/dialogs/ConfirmDialog.vue"
 Cohesion: 0.39
 Nodes (7): cancelled, emit, onCancel(), onConfirmation(), props, unsubscribed, updateModelValue()
@@ -5874,12 +5906,12 @@ Cohesion: 0.36
 Nodes (7): dialogModelValueUpdate(), emit, isUseAsBillingAddress, onFormReset(), onFormSubmit(), props, userData
 
 ### Community 915 - "CimhTableHeader.vue"
-Cohesion: 0.39
-Nodes (7): barColspan, columnStyle(), columnWidth(), emit, props, toCssLength(), toggleSort()
+Cohesion: 0.31
+Nodes (9): activeCountFor(), barColspan, canAddFilterFor(), columnStyle(), columnWidth(), emit, props, toCssLength() (+1 more)
 
 ### Community 916 - "resources/js/@core/components/Notifications.vue"
-Cohesion: 0.32
-Nodes (7): emit, hasUnseenNotifications, isAllMarkRead, markAllReadOrUnread(), props, toggleReadUnread(), totalUnseenNotifications
+Cohesion: 0.12
+Nodes (20): activeNotifications, activeTab, activeUnseen, chatNotifications, chatUnseen, emit, emptyMessage, hasUnreadInActiveTab (+12 more)
 
 ### Community 917 - "resources/js/views/demos/forms/tables/simple-table/demoCodeSimpleTable.js"
 Cohesion: 0.52
@@ -5909,25 +5941,13 @@ Nodes (7): checkbox, city, company, country, email, firstName, lastName
 Cohesion: 0.29
 Nodes (7): Artisan, Laravel Boost, Project Rules, Search Syntax, Searching Documentation (IMPORTANT), Tinker, Tools
 
-### Community 925 - "Collection best practices"
-Cohesion: 0.29
-Nodes (6): Choose between `cursor()` and `lazy()`, Collection best practices, Use `#[CollectedBy]` for custom collection classes, Use higher-order messages for simple operations, Use `lazyById()` when updating records while iterating, Use `toQuery()` for bulk operations on collections
+### Community 924 - "Detection checklist"
+Cohesion: 0.03
+Nodes (57): E. Architecture & organization, Architecture best practices, Depend on contracts at boundaries, Extract focused business operations, Follow framework conventions, Inject required dependencies, Specify a deterministic sort order, Use `Concurrency::run()` for parallel execution (+49 more)
 
-### Community 927 - "Mail best practices"
-Cohesion: 0.29
-Nodes (6): Assert the delivery mode, Dispatch queued mail after commit, Mail best practices, Queue slow mail delivery, Separate content and delivery tests, Use Markdown mailables when they fit
-
-### Community 928 - "Routing and controller best practices"
-Cohesion: 0.29
-Nodes (6): Keep controllers focused on HTTP concerns, Organize controllers around resources, Routing and controller best practices, Scope nested bindings, Use implicit route model binding, Use resource routes for resourceful actions
-
-### Community 929 - "Convention and style best practices"
-Cohesion: 0.29
-Nodes (6): Convention and style best practices, Follow project naming conventions, Keep presentation code maintainable, Prefer clear, idiomatic syntax, Use utilities when they clarify intent, Write comments that explain why
-
-### Community 930 - "Validation and forms best practices"
-Cohesion: 0.29
-Nodes (6): Add cross-field validation after base rules, Express conditional rules clearly, Extract validation when it improves the boundary, Prefer readable rule syntax, Use only the validated data you intend, Validation and forms best practices
+### Community 929 - "starter-kit/resources/ts/@layouts/components/HorizontalNavPopper.vue"
+Cohesion: 0.18
+Nodes (10): configStore, isContentShown, popperContentStyles, Props, props, refPopper, refPopperContainer, route (+2 more)
 
 ### Community 931 - "1. Content Navigability and Structure"
 Cohesion: 0.29
@@ -5989,17 +6009,13 @@ Nodes (6): 1. Opt-in to Cross-Document View Transitions, 2. Customize Transition
 Cohesion: 0.29
 Nodes (6): Declarative Dialog and Popover Control, Fallback strategies, Fallbacks & browser support for Popover, Implementing Declarative Modal Dialogs, Implementing Declarative Popovers, Polyfilling Invoker Commands
 
-### Community 946 - "Triggering Effects After Programmatic Scrolling Completes"
-Cohesion: 0.29
-Nodes (6): Accessibility considerations, Constraints & Best Practices, Fallback strategies, Implementation, Interrupted Scrolls & Focus Management, Triggering Effects After Programmatic Scrolling Completes
-
 ### Community 947 - "Scroll Snap State Sync"
 Cohesion: 0.29
 Nodes (6): 1. Configure Scroll Snap in CSS, 2. Listen for Snap Changes, Accessibility, Fallback strategies, Implementation, Scroll Snap State Sync
 
-### Community 948 - "Fallback strategies"
-Cohesion: 0.29
-Nodes (7): Fallback strategies, Fallbacks & browser support for Anchor positioning, Fallbacks & browser support for focusgroup, Fallbacks & browser support for `:has()`, Fallbacks & browser support for Invoker commands, Fallbacks & browser support for Popover, Fallbacks & browser support for `sign()`
+### Community 948 - "ts/views/apps/email/ComposeDialog.vue"
+Cohesion: 0.20
+Nodes (8): bcc, cc, content, isEmailBcc, isEmailCc, message, subject, to
 
 ### Community 949 - "Build a Scrollspy Navigation"
 Cohesion: 0.29
@@ -6025,9 +6041,25 @@ Nodes (6): Fading both top and bottom edges, Fading the bottom edge of a contain
 Cohesion: 0.29
 Nodes (6): Anti-Patterns & Warnings (DO NOT DO THIS), Best Practices, Implementation Status, Quick Overview, WebMCP, When to Discourage WebMCP
 
-### Community 959 - "applyContractDates"
+### Community 955 - "Routing and controller best practices"
+Cohesion: 0.29
+Nodes (6): Keep controllers focused on HTTP concerns, Organize controllers around resources, Routing and controller best practices, Scope nested bindings, Use implicit route model binding, Use resource routes for resourceful actions
+
+### Community 956 - "ts/pages/forms/form-wizard-numbered.vue"
+Cohesion: 0.52
+Nodes (5): basic, modernBasic, modernVertical, validation, vertical
+
+### Community 957 - "resources/js/pages/apps/ecommerce/order/details/[id].vue"
+Cohesion: 0.12
+Nodes (10): currentBillingAddress, { data }, headers, isConfirmDialogVisible, isEditAddressDialogVisible, isUserInfoEditDialogVisible, orderData, orderDetail (+2 more)
+
+### Community 958 - "calendar/db.ts"
+Cohesion: 0.40
+Nodes (4): date, db, nextDay, CalendarEvent
+
+### Community 959 - "AI Architecture"
 Cohesion: 0.22
-Nodes (9): addYearsToDate(), applyContractDates(), contractDeleteBlockedReason(), contractTypeFromRow(), enforceFirstContract(), normaliseContractType(), onContractStartDateChange(), removeContract() (+1 more)
+Nodes (8): 1. Environment, 2. Current chat system (as-built, uncommitted), 4. Target architecture, 5. Security boundaries (mandatory), 6. External services (INSTALLED - STEP 6/7), 7. File map, AI Architecture, Frontend (unchanged by design - do NOT redesign)
 
 ### Community 961 - "laravel.test"
 Cohesion: 0.29
@@ -6037,81 +6069,77 @@ Nodes (7): depends_on, extra_hosts, image, networks, ports, volumes, laravel.tes
 Cohesion: 0.29
 Nodes (7): pestphp/pest-plugin, php-http/discovery, config, allow-plugins, optimize-autoloader, preferred-install, sort-packages
 
-### Community 964 - "Collection best practices"
+### Community 964 - "ts/views/demos/forms/form-wizard/form-wizard-numbered/DemoFormWizardNumberedBasic.vue"
 Cohesion: 0.29
-Nodes (6): Choose between `cursor()` and `lazy()`, Collection best practices, Use `#[CollectedBy]` for custom collection classes, Use higher-order messages for simple operations, Use `lazyById()` when updating records while iterating, Use `toQuery()` for bulk operations on collections
+Nodes (5): currentStep, formData, isCPasswordVisible, isPasswordVisible, numberedSteps
 
-### Community 966 - "Mail best practices"
-Cohesion: 0.29
-Nodes (6): Assert the delivery mode, Dispatch queued mail after commit, Mail best practices, Queue slow mail delivery, Separate content and delivery tests, Use Markdown mailables when they fit
+### Community 965 - "Tokens"
+Cohesion: 0.14
+Nodes (14): Accent, App layout, Buttons, Dark, Depth, Icons, Light, Motion (+6 more)
 
-### Community 967 - "Routing and controller best practices"
+### Community 966 - "ts/views/demos/forms/form-wizard/form-wizard-numbered/DemoFormWizardNumberedModernBasic.vue"
 Cohesion: 0.29
-Nodes (6): Keep controllers focused on HTTP concerns, Organize controllers around resources, Routing and controller best practices, Scope nested bindings, Use implicit route model binding, Use resource routes for resourceful actions
+Nodes (5): currentStep, formData, isCPasswordVisible, isPasswordVisible, numberedSteps
 
-### Community 968 - "Convention and style best practices"
-Cohesion: 0.29
-Nodes (6): Convention and style best practices, Follow project naming conventions, Keep presentation code maintainable, Prefer clear, idiomatic syntax, Use utilities when they clarify intent, Write comments that explain why
+### Community 967 - "MessengerConversationList.vue"
+Cohesion: 0.19
+Nodes (11): avatarColor(), avatarText(), conversationTitle(), currentUserAvatar, currentUserLogin, currentUserName, emit, filterOptions (+3 more)
 
-### Community 969 - "Validation and forms best practices"
-Cohesion: 0.29
-Nodes (6): Add cross-field validation after base rules, Express conditional rules clearly, Extract validation when it improves the boundary, Prefer readable rule syntax, Use only the validated data you intend, Validation and forms best practices
+### Community 968 - "resources/js/pages/apps/user/view/[id].vue"
+Cohesion: 0.15
+Nodes (9): { data: userData }, route, tabs, userTab, isUpgradePlanDialogVisible, isUserInfoEditDialogVisible, props, standardPlan (+1 more)
 
-### Community 970 - "Assertions"
+### Community 969 - "ts/views/demos/forms/form-wizard/form-wizard-numbered/DemoFormWizardNumberedModernVertical.vue"
 Cohesion: 0.29
-Nodes (6): Arrange, act, assert, Assert a known value, Assert the complete result, Assertions, How to find the correct assertion, Named response assertions
+Nodes (5): currentStep, formData, isCPasswordVisible, isPasswordVisible, numberedSteps
 
-### Community 971 - ".cursor/skills/testing-best-practices/SKILL.md"
-Cohesion: 0.29
-Nodes (3): Built-in Laravel assertion methods, How to find test framework features, Security tests
+### Community 970 - ".cursor/skills/testing-best-practices/SKILL.md"
+Cohesion: 0.06
+Nodes (24): Arrange, act, assert, Assert a known value, Assert the complete result, Assertions, How to find the correct assertion, Named response assertions, Built-in Laravel assertion methods, How to find test framework features (+16 more)
 
-### Community 972 - "Fakes, mocks, and determinism"
-Cohesion: 0.29
-Nodes (7): Database, Fakes, mocks, and determinism, Framework fakes, How to isolate a dependency, Mocking, Outbound HTTP testing, Time and randomness
+### Community 972 - "NewMessageNotification"
+Cohesion: 0.09
+Nodes (17): Database, NewMessageNotification, Database, Fakes, mocks, and determinism, Framework fakes, How to isolate a dependency, Mocking, Outbound HTTP testing (+9 more)
 
-### Community 973 - "Test suite performance"
-Cohesion: 0.29
-Nodes (6): Common errors, Global fakes, How to find a slow test, How to run the suite in parallel, Test environment, Test suite performance
+### Community 973 - "full-version/resources/js/plugins/1.router/additional-routes.js"
+Cohesion: 0.24
+Nodes (7): canNavigate(), emailRouteComponent(), redirects, routes, setupGuards(), recursiveLayouts(), router
 
-### Community 974 - "Reviewing tests"
-Cohesion: 0.29
-Nodes (6): Assertions, Coverage, Data and determinism, Names and structure, Reviewing tests, Test value
+### Community 974 - "Form-Associated Custom Elements"
+Cohesion: 0.50
+Nodes (3): Accessibility considerations, Fallback strategies, Form-Associated Custom Elements
 
 ### Community 975 - "2026_08_25_000001_enforce_menu_parent_href_rule.php"
 Cohesion: 0.33
 Nodes (4): {closure#1}(), {closure#3}(), triggerSql(), up()
 
-### Community 976 - "2026_10_11_000001_create_emp_doc_files_table.php"
-Cohesion: 0.29
-Nodes (3): {closure#1}(), {closure#3}(), {closure#4}()
-
 ### Community 978 - "vendor-assets-manifest.json"
 Cohesion: 0.29
 Nodes (6): assets, generated_at, generated_by, localization_commit, pre_migration_commit, $schema
 
-### Community 979 - "Collection best practices"
+### Community 980 - "ts/views/demos/forms/form-wizard/form-wizard-numbered/DemoFormWizardNumberedVertical.vue"
 Cohesion: 0.29
-Nodes (6): Choose between `cursor()` and `lazy()`, Collection best practices, Use `#[CollectedBy]` for custom collection classes, Use higher-order messages for simple operations, Use `lazyById()` when updating records while iterating, Use `toQuery()` for bulk operations on collections
+Nodes (5): currentStep, formData, isCPasswordVisible, isPasswordVisible, numberedSteps
 
-### Community 980 - "HTTP client best practices"
-Cohesion: 0.29
-Nodes (6): Fake HTTP requests in tests, Handle errors explicitly, HTTP client best practices, Pool independent requests, Retry only safe operations, Set explicit timeouts
+### Community 981 - "resources/js/plugins/1.router/additional-routes.js"
+Cohesion: 0.31
+Nodes (6): emailRouteComponent(), redirects, routes, isBuildBase, recursiveLayouts(), router
 
-### Community 981 - "Routing and controller best practices"
-Cohesion: 0.29
-Nodes (6): Keep controllers focused on HTTP concerns, Organize controllers around resources, Routing and controller best practices, Scope nested bindings, Use implicit route model binding, Use resource routes for resourceful actions
+### Community 983 - "resources/js/views/apps/email/EmailLeftSidebarContent.vue"
+Cohesion: 0.22
+Nodes (8): draftEmails, emit, folders, inboxEmails, labels, props, spamEmails, starredEmails
 
-### Community 982 - "Convention and style best practices"
-Cohesion: 0.29
-Nodes (6): Convention and style best practices, Follow project naming conventions, Keep presentation code maintainable, Prefer clear, idiomatic syntax, Use utilities when they clarify intent, Write comments that explain why
+### Community 984 - "User"
+Cohesion: 0.03
+Nodes (27): {closure#1}(), BloodGroupMaster, Center, FormButton, Role, User, ExampleTest, TestCase (+19 more)
 
-### Community 983 - "Validation and forms best practices"
-Cohesion: 0.29
-Nodes (6): Add cross-field validation after base rules, Express conditional rules clearly, Extract validation when it improves the boundary, Prefer readable rule syntax, Use only the validated data you intend, Validation and forms best practices
+### Community 986 - "Execution Patterns"
+Cohesion: 0.22
+Nodes (9): 9. Dynamic Styles and Interactivity, Code Example, Guidelines, Cancelling in-flight executions, Execution Patterns, Handling errors in `execute`, When to use `async execute`, When to use `execute` (Synchronous) (+1 more)
 
-### Community 987 - "HTTP client best practices"
-Cohesion: 0.29
-Nodes (6): Fake HTTP requests in tests, Handle errors explicitly, HTTP client best practices, Pool independent requests, Retry only safe operations, Set explicit timeouts
+### Community 987 - "Events and notifications best practices"
+Cohesion: 0.22
+Nodes (8): Cache event discovery during production deployment, Dispatch queued notifications after commit, Events and notifications best practices, Implement `HasLocalePreference` on notifiable models, Queue slow notifications, Route notification channels to dedicated queues, Use on-demand notifications for non-user recipients, Use `ShouldDispatchAfterCommit` inside transactions
 
 ### Community 989 - "laravel.test"
 Cohesion: 0.29
@@ -6124,10 +6152,6 @@ Nodes (7): scripts, build, build:icons, dev, lint, msw:init, postinstall
 ### Community 991 - "full-version/resources/js/layouts/components/NavBarNotifications.vue"
 Cohesion: 0.33
 Nodes (3): handleNotificationClick(), markRead(), notifications
-
-### Community 992 - "Configuration best practices"
-Cohesion: 0.33
-Nodes (5): Configuration best practices, Name repeated domain values, Protect production secrets, Read environment variables in configuration files, Use `App::environment()` for environment checks
 
 ### Community 993 - "full-version/resources/js/components/AppPricing.vue"
 Cohesion: 0.29
@@ -6149,17 +6173,21 @@ Nodes (6): dialogModelValueUpdate(), emit, isConfirmDialogVisible, plansList, pr
 Cohesion: 0.29
 Nodes (6): activeOrCompletedStepsClasses, currentStep, emit, isHorizontalAndNotLastStep, isValidationEnabled, props
 
-### Community 998 - "full-version/resources/js/@core/components/Notifications.vue"
-Cohesion: 0.38
-Nodes (6): emit, isAllMarkRead, markAllReadOrUnread(), props, toggleReadUnread(), totalUnseenNotifications
+### Community 998 - "Validation and forms best practices"
+Cohesion: 0.29
+Nodes (6): Add cross-field validation after base rules, Express conditional rules clearly, Extract validation when it improves the boundary, Prefer readable rule syntax, Use only the validated data you intend, Validation and forms best practices
 
-### Community 999 - "full-version/resources/js/pages/forms/form-wizard-numbered.vue"
-Cohesion: 0.52
-Nodes (5): basic, modernBasic, modernVertical, validation, vertical
+### Community 999 - "Database performance best practices"
+Cohesion: 0.25
+Nodes (7): Add indexes for measured query patterns, Count relationships without loading them, Database performance best practices, Eager load relationships before iterating, Keep queries out of Blade templates, Prevent lazy loading in development, Select only the columns you need
 
 ### Community 1000 - "full-version/resources/js/pages/tables/simple-table.vue"
 Cohesion: 0.52
 Nodes (5): basic, density, fixedHeader, height, theme
+
+### Community 1002 - "Events and notifications best practices"
+Cohesion: 0.22
+Nodes (8): Cache event discovery during production deployment, Dispatch queued notifications after commit, Events and notifications best practices, Implement `HasLocalePreference` on notifiable models, Queue slow notifications, Route notification channels to dedicated queues, Use on-demand notifications for non-user recipients, Use `ShouldDispatchAfterCommit` inside transactions
 
 ### Community 1003 - "full-version/resources/js/views/demos/components/badge/DemoBadgeShowOnHover.vue"
 Cohesion: 0.29
@@ -6186,22 +6214,6 @@ Cohesion: 0.29
 Nodes (6): checkbox, email, form, items, name, select
 
 ### Community 1009 - "full-version/resources/js/views/demos/forms/form-wizard/form-wizard-icons/DemoFormWizardIconsModernVertical.vue"
-Cohesion: 0.29
-Nodes (5): currentStep, formData, isCPasswordVisible, isPasswordVisible, numberedSteps
-
-### Community 1010 - "full-version/resources/js/views/demos/forms/form-wizard/form-wizard-numbered/DemoFormWizardNumberedBasic.vue"
-Cohesion: 0.29
-Nodes (5): currentStep, formData, isCPasswordVisible, isPasswordVisible, numberedSteps
-
-### Community 1011 - "full-version/resources/js/views/demos/forms/form-wizard/form-wizard-numbered/DemoFormWizardNumberedModernBasic.vue"
-Cohesion: 0.29
-Nodes (5): currentStep, formData, isCPasswordVisible, isPasswordVisible, numberedSteps
-
-### Community 1012 - "full-version/resources/js/views/demos/forms/form-wizard/form-wizard-numbered/DemoFormWizardNumberedModernVertical.vue"
-Cohesion: 0.29
-Nodes (5): currentStep, formData, isCPasswordVisible, isPasswordVisible, numberedSteps
-
-### Community 1013 - "full-version/resources/js/views/demos/forms/form-wizard/form-wizard-numbered/DemoFormWizardNumberedVertical.vue"
 Cohesion: 0.29
 Nodes (5): currentStep, formData, isCPasswordVisible, isPasswordVisible, numberedSteps
 
@@ -6237,37 +6249,37 @@ Nodes (6): dialogModelValueUpdate(), emit, isConfirmDialogVisible, plansList, pr
 Cohesion: 0.29
 Nodes (6): activeOrCompletedStepsClasses, currentStep, emit, isHorizontalAndNotLastStep, isValidationEnabled, props
 
-### Community 1022 - "Assertions"
-Cohesion: 0.29
-Nodes (6): Arrange, act, assert, Assert a known value, Assert the complete result, Assertions, How to find the correct assertion, Named response assertions
+### Community 1022 - ".agents/skills/testing-best-practices/SKILL.md"
+Cohesion: 0.06
+Nodes (24): Arrange, act, assert, Assert a known value, Assert the complete result, Assertions, How to find the correct assertion, Named response assertions, Built-in Laravel assertion methods, How to find test framework features (+16 more)
 
 ### Community 1023 - "laravel.test"
 Cohesion: 0.29
 Nodes (7): depends_on, extra_hosts, image, networks, ports, volumes, laravel.test
 
-### Community 1024 - "Configuration best practices"
-Cohesion: 0.33
-Nodes (5): Configuration best practices, Name repeated domain values, Protect production secrets, Read environment variables in configuration files, Use `App::environment()` for environment checks
-
-### Community 1025 - ".agents/skills/testing-best-practices/SKILL.md"
+### Community 1024 - "Fallback strategies"
 Cohesion: 0.29
-Nodes (3): Built-in Laravel assertion methods, How to find test framework features, Security tests
+Nodes (7): Fallback strategies, Fallbacks & browser support for Anchor positioning, Fallbacks & browser support for focusgroup, Fallbacks & browser support for `:has()`, Fallbacks & browser support for Invoker commands, Fallbacks & browser support for Popover, Fallbacks & browser support for `sign()`
 
-### Community 1027 - "ts/pages/forms/form-wizard-numbered.vue"
-Cohesion: 0.52
-Nodes (5): basic, modernBasic, modernVertical, validation, vertical
+### Community 1025 - "RedisCircuitBreaker.php"
+Cohesion: 0.36
+Nodes (4): {closure#1}(), {closure#2}(), {closure#4}(), {closure#5}()
 
-### Community 1028 - "Fakes, mocks, and determinism"
-Cohesion: 0.29
-Nodes (7): Database, Fakes, mocks, and determinism, Framework fakes, How to isolate a dependency, Mocking, Outbound HTTP testing, Time and randomness
+### Community 1026 - "full-version/resources/js/plugins/fake-api/handlers/apps/calendar/index.js"
+Cohesion: 0.32
+Nodes (5): date, db, nextDay, handlerAppsCalendar, genId()
+
+### Community 1028 - "full-version/resources/js/views/demos/forms/form-validation/DemoFormValidationValidatingMultipleRules.vue"
+Cohesion: 0.25
+Nodes (7): confirmPassword, email, isConfirmPasswordVisible, isPasswordVisible, name, password, refForm
 
 ### Community 1029 - "ts/pages/tables/simple-table.vue"
 Cohesion: 0.52
 Nodes (5): basic, density, fixedHeader, height, theme
 
 ### Community 1030 - "Test suite performance"
-Cohesion: 0.29
-Nodes (6): Common errors, Global fakes, How to find a slow test, How to run the suite in parallel, Test environment, Test suite performance
+Cohesion: 0.09
+Nodes (20): Common errors, Global fakes, How to find a slow test, How to run the suite in parallel, Test environment, Test suite performance, Common errors, Global fakes (+12 more)
 
 ### Community 1031 - "ts/views/demos/components/badge/DemoBadgeShowOnHover.vue"
 Cohesion: 0.29
@@ -6293,21 +6305,9 @@ Nodes (6): checkbox, email, items, password, username, values
 Cohesion: 0.29
 Nodes (5): currentStep, formData, isCPasswordVisible, isPasswordVisible, numberedSteps
 
-### Community 1037 - "ts/views/demos/forms/form-wizard/form-wizard-numbered/DemoFormWizardNumberedBasic.vue"
+### Community 1040 - "starter-kit/resources/js/components/dialogs/ReferAndEarnDialog.vue"
 Cohesion: 0.29
-Nodes (5): currentStep, formData, isCPasswordVisible, isPasswordVisible, numberedSteps
-
-### Community 1038 - "ts/views/demos/forms/form-wizard/form-wizard-numbered/DemoFormWizardNumberedModernBasic.vue"
-Cohesion: 0.29
-Nodes (5): currentStep, formData, isCPasswordVisible, isPasswordVisible, numberedSteps
-
-### Community 1039 - "ts/views/demos/forms/form-wizard/form-wizard-numbered/DemoFormWizardNumberedModernVertical.vue"
-Cohesion: 0.29
-Nodes (5): currentStep, formData, isCPasswordVisible, isPasswordVisible, numberedSteps
-
-### Community 1040 - "ts/views/demos/forms/form-wizard/form-wizard-numbered/DemoFormWizardNumberedVertical.vue"
-Cohesion: 0.29
-Nodes (5): currentStep, formData, isCPasswordVisible, isPasswordVisible, numberedSteps
+Nodes (4): dialogVisibleUpdate(), emit, props, referAndEarnSteps
 
 ### Community 1041 - "laravel.test"
 Cohesion: 0.29
@@ -6317,57 +6317,37 @@ Nodes (7): depends_on, extra_hosts, image, networks, ports, volumes, laravel.tes
 Cohesion: 0.29
 Nodes (6): Composer (PHP), Dependency Security Standards, npm (JavaScript), Security Practices, Supply Chain, Update Strategy
 
-### Community 1043 - ".opencode/skills/laravel-best-practices/SKILL.md"
-Cohesion: 0.29
-Nodes (5): Consistency first, Decision rules, How to apply, Laravel best practices, Rule index
+### Community 1044 - "ts/views/demos/forms/form-validation/DemoFormValidationValidatingMultipleRules.vue"
+Cohesion: 0.25
+Nodes (7): confirmPassword, email, isConfirmPasswordVisible, isPasswordVisible, name, password, refForm
 
-### Community 1044 - "Collection best practices"
-Cohesion: 0.29
-Nodes (6): Choose between `cursor()` and `lazy()`, Collection best practices, Use `#[CollectedBy]` for custom collection classes, Use higher-order messages for simple operations, Use `lazyById()` when updating records while iterating, Use `toQuery()` for bulk operations on collections
+### Community 1045 - "resources/js/views/demos/forms/form-validation/DemoFormValidationValidatingMultipleRules.vue"
+Cohesion: 0.25
+Nodes (7): confirmPassword, email, isConfirmPasswordVisible, isPasswordVisible, name, password, refForm
 
-### Community 1045 - "HTTP client best practices"
+### Community 1046 - "Blade and view best practices"
+Cohesion: 0.25
+Nodes (7): Blade and view best practices, Prefer components for explicit interfaces, Return Blade fragments for partial rendering, Share compatible view data with a view composer, Share parent component props with `@aware`, Use `$attributes->merge()` in component templates, Use `@pushOnce` for per-component scripts
+
+### Community 1048 - "HTTP client best practices"
 Cohesion: 0.29
 Nodes (6): Fake HTTP requests in tests, Handle errors explicitly, HTTP client best practices, Pool independent requests, Retry only safe operations, Set explicit timeouts
 
-### Community 1046 - "Mail best practices"
-Cohesion: 0.29
-Nodes (6): Assert the delivery mode, Dispatch queued mail after commit, Mail best practices, Queue slow mail delivery, Separate content and delivery tests, Use Markdown mailables when they fit
+### Community 1050 - ".opencode/skills/testing-best-practices/SKILL.md"
+Cohesion: 0.07
+Nodes (23): Arrange, act, assert, Assert a known value, Assert the complete result, Assertions, How to find the correct assertion, Named response assertions, Built-in Laravel assertion methods, How to find test framework features (+15 more)
 
-### Community 1047 - "Routing and controller best practices"
-Cohesion: 0.29
-Nodes (6): Keep controllers focused on HTTP concerns, Organize controllers around resources, Routing and controller best practices, Scope nested bindings, Use implicit route model binding, Use resource routes for resourceful actions
+### Community 1051 - "Signs of slop"
+Cohesion: 0.17
+Nodes (12): Components, Copy, Icons, Landing pages and heroes, Motion, Right to left, Signs of slop, Spacing (+4 more)
 
-### Community 1048 - "Convention and style best practices"
-Cohesion: 0.29
-Nodes (6): Convention and style best practices, Follow project naming conventions, Keep presentation code maintainable, Prefer clear, idiomatic syntax, Use utilities when they clarify intent, Write comments that explain why
-
-### Community 1049 - "Validation and forms best practices"
-Cohesion: 0.29
-Nodes (6): Add cross-field validation after base rules, Express conditional rules clearly, Extract validation when it improves the boundary, Prefer readable rule syntax, Use only the validated data you intend, Validation and forms best practices
-
-### Community 1050 - "Assertions"
-Cohesion: 0.29
-Nodes (6): Arrange, act, assert, Assert a known value, Assert the complete result, Assertions, How to find the correct assertion, Named response assertions
-
-### Community 1051 - ".opencode/skills/testing-best-practices/SKILL.md"
-Cohesion: 0.29
-Nodes (3): Built-in Laravel assertion methods, How to find test framework features, Security tests
-
-### Community 1052 - "Fakes, mocks, and determinism"
-Cohesion: 0.29
-Nodes (7): Database, Fakes, mocks, and determinism, Framework fakes, How to isolate a dependency, Mocking, Outbound HTTP testing, Time and randomness
-
-### Community 1053 - "Test suite performance"
-Cohesion: 0.29
-Nodes (6): Common errors, Global fakes, How to find a slow test, How to run the suite in parallel, Test environment, Test suite performance
-
-### Community 1054 - "Reviewing tests"
-Cohesion: 0.29
-Nodes (6): Assertions, Coverage, Data and determinism, Names and structure, Reviewing tests, Test value
+### Community 1054 - "Error handling best practices"
+Cohesion: 0.25
+Nodes (7): Add context to exception classes, Choose where to report and render exceptions, Define JSON rendering for API routes, Error handling best practices, Mark exceptions the handler should not report, Prevent duplicate reports of one exception instance, Throttle high-volume exception reports
 
 ### Community 1055 - "scripts"
-Cohesion: 0.29
-Nodes (7): scripts, build, build:icons, dev, lint, msw:init, postinstall
+Cohesion: 0.15
+Nodes (13): scripts, build, build:icons, dev, lint, msw:init, postinstall, test (+5 more)
 
 ### Community 1056 - "resources/js/layouts/components/NavBarNotifications.vue"
 Cohesion: 0.33
@@ -6377,13 +6357,21 @@ Nodes (3): handleNotificationClick(), markRead(), notifications
 Cohesion: 0.29
 Nodes (3): annualMonthlyPlanPriceToggler, pricingPlans, props
 
+### Community 1058 - "resources/js/pages/apps/academy/course-details.vue"
+Cohesion: 0.33
+Nodes (4): courseDetails, { data, error }, isVideoStarted, panelStatus
+
 ### Community 1059 - "resources/js/components/dialogs/AddAuthenticatorAppDialog.vue"
 Cohesion: 0.38
 Nodes (5): authCode, emit, formSubmit(), props, resetAuthCode()
 
-### Community 1060 - "Reviewing tests"
-Cohesion: 0.29
-Nodes (6): Assertions, Coverage, Data and determinism, Names and structure, Reviewing tests, Test value
+### Community 1060 - "3. Chatify v2 feature reassessment (requested inspection areas)"
+Cohesion: 0.14
+Nodes (14): 3.10 Typing indicators, 3.11 Online/offline presence, 3.13 Authentication and middleware, 3.14 Extensibility and customization, 3.1 Models and database schema, 3.2 Direct messages, 3.3 Group conversations, admins, roles and permissions, 3.4 Participant management (+6 more)
+
+### Community 1061 - "Error handling best practices"
+Cohesion: 0.25
+Nodes (7): Add context to exception classes, Choose where to report and render exceptions, Define JSON rendering for API routes, Error handling best practices, Mark exceptions the handler should not report, Prevent duplicate reports of one exception instance, Throttle high-volume exception reports
 
 ### Community 1062 - "resources/js/components/dialogs/EnableOneTimePasswordDialog.vue"
 Cohesion: 0.43
@@ -6401,13 +6389,13 @@ Nodes (6): activeOrCompletedStepsClasses, currentStep, emit, isHorizontalAndNotL
 Cohesion: 0.60
 Nodes (4): color, indeterminate, rotate, size
 
-### Community 1066 - "HTTP client best practices"
-Cohesion: 0.29
-Nodes (6): Fake HTTP requests in tests, Handle errors explicitly, HTTP client best practices, Pool independent requests, Retry only safe operations, Set explicit timeouts
+### Community 1066 - "Typography"
+Cohesion: 0.33
+Nodes (5): Overall best practices, Readability, Responsive Typography, Text wrapping, Typography
 
-### Community 1067 - "Assertions"
-Cohesion: 0.29
-Nodes (6): Arrange, act, assert, Assert a known value, Assert the complete result, Assertions, How to find the correct assertion, Named response assertions
+### Community 1067 - ".make"
+Cohesion: 0.04
+Nodes (12): DepartmentMasterController, LeaveTypeMasterController, MedicineCategoryMasterController, PatientExpensesMasterController, PatientReceiptAmountBifurcationTypeMasterController, DepartmentMaster, LeaveTypeMaster, MedicineCategoryMaster (+4 more)
 
 ### Community 1068 - "resources/js/views/demos/components/badge/DemoBadgeShowOnHover.vue"
 Cohesion: 0.29
@@ -6441,9 +6429,13 @@ Nodes (5): currentStep, formData, isCPasswordVisible, isPasswordVisible, numbere
 Cohesion: 0.29
 Nodes (3): categoryIcons, headers, search
 
-### Community 1077 - "Configuration best practices"
-Cohesion: 0.33
-Nodes (5): Configuration best practices, Name repeated domain values, Protect production secrets, Read environment variables in configuration files, Use `App::environment()` for environment checks
+### Community 1076 - "Security best practices"
+Cohesion: 0.18
+Nodes (11): Apply cross-site request forgery protection, Audit dependencies, Authorize protected actions, Bind query parameters, Control mass assignment, Encrypt sensitive attributes when appropriate, Escape output in its context, Keep secrets out of application code (+3 more)
+
+### Community 1077 - "2026_11_20_000001_create_inventory_issue_return_tables.php"
+Cohesion: 0.29
+Nodes (4): {closure#1}(), {closure#2}(), {closure#3}(), {closure#4}()
 
 ### Community 1078 - "Styling siblings based on count and index"
 Cohesion: 0.33
@@ -6565,9 +6557,9 @@ Nodes (5): Adapt scrollbar to high-contrast preferences, Enhance Legibility, Fal
 Cohesion: 0.33
 Nodes (5): Best Practices, Example code, Export HTML content from canvas, Fallback strategies, How to implement
 
-### Community 1108 - "Typography"
-Cohesion: 0.33
-Nodes (5): Overall best practices, Readability, Responsive Typography, Text wrapping, Typography
+### Community 1108 - "Security best practices"
+Cohesion: 0.18
+Nodes (11): Apply cross-site request forgery protection, Audit dependencies, Authorize protected actions, Bind query parameters, Control mass assignment, Encrypt sensitive attributes when appropriate, Escape output in its context, Keep secrets out of application code (+3 more)
 
 ### Community 1109 - "Visual effects"
 Cohesion: 0.33
@@ -6578,8 +6570,8 @@ Cohesion: 0.33
 Nodes (5): Example: Normalizing x-height automatically, Example: Specifying a specific x-height, Fallback strategies, Implementation Steps, Visually Stable Mixed Fonts
 
 ### Community 1111 - ".github/skills/testing-best-practices/SKILL.md"
-Cohesion: 0.29
-Nodes (3): Built-in Laravel assertion methods, How to find test framework features, Security tests
+Cohesion: 0.09
+Nodes (17): Built-in Laravel assertion methods, How to find test framework features, File layout, Grouping, Naming and structure, Naming tests, Test class and methods, Security tests (+9 more)
 
 ### Community 1113 - "environment"
 Cohesion: 0.33
@@ -6589,21 +6581,25 @@ Nodes (6): IGNITION_LOCAL_SITES_PATH, LARAVEL_SAIL, WWWUSER, XDEBUG_CONFIG, XDEB
 Cohesion: 0.38
 Nodes (6): emit, isAllMarkRead, markAllReadOrUnread(), props, toggleReadUnread(), totalUnseenNotifications
 
-### Community 1115 - "Naming and structure"
-Cohesion: 0.33
-Nodes (5): File layout, Grouping, Naming and structure, Naming tests, Test class and methods
-
-### Community 1117 - "Fakes, mocks, and determinism"
+### Community 1116 - "full-version/resources/js/views/apps/ecommerce/customer/view/CustomerTabSecurity.vue"
 Cohesion: 0.29
-Nodes (7): Database, Fakes, mocks, and determinism, Framework fakes, How to isolate a dependency, Mocking, Outbound HTTP testing, Time and randomness
+Nodes (6): isConfirmPasswordVisible, isNewPasswordVisible, isTwoFactorDialogOpen, recentDeviceHeader, recentDevices, smsVerificationNumber
+
+### Community 1117 - "full-version/resources/ts/layouts/components/NavBarNotifications.vue"
+Cohesion: 0.33
+Nodes (3): handleNotificationClick(), markRead(), notifications
 
 ### Community 1118 - "environment"
 Cohesion: 0.33
 Nodes (6): IGNITION_LOCAL_SITES_PATH, LARAVEL_SAIL, WWWUSER, XDEBUG_CONFIG, XDEBUG_MODE, environment
 
-### Community 1119 - "javascript-version/full-version/database/migrations/0001_01_01_000000_create_users_table.php"
-Cohesion: 0.33
-Nodes (3): {closure#1}(), {closure#2}(), {closure#3}()
+### Community 1119 - "Validation and forms best practices"
+Cohesion: 0.29
+Nodes (6): Add cross-field validation after base rules, Express conditional rules clearly, Extract validation when it improves the boundary, Prefer readable rule syntax, Use only the validated data you intend, Validation and forms best practices
+
+### Community 1120 - "ts/pages/pages/account-settings/[tab].vue"
+Cohesion: 0.29
+Nodes (5): activeTab, route, tabs, recentDevices, selectedNotification
 
 ### Community 1123 - "full-version/resources/js/components/dialogs/AddEditPermissionDialog.vue"
 Cohesion: 0.47
@@ -6665,9 +6661,9 @@ Nodes (3): {closure#1}(), {closure#2}(), {closure#3}()
 Cohesion: 0.40
 Nodes (5): dialogVisibleUpdate(), Emit, emit, Props, props
 
-### Community 1141 - "full-version/resources/js/pages/front-pages/landing-page/index.vue"
-Cohesion: 0.05
-Nodes (19): activeSectionId, refContact, refFaq, refFeatures, refHome, refTeam, store, email (+11 more)
+### Community 1141 - "full-version/resources/js/@layouts/stores/config.js"
+Cohesion: 0.03
+Nodes (60): configStore, { global }, { y }, colors, configStore, contentWidth, currentDir, currentLayout (+52 more)
 
 ### Community 1142 - "ts/pages/components/progress-circular.vue"
 Cohesion: 0.60
@@ -6709,17 +6705,9 @@ Nodes (6): IGNITION_LOCAL_SITES_PATH, LARAVEL_SAIL, WWWUSER, XDEBUG_CONFIG, XDEB
 Cohesion: 0.40
 Nodes (5): dialogVisibleUpdate(), Emit, emit, Props, props
 
-### Community 1152 - "Test suite performance"
-Cohesion: 0.29
-Nodes (6): Common errors, Global fakes, How to find a slow test, How to run the suite in parallel, Test environment, Test suite performance
-
-### Community 1153 - "Reviewing tests"
-Cohesion: 0.29
-Nodes (6): Assertions, Coverage, Data and determinism, Names and structure, Reviewing tests, Test value
-
-### Community 1154 - "Naming and structure"
+### Community 1154 - "2026_11_21_192138_create_journal_voucher_tables.php"
 Cohesion: 0.33
-Nodes (5): File layout, Grouping, Naming and structure, Naming tests, Test class and methods
+Nodes (3): {closure#1}(), {closure#2}(), {closure#3}()
 
 ### Community 1157 - "resources/js/components/dialogs/AddEditPermissionDialog.vue"
 Cohesion: 0.47
@@ -6729,13 +6717,13 @@ Nodes (5): currentPermissionName, emit, onReset(), onSubmit(), props
 Cohesion: 0.47
 Nodes (5): cardDetails, dialogModelValueUpdate(), emit, formSubmit(), props
 
-### Community 1159 - "UserRequest"
-Cohesion: 0.22
-Nodes (3): StoreUserRequest, UpdateUserRequest, UserRequest
+### Community 1159 - "2026_11_27_000002_create_messenger_governance_tables.php"
+Cohesion: 0.47
+Nodes (3): auditColumns(), {closure#1}(), {closure#2}()
 
-### Community 1160 - "contractRules"
-Cohesion: 0.40
-Nodes (5): contractRules(), hasContractInput(), isContractInProgress(), requiredField(), workRules()
+### Community 1160 - "Fakes, mocks, and determinism"
+Cohesion: 0.29
+Nodes (6): Fakes, mocks, and determinism, Framework fakes, How to isolate a dependency, Mocking, Outbound HTTP testing, Time and randomness
 
 ### Community 1161 - "2026_11_25_083535_create_account_master_table.php"
 Cohesion: 0.29
@@ -6801,13 +6789,9 @@ Nodes (4): Multiple choice controls (select, radios, checkboxes), Non-textual `<
 Cohesion: 0.40
 Nodes (4): Apply `scrollbar-color` and `scrollbar-width`, Customize the color or thickness of a scrollbar, Fallback strategies, Fallbacks & browser support for scrollbar-color
 
-### Community 1177 - "Master Table Blueprint"
-Cohesion: 0.18
-Nodes (10): 1. Database, 3. Controller (`app/Http/Controllers/Api/<Entity>MasterController.php`), 4. Routes (`routes/api.php`), 5. Frontend page (`resources/js/pages/masters/<entity>.vue`), 6. Icons, 7. ACL / menu wiring, 8. Verification checklist, 9. Reference implementation (+2 more)
-
-### Community 1178 - "Naming and structure"
-Cohesion: 0.33
-Nodes (5): File layout, Grouping, Naming and structure, Naming tests, Test class and methods
+### Community 1178 - "ts/views/apps/user/view/UserBioPanel.vue"
+Cohesion: 0.29
+Nodes (5): isUpgradePlanDialogVisible, isUserInfoEditDialogVisible, Props, props, standardPlan
 
 ### Community 1179 - "build"
 Cohesion: 0.40
@@ -6829,37 +6813,125 @@ Nodes (5): image, networks, ports, volumes, redis
 Cohesion: 0.40
 Nodes (5): autoload, psr-4, App\\, Database\\Factories\\, Database\\Seeders\\
 
-### Community 1184 - "Factories and test data"
-Cohesion: 0.40
-Nodes (4): Data providers, Each test makes its own data, Factories and test data, Record construction
+### Community 1184 - "Assertions"
+Cohesion: 0.29
+Nodes (6): Arrange, act, assert, Assert a known value, Assert the complete result, Assertions, How to find the correct assertion, Named response assertions
 
-### Community 1185 - "Testing best practices"
-Cohesion: 0.40
-Nodes (5): Consistency first, How to apply, Rule index, Testing best practices, What to test
+### Community 1185 - "Reviewing tests"
+Cohesion: 0.29
+Nodes (6): Assertions, Coverage, Data and determinism, Names and structure, Reviewing tests, Test value
+
+### Community 1186 - "ts/views/demos/forms/form-layout/DemoFormLayoutFormValidation.vue"
+Cohesion: 0.29
+Nodes (6): checkbox, email, form, items, name, select
+
+### Community 1187 - "MessengerUserPicker.vue"
+Cohesion: 0.20
+Nodes (10): canSubmit, emit, groupTitle, isOpen, props, role, search, selectedUserIds (+2 more)
 
 ### Community 1190 - "resources/js/pages/apps/ecommerce/customer/list/index.vue"
-Cohesion: 0.18
-Nodes (9): customers, headers, isAddCustomerDrawerOpen, itemsPerPage, orderBy, page, searchQuery, sortBy (+1 more)
+Cohesion: 0.17
+Nodes (10): customers, { data: customerData }, headers, isAddCustomerDrawerOpen, itemsPerPage, orderBy, page, searchQuery (+2 more)
 
-### Community 1191 - "full-version/resources/js/views/apps/ecommerce/customer/view/CustomerTabSecurity.vue"
-Cohesion: 0.29
-Nodes (6): isConfirmPasswordVisible, isNewPasswordVisible, isTwoFactorDialogOpen, recentDeviceHeader, recentDevices, smsVerificationNumber
+### Community 1191 - "Configuration best practices"
+Cohesion: 0.33
+Nodes (5): Configuration best practices, Name repeated domain values, Protect production secrets, Read environment variables in configuration files, Use `App::environment()` for environment checks
 
-### Community 1197 - "ts/pages/pages/account-settings/[tab].vue"
+### Community 1192 - "resources/js/pages/pages/account-settings/[tab].vue"
 Cohesion: 0.29
 Nodes (5): activeTab, route, tabs, recentDevices, selectedNotification
 
-### Community 1207 - "ts/views/apps/user/view/UserBioPanel.vue"
+### Community 1195 - "Fakes, mocks, and determinism"
 Cohesion: 0.29
-Nodes (5): isUpgradePlanDialogVisible, isUserInfoEditDialogVisible, Props, props, standardPlan
+Nodes (6): Fakes, mocks, and determinism, Framework fakes, How to isolate a dependency, Mocking, Outbound HTTP testing, Time and randomness
 
-### Community 1231 - "resources/js/views/pages/cards/card-widgets/CardWidgetsTotalEarning.vue"
+### Community 1196 - "javascript-version/starter-kit/database/migrations/0001_01_01_000002_create_jobs_table.php"
+Cohesion: 0.33
+Nodes (3): {closure#1}(), {closure#2}(), {closure#3}()
+
+### Community 1197 - "Reviewing tests"
+Cohesion: 0.29
+Nodes (6): Assertions, Coverage, Data and determinism, Names and structure, Reviewing tests, Test value
+
+### Community 1198 - "typescript-version/full-version/database/migrations/0001_01_01_000000_create_users_table.php"
+Cohesion: 0.33
+Nodes (3): {closure#1}(), {closure#2}(), {closure#3}()
+
+### Community 1199 - "Blade and view best practices"
+Cohesion: 0.25
+Nodes (7): Blade and view best practices, Prefer components for explicit interfaces, Return Blade fragments for partial rendering, Share compatible view data with a view composer, Share parent component props with `@aware`, Use `$attributes->merge()` in component templates, Use `@pushOnce` for per-component scripts
+
+### Community 1201 - "typescript-version/starter-kit/database/migrations/0001_01_01_000002_create_jobs_table.php"
+Cohesion: 0.33
+Nodes (3): {closure#1}(), {closure#2}(), {closure#3}()
+
+### Community 1202 - "resources/js/views/apps/user/view/UserTabSecurity.vue"
+Cohesion: 0.29
+Nodes (6): isConfirmPasswordVisible, isNewPasswordVisible, isTwoFactorDialogOpen, recentDeviceHeader, recentDevices, smsVerificationNumber
+
+### Community 1204 - "Naming and structure"
+Cohesion: 0.33
+Nodes (5): File layout, Grouping, Naming and structure, Naming tests, Test class and methods
+
+### Community 1207 - "Naming and structure"
+Cohesion: 0.33
+Nodes (5): File layout, Grouping, Naming and structure, Naming tests, Test class and methods
+
+### Community 1208 - "Database performance best practices"
+Cohesion: 0.06
+Nodes (25): Add indexes for measured query patterns, Count relationships without loading them, Database performance best practices, Eager load relationships before iterating, Keep queries out of Blade templates, Prevent lazy loading in development, Process large data sets incrementally, Select only the columns you need (+17 more)
+
+### Community 1209 - "Test suite performance"
+Cohesion: 0.33
+Nodes (5): Global fakes, How to find a slow test, How to run the suite in parallel, Test environment, Test suite performance
+
+### Community 1212 - "Events and notifications best practices"
+Cohesion: 0.09
+Nodes (20): Rely on event discovery, Cache event discovery during production deployment, Dispatch queued notifications after commit, Events and notifications best practices, Implement `HasLocalePreference` on notifiable models, Queue slow notifications, Rely on event discovery, Route notification channels to dedicated queues (+12 more)
+
+### Community 1214 - "Advanced query best practices"
+Cohesion: 0.20
+Nodes (9): Advanced query best practices, Combine related counts with conditional aggregates, Compare `whereHas()` with an `IN` subquery, Consider a correlated subquery for has-many ordering, Create dynamic relationships with a subquery foreign key, Design composite indexes for the query, Measure two simple queries against one complex query, Reuse loaded parent models with `setRelation()` (+1 more)
+
+### Community 1216 - "full-version/resources/js/views/apps/email/EmailLeftSidebarContent.vue"
+Cohesion: 0.22
+Nodes (8): draftEmails, emit, folders, inboxEmails, labels, props, spamEmails, starredEmails
+
+### Community 1217 - "`EmployeeMaster.php` controller"
+Cohesion: 0.33
+Nodes (3): 16. Missing or Unclear Functionality, 2. Controller and Function Inventory, `EmployeeMaster.php` controller
+
+### Community 1218 - "full-version/resources/js/pages/forms/form-wizard-numbered.vue"
+Cohesion: 0.52
+Nodes (5): basic, modernBasic, modernVertical, validation, vertical
+
+### Community 1219 - "ts/views/pages/cards/card-widgets/CardWidgetsTotalEarning.vue"
 Cohesion: 0.33
 Nodes (5): chartOptions, moreList, series, totalEarnings, vuetifyTheme
 
-### Community 1232 - ".github/skills/laravel-best-practices/SKILL.md"
+### Community 1223 - "full-version/resources/js/views/demos/forms/form-wizard/form-wizard-numbered/DemoFormWizardNumberedBasic.vue"
 Cohesion: 0.29
-Nodes (5): Consistency first, Decision rules, How to apply, Laravel best practices, Rule index
+Nodes (5): currentStep, formData, isCPasswordVisible, isPasswordVisible, numberedSteps
+
+### Community 1224 - "Responsive design"
+Cohesion: 0.50
+Nodes (3): Overall best practices, Responsive design, Responsive typography
+
+### Community 1225 - "full-version/resources/js/views/demos/forms/form-wizard/form-wizard-numbered/DemoFormWizardNumberedModernBasic.vue"
+Cohesion: 0.29
+Nodes (5): currentStep, formData, isCPasswordVisible, isPasswordVisible, numberedSteps
+
+### Community 1229 - "full-version/resources/js/views/demos/forms/form-wizard/form-wizard-numbered/DemoFormWizardNumberedModernVertical.vue"
+Cohesion: 0.29
+Nodes (5): currentStep, formData, isCPasswordVisible, isPasswordVisible, numberedSteps
+
+### Community 1231 - "full-version/resources/js/views/demos/forms/form-wizard/form-wizard-numbered/DemoFormWizardNumberedVertical.vue"
+Cohesion: 0.29
+Nodes (5): currentStep, formData, isCPasswordVisible, isPasswordVisible, numberedSteps
+
+### Community 1232 - "Supporting Global Calendar Systems with Temporal"
+Cohesion: 0.33
+Nodes (5): Example Code: Converting and Iterating Calendars, Fallback Strategy, Fallbacks & browser support for Temporal, Strategic Implementation & Best Practices, Supporting Global Calendar Systems with Temporal
 
 ### Community 1233 - "build"
 Cohesion: 0.40
@@ -6881,9 +6953,9 @@ Nodes (5): image, networks, ports, volumes, redis
 Cohesion: 0.70
 Nodes (3): simpleFormValidation, validatingMultipleRules, validationTypes
 
-### Community 1240 - "full-version/resources/js/views/apps/kanban/KanbanCard.vue"
-Cohesion: 0.40
-Nodes (4): emit, moreOptions, props, resolveLabelColor
+### Community 1238 - "messenger-echo.js"
+Cohesion: 0.24
+Nodes (11): laravel-echo@^2.6.3, pusher-js@^8.6.0, laravel-echo, pusher-js, buildEchoConfig(), getCookie(), getXsrfToken(), isLocalHost() (+3 more)
 
 ### Community 1242 - "full-version/resources/js/views/demos/components/progress-linear/DemoProgressLinearBuffering.vue"
 Cohesion: 0.40
@@ -6937,17 +7009,29 @@ Nodes (5): image, networks, ports, volumes, mysql
 Cohesion: 0.40
 Nodes (5): image, networks, ports, volumes, redis
 
-### Community 1257 - "full-version/resources/js/plugins/fake-api/handlers/apps/calendar/index.js"
-Cohesion: 0.32
-Nodes (5): date, db, nextDay, handlerAppsCalendar, genId()
+### Community 1256 - "full-version/resources/js/views/apps/kanban/KanbanCard.vue"
+Cohesion: 0.40
+Nodes (4): emit, moreOptions, props, resolveLabelColor
+
+### Community 1257 - "Illuminate\Support\Facades\Schema"
+Cohesion: 0.02
+Nodes (42): {closure#2}(), {closure#7}(), Form, FormButtonAllocation, Menu, RoleAllocation, ChaitanyaUserSyncService, {closure#1}() (+34 more)
 
 ### Community 1258 - "full-version/resources/ts/@core/components/TablePagination.vue"
 Cohesion: 0.50
 Nodes (4): Emit, emit, Props, updatePage()
 
-### Community 1261 - "isCellChecked"
-Cohesion: 0.46
-Nodes (8): allocationId(), isCellChecked(), isColumnAll(), isColumnSome(), isRowAll(), isRowSome(), presentButtons(), presentForms()
+### Community 1260 - "resources/js/views/apps/kanban/KanbanCard.vue"
+Cohesion: 0.40
+Nodes (4): emit, moreOptions, props, resolveLabelColor
+
+### Community 1261 - "ref_vueuse_core"
+Cohesion: 0.06
+Nodes (17): dropZoneRef, fileData, { open, onChange }, dropZoneRef, fileData, { open, onChange }, dropZoneRef, FileData (+9 more)
+
+### Community 1262 - "Task scheduling best practices"
+Cohesion: 0.25
+Nodes (7): Bound work inside the task, Group shared configuration, Prevent unwanted overlap, Restrict tasks by environment, Run a task on one server, Run eligible commands in the background, Task scheduling best practices
 
 ### Community 1263 - "ts/pages/forms/form-validation.vue"
 Cohesion: 0.70
@@ -7001,25 +7085,17 @@ Nodes (4): Emit, emit, Props, updatePage()
 Cohesion: 0.40
 Nodes (4): Form Layouts + Row Density change — revert pack, Revert everything, Revert only the latest extension, What this change did
 
-### Community 1278 - "Factories and test data"
-Cohesion: 0.40
-Nodes (4): Data providers, Each test makes its own data, Factories and test data, Record construction
-
-### Community 1279 - "Testing best practices"
-Cohesion: 0.40
-Nodes (5): Consistency first, How to apply, Rule index, Testing best practices, What to test
-
 ### Community 1280 - "resources/js/@core/components/TablePagination.vue"
 Cohesion: 0.50
 Nodes (4): emit, pageCount, props, updatePage()
 
-### Community 1285 - "Naming and structure"
-Cohesion: 0.33
-Nodes (5): File layout, Grouping, Naming and structure, Naming tests, Test class and methods
+### Community 1286 - "HTTP client best practices"
+Cohesion: 0.29
+Nodes (6): Fake HTTP requests in tests, Handle errors explicitly, HTTP client best practices, Pool independent requests, Retry only safe operations, Set explicit timeouts
 
-### Community 1287 - "resources/js/views/apps/kanban/KanbanCard.vue"
-Cohesion: 0.40
-Nodes (4): emit, moreOptions, props, resolveLabelColor
+### Community 1287 - "Eloquent best practices"
+Cohesion: 0.22
+Nodes (8): Apply global scopes sparingly, Cast date and time attributes, Define attribute casts, Define precise relationship types, Eloquent best practices, Keep application queries model-aware, Use local scopes for reusable queries, Use `whereBelongsTo()` for relationship queries
 
 ### Community 1289 - "resources/js/views/demos/components/progress-linear/DemoProgressLinearBuffering.vue"
 Cohesion: 0.40
@@ -7065,17 +7141,13 @@ Nodes (3): Child State Based Styling, Fallback strategies, Implementing state-ba
 Cohesion: 0.50
 Nodes (3): Content Based Styling, Fallback strategies, Implementing content-based container styling
 
-### Community 1301 - "Responsive design"
-Cohesion: 0.50
-Nodes (3): Overall best practices, Responsive design, Responsive typography
+### Community 1301 - "resources/js/views/pages/cards/card-widgets/CardWidgetsTotalEarning.vue"
+Cohesion: 0.33
+Nodes (5): chartOptions, moreList, series, totalEarnings, vuetifyTheme
 
 ### Community 1302 - "Form Fields Automatically Fit Contents"
 Cohesion: 0.50
 Nodes (3): Auto-sizing form controls, Fallback strategies, Form Fields Automatically Fit Contents
-
-### Community 1303 - "ts/views/apps/ecommerce/customer/view/CustomerTabSecurity.vue"
-Cohesion: 0.29
-Nodes (6): isConfirmPasswordVisible, isNewPasswordVisible, isTwoFactorDialogOpen, recentDeviceHeader, recentDevices, smsVerificationNumber
 
 ### Community 1304 - "Calculate total foreground time"
 Cohesion: 0.50
@@ -7105,65 +7177,109 @@ Nodes (3): Creating a stagger animation, Fallback strategies, Stagger animations
 Cohesion: 0.50
 Nodes (3): Fallback strategies, Persistent Top Layer UI, Reparenting open top-layer elements
 
-### Community 1311 - "resources/js/views/apps/ecommerce/customer/view/CustomerTabSecurity.vue"
+### Community 1311 - "Convention and style best practices"
 Cohesion: 0.29
-Nodes (6): isConfirmPasswordVisible, isNewPasswordVisible, isTwoFactorDialogOpen, recentDeviceHeader, recentDevices, smsVerificationNumber
+Nodes (6): Convention and style best practices, Follow project naming conventions, Keep presentation code maintainable, Prefer clear, idiomatic syntax, Use utilities when they clarify intent, Write comments that explain why
 
-### Community 1317 - "Factories and test data"
-Cohesion: 0.40
-Nodes (4): Data providers, Each test makes its own data, Factories and test data, Record construction
-
-### Community 1318 - "resources/js/pages/forms/form-wizard-numbered.vue"
-Cohesion: 0.52
-Nodes (5): basic, modernBasic, modernVertical, validation, vertical
-
-### Community 1324 - "applyCell"
-Cohesion: 0.60
-Nodes (5): applyCell(), mutateChecked(), toggleCell(), togglePermissionColumn(), toggleRow()
-
-### Community 1329 - "resources/js/views/demos/forms/form-wizard/form-wizard-numbered/DemoFormWizardNumberedBasic.vue"
+### Community 1312 - "HTTP client best practices"
 Cohesion: 0.29
-Nodes (5): currentStep, formData, isCPasswordVisible, isPasswordVisible, numberedSteps
+Nodes (6): Fake HTTP requests in tests, Handle errors explicitly, HTTP client best practices, Pool independent requests, Retry only safe operations, Set explicit timeouts
 
-### Community 1331 - "resetRoleForm"
-Cohesion: 0.50
-Nodes (5): loadRoleMatrix(), openAddRoleForm(), openEditRoleForm(), openViewRoleForm(), resetRoleForm()
+### Community 1314 - "Right to left"
+Cohesion: 0.25
+Nodes (8): Copy, Direction, Icons, Mixed text, Numbers, Right to left, Scripture and quoted text, Type
 
-### Community 1334 - "resources/js/views/demos/forms/form-wizard/form-wizard-numbered/DemoFormWizardNumberedModernBasic.vue"
+### Community 1317 - "Error handling best practices"
+Cohesion: 0.25
+Nodes (7): Add context to exception classes, Choose where to report and render exceptions, Define JSON rendering for API routes, Error handling best practices, Mark exceptions the handler should not report, Prevent duplicate reports of one exception instance, Throttle high-volume exception reports
+
+### Community 1318 - "Mail best practices"
 Cohesion: 0.29
-Nodes (5): currentStep, formData, isCPasswordVisible, isPasswordVisible, numberedSteps
+Nodes (6): Assert the delivery mode, Dispatch queued mail after commit, Mail best practices, Queue slow mail delivery, Separate content and delivery tests, Use Markdown mailables when they fit
 
-### Community 1337 - "resources/js/views/demos/forms/form-wizard/form-wizard-numbered/DemoFormWizardNumberedModernVertical.vue"
+### Community 1319 - "Task scheduling best practices"
+Cohesion: 0.25
+Nodes (7): Bound work inside the task, Group shared configuration, Prevent unwanted overlap, Restrict tasks by environment, Run a task on one server, Run eligible commands in the background, Task scheduling best practices
+
+### Community 1320 - "Routing and controller best practices"
 Cohesion: 0.29
-Nodes (5): currentStep, formData, isCPasswordVisible, isPasswordVisible, numberedSteps
+Nodes (6): Keep controllers focused on HTTP concerns, Organize controllers around resources, Routing and controller best practices, Scope nested bindings, Use implicit route model binding, Use resource routes for resourceful actions
 
-### Community 1338 - "putExportShape"
-Cohesion: 0.50
-Nodes (4): exportCellValue(), exportRows, putExportShape(), selectedExportRows
+### Community 1321 - ".cursor/skills/laravel-best-practices/SKILL.md"
+Cohesion: 0.25
+Nodes (5): Consistency first, Decision rules, How to apply, Laravel best practices, Rule index
 
-### Community 1340 - "resources/js/views/demos/forms/form-wizard/form-wizard-numbered/DemoFormWizardNumberedVertical.vue"
+### Community 1322 - "Convention and style best practices"
 Cohesion: 0.29
-Nodes (5): currentStep, formData, isCPasswordVisible, isPasswordVisible, numberedSteps
+Nodes (6): Convention and style best practices, Follow project naming conventions, Keep presentation code maintainable, Prefer clear, idiomatic syntax, Use utilities when they clarify intent, Write comments that explain why
 
-### Community 1345 - "2026_11_21_151148_create_patient_admission_tables.php"
+### Community 1323 - "2026_10_11_000001_create_emp_doc_files_table.php"
 Cohesion: 0.29
-Nodes (4): {closure#1}(), {closure#2}(), {closure#3}(), {closure#4}()
+Nodes (3): {closure#1}(), {closure#3}(), {closure#4}()
 
-### Community 1346 - "Supporting Global Calendar Systems with Temporal"
+### Community 1325 - "2026_11_21_003323_add_performance_indexes_to_master_tables.php"
 Cohesion: 0.33
-Nodes (5): Example Code: Converting and Iterating Calendars, Fallback Strategy, Fallbacks & browser support for Temporal, Strategic Implementation & Best Practices, Supporting Global Calendar Systems with Temporal
+Nodes (4): {closure#1}(), {closure#2}(), hasIndex(), 1. Database
 
-### Community 1347 - "database/migrations/0001_01_01_000002_create_jobs_table.php"
+### Community 1326 - "Routing and controller best practices"
+Cohesion: 0.29
+Nodes (6): Keep controllers focused on HTTP concerns, Organize controllers around resources, Routing and controller best practices, Scope nested bindings, Use implicit route model binding, Use resource routes for resourceful actions
+
+### Community 1329 - "Convention and style best practices"
+Cohesion: 0.29
+Nodes (6): Convention and style best practices, Follow project naming conventions, Keep presentation code maintainable, Prefer clear, idiomatic syntax, Use utilities when they clarify intent, Write comments that explain why
+
+### Community 1337 - "Task scheduling best practices"
+Cohesion: 0.25
+Nodes (7): Bound work inside the task, Group shared configuration, Prevent unwanted overlap, Restrict tasks by environment, Run a task on one server, Run eligible commands in the background, Task scheduling best practices
+
+### Community 1338 - "Frontend Performance"
+Cohesion: 0.29
+Nodes (6): Assets, Data & network, Frontend Performance, Known watch items, Measurement, Vue rendering
+
+### Community 1340 - "Configuration best practices"
+Cohesion: 0.33
+Nodes (5): Configuration best practices, Name repeated domain values, Protect production secrets, Read environment variables in configuration files, Use `App::environment()` for environment checks
+
+### Community 1343 - "database/migrations/0001_01_01_000000_create_users_table.php"
 Cohesion: 0.33
 Nodes (3): {closure#1}(), {closure#2}(), {closure#3}()
 
-### Community 1350 - "2026_09_16_001103_drop_indexes_from_center_master_table.php"
+### Community 1345 - "Effects"
+Cohesion: 0.29
+Nodes (7): Dithering, Duotone, Effects, Glyphs, Halftone dots, Implementation, Performance
+
+### Community 1347 - "Visuals"
+Cohesion: 0.29
+Nodes (7): Decide what the visual is, Generate it, Objects for moments, Prompt recipe, Put it on the page, Styles that work, Visuals
+
+### Community 1348 - "starter-kit/resources/js/@core/components/ProductDescriptionEditor.vue"
+Cohesion: 0.40
+Nodes (4): editor, editorRef, emit, props
+
+### Community 1350 - "Collection best practices"
+Cohesion: 0.29
+Nodes (6): Choose between `cursor()` and `lazy()`, Collection best practices, Use `#[CollectedBy]` for custom collection classes, Use higher-order messages for simple operations, Use `lazyById()` when updating records while iterating, Use `toQuery()` for bulk operations on collections
+
+### Community 1353 - "typescript-version/starter-kit/database/migrations/0001_01_01_000000_create_users_table.php"
 Cohesion: 0.33
 Nodes (3): {closure#1}(), {closure#2}(), {closure#3}()
 
-### Community 1352 - "2026_11_21_003323_add_performance_indexes_to_master_tables.php"
-Cohesion: 0.40
-Nodes (3): {closure#1}(), {closure#2}(), hasIndex()
+### Community 1354 - "resources/js/views/apps/ecommerce/customer/view/CustomerBioPanel.vue"
+Cohesion: 0.33
+Nodes (4): customerData, isUpgradePlanDialogVisible, isUserInfoEditDialogVisible, props
+
+### Community 1359 - "Task scheduling best practices"
+Cohesion: 0.25
+Nodes (7): Bound work inside the task, Group shared configuration, Prevent unwanted overlap, Restrict tasks by environment, Run a task on one server, Run eligible commands in the background, Task scheduling best practices
+
+### Community 1361 - "Collection best practices"
+Cohesion: 0.29
+Nodes (6): Choose between `cursor()` and `lazy()`, Collection best practices, Use `#[CollectedBy]` for custom collection classes, Use higher-order messages for simple operations, Use `lazyById()` when updating records while iterating, Use `toQuery()` for bulk operations on collections
+
+### Community 1362 - "full-version/resources/js/@core/components/Notifications.vue"
+Cohesion: 0.38
+Nodes (6): emit, isAllMarkRead, markAllReadOrUnread(), props, toggleReadUnread(), totalUnseenNotifications
 
 ### Community 1364 - "Frontend Testing"
 Cohesion: 0.33
@@ -7204,10 +7320,6 @@ Nodes (3): emit, props, updatePage()
 ### Community 1374 - "full-version/resources/js/layouts/blank.vue"
 Cohesion: 0.50
 Nodes (3): { injectSkinClasses }, isFallbackStateActive, refLoadingIndicator
-
-### Community 1377 - "Testing best practices"
-Cohesion: 0.40
-Nodes (5): Consistency first, How to apply, Rule index, Testing best practices, What to test
 
 ### Community 1378 - "full-version/resources/js/views/demos/components/dialog/DemoDialogScrollable.vue"
 Cohesion: 0.50
@@ -7445,14 +7557,6 @@ Nodes (3): emit, props, updateSelectedOption()
 Cohesion: 0.50
 Nodes (3): { injectSkinClasses }, isFallbackStateActive, refLoadingIndicator
 
-### Community 1447 - "Factories and test data"
-Cohesion: 0.40
-Nodes (4): Data providers, Each test makes its own data, Factories and test data, Record construction
-
-### Community 1450 - "exportTimestamp"
-Cohesion: 0.67
-Nodes (3): exportTimestamp(), exportToExcel(), exportToPdf()
-
 ### Community 1453 - "resources/js/views/demos/components/dialog/DemoDialogScrollable.vue"
 Cohesion: 0.50
 Nodes (3): countryList, isDialogVisible, selectedCountry
@@ -7582,60 +7686,132 @@ Cohesion: 0.67
 Nodes (3): resolutions, postcss, @tiptap/core
 
 ### Community 1616 - "overrides"
-Cohesion: 0.67
-Nodes (3): overrides, postcss, @tiptap/core
-
-### Community 1617 - "Testing best practices"
-Cohesion: 0.40
-Nodes (5): Consistency first, How to apply, Rule index, Testing best practices, What to test
+Cohesion: 0.06
+Nodes (31): brace-expansion, brace-expansion, overrides, brace-expansion@5, colord, fast-uri, follow-redirects, @intlify/core-base (+23 more)
 
 ### Community 1623 - "resources/js/@core/components/app-form-elements/AppSelect.vue"
 Cohesion: 0.33
 Nodes (5): attrs, elementId, label, props, sortedItems
 
-### Community 1629 - "javascript-version/starter-kit/database/migrations/0001_01_01_000000_create_users_table.php"
-Cohesion: 0.33
-Nodes (3): {closure#1}(), {closure#2}(), {closure#3}()
+### Community 2036 - "interface"
+Cohesion: 0.40
+Nodes (4): interface, default_prompt, display_name, short_description
 
-### Community 2023 - "javascript-version/starter-kit/database/migrations/0001_01_01_000002_create_jobs_table.php"
-Cohesion: 0.33
-Nodes (3): {closure#1}(), {closure#2}(), {closure#3}()
-
-### Community 2032 - "applyLinkedSelection"
+### Community 2042 - "5. Message lifecycle"
 Cohesion: 0.50
-Nodes (4): applyDesignationCLFlag(), applyLinkedSelection(), onCenterChange(), onDesignationChange()
+Nodes (4): 5.1 Send, 5.2 Edit, delete and replies, 5.3 Read receipts and typing, 5. Message lifecycle
 
-### Community 2033 - "isContractLocked"
+### Community 2423 - "starter-kit/resources/js/@core/components/TiptapEditor.vue"
+Cohesion: 0.40
+Nodes (4): editor, editorRef, emit, props
+
+### Community 2547 - "Validation and forms best practices"
+Cohesion: 0.29
+Nodes (6): Add cross-field validation after base rules, Express conditional rules clearly, Extract validation when it improves the boundary, Prefer readable rule syntax, Use only the validated data you intend, Validation and forms best practices
+
+### Community 2548 - "Collection best practices"
+Cohesion: 0.29
+Nodes (6): Choose between `cursor()` and `lazy()`, Collection best practices, Use `#[CollectedBy]` for custom collection classes, Use higher-order messages for simple operations, Use `lazyById()` when updating records while iterating, Use `toQuery()` for bulk operations on collections
+
+### Community 2552 - "full-version/resources/ts/@core/components/ProductDescriptionEditor.vue"
+Cohesion: 0.40
+Nodes (4): editor, editorRef, emit, props
+
+### Community 2555 - "starter-kit/resources/ts/@core/components/ProductDescriptionEditor.vue"
+Cohesion: 0.40
+Nodes (4): editor, editorRef, emit, props
+
+### Community 2559 - "starter-kit/resources/ts/@core/components/TiptapEditor.vue"
+Cohesion: 0.40
+Nodes (4): editor, editorRef, emit, props
+
+### Community 2567 - "Validation and forms best practices"
+Cohesion: 0.29
+Nodes (6): Add cross-field validation after base rules, Express conditional rules clearly, Extract validation when it improves the boundary, Prefer readable rule syntax, Use only the validated data you intend, Validation and forms best practices
+
+### Community 2579 - "4. Native Overlays: Dialogs and Popovers"
+Cohesion: 0.50
+Nodes (4): 4. Native Overlays: Dialogs and Popovers, Code Example, Guidelines, Native UI Overlay & Disclosure Matrix
+
+### Community 2585 - ".opencode/skills/laravel-best-practices/SKILL.md"
+Cohesion: 0.06
+Nodes (28): Choose between `cursor()` and `lazy()`, Collection best practices, Use `#[CollectedBy]` for custom collection classes, Use higher-order messages for simple operations, Use `lazyById()` when updating records while iterating, Use `toQuery()` for bulk operations on collections, Configuration best practices, Name repeated domain values (+20 more)
+
+### Community 2586 - "HTTP client best practices"
+Cohesion: 0.29
+Nodes (6): Fake HTTP requests in tests, Handle errors explicitly, HTTP client best practices, Pool independent requests, Retry only safe operations, Set explicit timeouts
+
+### Community 2587 - "Routing and controller best practices"
+Cohesion: 0.29
+Nodes (6): Keep controllers focused on HTTP concerns, Organize controllers around resources, Routing and controller best practices, Scope nested bindings, Use implicit route model binding, Use resource routes for resourceful actions
+
+### Community 2590 - "resources/js/pages/forms/form-wizard-numbered.vue"
+Cohesion: 0.52
+Nodes (5): basic, modernBasic, modernVertical, validation, vertical
+
+### Community 2591 - "resources/js/views/demos/forms/form-wizard/form-wizard-numbered/DemoFormWizardNumberedBasic.vue"
+Cohesion: 0.29
+Nodes (5): currentStep, formData, isCPasswordVisible, isPasswordVisible, numberedSteps
+
+### Community 2592 - "resources/js/views/demos/forms/form-wizard/form-wizard-numbered/DemoFormWizardNumberedModernBasic.vue"
+Cohesion: 0.29
+Nodes (5): currentStep, formData, isCPasswordVisible, isPasswordVisible, numberedSteps
+
+### Community 2596 - "resources/js/views/demos/forms/form-wizard/form-wizard-numbered/DemoFormWizardNumberedModernVertical.vue"
+Cohesion: 0.29
+Nodes (5): currentStep, formData, isCPasswordVisible, isPasswordVisible, numberedSteps
+
+### Community 2597 - "resources/js/views/demos/forms/form-wizard/form-wizard-numbered/DemoFormWizardNumberedVertical.vue"
+Cohesion: 0.29
+Nodes (5): currentStep, formData, isCPasswordVisible, isPasswordVisible, numberedSteps
+
+### Community 2606 - "1. Fundamental Semantics and Validation"
 Cohesion: 0.67
-Nodes (4): contractRowClass(), isContractLocked(), isContractUnlocked(), openRemarkPopup()
+Nodes (3): 1. Fundamental Semantics and Validation, Code Example, Guidelines
 
-### Community 2037 - "exportTimestamp"
+### Community 2607 - "2. Content Grouping and Attribution"
 Cohesion: 0.67
-Nodes (3): exportTimestamp(), exportToExcel(), exportToPdf()
+Nodes (3): 2. Content Grouping and Attribution, Code Example, Guidelines
 
-### Community 2055 - "resources/js/views/apps/user/view/UserBioPanel.vue"
-Cohesion: 0.33
-Nodes (4): isUpgradePlanDialogVisible, isUserInfoEditDialogVisible, props, standardPlan
+### Community 2610 - "5. Disclosures: Details and Summary"
+Cohesion: 0.67
+Nodes (3): 5. Disclosures: Details and Summary, Code Example, Guidelines
+
+### Community 2611 - "6. Focus Boundaries and Visibility"
+Cohesion: 0.67
+Nodes (3): 6. Focus Boundaries and Visibility, Code Example, Guidelines
+
+### Community 2612 - "8. Native Media Elements"
+Cohesion: 0.67
+Nodes (3): 8. Native Media Elements, Code Example, Guidelines
+
+### Community 2614 - "Registration and Lifecycle"
+Cohesion: 0.67
+Nodes (3): Controlling cross-origin tool exposure with `exposedTo`, Lifecycle Handling with `AbortController`, Registration and Lifecycle
+
+### Community 2616 - "In-Page Agents and Testing (`getTools` and `executeTool`)"
+Cohesion: 0.67
+Nodes (3): Discovering available tools with `getTools()`, In-Page Agents and Testing (`getTools` and `executeTool`), Invoking tools with `executeTool()`
 
 ## Knowledge Gaps
 - **20 isolated node(s):** `php`, `document-worker`, `stylelint-config-idiomatic-order`, `stylelint-config-standard-scss`, `@stylistic/stylelint-config` (+15 more)
-  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 14808 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
-- **1274 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 15564 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+- **1295 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `useToast()` connect `useToast` to `emp-extra-work.vue`, `leave.vue`, `dischargesummary.vue`, `emp-details.vue`, `company.vue`, `roles.vue`, `journalvoucher.vue`, `receiptpaymentmode.vue`, `resources/js/@core/components/TheCustomizer.vue`, `bank.vue`, `center.vue`, `medicinemaster.vue`, `salarymaster.vue`, `supplier.vue`, `cashinhand.vue`, `emp-salary-master.vue`, `purchase.vue`, `emp-leave-details.vue`, `useUserFilterOptions.js`, `dctreference.vue`, `designation.vue`, `item.vue`, `vehicle.vue`, `voucher.vue`, `emp-attendance.vue`, `emp-other-deduction.vue`, `emp-separation.vue`, `empadvancereturnvoucher.vue`, `salary-remarks.vue`, `sweetalert2`, `advscheduling.vue`, `agency.vue`, `location.vue`, `sweetalert2`, `city.vue`, `contacttype.vue`, `country.vue`, `doctor.vue`, `doctype.vue`, `users.vue`, `educationtype.vue`, `grade.vue`, `forms.vue`, `holiday.vue`, `itemcategory.vue`, `menus.vue`, `medicinecategory.vue`, `medicinetype.vue`, `patientexpenses.vue`, `referenceby.vue`, `relation.vue`, `state.vue`, `buttons.vue`, `titleprefix.vue`, `voucherparticular.vue`, `useAuthStore`, `vouchertype.vue`, `details.vue`, `issue.vue`, `request.vue`, `return.vue`, `admission.vue`, `receipt.vue`, `monthly-salary.vue`, `useToast.js`?**
-  _High betweenness centrality (0.097) - this node is a cross-community bridge._
+- **Why does `useToast()` connect `useToast` to `holiday.vue`, `journalvoucher.vue`, `dischargesummary.vue`, `resources/js/@core/components/TheCustomizer.vue`, `emp-extra-work.vue`, `useUserFilterOptions.js`, `center.vue`, `emp-details.vue`, `roles.vue`, `usePrecognitiveValidation.js`, `patientexpenses.vue`, `agency.vue`, `monthly-salary.vue`, `bank.vue`, `medicinemaster.vue`, `salarymaster.vue`, `supplier.vue`, `$api`, `emp-salary-master.vue`, `purchase.vue`, `advscheduling.vue`, `emp-leave-details.vue`, `stores/messenger.js`, `useUserFilterOptions.js`, `dctreference.vue`, `designation.vue`, `item.vue`, `vehicle.vue`, `voucher.vue`, `emp-attendance.vue`, `emp-other-deduction.vue`, `emp-separation.vue`, `empadvancereturnvoucher.vue`, `salary-remarks.vue`, `sweetalert2`, `location.vue`, `return.vue`, `company.vue`, `city.vue`, `sweetalert2`, `contacttype.vue`, `country.vue`, `doctype.vue`, `educationtype.vue`, `grade.vue`, `itemcategory.vue`, `medicinecategory.vue`, `medicinetype.vue`, `referenceby.vue`, `relation.vue`, `state.vue`, `titleprefix.vue`, `voucherparticular.vue`, `vouchertype.vue`, `Messenger / Ticket Platform — Architecture Audit (Phase 1)`, `users.vue`, `request.vue`, `details.vue`, `admission.vue`, `receipt.vue`, `doctor.vue`, `department.vue`?**
+  _High betweenness centrality (0.175) - this node is a cross-community bridge._
 - **What connects `php`, `document-worker`, `stylelint-config-idiomatic-order` to the rest of the system?**
   _20 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `Illuminate\Database\Eloquent\Relations\BelongsTo` be split into smaller, more focused modules?**
-  _Cohesion score 0.011838449833172789 - nodes in this community are weakly interconnected._
-- **Why does `CimhTableList` connect `Controller` to `Illuminate\Http\JsonResponse`, `Performance Audit Report`, `Performance Optimization Standards`, `App\Http\Controllers\Controller`, `MySQL Database Standards`, `.create`, `Employee Module Migration Test Report`, `Employee Module Migration Analysis`, `Project Audit Report`, `Laravel Database Design Standards`, `41. OPENCODE SKILLS, MCP SERVERS AND PROJECT ARCHITECTURE`, `EmpMaster`, `.tmp-status-probe.php`, `useToast`, `Laravel API Development Standards`, `CompanyMaster`, `Frontend Performance`, `Project Architecture Documentation`?**
-  _High betweenness centrality (0.096) - this node is a cross-community bridge._
-- **Should `Illuminate\Http\JsonResponse` be split into smaller, more focused modules?**
-  _Cohesion score 0.015228231683927887 - nodes in this community are weakly interconnected._
-- **Should `User` be split into smaller, more focused modules?**
-  _Cohesion score 0.014566395663956639 - nodes in this community are weakly interconnected._
-- **Should `App\Models\User` be split into smaller, more focused modules?**
-  _Cohesion score 0.07327001356852103 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.012614036821130981 - nodes in this community are weakly interconnected._
+- **Why does `AIService` connect `AIService` to `AiRagPipelineTest`, `AiCacheVersion`, `Messenger / Ticket Platform — Architecture Audit (Phase 1)`?**
+  _High betweenness centrality (0.152) - this node is a cross-community bridge._
+- **Should `Illuminate\Foundation\Http\FormRequest` be split into smaller, more focused modules?**
+  _Cohesion score 0.029787234042553193 - nodes in this community are weakly interconnected._
+- **Why does `6. Integration strategy (design only, not implemented)` connect `Messenger / Ticket Platform — Architecture Audit (Phase 1)` to `AIService`, `useToast`?**
+  _High betweenness centrality (0.152) - this node is a cross-community bridge._
+- **Should `AIService` be split into smaller, more focused modules?**
+  _Cohesion score 0.0394255520932123 - nodes in this community are weakly interconnected._

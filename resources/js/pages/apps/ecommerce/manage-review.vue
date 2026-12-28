@@ -12,7 +12,7 @@ const selectedRows = ref([])
 const {
   data: ReviewData,
   execute: fetchReviews,
-} = await useApi(createUrl('/apps/ecommerce/reviews', {
+} = useApi(createUrl('/apps/ecommerce/reviews', {
   query: {
     q: searchQuery,
     status: selectedStatus,
@@ -23,8 +23,8 @@ const {
   },
 }))
 
-const reviews = computed(() => ReviewData.value.reviews)
-const totalReviews = computed(() => ReviewData.value.total)
+const reviews = computed(() => ReviewData.value?.reviews ?? [])
+const totalReviews = computed(() => ReviewData.value?.total ?? 0)
 
 const updateOptions = options => {
   sortBy.value = options.sortBy[0]?.key
@@ -445,7 +445,7 @@ const reviewStatChartConfig = {
               <VBtn
                 prepend-icon="tabler-upload"
                 variant="tonal"
-                color="default"
+                color="success"
               >
                 Export
               </VBtn>

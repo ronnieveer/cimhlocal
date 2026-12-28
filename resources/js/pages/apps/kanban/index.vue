@@ -4,7 +4,7 @@ import KanbanBoardComp from '@/views/apps/kanban/KanbanBoard.vue'
 const {
   data: kanban,
   execute: refetchKanban,
-} = await useApi('/apps/kanban')
+} = useApi('/apps/kanban')
 
 const addNewBoard = async newBoardName => {
   await $api('/apps/kanban/board/add', {

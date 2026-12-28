@@ -1,5 +1,6 @@
 <script setup>
 import { useToast } from '@/composables/useToast'
+import { formatTableCellText } from '@/utils/textCase'
 import Swal from 'sweetalert2'
 
 definePage({
@@ -389,19 +390,19 @@ const goBackToList = () => {
         </template>
 
         <template #cell-patientName="{ row }">
-          {{ row.titlePrefix }} {{ row.firstName }} {{ row.middleName }} {{ row.surname }}
+          {{ formatTableCellText(`${row.titlePrefix ?? ''} ${row.firstName ?? ''} ${row.middleName ?? ''} ${row.surname ?? ''}`.trim()) }}
         </template>
 
         <template #cell-centerName="{ row }">
-          {{ row.center?.centerName ?? '' }}
+          {{ formatTableCellText(row.center?.centerName ?? '') }}
         </template>
 
         <template #cell-relativeName="{ row }">
-          {{ row.familyDetails?.[0]?.personName ?? '' }}
+          {{ formatTableCellText(row.familyDetails?.[0]?.personName ?? '') }}
         </template>
 
         <template #cell-relationName="{ row }">
-          {{ row.familyDetails?.[0]?.relation?.relationName ?? '' }}
+          {{ formatTableCellText(row.familyDetails?.[0]?.relation?.relationName ?? '') }}
         </template>
 
         <template #cell-contactNos="{ row }">

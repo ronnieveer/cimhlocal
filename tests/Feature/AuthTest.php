@@ -8,7 +8,9 @@ use App\Models\User;
 use App\Models\UserCenterAccess;
 use Database\Seeders\CenterSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Storage;
 use Tests\TestCase;
 
 class AuthTest extends TestCase
@@ -484,5 +486,52 @@ class AuthTest extends TestCase
             'module' => 'AUTH',
             'entity_id' => $target,
         ]);
+    }
+
+    public function test_user_can_upload_and_remove_their_avatar(): void
+    {
+        Storage::fake('public');
+
+        $user = $this->adminUser();
+        $this->actingAs($user);
+
+        $response = $this->post('/api/auth/avatar', [
+            'avatar' => UploadedFile::fake()->image('avatar.png', 64, 64),
+        ]);
+
+        $response->assertOk()->assertJsonStructure(['user' => ['id', 'avatar_url']]);
+
+        $user->refresh();
+        $path = $user->avatar_path;
+
+        $this->assertNotNull($path);
+        Storage::disk('public')->assertExists($path);
+
+        $avatarUrl = $response->json('user.avatar_url');
+        $this->assertNotNull($avatarUrl);
+        $this->get($avatarUrl)->assertOk();
+
+        $this->deleteJson('/api/auth/avatar')
+            ->assertOk()
+            ->assertJsonPath('user.avatar_url', null);
+
+        $this->assertNull($user->fresh()->avatar_path);
+        Storage::disk('public')->assertMissing($path);
+    }
+
+    public function test_avatar_upload_rejects_non_image_files(): void
+    {
+        Storage::fake('public');
+
+        $this->actingAs($this->adminUser());
+
+        $this->postJson('/api/auth/avatar', [
+            'avatar' => UploadedFile::fake()->create('document.pdf', 10, 'application/pdf'),
+        ])->assertStatus(422)->assertJsonValidationErrors('avatar');
+    }
+
+    public function test_avatar_upload_requires_authentication(): void
+    {
+        $this->postJson('/api/auth/avatar', [])->assertStatus(401);
     }
 }

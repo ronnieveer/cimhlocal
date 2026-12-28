@@ -56,16 +56,22 @@ class CimhTableFilterFactory
         $defaultOp = $definition['op'] ?? null;
 
         if ($type === 'text' && is_array($columns) && $columns) {
-            return fn (Builder $q, mixed $value) => self::applyMultiText(
-                $q, $columns, $value, request($opParam, $defaultOp ?? 'contains'),
-            );
+            return function (Builder $q, mixed $value) use ($columns, $opParam, $defaultOp) {
+                $values = is_array($value) ? array_values($value) : [$value];
+                $requestedOps = request($opParam, $defaultOp ?? 'contains');
+                $ops = is_array($requestedOps) ? array_values($requestedOps) : [$requestedOps];
+
+                foreach ($values as $index => $item) {
+                    self::applyMultiText($q, $columns, $item, $ops[$index] ?? $ops[0] ?? 'contains');
+                }
+            };
         }
 
         return match ($type) {
-            'text' => fn (Builder $q, mixed $value) => self::applyText(
+            'text' => fn (Builder $q, mixed $value) => self::applyTextMulti(
                 $q, $column, $value, request($opParam, $defaultOp ?? 'contains'),
             ),
-            'number' => fn (Builder $q, mixed $value) => self::applyNumber(
+            'number' => fn (Builder $q, mixed $value) => self::applyNumberMulti(
                 $q, $column, $value, request($opParam, $defaultOp ?? 'equals'), request($toParam),
             ),
             'exact' => fn (Builder $q, mixed $value) => $q->where($column, (int) $value),
@@ -73,8 +79,20 @@ class CimhTableFilterFactory
                 $column,
                 is_array($value) ? array_map('intval', $value) : [(int) $value],
             ),
-            'dateFrom' => fn (Builder $q, mixed $value) => $q->where($column, '>=', $value),
-            'dateTo' => fn (Builder $q, mixed $value) => $q->where($column, '<=', $value.' 23:59:59'),
+            'dateFrom' => function (Builder $q, mixed $value) use ($column) {
+                foreach ((array) $value as $item) {
+                    if ($item !== null && $item !== '') {
+                        $q->where($column, '>=', $item);
+                    }
+                }
+            },
+            'dateTo' => function (Builder $q, mixed $value) use ($column) {
+                foreach ((array) $value as $item) {
+                    if ($item !== null && $item !== '') {
+                        $q->where($column, '<=', $item.' 23:59:59');
+                    }
+                }
+            },
             'relation' => fn (Builder $q, mixed $value) => self::applyRelation(
                 $q,
                 (string) $definition['relation'],
@@ -93,6 +111,20 @@ class CimhTableFilterFactory
         $q->whereHas($relation, function (Builder $rq) use ($column, $value, $op) {
             self::applyText($rq, $column, $value, $op);
         });
+    }
+
+    /**
+     * Apply one or more Excel-like text conditions to a column (ANDed).
+     */
+    public static function applyTextMulti(Builder $q, string $column, mixed $value, mixed $op): void
+    {
+        $values = is_array($value) ? array_values($value) : [$value];
+        $ops = is_array($op) ? array_values($op) : [$op];
+
+        foreach ($values as $index => $item) {
+            $itemOp = $ops[$index] ?? $ops[0] ?? 'contains';
+            self::applyText($q, $column, $item, is_string($itemOp) ? $itemOp : 'contains');
+        }
     }
 
     /**
@@ -156,6 +188,22 @@ class CimhTableFilterFactory
                 }
             }
         });
+    }
+
+    /**
+     * Apply one or more numeric conditions to a column (ANDed).
+     */
+    public static function applyNumberMulti(Builder $q, string $column, mixed $value, mixed $op, mixed $to = null): void
+    {
+        $values = is_array($value) ? array_values($value) : [$value];
+        $ops = is_array($op) ? array_values($op) : [$op];
+        $tos = is_array($to) ? array_values($to) : [$to];
+
+        foreach ($values as $index => $item) {
+            $itemOp = $ops[$index] ?? $ops[0] ?? 'equals';
+            $itemTo = $tos[$index] ?? (is_array($to) ? null : $to);
+            self::applyNumber($q, $column, $item, is_string($itemOp) ? $itemOp : 'equals', $itemTo);
+        }
     }
 
     public static function applyNumber(Builder $q, string $column, mixed $value, ?string $op, mixed $to = null): void

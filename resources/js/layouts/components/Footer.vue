@@ -5,12 +5,11 @@ const route = useRoute()
 // original template footer. Only /myapp uses the branded footer.
 const isTemplatePreview = computed(() => route.path.startsWith('/build/'))
 
-const developedBy = import.meta.env.VITE_DEVELOPED_BY || 'ZENEXT'
+const developedBy = import.meta.env.VITE_DEVELOPED_BY || 'Tejlo'
+const developedByUrl = 'https://tejlo.com'
 
 // Always the current year - evaluated at render time, never hardcoded.
 const currentYear = new Date().getFullYear()
-
-// All footer links are inert placeholders ('#') - no external destinations.
 
 // 👉 Original template footer links (only rendered under /build)
 const templateFooterLinks = [
@@ -71,7 +70,9 @@ const templateFooterLinks = [
         class="mx-1"
       />
       By <a
-        href="#"
+        :href="developedByUrl"
+        target="_blank"
+        rel="noopener noreferrer"
         class="text-primary ms-1"
       >{{ developedBy }}</a>
     </span>

@@ -99,7 +99,7 @@ const updateOptions = options => {
   orderBy.value = options.sortBy[0]?.order
 }
 
-const { data: referralData } = await useApi(createUrl('/apps/ecommerce/referrals', {
+const { data: referralData } = useApi(createUrl('/apps/ecommerce/referrals', {
   query: {
     page,
     itemsPerPage,
@@ -117,8 +117,8 @@ const resolveAvatarbg = status => {
     return { color: 'success' }
 }
 
-const referrals = computed(() => referralData.value.referrals)
-const totalReferrals = computed(() => referralData.value.total)
+const referrals = computed(() => referralData.value?.referrals ?? [])
+const totalReferrals = computed(() => referralData.value?.total ?? 0)
 
 const resolveStatus = status => {
   if (status === 'Rejected')
@@ -289,7 +289,7 @@ const resolveStatus = status => {
                   />
                   <VBtn
                     prepend-icon="tabler-upload"
-                    color="default"
+                    color="success"
                     variant="tonal"
                   >
                     Export

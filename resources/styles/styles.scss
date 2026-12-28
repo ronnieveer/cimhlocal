@@ -32,7 +32,12 @@
 // Scoped to .cimh-table--borderless (the contract grid). Date fields elsewhere in
 // the app keep the glyph and the space it occupies.
 .cimh-table--borderless input[type='date'] {
-  padding-inline-end: 0;
+  // Beats the long :not() selector in cimh-form-layout.scss. A small left inset
+  // keeps the date from sitting flush against the column edge; the 12px size
+  // lets dd/mm/yyyy fit that inset inside the 7rem field without clipping.
+  padding-inline-start: 6px !important;
+  padding-inline-end: 0 !important;
+  font-size: 12px !important;
 }
 
 .cimh-table--borderless input[type='date']::-webkit-calendar-picker-indicator {
@@ -48,19 +53,12 @@
   padding: 0;
 }
 
-// The contract grid holds six date boxes on one row, and every one of them is
-// always exactly 7.5rem (120px). Both min- and max- are pinned so the table layout
-// can never squeeze a date box on a narrow card - the grid gives up its remark width
-// first instead.
-//
-// 120px is well clear of the ~74px dd/mm/yyyy value in the app font, and it scales
-// with the font because it is rem-based. Rem-based, so the box scales with the font
-// the same way the text does.
-//
-// The overridable cap in emp-details.vue keeps the same value.
+// Contract date boxes only: allow the field to shrink down to 2rem while capping
+// it at 7rem, so the date columns stay compact and the surplus width goes to the
+// remark column.
 .cimh-table--borderless .v-text-field:has(input[type='date']) {
-  min-inline-size: 7.5rem;
-  max-inline-size: 7.5rem;
+  min-inline-size: 2rem;
+  max-inline-size: 7rem;
 }
 
 // ---------------------------------------------------------------------------
@@ -73,11 +71,11 @@
 // out of every other table in the app.
 // ---------------------------------------------------------------------------
 
-// Year dropdown: the value plus the select chevron. min- AND max- are both set so
-// the table layout can neither squeeze it nor let it claim the surplus width.
+// Year dropdown: fill the 7rem column like the date fields so "1 Yr" / "2 Yrs"
+// and the select chevron read clearly without crowding.
 .cimh-table--borderless .contract-year-field {
-  min-inline-size: 5rem;
-  max-inline-size: 5rem;
+  min-inline-size: 2rem;
+  max-inline-size: 7rem;
 }
 
 // Is Incr and Is Cnt switches: 2px of breathing room from the left edge of the
@@ -85,29 +83,56 @@
 // VSwitch's root is a display:grid box whose inner .v-selection-control is
 // flex:1 0, so a margin on the element does not reliably move the visible track.
 // Cell padding shifts whatever is in the cell by exactly 2px. These cells are
-// sized to max-content so they hug the switch, which is why they no longer need
-// text-align:center - centring would cancel the padding back out again.
+// narrow and left-aligned, so text-align:center would cancel the padding out.
 .cimh-table--borderless > tbody > tr > td.contract-switch-cell {
   padding-inline-start: 2px;
 }
 
-// Remark: the only flexible column, and the last data column before Actions.
+// Remark: the only flexible column, so it absorbs the surplus left by the
+// compact fixed-width date/input columns.
 .cimh-table--borderless .contract-remark-cell {
-  min-inline-size: 5rem;
-  inline-size: 100%;
+  min-inline-size: 6rem;
+  inline-size: auto;
+  max-inline-size: none;
+  overflow: hidden;
 }
 
 .cimh-table--borderless .contract-remark-field {
-  min-inline-size: 5rem;
+  min-inline-size: 0;
   inline-size: 100%;
+  max-inline-size: 100%;
   cursor: pointer;
 }
 
-// An <input> carries an intrinsic width from its default size attribute (~190px
-// here). Left alone it stops the column shrinking when the card is narrower than
-// that, which is what forces a horizontal scrollbar.
-.cimh-table--borderless .contract-remark-field input {
+// An <input>/textarea carries an intrinsic width from its default size. Left
+// alone it stops the column shrinking and can overlap adjacent fixed columns.
+.cimh-table--borderless .contract-remark-field input,
+.cimh-table--borderless .contract-remark-field textarea,
+.cimh-table--borderless .contract-remark-field .v-field__input {
   min-inline-size: 0;
+  inline-size: 100%;
+  box-sizing: border-box;
+}
+
+// Is Incr: a checkbox or N/A only, so it needs far less room than the date inputs.
+.cimh-table--borderless > thead > tr > th.contract-increment-cell,
+.cimh-table--borderless > tbody > tr > td.contract-increment-cell {
+  inline-size: 3.5rem;
+  min-inline-size: 3.5rem;
+  max-inline-size: 3.5rem;
+}
+
+// Is Cnt: keep the switch inside its own narrow column so it never overlaps Remarks.
+.cimh-table--borderless .contract-iscnt-cell {
+  min-inline-size: 4.5rem;
+  max-inline-size: 4.5rem;
+  inline-size: 4.5rem;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.cimh-table--borderless .contract-iscnt-cell .v-switch {
+  max-inline-size: 100%;
 }
 
 // Actions: the shared .cimh-table__actions-cell reserves 120px for the usual two
@@ -128,14 +153,13 @@
   padding-inline-end: 3px;
 }
 
-// Every column except Remark and Actions is sized to its own content. Without
-// this, auto layout spreads the surplus across all of them and the fixed date
-// boxes end up floating in much wider cells - the gap between fields measured
-// ~24px instead of the 3px above. max-content takes each fixed column out of the
-// surplus calculation, leaving all of it to Remark.
-.cimh-table--borderless > thead > tr > th:not(.contract-remark-cell):not(.contract-actions-cell),
-.cimh-table--borderless > tbody > tr > td:not(.contract-remark-cell):not(.contract-actions-cell) {
-  inline-size: max-content;
+// Date and input columns are pinned to 7rem, matching the capped date fields,
+// so they stay compact instead of spreading the table's surplus width. Remark
+// is the only flexible column and takes whatever width remains.
+.cimh-table--borderless > thead > tr > th:not(.contract-remark-cell):not(.contract-actions-cell):not(.contract-increment-cell):not(.contract-iscnt-cell),
+.cimh-table--borderless > tbody > tr > td:not(.contract-remark-cell):not(.contract-actions-cell):not(.contract-increment-cell):not(.contract-iscnt-cell) {
+  inline-size: 7rem;
+  max-inline-size: 7rem;
 }
 
 // Read-only / editing state of a contract row, driven by explicit row classes so

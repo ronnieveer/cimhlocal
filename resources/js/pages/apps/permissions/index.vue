@@ -61,7 +61,7 @@ const colors = {
   },
 }
 
-const { data: permissionsData } = await useApi(createUrl('/apps/permissions', {
+const { data: permissionsData } = useApi(createUrl('/apps/permissions', {
   query: {
     q: search,
     itemsPerPage,
@@ -71,8 +71,8 @@ const { data: permissionsData } = await useApi(createUrl('/apps/permissions', {
   },
 }))
 
-const permissions = computed(() => permissionsData.value.permissions)
-const totalPermissions = computed(() => permissionsData.value.totalPermissions)
+const permissions = computed(() => permissionsData.value?.permissions ?? [])
+const totalPermissions = computed(() => permissionsData.value?.totalPermissions ?? 0)
 
 const editPermission = name => {
   isPermissionDialogVisible.value = true

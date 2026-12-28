@@ -43,6 +43,15 @@ watch(
   { immediate: true },
 )
 
+// User preference: hide vertical cell separators when table cell borders are off.
+watch(
+  () => authStore.tableCellBorders,
+  show => {
+    document.documentElement.classList.toggle('cimh-table-no-cell-borders', !show)
+  },
+  { immediate: true },
+)
+
 // Personal form layout also lives on <html>: every input, select, textarea and
 // label picks it up without any per-page wiring. Independent of row density.
 const FORM_LAYOUT_CLASSES = ['default', 'compact', 'medium'].map(value => `cimh-form-layout-${value}`)

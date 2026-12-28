@@ -7,6 +7,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\HasOne;
 
 class EmpMaster extends Model
 {
@@ -90,6 +91,13 @@ class EmpMaster extends Model
     public function workDetails(): HasMany
     {
         return $this->hasMany(EmpWorkDetail::class, 'empID', 'empID');
+    }
+
+    public function activeWorkDetail(): HasOne
+    {
+        return $this->hasOne(EmpWorkDetail::class, 'empID', 'empID')
+            ->where('status', self::STATUS_ACTIVE)
+            ->latest('empWorkDetailID');
     }
 
     public function pfDetails(): HasMany

@@ -21,8 +21,6 @@
 //   })
 // ============================================================================
 
-import Swal from 'sweetalert2'
-
 import { $api } from '@/utils/api'
 import { useAuthStore } from '@/stores/auth'
 import { useToast } from '@/composables/useToast'
@@ -30,6 +28,7 @@ import { useCimhTable } from '@/composables/useCimhTable'
 import { useTableFilters } from '@/composables/useTableFilters'
 import { useTablePreferences } from '@/composables/useTablePreferences'
 import { useReportExport } from '@/composables/useReportExport'
+import { formatTableCellText } from '@/utils/textCase'
 
 const STATUS_OPTIONS = [
   { title: 'Active', value: 'active' },
@@ -56,6 +55,7 @@ export const useDataTable = (options = {}) => {
     searchMode,
     localSearchKeys = [],
     chunkSize,
+    fetchFn,
     columns = [],
     filters: filterConfig = [],
     searchPlaceholder = 'Search',
@@ -128,6 +128,7 @@ export const useDataTable = (options = {}) => {
     searchMode,
     localSearchKeys,
     chunkSize,
+    fetchFn,
     serverParams: () => ({
       ...statusServerParams(),
       ...columnFilters.serverParams(),
@@ -345,26 +346,19 @@ export const useDataTable = (options = {}) => {
   const columnByKey = computed(() =>
     Object.fromEntries(allHeaders.value.map(column => [column.key, column])))
 
-  const capitalFirstName = name => {
-    if (!name)
-      return ''
-
-    return name.charAt(0).toUpperCase() + name.slice(1)
-  }
-
   const cellText = (row, key) => {
     const column = columnByKey.value[key]
 
     if (column?.value)
-      return column.value(row)
+      return formatTableCellText(column.value(row))
 
     if (key === 'status')
       return Number(row.status) === 1 ? 'Active' : 'Inactive'
 
     if (key === 'modifiedBy')
-      return capitalFirstName(row.modified_by?.user_name)
+      return formatTableCellText(row.modified_by?.user_name) || ''
 
-    return row[key] ?? ''
+    return formatTableCellText(row[key] ?? '')
   }
 
   const exportCellValue = customExportCellValue ?? ((row, key) => cellText(row, key))
@@ -410,10 +404,9 @@ export const useDataTable = (options = {}) => {
     const noun = bulkDeleteNoun ?? 'record'
     const base = deleteEndpoint ?? endpoint
 
-    const { isConfirmed } = await Swal.fire({
+    const { isConfirmed } = await (await import('sweetalert2')).default.fire({
       zIndex: 100000,
       title: 'Are you sure?',
-      text: `Delete ${ids.length} selected ${noun}(s)?`,
       icon: 'warning',
       showCancelButton: true,
       confirmButtonColor: '#ffffff',
@@ -446,7 +439,7 @@ export const useDataTable = (options = {}) => {
     statusFilter.value = status ? defaultStatus : 'all'
   }
 
-  const filterLabel = key => columnFilters.byKey[key]?.label ?? key
+  const filterLabel = key => columnFilters.configOf?.(key)?.label ?? columnFilters.byKey[key]?.label ?? key
 
   const filterChipText = key => {
     const entry = columnFilters.byKey[key]

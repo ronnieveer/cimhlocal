@@ -1,6 +1,7 @@
 <script setup>
 import { usePrecognitiveValidation } from '@/composables/usePrecognitiveValidation'
 import { useToast } from '@/composables/useToast'
+import { formatTableCellText } from '@/utils/textCase'
 import Swal from 'sweetalert2'
 
 definePage({
@@ -375,13 +376,13 @@ const deleteCenter = async center => {
 
         <template #cell-location="{ row }">
           <div class="text-truncate">
-            {{ row.location?.locationName ?? '—' }}
+            {{ formatTableCellText(row.location?.locationName ?? '—') }}
           </div>
         </template>
 
         <template #cell-centerAddr="{ row }">
           <div class="cimh-table__cell-wrap-3">
-            {{ row.centerAddr ?? '—' }}
+            {{ formatTableCellText(row.centerAddr ?? '—') }}
           </div>
         </template>
 

@@ -91,3 +91,29 @@ public/mockServiceWorker.js
 # Playwright CLI output (may contain credentials)
 .playwright-cli/
 opencode.json
+
+# Local backup/temp/debug artifacts
+/db backup/
+*.bak
+*.sql
+tmp*.json
+login_resp.json
+build-error.txt
+cj*.txt
+check_*.py
+do-build.ps1
+dump-address-block.ps1
+group-chat*.png
+messenger-*.png
+test-artifacts/
+AI CHAT prompt.txt
+New Text Document.txt
+.qdrant-initialized
+
+.opencode/revert/
+
+
+.tmp-status-probe.php
+llen('queues
+/graphify-out/cache/
+

@@ -18,7 +18,7 @@ defineEmits(['open'])
       </VBtn>
     </template>
 
-    <span>Ask Zenext AI</span>
+    <span>Ask Tejlo AI</span>
   </VTooltip>
 </template>
 

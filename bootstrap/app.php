@@ -6,6 +6,7 @@ use App\Http\Middleware\DatabaseReachability;
 use App\Http\Middleware\EnsureIdempotency;
 use App\Http\Middleware\EnsureUserIsActive;
 use App\Http\Middleware\HandleInlinePrecognitiveRequests;
+use App\Http\Middleware\RedisFailoverMiddleware;
 use App\Http\Middleware\SecurityHeaders;
 use App\Support\DatabaseFailure;
 use Illuminate\Auth\Middleware\Authorize;
@@ -18,9 +19,16 @@ return Application::configure(basePath: dirname(__DIR__))
         web: __DIR__.'/../routes/web.php',
         api: __DIR__.'/../routes/api.php',
         commands: __DIR__.'/../routes/console.php',
+        channels: __DIR__.'/../routes/channels.php',
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
+        // Added by EnvKit so shared (public) URLs keep the https scheme and
+        // public host. Trusts loopback only (the tunnel/Octane proxy); remove to opt out.
+        $middleware->trustProxies(at: ['127.0.0.1', '::1', '::ffff:127.0.0.1']);
+        // If Redis-backed session/cache is unhealthy (circuit open), fail over before session starts.
+        $middleware->prepend(RedisFailoverMiddleware::class);
+
         // When the database is unreachable, respond with the friendly 503 page
         // immediately (within ~300ms) instead of letting every middleware
         // (session read/write/gc) attempt a MySQL connection that takes

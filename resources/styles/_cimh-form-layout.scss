@@ -26,27 +26,27 @@
 
 $form-layouts: (
   compact: (
-    font-size: 12px,
+    font-size: 0.75rem,
     line-height: 16px,
     height: 28px,
     padding-x: 5px,
     padding-y: 2px,
     native-padding-y: 4px,
     icon-size: 16px,
-    message-font-size: 11px,
-    heading-font-size: 14px,
+    message-font-size: 0.6875rem,
+    heading-font-size: 0.875rem,
     menu-item-height: 36px,
   ),
   medium: (
-    font-size: 15px,
+    font-size: 0.9375rem,
     line-height: 20px,
     height: 32px,
     padding-x: 7px,
     padding-y: 4px,
     native-padding-y: 5px,
     icon-size: 20px,
-    message-font-size: 13px,
-    heading-font-size: 17px,
+    message-font-size: 0.8125rem,
+    heading-font-size: 1.0625rem,
     menu-item-height: 40px,
   ),
 );

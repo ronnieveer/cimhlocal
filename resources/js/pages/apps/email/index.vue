@@ -27,7 +27,7 @@ const selectedEmails = ref([])
 const {
   data: emailData,
   execute: fetchEmails,
-} = await useApi(createUrl('/apps/email', {
+} = useApi(createUrl('/apps/email', {
   query: {
     q,
     filter: () => 'filter' in route.params ? route.params.filter : undefined,
@@ -35,8 +35,8 @@ const {
   },
 }))
 
-const emails = computed(() => emailData.value.emails)
-const emailsMeta = computed(() => emailData.value.emailsMeta)
+const emails = computed(() => emailData.value?.emails ?? [])
+const emailsMeta = computed(() => emailData.value?.emailsMeta ?? [])
 
 const toggleSelectedEmail = emailId => {
   const emailIndex = selectedEmails.value.indexOf(emailId)

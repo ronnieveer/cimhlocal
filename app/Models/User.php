@@ -23,6 +23,7 @@ class User extends Authenticatable
     protected $fillable = [
         'name',
         'email',
+        'avatar_path',
         'password',
         'user_name',
         'status',
@@ -39,6 +40,10 @@ class User extends Authenticatable
     protected $hidden = [
         'password',
         'remember_token',
+    ];
+
+    protected $appends = [
+        'avatar_url',
     ];
 
     /**
@@ -94,5 +99,16 @@ class User extends Authenticatable
     public function aiDownloads(): HasMany
     {
         return $this->hasMany(AiDownload::class);
+    }
+
+    public function getAvatarUrlAttribute(): ?string
+    {
+        if (! $this->avatar_path) {
+            return null;
+        }
+
+        $version = $this->updated_at?->getTimestamp();
+
+        return route('api.users.avatar', ['user' => $this->id, 'v' => $version]);
     }
 }

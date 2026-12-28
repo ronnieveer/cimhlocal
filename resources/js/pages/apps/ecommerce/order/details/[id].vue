@@ -6,9 +6,12 @@ import product24 from '@images/ecommerce-images/product-24.png'
 
 const orderData = ref()
 const route = useRoute('apps-ecommerce-order-details-id')
-const { data } = await useApi(`/apps/ecommerce/orders/${ route.params.id }`)
-if (data.value)
+const { data } = useApi(`/apps/ecommerce/orders/${ route.params.id }`)
+
+watchEffect(() => {
   orderData.value = data.value
+})
+
 const isConfirmDialogVisible = ref(false)
 const isUserInfoEditDialogVisible = ref(false)
 const isEditAddressDialogVisible = ref(false)

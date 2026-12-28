@@ -4,6 +4,7 @@ namespace App\Models;
 
 use App\Traits\Auditable;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class ReceiptPaymentModeMaster extends Model
 {
@@ -28,5 +29,10 @@ class ReceiptPaymentModeMaster extends Model
     protected function casts(): array
     {
         return ['status' => 'integer', 'version' => 'integer', 'createdDateTime' => 'datetime', 'modifiedDateTime' => 'datetime'];
+    }
+
+    public function modifiedBy(): BelongsTo
+    {
+        return $this->belongsTo(User::class, 'modifiedUser', 'id');
     }
 }

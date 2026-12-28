@@ -72,10 +72,27 @@ return [
             ],
         ],
 
-        'redis' => [
+        // Raw Redis store - used as primary by resilient stores. No fallback.
+        'redis_raw' => [
             'driver' => 'redis',
             'connection' => env('REDIS_CACHE_CONNECTION', 'cache'),
             'lock_connection' => env('REDIS_CACHE_LOCK_CONNECTION', 'default'),
+        ],
+
+        // Redis store made resilient via the custom driver.
+        'redis' => [
+            'driver' => 'resilient_redis',
+            'connection' => env('REDIS_CACHE_CONNECTION', 'cache'),
+            'primary' => 'redis_raw',
+            'fallback' => env('REDIS_FALLBACK_CACHE_STORE', 'database'),
+        ],
+
+        // Resilient Redis cache: uses Redis when healthy, falls back to database cache (or configured store) on Redis failure.
+        'resilient' => [
+            'driver' => 'resilient_redis',
+            'connection' => env('REDIS_CACHE_CONNECTION', 'cache'),
+            'primary' => 'redis_raw',
+            'fallback' => env('REDIS_FALLBACK_CACHE_STORE', 'database'),
         ],
 
         'dynamodb' => [
@@ -94,6 +111,7 @@ return [
         'failover' => [
             'driver' => 'failover',
             'stores' => [
+                env('CACHE_FAILOVER_PRIMARY', 'redis'),
                 'database',
                 'array',
             ],

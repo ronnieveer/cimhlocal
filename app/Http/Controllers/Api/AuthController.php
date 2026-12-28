@@ -2,18 +2,28 @@
 
 namespace App\Http\Controllers\Api;
 
+use App\Events\Messenger\UserProfileUpdated;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\LoginRequest;
 use App\Http\Requests\UpdateUiSettingsRequest;
 use App\Models\Center;
+use App\Models\MessengerConversation;
+use App\Models\MessengerParticipant;
 use App\Models\User;
 use App\Models\UserCenterAccess;
 use App\Services\ActivityLogger;
 use App\Services\AppSettings;
+use App\Services\Messenger\MessengerConversationService;
 use App\Services\PermissionService;
+use Illuminate\Auth\Events\PasswordReset;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Password;
+use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Str;
+use Illuminate\Validation\Rules\Password as PasswordRule;
 
 class AuthController extends Controller
 {
@@ -178,6 +188,116 @@ class AuthController extends Controller
         return response()->json(['message' => 'Logged out.']);
     }
 
+    public function forgotPassword(Request $request): JsonResponse
+    {
+        $validated = $request->validate([
+            'email' => ['required', 'string', 'email'],
+        ]);
+
+        $user = User::query()->where('email', $validated['email'])->first();
+
+        if ($user && (int) $user->status === 1) {
+            Password::sendResetLink([
+                'email' => $validated['email'],
+            ]);
+        }
+
+        ActivityLogger::record(
+            action: 'PASSWORD_RESET_LINK_REQUESTED',
+            module: 'AUTH',
+            entityType: 'user',
+            description: 'Password reset link requested',
+        );
+
+        // Always return a generic response to avoid account enumeration.
+        return response()->json([
+            'message' => 'If that email address is in our system, we have sent a password reset link.',
+        ]);
+    }
+
+    public function resetPassword(Request $request): JsonResponse
+    {
+        $validated = $request->validate([
+            'token' => ['required', 'string'],
+            'email' => ['required', 'string', 'email'],
+            'password' => ['required', 'string', 'confirmed', PasswordRule::min(8)],
+        ]);
+
+        $targetUser = User::query()->where('email', $validated['email'])->first();
+
+        if (! $targetUser || (int) $targetUser->status !== 1) {
+            return response()->json([
+                'message' => 'This password reset link is invalid or expired.',
+            ], 422);
+        }
+
+        $status = Password::reset(
+            [
+                'email' => $validated['email'],
+                'password' => $validated['password'],
+                'password_confirmation' => $request->input('password_confirmation'),
+                'token' => $validated['token'],
+            ],
+            function (User $user, string $password): void {
+                $user->forceFill([
+                    'password' => Hash::make($password),
+                    'remember_token' => Str::random(60),
+                ])->save();
+
+                event(new PasswordReset($user));
+
+                ActivityLogger::record(
+                    action: 'PASSWORD_RESET',
+                    module: 'AUTH',
+                    userId: $user->id,
+                    entityType: 'user',
+                    entityId: $user->id,
+                    description: 'Password reset via email link',
+                );
+            },
+        );
+
+        if ($status !== Password::PASSWORD_RESET) {
+            return response()->json([
+                'message' => __($status),
+            ], 422);
+        }
+
+        return response()->json([
+            'message' => __($status),
+        ]);
+    }
+
+    public function changePassword(Request $request): JsonResponse
+    {
+        $validated = $request->validate([
+            'current_password' => ['required', 'string', 'current_password'],
+            'password' => ['required', 'string', 'confirmed', PasswordRule::min(8), 'different:current_password'],
+        ]);
+
+        $user = $request->user();
+
+        $user->forceFill([
+            'password' => Hash::make($validated['password']),
+            'remember_token' => Str::random(60),
+        ])->save();
+
+        $request->session()->regenerate();
+
+        ActivityLogger::record(
+            action: 'PASSWORD_CHANGED',
+            module: 'AUTH',
+            userId: $user->id,
+            entityType: 'user',
+            entityId: $user->id,
+            description: 'Password changed from account settings',
+        );
+
+        return response()->json([
+            'message' => 'Password changed successfully.',
+        ]);
+    }
+
     public function me(Request $request): JsonResponse
     {
         $user = $request->user();
@@ -190,6 +310,111 @@ class AuthController extends Controller
             'userAbilityRules' => $access['rules'],
             'uiSettings' => $this->uiSettings($user),
         ]);
+    }
+
+    public function uploadAvatar(Request $request): JsonResponse
+    {
+        $request->validate([
+            'avatar' => ['required', 'file', 'image', 'mimes:jpg,jpeg,png,webp,gif', 'max:5120'],
+        ]);
+
+        $user = $request->user();
+        $file = $request->file('avatar');
+
+        $oldPath = $user->avatar_path;
+        $path = $file->store('avatars/users/'.$user->id, 'public');
+
+        $user->forceFill(['avatar_path' => $path])->save();
+
+        if ($oldPath && $oldPath !== $path) {
+            Storage::disk('public')->delete($oldPath);
+        }
+
+        $fresh = $user->fresh();
+        $this->broadcastUserProfileUpdated($fresh);
+
+        return response()->json([
+            'user' => $this->userPayload($fresh, $request),
+        ]);
+    }
+
+    public function deleteAvatar(Request $request): JsonResponse
+    {
+        $user = $request->user();
+        $oldPath = $user->avatar_path;
+
+        $user->forceFill(['avatar_path' => null])->save();
+
+        if ($oldPath) {
+            Storage::disk('public')->delete($oldPath);
+        }
+
+        $fresh = $user->fresh();
+        $this->broadcastUserProfileUpdated($fresh);
+
+        return response()->json([
+            'user' => $this->userPayload($fresh, $request),
+        ]);
+    }
+
+    public function userAvatar(Request $request, User $user)
+    {
+        abort_unless($request->user(), 403);
+
+        if (! $user->avatar_path || ! Storage::disk('public')->exists($user->avatar_path)) {
+            abort(404);
+        }
+
+        return Storage::disk('public')->response($user->avatar_path, basename($user->avatar_path), [
+            'Cache-Control' => 'private, max-age=3600',
+        ]);
+    }
+
+    private function broadcastUserProfileUpdated(User $user): void
+    {
+        $recipientIds = MessengerParticipant::query()
+            ->where('messenger_participants.app_user_id', $user->id)
+            ->where('messenger_participants.status', MessengerParticipant::STATUS_ACTIVE)
+            ->whereHas('conversation', fn ($query) => $query->where('status', MessengerConversation::STATUS_ACTIVE))
+            ->join('messenger_participants as others', function ($join): void {
+                $join->on('others.conversation_id', '=', 'messenger_participants.conversation_id')
+                    ->where('others.status', '=', MessengerParticipant::STATUS_ACTIVE);
+            })
+            ->pluck('others.app_user_id')
+            ->map(fn ($id) => (int) $id)
+            ->push((int) $user->id)
+            ->unique()
+            ->values()
+            ->all();
+
+        if ($recipientIds === []) {
+            return;
+        }
+
+        $payload = [
+            'id' => $user->id,
+            'name' => $user->name,
+            'user_name' => $user->user_name,
+            'avatar_url' => $user->avatar_url,
+        ];
+
+        broadcast(new UserProfileUpdated($recipientIds, $payload))->toOthers();
+
+        // Also refresh conversation list payloads for active conversations where this user appears.
+        $conversationIds = MessengerParticipant::query()
+            ->where('app_user_id', $user->id)
+            ->where('status', MessengerParticipant::STATUS_ACTIVE)
+            ->pluck('conversation_id');
+
+        if ($conversationIds->isNotEmpty()) {
+            $service = app(MessengerConversationService::class);
+            $conversations = MessengerConversation::query()
+                ->whereIn('id', $conversationIds)
+                ->get();
+            foreach ($conversations as $conversation) {
+                $service->broadcastUpdate($conversation, 'profile');
+            }
+        }
     }
 
     /**
@@ -212,6 +437,10 @@ class AuthController extends Controller
             $values['form_layout'] = $validated['formLayout'];
         }
 
+        if (array_key_exists('tableCellBorders', $validated)) {
+            $values['table_cell_borders'] = (bool) $validated['tableCellBorders'];
+        }
+
         if ($values !== []) {
             $user->forceFill($values)->save();
         }
@@ -223,21 +452,24 @@ class AuthController extends Controller
      * UI preferences for the current user: the global table-text setting plus
      * the user's personal table density and form layout. Presentation-only.
      *
-     * @return array{wrapTableText: bool, tableRowDensity: string, formLayout: string}
+     * @return array{wrapTableText: bool, employeeNameDetail: string, tableRowDensity: string, formLayout: string, tableCellBorders: bool}
      */
     private function uiSettings(User $user): array
     {
         $density = $user->table_row_density;
         $formLayout = $user->form_layout;
+        $appSettings = app(AppSettings::class);
 
         return [
-            'wrapTableText' => app(AppSettings::class)->wrapTableText(),
+            'wrapTableText' => $appSettings->wrapTableText(),
+            'employeeNameDetail' => $appSettings->employeeNameDetail(),
             'tableRowDensity' => in_array($density, UpdateUiSettingsRequest::TABLE_ROW_DENSITIES, true)
                 ? $density
                 : 'default',
             'formLayout' => in_array($formLayout, UpdateUiSettingsRequest::FORM_LAYOUTS, true)
                 ? $formLayout
                 : 'default',
+            'tableCellBorders' => $user->table_cell_borders === null ? true : (bool) $user->table_cell_borders,
         ];
     }
 
@@ -320,6 +552,7 @@ class AuthController extends Controller
             'name' => $user->name,
             'email' => $user->email,
             'user_name' => $user->user_name,
+            'avatar_url' => $user->avatar_url ?? null,
             'status' => (int) $user->status,
             'role_id' => $user->role_id,
             'role_name' => $user->role?->userRoleName,

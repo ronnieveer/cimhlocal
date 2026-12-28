@@ -17,6 +17,8 @@ return [
 
     'admin_email' => env('AUTH_ADMIN_EMAIL', 'admin@demo.com'),
 
+    'admin_password' => env('AUTH_ADMIN_PASSWORD'),
+
     'demo_email' => env('AUTH_DOCTOR_EMAIL', 'doctor@demo.com'),
 
     /*

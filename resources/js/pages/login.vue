@@ -1,20 +1,11 @@
 <!-- ❗Errors in the form are set on line 60 -->
 <script setup>
 import { VForm } from 'vuetify/components/VForm'
-import { useGenerateImageVariant } from '@core/composable/useGenerateImageVariant'
-import authV2LoginIllustrationBorderedDark from '@images/pages/auth-v2-login-illustration-bordered-dark.png'
-import authV2LoginIllustrationBorderedLight from '@images/pages/auth-v2-login-illustration-bordered-light.png'
-import authV2LoginIllustrationDark from '@images/pages/auth-v2-login-illustration-dark.png'
-import authV2LoginIllustrationLight from '@images/pages/auth-v2-login-illustration-light.png'
-import authV2MaskDark from '@images/pages/misc-mask-dark.png'
-import authV2MaskLight from '@images/pages/misc-mask-light.png'
+import ChaitanyaNetwork from '@/components/ChaitanyaNetwork.vue'
 import { VNodeRenderer } from '@layouts/components/VNodeRenderer'
 import { themeConfig } from '@themeConfig'
 import { useAuthStore } from '@/stores/auth'
 import { usePrecognitiveValidation } from '@/composables/usePrecognitiveValidation'
-
-const authThemeImg = useGenerateImageVariant(authV2LoginIllustrationLight, authV2LoginIllustrationDark, authV2LoginIllustrationBorderedLight, authV2LoginIllustrationBorderedDark, true)
-const authThemeMask = useGenerateImageVariant(authV2MaskLight, authV2MaskDark)
 
 definePage({
   meta: {
@@ -146,26 +137,13 @@ const onSubmit = () => {
       md="8"
       class="d-none d-md-flex"
     >
-      <div class="position-relative bg-background w-100 me-0">
+      <div class="position-relative auth-network-panel w-100 me-0">
         <div
           class="d-flex align-center justify-center w-100 h-100"
-          style="padding-inline: 6.25rem;"
+          style="padding-inline: 2.5rem;"
         >
-          <VImg
-            max-width="613"
-            aspect-ratio="0.89"
-            :src="authThemeImg"
-            class="auth-illustration mt-16 mb-2"
-          />
+          <ChaitanyaNetwork />
         </div>
-
-        <img
-          class="auth-footer-mask"
-          :src="authThemeMask"
-          alt="auth-footer-mask"
-          height="280"
-          width="100"
-        >
       </div>
     </VCol>
 
@@ -256,4 +234,19 @@ const onSubmit = () => {
 
 <style lang="scss">
 @use "@core-scss/template/pages/page-auth";
+
+.auth-network-panel {
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse 70% 55% at 50% 42%, rgba(var(--v-theme-primary), 0.22) 0%, rgba(var(--v-theme-info), 0.1) 38%, transparent 72%),
+    linear-gradient(155deg, rgba(var(--v-theme-primary), 0.1) 0%, transparent 58%),
+    rgb(var(--v-theme-background));
+}
+
+.v-theme--light .auth-network-panel {
+  background:
+    radial-gradient(ellipse 70% 55% at 50% 42%, rgba(var(--v-theme-primary), 0.16) 0%, rgba(var(--v-theme-info), 0.08) 38%, transparent 72%),
+    linear-gradient(155deg, rgba(var(--v-theme-primary), 0.1) 0%, rgba(var(--v-theme-info), 0.05) 55%, transparent 100%),
+    rgb(var(--v-theme-grey-100));
+}
 </style>

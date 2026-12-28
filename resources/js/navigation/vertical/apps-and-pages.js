@@ -71,6 +71,7 @@ export default [
     icon: { icon: 'tabler-message-circle-2' },
     to: 'apps-chat',
   },
+
   {
     title: 'Calendar',
     icon: { icon: 'tabler-calendar' },

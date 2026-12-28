@@ -17,7 +17,7 @@ const usersList = useUserFilterOptions()
 const columns = [
   { title: '#', key: '__select', sortable: false },
   { title: 'ID', key: 'agencyID', width: '7%', class: 'cimh-table__cell-fixed' },
-  { title: 'Agency', key: 'agencyName' },
+  { title: 'Agency Name', key: 'agencyName' },
   { title: 'City', key: 'city', width: 130 },
   { title: 'Contact Person', key: 'contactPersonName', width: 160 },
   { title: 'Status', key: 'status', align: 'center', width: 110, class: 'cimh-table__status-cell', minWidth: '100px', maxWidth: '130px' },
@@ -56,9 +56,11 @@ const { refresh } = table
 
 const viewMode = ref('list')
 const isSavingAgency = ref(false)
+const isLoadingAgency = ref(false)
+const deletingAgencyId = ref(null)
 const agencyBeingEdited = ref(null)
 
-const agencyFormModel = ref({
+const createEmptyAgencyForm = () => ({
   agencyName: '',
   agencyAddress: '',
   city: '',
@@ -76,6 +78,8 @@ const agencyFormModel = ref({
   adharno: '',
   status: 1,
 })
+
+const agencyFormModel = ref(createEmptyAgencyForm())
 
 const {
   errors: precogErrors,
@@ -109,7 +113,18 @@ const agencyChangedFields = computed(() => {
 
 const isAgencyDirty = computed(() => agencyChangedFields.value.length > 0)
 
-const normalizeForCompare = value => (value === null || value === '' ? null : value)
+const normalizeForCompare = value => {
+  if (value === null || value === undefined || value === '')
+    return null
+
+  if (typeof value === 'string')
+    return value.trim()
+
+  if (typeof value === 'boolean')
+    return value ? 1 : 0
+
+  return value
+}
 
 const editableAgencyFields = [
   'agencyName',
@@ -133,7 +148,11 @@ const editableAgencyFields = [
 const agencySnapshotOf = record => {
   const snapshot = {}
 
-  editableAgencyFields.forEach(field => { snapshot[field] = record[field] })
+  editableAgencyFields.forEach(field => {
+    const value = record?.[field]
+
+    snapshot[field] = typeof value === 'number' ? value : (value ?? '')
+  })
 
   return snapshot
 }
@@ -147,24 +166,7 @@ const fireErrorAlert = text => toastError(text)
 const { confirmLeave } = useUnsavedChangesGuard()
 
 const resetAgencyForm = () => {
-  agencyFormModel.value = {
-    agencyName: '',
-    agencyAddress: '',
-    city: '',
-    pincode: '',
-    contactPersonName: '',
-    contactPersonDesignation: '',
-    contactPersonPhone1: '',
-    contactPersonPhone2: '',
-    contactPersonEmail: '',
-    bankName: '',
-    branchname: '',
-    accno: '',
-    ifsccode: '',
-    panno: '',
-    adharno: '',
-    status: 1,
-  }
+  agencyFormModel.value = createEmptyAgencyForm()
 }
 
 const openAddAgencyForm = () => {
@@ -177,6 +179,10 @@ const openAddAgencyForm = () => {
 }
 
 const openEditAgencyForm = async agency => {
+  if (isLoadingAgency.value)
+    return
+
+  isLoadingAgency.value = true
   try {
     const { agency: fresh } = await $api(`/agencies/${agency.agencyID}`)
 
@@ -184,15 +190,15 @@ const openEditAgencyForm = async agency => {
     agencyFormModel.value = agencySnapshotOf(fresh)
     agencyOriginal.value = agencySnapshotOf(fresh)
     agencyVersion.value = fresh.version
+    agencySubmitKey.value = crypto.randomUUID?.() ?? `f-${Date.now()}-${Math.random()}`
+    viewMode.value = 'form'
   }
   catch {
     fireErrorAlert('Unable to load the record. Please try again.')
-
-    return
   }
-
-  agencySubmitKey.value = crypto.randomUUID?.() ?? `f-${Date.now()}-${Math.random()}`
-  viewMode.value = 'form'
+  finally {
+    isLoadingAgency.value = false
+  }
 }
 
 const closeAgencyForm = async () => {
@@ -203,6 +209,8 @@ const closeAgencyForm = async () => {
       return
   }
 
+  cancelPrecog()
+  clearPrecogErrors()
   viewMode.value = 'list'
   agencySubmitKey.value = ''
 }
@@ -220,14 +228,25 @@ const handleAgencyConflict = async latest => {
     cancelButtonColor: '#ffffff',
   })
 
-  if (isConfirmed && latest) {
-    agencyBeingEdited.value = latest
-    agencyFormModel.value = agencySnapshotOf(latest)
-    agencyOriginal.value = agencySnapshotOf(latest)
-    agencyVersion.value = latest.version
-    agencySubmitKey.value = crypto.randomUUID?.() ?? `f-${Date.now()}-${Math.random()}`
-    fireSuccessAlert('Loaded the latest version of the record.')
+  if (!isConfirmed)
+    return { reloaded: false }
+
+  if (!latest) {
+    fireErrorAlert('Unable to load the latest version of this record. Please refresh and try again.')
+
+    return { reloaded: false, error: true }
   }
+
+  cancelPrecog()
+  clearPrecogErrors()
+  agencyBeingEdited.value = latest
+  agencyFormModel.value = agencySnapshotOf(latest)
+  agencyOriginal.value = agencySnapshotOf(latest)
+  agencyVersion.value = latest.version
+  agencySubmitKey.value = crypto.randomUUID?.() ?? `f-${Date.now()}-${Math.random()}`
+  fireSuccessAlert('Loaded the latest version of the record.')
+
+  return { reloaded: true }
 }
 
 const saveAgency = async () => {
@@ -240,7 +259,10 @@ const saveAgency = async () => {
     return
   }
 
-  const { valid } = await agencyFormRef.value?.validate()
+  if (!agencyFormRef.value)
+    return
+
+  const { valid } = await agencyFormRef.value.validate()
 
   if (!valid)
     return
@@ -290,6 +312,9 @@ const saveAgency = async () => {
 }
 
 const deleteAgency = async agency => {
+  if (deletingAgencyId.value === agency.agencyID)
+    return
+
   const { isConfirmed } = await Swal.fire({
     zIndex: 100000,
     title: 'Are you sure?',
@@ -304,6 +329,7 @@ const deleteAgency = async agency => {
   if (!isConfirmed)
     return
 
+  deletingAgencyId.value = agency.agencyID
   try {
     await $api(`/agencies/${agency.agencyID}`, { method: 'DELETE' })
     fireSuccessAlert('Record deleted successfully.')
@@ -312,16 +338,14 @@ const deleteAgency = async agency => {
   catch (err) {
     fireErrorAlert(err?.response?._data?.message || 'Unable to delete agency.')
   }
+  finally {
+    deletingAgencyId.value = null
+  }
 }
 </script>
 
 <template>
   <div>
-    <PageTitle
-      v-if="viewMode === 'form'"
-      :title="agencyBeingEdited ? 'Edit Agency' : 'Add Agency'"
-    />
-
     <!-- List view -->
     <VRow v-if="viewMode === 'list'">
       <VCol cols="12">
@@ -394,7 +418,7 @@ const deleteAgency = async agency => {
                 rounded
               >
                 <VIcon
-                  icon="tabler-building-store"
+                  icon="tabler-briefcase"
                   size="24"
                 />
               </VAvatar>
@@ -436,7 +460,7 @@ const deleteAgency = async agency => {
                     placeholder="e.g. Port Blair Travels"
                     autocomplete="off"
                     density="comfortable"
-                    :rules="[requiredValidator, alphaSpaceValidator]"
+                    :rules="[requiredValidator, nameWithPunctuationValidator]"
                     @update:model-value="validatePrecog('agencyName')"
                     @blur="validatePrecog('agencyName', { immediate: true })"
                   />
@@ -484,7 +508,7 @@ const deleteAgency = async agency => {
                     placeholder="e.g. Ramesh Kumar"
                     autocomplete="off"
                     density="comfortable"
-                    :rules="[requiredValidator, alphaSpaceValidator]"
+                    :rules="[requiredValidator, nameWithPunctuationValidator]"
                     @update:model-value="validatePrecog('contactPersonName')"
                     @blur="validatePrecog('contactPersonName', { immediate: true })"
                   />
@@ -501,7 +525,7 @@ const deleteAgency = async agency => {
                     placeholder="e.g. Sales Manager"
                     autocomplete="off"
                     density="comfortable"
-                    :rules="[requiredValidator, alphaSpaceValidator]"
+                    :rules="[requiredValidator, nameWithPunctuationValidator]"
                     @update:model-value="validatePrecog('contactPersonDesignation')"
                     @blur="validatePrecog('contactPersonDesignation', { immediate: true })"
                   />
@@ -516,9 +540,11 @@ const deleteAgency = async agency => {
                     :error-messages="precogErrors.contactPersonPhone1"
                     label="Contact Person Phone 1"
                     placeholder="e.g. 94342009301"
+                    type="tel"
+                    inputmode="tel"
                     autocomplete="off"
                     density="comfortable"
-                    :rules="[integerValidator]"
+                    :rules="[phoneValidator]"
                     @update:model-value="validatePrecog('contactPersonPhone1')"
                     @blur="validatePrecog('contactPersonPhone1', { immediate: true })"
                   />
@@ -533,9 +559,11 @@ const deleteAgency = async agency => {
                     :error-messages="precogErrors.contactPersonPhone2"
                     label="Contact Person Phone 2"
                     placeholder="e.g. 03192-233449"
+                    type="tel"
+                    inputmode="tel"
                     autocomplete="off"
                     density="comfortable"
-                    :rules="[integerValidator]"
+                    :rules="[phoneValidator]"
                     @update:model-value="validatePrecog('contactPersonPhone2')"
                     @blur="validatePrecog('contactPersonPhone2', { immediate: true })"
                   />
@@ -566,12 +594,13 @@ const deleteAgency = async agency => {
                     v-model="agencyFormModel.pincode"
                     :error-messages="precogErrors.pincode"
                     label="Pincode"
-                    type="number"
-                    min="100000"
-                    max="999999"
+                    type="text"
+                    inputmode="numeric"
+                    maxlength="6"
                     placeholder="e.g. 744101"
+                    autocomplete="off"
                     density="comfortable"
-                    :rules="[integerValidator]"
+                    :rules="[pincodeValidator]"
                     @update:model-value="validatePrecog('pincode')"
                     @blur="validatePrecog('pincode', { immediate: true })"
                   />
@@ -619,7 +648,10 @@ const deleteAgency = async agency => {
                     label="Account Number"
                     placeholder="Bank account number"
                     autocomplete="off"
+                    inputmode="numeric"
+                    maxlength="18"
                     density="comfortable"
+                    :rules="[bankAccountValidator]"
                     @update:model-value="validatePrecog('accno')"
                     @blur="validatePrecog('accno', { immediate: true })"
                   />
@@ -635,8 +667,11 @@ const deleteAgency = async agency => {
                     label="IFSC Code"
                     placeholder="e.g. SBIN0001234"
                     autocomplete="off"
+                    maxlength="11"
+                    autocapitalize="characters"
                     density="comfortable"
-                    @update:model-value="validatePrecog('ifsccode')"
+                    :rules="[ifscValidator]"
+                    @update:model-value="agencyFormModel.ifsccode = String($event || '').toUpperCase(); validatePrecog('ifsccode')"
                     @blur="validatePrecog('ifsccode', { immediate: true })"
                   />
                 </VCol>
@@ -651,8 +686,11 @@ const deleteAgency = async agency => {
                     label="PAN Number"
                     placeholder="e.g. ABCDE1234F"
                     autocomplete="off"
+                    maxlength="10"
+                    autocapitalize="characters"
                     density="comfortable"
-                    @update:model-value="validatePrecog('panno')"
+                    :rules="[panValidator]"
+                    @update:model-value="agencyFormModel.panno = String($event || '').toUpperCase(); validatePrecog('panno')"
                     @blur="validatePrecog('panno', { immediate: true })"
                   />
                 </VCol>
@@ -667,7 +705,10 @@ const deleteAgency = async agency => {
                     label="Aadhaar Number"
                     placeholder="e.g. 123456789012"
                     autocomplete="off"
+                    inputmode="numeric"
+                    maxlength="12"
                     density="comfortable"
+                    :rules="[aadhaarValidator]"
                     @update:model-value="validatePrecog('adharno')"
                     @blur="validatePrecog('adharno', { immediate: true })"
                   />
@@ -718,7 +759,7 @@ const deleteAgency = async agency => {
 }
 
 .search-field :deep(.v-input__details) {
-  min-height: 18px;
-  padding-top: 0;
+  min-block-size: 18px;
+  padding-block-start: 0;
 }
 </style>

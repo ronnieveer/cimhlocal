@@ -77,11 +77,13 @@ return [
             'driver' => 'deferred',
         ],
 
+        // Fail-safe queue: try Redis first for new dispatches, then DB. Do not include sync.
+        // NOTE: fallback is for dispatch acceptance only; workers must match the backend holding jobs.
         'failover' => [
             'driver' => 'failover',
             'connections' => [
-                'database',
-                'deferred',
+                env('QUEUE_FAILOVER_PRIMARY', 'redis'),
+                env('QUEUE_FAILOVER_SECONDARY', 'database'),
             ],
         ],
 

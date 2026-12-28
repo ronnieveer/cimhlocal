@@ -1,15 +1,12 @@
-<script setup>
+﻿<script setup>
 import { PerfectScrollbar } from 'vue3-perfect-scrollbar'
 import { menuInfo } from '@/utils/menuInfo'
 import { useToast } from '@/composables/useToast'
 import { usePrecognitiveValidation } from '@/composables/usePrecognitiveValidation'
 import { useAuthStore } from '@/stores/auth'
 import { useRouter } from 'vue-router'
-import { computed, nextTick } from 'vue'
+import { computed, nextTick, onBeforeUnmount, ref, watch } from 'vue'
 import Swal from 'sweetalert2'
-import * as XLSX from 'xlsx'
-import { jsPDF } from 'jspdf'
-import autoTable from 'jspdf-autotable'
 
 definePage({
   meta: {
@@ -22,8 +19,8 @@ definePage({
 /* eslint-disable camelcase */
 
 const { success: toastSuccess, error: toastError } = useToast()
-
-const statusFilter = ref('active')
+const authStore = useAuthStore()
+const router = useRouter()
 
 const roles = ref([])
 const centers = ref([])
@@ -36,7 +33,6 @@ const centerLabel = user => {
   const names = ids
     .map(id => {
       const name = centers.value.find(c => c.centerID === id)?.centerName
-
       if (!name)
         return null
 
@@ -47,7 +43,10 @@ const centerLabel = user => {
   return names.length ? names.join(', ') : '—'
 }
 
+const statusFilter = ref('active')
+
 const fetchUsers = async () => {
+  const activeStatus = table?.statusFilter?.value ?? statusFilter.value
   const res = await $api('/users')
 
   const list = (res.users || [])
@@ -58,135 +57,64 @@ const fetchUsers = async () => {
       centers_text: centerLabel(user),
     }))
     .filter(user => {
-      if (statusFilter.value === 'all')
+      if (activeStatus === 'all')
         return true
 
-      return statusFilter.value === 'active' ? user.status === 1 : user.status !== 1
+      return activeStatus === 'active' ? user.status === 1 : user.status !== 1
     })
 
   return { data: list, meta: { mode: 'local', total: list.length } }
 }
 
-const userTable = useCimhTable({
+const exportCellValue = (row, key) => {
+  if (key === 'name') return row.name || ''
+  if (key === 'email') return row.email || ''
+  if (key === 'role_name') return row.role_name || ''
+  if (key === 'centers_text') return row.centers_text || ''
+  if (key === 'status') return Number(row.status) === 1 ? 'Active' : 'Inactive'
+
+  return row[key] ?? ''
+}
+
+const table = useDataTable({
+  tableId: 'acl-users',
   endpoint: '/users',
   primaryKey: 'id',
   defaultSort: { key: 'name', order: 'asc' },
   searchMode: 'local',
   localSearchKeys: ['name', 'email', 'user_name', 'role_name', 'centers_text'],
-  serverParams: () => ({ status: statusFilter.value }),
   fetchFn: fetchUsers,
+  status: true,
+  defaultStatus: 'active',
+  exportCellValue,
+  columns: [
+    { title: '#', key: '__select', sortable: false },
+    { title: 'Name', key: 'name', width: 220 },
+    { title: 'Email', key: 'email', width: 240 },
+    { title: 'Role', key: 'role_name', width: 160 },
+    { title: 'Centers', key: 'centers_text', width: 280, wrap: true },
+    { title: 'Status', key: 'status', align: 'center', width: 110, class: 'cimh-table__status-cell' },
+    { title: 'Actions', key: 'actions', sortable: false, align: 'left', width: 120, class: 'cimh-table__actions-cell' },
+  ],
+  filters: [
+    { key: 'name', label: 'Name', type: 'text', accessor: row => row.name },
+    { key: 'email', label: 'Email', type: 'text', accessor: row => row.email },
+    { key: 'role_name', label: 'Role', type: 'text', accessor: row => row.role_name },
+    { key: 'centers_text', label: 'Centers', type: 'text', accessor: row => row.centers_text },
+  ],
+  searchPlaceholder: 'Search Users',
+  reportTitle: 'Users Report',
+  selectedReportTitle: 'Users - Selected Records Report',
 })
 
-const {
-  search,
-  sort,
-  setSort,
-  itemsPerPage,
-  page,
-  rows,
-  sortedLocal,
-  visibleTotal,
-  initialLoading,
-  refresh,
-} = userTable
+const { refresh } = table
+const { sortedLocal } = table
 
-onBeforeUnmount(() => userTable.stop())
+watch(table.statusFilter, value => {
+  statusFilter.value = value
+}, { immediate: true })
 
-const allHeaders = [
-  { title: '#', key: '__select', sortable: false },
-  { title: 'Name', key: 'name' },
-  { title: 'Email', key: 'email' },
-  { title: 'Role', key: 'role_name', width: 160 },
-  { title: 'Centers', key: 'centers_text' },
-  { title: 'Status', key: 'status', align: 'center', width: 110, class: 'cimh-table__status-cell' },
-  { title: 'Actions', key: 'actions', sortable: false, align: 'left', width: 80, class: 'cimh-table__actions-cell' },
-]
-
-const hiddenColumns = ref(['__select'])
-
-const visibleHeaders = computed(() =>
-  allHeaders.filter(h =>
-    h.key !== '__select' && !hiddenColumns.value.includes(h.key),
-  ),
-)
-
-const showSelectColumn = computed(() => !hiddenColumns.value.includes('__select'))
-
-
-const nativeColumns = computed(() =>
-  visibleHeaders.value.map(h => ({
-    key: h.key,
-    title: h.title,
-    sortable: h.sortable !== false,
-    ...(h.align ? { align: h.align } : {}),
-    ...(h.width ? { width: h.width } : {}),
-    ...(h.class ? { class: h.class } : {}),
-  })),
-)
-
-const toggleColumn = key => {
-  hiddenColumns.value = hiddenColumns.value.includes(key)
-    ? hiddenColumns.value.filter(k => k !== key)
-    : [...hiddenColumns.value, key]
-}
-
-const selectedIds = ref(new Set())
-
-const selectAllActive = ref(false)
-
-const allSelected = computed(() =>
-  rows.value.length > 0 && rows.value.every(r => selectedIds.value.has(r.id)),
-)
-
-const someSelected = computed(() =>
-  rows.value.some(r => selectedIds.value.has(r.id)),
-)
-
-const toggleRowSelect = row => {
-  const next = new Set(selectedIds.value)
-
-  if (next.has(row.id))
-    next.delete(row.id)
-  else
-    next.add(row.id)
-
-  selectedIds.value = next
-}
-
-const toggleSelectAll = checked => {
-  selectAllActive.value = checked
-
-  const next = new Set(selectedIds.value)
-
-  rows.value.forEach(r => {
-    if (checked)
-      next.add(r.id)
-    else
-      next.delete(r.id)
-  })
-
-  selectedIds.value = next
-}
-
-watch(showSelectColumn, visible => {
-  if (!visible) {
-    selectedIds.value = new Set()
-    selectAllActive.value = false
-  }
-})
-
-const colspanCount = computed(() =>
-  visibleHeaders.value.length + (showSelectColumn.value ? 1 : 0),
-)
-
-const errorText = computed(() => {
-  const e = userTable.errorMessage.value
-
-  if (!e)
-    return ''
-
-  return e?.response?._data?.message || e?.message || String(e || '')
-})
+onBeforeUnmount(() => table.table.stop())
 
 // ---------------------------------------------------------------------------
 // Add / edit user dialog
@@ -240,8 +168,8 @@ const fetchMeta = async () => {
       $api('/centers/list'),
     ])
 
-    roles.value = rolesRes.roles
-    centers.value = centersRes.centers
+    roles.value = rolesRes.roles || []
+    centers.value = centersRes.centers || []
     await refresh()
   }
   catch {
@@ -300,9 +228,9 @@ const closeUserForm = async () => {
   isUserFormDialogVisible.value = false
 }
 
-// Main center <-> center access sync
 const selectableMainCenters = computed(() =>
-  centers.value.filter(c => (userFormModel.value.center_ids || []).includes(c.centerID)))
+  centers.value.filter(c => (userFormModel.value.center_ids || []).includes(c.centerID)),
+)
 
 watch(() => userFormModel.value.main_center_id, val => {
   if (val && !userFormModel.value.center_ids.includes(val))
@@ -325,7 +253,6 @@ const saveUser = async () => {
     return
 
   const { valid } = await userFormRef.value?.validate()
-
   if (!valid)
     return
 
@@ -357,9 +284,6 @@ const saveUser = async () => {
   }
 }
 
-const authStore = useAuthStore()
-const router = useRouter()
-
 const impersonateUser = async user => {
   const result = await Swal.fire({
     title: 'Impersonate User',
@@ -385,374 +309,95 @@ const impersonateUser = async user => {
   }
 }
 
-// ---------------------------------------------------------------------------
-// Export (Excel / PDF) - mirrors the master pages
-// ---------------------------------------------------------------------------
-const exportCellValue = (row, key) => {
-  if (key === 'name') return row.name
-  if (key === 'email') return row.email
-  if (key === 'role_name') return row.role_name
-  if (key === 'centers_text') return row.centers_text
-  if (key === 'status') return Number(row.status) === 1 ? 'Active' : 'Inactive'
-
-  return row[key] ?? ''
-}
-
-const putExportShape = list => list.map(row => {
-  const shape = {}
-
-  visibleHeaders.value.forEach(header => {
-    if (header.key === 'actions') return
-    shape[header.title] = exportCellValue(row, header.key)
-  })
-
-  return shape
-})
-
-const exportRows = computed(() => putExportShape(sortedLocal.value))
-
-const selectedExportRows = computed(() => putExportShape(sortedLocal.value.filter(r => selectedIds.value.has(r.id))))
-
-const exportTimestamp = () => {
-  const now = new Date()
-  const pad = n => String(n).padStart(2, '0')
-
-  return `${now.getFullYear()}${pad(now.getMonth() + 1)}${pad(now.getDate())}_${pad(now.getHours())}${pad(now.getMinutes())}${pad(now.getSeconds())}`
-}
-
-const exportToExcel = (list = exportRows.value) => {
-  const worksheet = XLSX.utils.json_to_sheet(list)
-  const workbook = XLSX.utils.book_new()
-
-  XLSX.utils.book_append_sheet(workbook, worksheet, 'Users')
-  XLSX.writeFile(workbook, `user_report_${exportTimestamp()}.xlsx`)
-}
-
-const exportToPdf = (list = exportRows.value) => {
-  const doc = new jsPDF({ orientation: 'landscape' })
-  const head = list.length ? [Object.keys(list[0])] : []
-  const body = list.map(row => Object.values(row))
-
-  autoTable(doc, { head, body })
-  doc.save(`user_report_${exportTimestamp()}.pdf`)
-}
-
 fetchMeta()
 </script>
 
 <template>
   <VRow>
     <VCol cols="12">
-      <VCard>
-        <VCardText class="d-flex align-center flex-wrap gap-4">
-          <!-- 👉 Left: show/hide columns + rows per page + status filter -->
-          <div class="d-flex align-center flex-wrap gap-4">
-            <VMenu :close-on-content-click="false">
-              <template #activator="{ props: menuProps }">
-                <VTooltip
-                  location="top"
-                  open-delay="0"
-                >
-                  <template #activator="{ props: tooltipProps }">
-                    <IconBtn v-bind="{ ...menuProps, ...tooltipProps }">
-                      <VIcon
-                        size="22"
-                        icon="tabler-filter"
-                      />
-                    </IconBtn>
-                  </template>
-                  <span>Show / hide columns</span>
-                </VTooltip>
-              </template>
-
-              <PerfectScrollbar
-                :options="{ wheelPropagation: false }"
-                style="max-block-size: 12.5rem;"
-              >
-                <VList class="py-1">
-                  <VListItem
-                    v-for="header in allHeaders"
-                    :key="header.key"
-                    :title="header.title"
-                    :class="{ 'text-disabled': hiddenColumns.includes(header.key) }"
-                  >
-                    <template #prepend>
-                      <VCheckboxBtn
-                        :model-value="!hiddenColumns.includes(header.key)"
-                        @click.stop
-                        @update:model-value="toggleColumn(header.key)"
-                      />
-                    </template>
-                  </VListItem>
-                </VList>
-              </PerfectScrollbar>
-            </VMenu>
-
-            <PageTitle
-              no-margin
-              title="Users"
-              :info="menuInfo('acl-users')"
-            />
-          </div>
-
-          <VSpacer />
-
-          <div class="d-flex align-center flex-wrap gap-4 ms-auto">
-            <AppSelect
-              v-model="itemsPerPage"
-              :items="[5, 10, 25, 50, 100, { title: 'All', value: -1 }]"
-              hide-details
-              density="compact"
-              style="inline-size: 5.5rem;"
-            />
-
-            <AppSelect
-              v-model="statusFilter"
-              :items="[
-                { title: 'Active', value: 'active' },
-                { title: 'Inactive', value: 'inactive' },
-                { title: 'All', value: 'all' },
-              ]"
-              hide-details
-              density="compact"
-              style="inline-size: 7rem;"
-            />
-
-            <div
-              class="search-field"
-              style="inline-size: 17rem;"
-            >
-              <AppTextField
-                v-model="search"
-                density="compact"
-                prepend-inner-icon="tabler-search"
-                placeholder="Search User"
-              />
-            </div>
-
-            <!-- 👉 Action buttons on right side of search -->
-            <div class="d-flex align-center gap-2">
-              <VTooltip
-                v-if="$can('create', 'acl-users')"
-                location="top"
-                open-delay="0"
-              >
-                <template #activator="{ props: tooltipProps }">
-                  <VBtn
-                    v-bind="tooltipProps"
-                    prepend-icon="tabler-plus"
-                    color="primary"
-                    @click="openAddUserForm"
-                  >
-                    Add
-                  </VBtn>
-                </template>
-                <span>Add User</span>
-              </VTooltip>
-            </div>
-          </div>
-        </VCardText>
-
-
-
-        <VDivider />
-
-        <div class="cimh-table-wrap">
-          <table class="cimh-table">
-            <CimhTableHeader
-              :columns="nativeColumns"
-              :sort="sort"
-              :selectable="showSelectColumn"
-              :select-all-model="allSelected"
-              :select-all-indeterminate="someSelected && !allSelected"
-              @update:sort="setSort"
-              @update:select-all="toggleSelectAll"
-            />
-
-            <CimhTableBody
-              :empty="!rows.length && !initialLoading"
-              :error="errorText"
-              :colspan="colspanCount"
-              :columns="visibleHeaders"
-              :select-column="showSelectColumn"
-              @retry="refresh"
-            >
-              <template #default>
-                <tr
-                  v-for="user in rows"
-                  :key="user.id"
-                >
-                  <td
-                    v-show="showSelectColumn"
-                    class="cimh-table__select-cell"
-                  >
-                    <VCheckboxBtn
-                      :model-value="selectedIds.has(user.id)"
-                      title="Select Row"
-                      @update:model-value="toggleRowSelect(user)"
-                    />
-                  </td>
-
-                  <template
-                    v-for="column in visibleHeaders"
-                    :key="column.key"
-                  >
-                    <td v-if="column.key === 'name'">
-                      <div class="d-flex flex-column">
-                        <span class="font-weight-medium">{{ user.name }}</span>
-                        <span class="text-xs text-disabled">{{ user.user_name }}</span>
-                      </div>
-                    </td>
-
-                    <td v-else-if="column.key === 'email'">
-                      {{ user.email }}
-                    </td>
-
-                    <td v-else-if="column.key === 'role_name'">
-                      {{ user.role_name }}
-                    </td>
-
-                    <td v-else-if="column.key === 'centers_text'">
-                      <span class="text-xs">{{ user.centers_text }}</span>
-                    </td>
-
-                    <td
-                      v-else-if="column.key === 'status'"
-                      class="cimh-table__status-cell"
-                    >
-                      <VIcon
-                        v-if="user.is_protected"
-                        icon="tabler-lock"
-                        size="18"
-                        color="disabled"
-                        title="This account must always stay active"
-                      />
-                      <VChip
-                        v-else
-                        :color="Number(user.status) === 1 ? 'success' : 'error'"
-                        size="small"
-                      >
-                        {{ Number(user.status) === 1 ? 'Active' : 'Inactive' }}
-                      </VChip>
-                    </td>
-
-                    <td
-                      v-else-if="column.key === 'actions'"
-                      class="cimh-table__actions-cell"
-                    >
-                      <div class="d-flex align-center gap-x-1">
-                        <IconBtn
-                          v-if="$can('update', 'acl-users')"
-                          title="Edit User"
-                          color="#00BAD1"
-                          @click="openEditUserForm(user)"
-                        >
-                          <VIcon
-                            size="22"
-                            icon="tabler-pencil"
-                          />
-                        </IconBtn>
-                        <IconBtn
-                          v-if="$can('manage', 'all') && user.id !== authStore.user?.id"
-                          title="Impersonate User"
-                          color="#FF4C51"
-                          @click="impersonateUser(user)"
-                        >
-                          <VIcon
-                            size="22"
-                            icon="tabler-user-check"
-                          />
-                        </IconBtn>
-                      </div>
-                    </td>
-                  </template>
-                </tr>
-              </template>
-            </CimhTableBody>
-          </table>
-        </div>
-
-        <div class="position-relative">
-          <TablePagination
-            v-if="!userTable.isScrollMode.value"
-            v-model:page="page"
-            compact
-            :items-per-page="itemsPerPage"
-            :total-items="visibleTotal"
-          />
-
-          <div
-            v-if="showSelectColumn && selectedIds.size"
-            class="position-absolute top-0 bottom-0 left-0 right-0 d-flex align-center justify-center flex-wrap gap-x-4 gap-y-2 px-4 pointer-events-none"
+      <CimhDataTable
+        :table="table"
+        title="Users"
+        subject="acl-users"
+        search-placeholder="Search Users"
+      >
+        <template #toolbar-actions>
+          <VTooltip
+            v-if="$can('create', 'acl-users')"
+            location="top"
+            open-delay="0"
           >
-            <VIcon
-              icon="tabler-checkbox-checked"
-              color="#545CD8"
-              size="20"
-            />
+            <template #activator="{ props: tooltipProps }">
+              <VBtn
+                v-bind="tooltipProps"
+                prepend-icon="tabler-plus"
+                color="primary"
+                @click="openAddUserForm"
+              >
+                Add User
+              </VBtn>
+            </template>
+            <span>Add User</span>
+          </VTooltip>
+        </template>
 
-            <span class="text-body-2 font-weight-medium">
-              {{ selectedIds.size }} selected
-            </span>
-
-            <VMenu
-              location="top"
-              :close-on-content-click="false"
-            >
-              <template #activator="{ props: menuProps }">
-                <VBtn
-                  v-bind="menuProps"
-                  color="#545CD8"
-                  style="pointer-events: auto"
-                  prepend-icon="tabler-list-details"
-                  append-icon="tabler-chevron-down"
-                >
-                  Actions
-                </VBtn>
-              </template>
-
-              <VList class="py-1">
-                <VMenu
-                  v-if="$can('export', 'acl-users')"
-                  location="right"
-                  open-on-hover
-                >
-                  <template #activator="{ props: subMenuProps }">
-                    <VListItem
-                      v-bind="subMenuProps"
-                      prepend-icon="tabler-file-export"
-                      title="Export"
-                    >
-                      <template #append>
-                        <VIcon
-                          icon="tabler-chevron-right"
-                          size="18"
-                        />
-                      </template>
-                    </VListItem>
-                  </template>
-
-                  <VList class="py-1">
-                    <VListItem
-                      prepend-icon="tabler-file-spreadsheet"
-                      title="Excel"
-                      @click="exportToExcel(selectedExportRows)"
-                    />
-                    <VListItem
-                      prepend-icon="tabler-file-type-pdf"
-                      title="PDF"
-                      @click="exportToPdf(selectedExportRows)"
-                    />
-                  </VList>
-                </VMenu>
-              </VList>
-            </VMenu>
+        <template #cell-name="{ row }">
+          <div class="d-flex flex-column">
+            <span class="font-weight-medium">{{ row.name }}</span>
+            <span class="text-xs text-disabled">{{ row.user_name || '—' }}</span>
           </div>
-        </div>
-      </VCard>
+        </template>
+
+        <template #cell-centers_text="{ row }">
+          <span class="text-xs">{{ row.centers_text || '—' }}</span>
+        </template>
+
+        <template #cell-status="{ row }">
+          <VIcon
+            v-if="row.is_protected"
+            icon="tabler-lock"
+            size="18"
+            color="disabled"
+            title="This account must always stay active"
+          />
+          <VChip
+            v-else
+            :color="Number(row.status) === 1 ? 'success' : 'error'"
+            size="small"
+          >
+            {{ Number(row.status) === 1 ? 'Active' : 'Inactive' }}
+          </VChip>
+        </template>
+
+        <template #cell-actions="{ row }">
+          <div class="d-flex align-center gap-x-1">
+            <IconBtn
+              v-if="$can('update', 'acl-users')"
+              title="Edit User"
+              color="#00BAD1"
+              @click="openEditUserForm(row)"
+            >
+              <VIcon
+                size="22"
+                icon="tabler-pencil"
+              />
+            </IconBtn>
+            <IconBtn
+              v-if="$can('manage', 'all') && row.id !== authStore.user?.id"
+              title="Impersonate User"
+              color="#FF4C51"
+              @click="impersonateUser(row)"
+            >
+              <VIcon
+                size="22"
+                icon="tabler-user-check"
+              />
+            </IconBtn>
+          </div>
+        </template>
+      </CimhDataTable>
     </VCol>
 
-    <!-- Add / Edit user -->
     <VDialog
       v-model="isUserFormDialogVisible"
       max-width="720"
@@ -947,9 +592,4 @@ fetchMeta()
   </VRow>
 </template>
 
-<style scoped>
-.search-field :deep(.v-input__details) {
-  min-height: 18px;
-  padding-top: 0;
-}
-</style>
+

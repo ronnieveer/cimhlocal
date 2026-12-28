@@ -16,6 +16,10 @@ const props = defineProps({
     required: false,
     default: 'bottom end',
   },
+  loading: {
+    type: Boolean,
+    default: false,
+  },
 })
 
 const emit = defineEmits([
@@ -23,33 +27,77 @@ const emit = defineEmits([
   'unread',
   'remove',
   'click:notification',
+  'read:all',
+  'open',
 ])
 
-const isAllMarkRead = computed(() => {
-  return props.notifications.some(item => item.isSeen === false)
+const activeTab = ref('system')
+const menuOpen = ref(false)
+
+const systemNotifications = computed(() => props.notifications.filter(item => (item.source ?? 'system') === 'system'))
+const chatNotifications = computed(() => props.notifications.filter(item => item.source === 'chat'))
+
+const activeNotifications = computed(() => (
+  activeTab.value === 'chat' ? chatNotifications.value : systemNotifications.value
+))
+
+const unseenCount = list => list.filter(item => item.isSeen === false).length
+
+const systemUnseen = computed(() => unseenCount(systemNotifications.value))
+const chatUnseen = computed(() => unseenCount(chatNotifications.value))
+const totalUnseenNotifications = computed(() => systemUnseen.value + chatUnseen.value)
+const activeUnseen = computed(() => unseenCount(activeNotifications.value))
+const hasUnseenNotifications = computed(() => totalUnseenNotifications.value > 0)
+const hasUnreadInActiveTab = computed(() => activeUnseen.value > 0)
+
+const emptyMessage = computed(() => (
+  activeTab.value === 'chat' ? 'No chat notifications yet.' : 'No system notifications yet.'
+))
+
+const showMarkAll = computed(() => (
+  activeTab.value === 'chat' ? hasUnreadInActiveTab.value : activeNotifications.value.length > 0
+))
+
+const markAllTooltip = computed(() => (
+  activeTab.value === 'chat' || hasUnreadInActiveTab.value ? 'Mark all as read' : 'Mark all as unread'
+))
+
+watch(menuOpen, open => {
+  if (open)
+    emit('open')
 })
 
 const markAllReadOrUnread = () => {
-  const allNotificationsIds = props.notifications.map(item => item.id)
-  if (!isAllMarkRead.value)
-    emit('unread', allNotificationsIds)
-  else
-    emit('read', allNotificationsIds)
+  if (activeTab.value === 'chat') {
+    if (hasUnreadInActiveTab.value)
+      emit('read:all', 'chat')
+
+    return
+  }
+
+  if (hasUnreadInActiveTab.value) {
+    emit('read:all', 'system')
+
+    return
+  }
+
+  emit('unread', 'system', systemNotifications.value.map(item => item.id))
 }
 
-const totalUnseenNotifications = computed(() => {
-  return props.notifications.filter(item => item.isSeen === false).length
-})
+const toggleReadUnread = notification => {
+  if (!notification.isSeen) {
+    emit('read', notification.source ?? 'system', [notification.id])
 
-// Drives the bell vibration: animates while any notification is unviewed,
-// stops automatically once everything has been seen.
-const hasUnseenNotifications = computed(() => totalUnseenNotifications.value > 0)
+    return
+  }
 
-const toggleReadUnread = (isSeen, Id) => {
-  if (isSeen)
-    emit('unread', [Id])
-  else
-    emit('read', [Id])
+  if ((notification.source ?? 'system') === 'system')
+    emit('unread', 'system', [notification.id])
+}
+
+const onNotificationClick = notification => {
+  emit('click:notification', notification)
+  menuOpen.value = false
 }
 </script>
 
@@ -78,8 +126,9 @@ const toggleReadUnread = (isSeen, Id) => {
     </VTooltip>
 
     <VMenu
+      v-model="menuOpen"
       activator="parent"
-      width="380px"
+      width="400px"
       :location="props.location"
       offset="12px"
       :close-on-content-click="false"
@@ -93,7 +142,7 @@ const toggleReadUnread = (isSeen, Id) => {
 
           <template #append>
             <VChip
-              v-show="props.notifications.some(n => !n.isSeen)"
+              v-show="totalUnseenNotifications"
               size="small"
               color="primary"
               class="me-2"
@@ -101,25 +150,77 @@ const toggleReadUnread = (isSeen, Id) => {
               {{ totalUnseenNotifications }} New
             </VChip>
             <IconBtn
-              v-show="props.notifications.length"
+              v-show="showMarkAll"
               size="34"
               @click="markAllReadOrUnread"
             >
               <VIcon
                 size="20"
                 color="high-emphasis"
-                :icon="!isAllMarkRead ? 'tabler-mail' : 'tabler-mail-opened' "
+                :icon="activeTab === 'chat' || hasUnreadInActiveTab ? 'tabler-mail' : 'tabler-mail-opened'"
               />
 
               <VTooltip
                 activator="parent"
                 location="start"
               >
-                {{ !isAllMarkRead ? 'Mark all as unread' : 'Mark all as read' }}
+                {{ markAllTooltip }}
               </VTooltip>
             </IconBtn>
           </template>
         </VCardItem>
+
+        <!-- 👉 Notification types -->
+        <VTabs
+          v-model="activeTab"
+          density="compact"
+          grow
+          show-arrows="false"
+          class="notification-tabs"
+        >
+          <VTab value="system">
+            <VIcon
+              icon="tabler-bell"
+              size="18"
+              class="me-1"
+            />
+            System
+            <VChip
+              v-if="systemUnseen"
+              size="x-small"
+              color="primary"
+              variant="flat"
+              class="ms-2"
+            >
+              {{ systemUnseen }}
+            </VChip>
+          </VTab>
+
+          <VTab value="chat">
+            <VIcon
+              icon="tabler-message-circle"
+              size="18"
+              class="me-1"
+            />
+            Chat
+            <VChip
+              v-if="chatUnseen"
+              size="x-small"
+              color="primary"
+              variant="flat"
+              class="ms-2"
+            >
+              {{ chatUnseen }}
+            </VChip>
+          </VTab>
+        </VTabs>
+
+        <VProgressLinear
+          v-if="props.loading"
+          indeterminate
+          color="primary"
+          height="2"
+        />
 
         <VDivider />
 
@@ -130,8 +231,8 @@ const toggleReadUnread = (isSeen, Id) => {
         >
           <VList class="notification-list rounded-0 py-0">
             <template
-              v-for="(notification, index) in props.notifications"
-              :key="notification.title"
+              v-for="(notification, index) in activeNotifications"
+              :key="`${notification.source}-${notification.id}`"
             >
               <VDivider v-if="index > 0" />
               <VListItem
@@ -139,14 +240,14 @@ const toggleReadUnread = (isSeen, Id) => {
                 lines="one"
                 min-height="66px"
                 class="list-item-hover-class"
-                @click="$emit('click:notification', notification)"
+                @click="onNotificationClick(notification)"
               >
                 <!-- Slot: Prepend -->
                 <!-- Handles Avatar: Image, Icon, Text -->
                 <div class="d-flex align-start gap-3">
                   <VAvatar
                     :color="notification.color && !notification.img ? notification.color : undefined"
-                    :variant="notification.img ? undefined : 'tonal' "
+                    :variant="notification.img ? undefined : 'tonal'"
                   >
                     <span v-if="notification.text">{{ avatarText(notification.text) }}</span>
                     <VImg
@@ -164,6 +265,7 @@ const toggleReadUnread = (isSeen, Id) => {
                       {{ notification.title }}
                     </p>
                     <p
+                      v-if="notification.subtitle"
                       class="text-body-2 mb-2"
                       style=" letter-spacing: 0.4px !important; line-height: 18px;"
                     >
@@ -185,14 +287,15 @@ const toggleReadUnread = (isSeen, Id) => {
                       :color="!notification.isSeen ? 'primary' : '#a8aaae'"
                       :class="`${notification.isSeen ? 'visible-in-hover' : ''}`"
                       class="mb-2"
-                      @click.stop="toggleReadUnread(notification.isSeen, notification.id)"
+                      @click.stop="toggleReadUnread(notification)"
                     />
 
                     <VIcon
+                      v-if="notification.source !== 'chat'"
                       size="20"
                       icon="tabler-x"
                       class="visible-in-hover"
-                      @click="$emit('remove', notification.id)"
+                      @click.stop="$emit('remove', notification.id)"
                     />
                   </div>
                 </div>
@@ -200,29 +303,14 @@ const toggleReadUnread = (isSeen, Id) => {
             </template>
 
             <VListItem
-              v-show="!props.notifications.length"
-              class="text-center text-medium-emphasis"
-              style="block-size: 56px;"
+              v-show="!activeNotifications.length && !props.loading"
+              class="text-center text-medium-emphasis notification-empty"
+              style="block-size: 72px;"
             >
-              <VListItemTitle>No Notification Found!</VListItemTitle>
+              <VListItemTitle>{{ emptyMessage }}</VListItemTitle>
             </VListItem>
           </VList>
         </PerfectScrollbar>
-
-        <VDivider />
-
-        <!-- 👉 Footer -->
-        <VCardText
-          v-show="props.notifications.length"
-          class="pa-4"
-        >
-          <VBtn
-            block
-            size="small"
-          >
-            View All Notifications
-          </VBtn>
-        </VCardText>
       </VCard>
     </VMenu>
   </IconBtn>
@@ -232,6 +320,18 @@ const toggleReadUnread = (isSeen, Id) => {
 .notification-section {
   padding-block: 0.75rem;
   padding-inline: 1rem;
+}
+
+.notification-tabs {
+  border-block-end: 1px solid rgba(var(--v-border-color), var(--v-border-opacity));
+
+  .v-chip {
+    font-size: 0.6875rem;
+  }
+}
+
+.notification-empty {
+  justify-content: center;
 }
 
 // Bell vibration while there are unviewed notifications: rings for a moment,

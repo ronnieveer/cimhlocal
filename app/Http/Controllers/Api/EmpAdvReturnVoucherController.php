@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
 use App\Models\EmpAdvReturnVoucher;
+use App\Models\EmpMaster;
 use App\Services\ActivityLogger;
 use App\Services\CimhTableFilterFactory;
 use App\Services\CimhTableList;
@@ -16,7 +17,12 @@ class EmpAdvReturnVoucherController extends Controller
     {
         $builder = EmpAdvReturnVoucher::query()
             ->where('status', '!=', EmpAdvReturnVoucher::STATUS_DELETED)
-            ->with(['employee' => fn ($q) => $q->select('empID', 'empFirstName', 'empLastName'), 'modifiedBy' => fn ($q) => $q->select('id', 'user_name')]);
+            ->with([
+                'employee' => fn ($q) => $q->select('empID', 'empFirstName', 'empLastName'),
+                'employee.activeWorkDetail' => fn ($q) => $q->select('empID', 'empWorkDetailID', 'centerID'),
+                'employee.activeWorkDetail.center' => fn ($q) => $q->select('centerID', 'centerName'),
+                'modifiedBy' => fn ($q) => $q->select('id', 'user_name'),
+            ]);
 
         $payload = CimhTableList::make($builder, [
             'primaryKey' => 'advReturnVoucherID',
@@ -51,10 +57,18 @@ class EmpAdvReturnVoucherController extends Controller
             'searchable' => ['remarks', 'bankName'],
             'filters' => CimhTableFilterFactory::make([
                 'status' => ['type' => 'exact', 'column' => 'status'],
+                'empID' => ['type' => 'exact', 'column' => 'empID'],
+                'paymentType' => ['type' => 'exact', 'column' => 'paymentType'],
                 'advReturnVoucherID' => ['type' => 'text', 'column' => 'advReturnVoucherID'],
                 'modifiedUser' => ['type' => 'in', 'column' => 'modifiedUser'],
             ]),
         ])->respond($request);
+
+        foreach ($payload['data'] as $row) {
+            $row->employeeName = $this->employeeName($row->employee);
+            $row->centerName = $row->employee?->activeWorkDetail?->center?->centerName ?? '—';
+            $row->paymentTypeLabel = $this->paymentTypeLabel((int) $row->paymentType);
+        }
 
         return response()->json($payload);
     }
@@ -71,7 +85,7 @@ class EmpAdvReturnVoucherController extends Controller
         $data = $request->validate([
             'empID' => ['required', 'integer'],
             'voucherDate' => ['required', 'date'],
-            'paymentType' => ['required', 'integer', 'in:1,2'],
+            'paymentType' => ['required', 'integer', 'in:1,2,3'],
             'bankName' => ['nullable', 'string', 'max:100'],
             'chequeNo' => ['nullable', 'string', 'max:20'],
             'chequeDate' => ['nullable', 'date'],
@@ -101,7 +115,7 @@ class EmpAdvReturnVoucherController extends Controller
         $data = $request->validate([
             'empID' => ['required', 'integer'],
             'voucherDate' => ['required', 'date'],
-            'paymentType' => ['required', 'integer', 'in:1,2'],
+            'paymentType' => ['required', 'integer', 'in:1,2,3'],
             'bankName' => ['nullable', 'string', 'max:100'],
             'chequeNo' => ['nullable', 'string', 'max:20'],
             'chequeDate' => ['nullable', 'date'],
@@ -132,5 +146,23 @@ class EmpAdvReturnVoucherController extends Controller
         ]);
 
         return response()->json(['message' => 'Employee advance return voucher deleted.']);
+    }
+
+    private function employeeName(?EmpMaster $employee): string
+    {
+        if ($employee === null) {
+            return '—';
+        }
+
+        return trim(($employee->empFirstName ?? '').' '.($employee->empLastName ?? '')) ?: "Emp #{$employee->empID}";
+    }
+
+    private function paymentTypeLabel(int $paymentType): string
+    {
+        return match ($paymentType) {
+            2 => 'Cheque',
+            3 => 'Bank Transfer',
+            default => 'Cash',
+        };
     }
 }

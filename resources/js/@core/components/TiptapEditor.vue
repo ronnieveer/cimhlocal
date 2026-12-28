@@ -1,7 +1,6 @@
 <script setup>
 import { Placeholder } from '@tiptap/extension-placeholder'
 import { TextAlign } from '@tiptap/extension-text-align'
-import { Underline } from '@tiptap/extension-underline'
 import { StarterKit } from '@tiptap/starter-kit'
 import {
   EditorContent,
@@ -34,7 +33,6 @@ const editor = useEditor({
       ],
     }),
     Placeholder.configure({ placeholder: props.placeholder ?? 'Write something here...' }),
-    Underline,
   ],
   onUpdate() {
     if (!editor.value)
@@ -47,7 +45,7 @@ watch(() => props.modelValue, () => {
   const isSame = editor.value?.getHTML() === props.modelValue
   if (isSame)
     return
-  editor.value?.commands.setContent(props.modelValue)
+  editor.value?.commands.setContent(props.modelValue, { emitUpdate: false })
 })
 </script>
 

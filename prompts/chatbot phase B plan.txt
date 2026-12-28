@@ -1,0 +1,401 @@
+# PHASE B — DISCORD-BACKED MESSENGER ARCHITECTURE VALIDATION
+
+Phase A security remediation is complete and ready for review.
+
+You are now authorized to execute **Phase B: Architecture Validation and Implementation Readiness** for the messenger system.
+
+**IMPORTANT: This phase is investigation, architecture validation and planning only. Do not start implementing the messenger or modifying the database.**
+
+## 1. Confirm the current project architecture
+
+Inspect the actual repository and verify the current state rather than relying on old documentation.
+
+Current application architecture:
+- Laravel 13
+- PHP 8.4
+- Vue 3 SPA
+- Vuetify 3
+- Pinia
+- Vite
+- Existing Laravel session authentication and CSRF protection
+- Existing custom ACL using PermissionService and `can:` middleware
+- Existing AI functionality that must remain untouched
+
+Preserve the existing SPA architecture.
+
+Do not introduce Inertia, Tailwind, Livewire or another frontend framework.
+
+Do not make Redis a mandatory dependency.
+
+## 2. Confirm the final messaging storage requirement
+
+The following content must be stored in Discord, not permanently in Laravel:
+
+- Direct messages between authenticated users.
+- Group conversation messages.
+- Saved messages / personal self-chat.
+- Support ticket conversations.
+- Images, documents, audio and other attachments.
+- Message replies and conversation attachments.
+
+Laravel must retain only the information necessary for application functionality, synchronization, permissions and reporting.
+
+Examples:
+- Application conversation IDs.
+- Application user IDs and participant relationships.
+- Discord guild, channel and thread IDs.
+- Discord message IDs.
+- Message delivery and synchronization status.
+- Attachment IDs and metadata.
+- Read states and user preferences.
+- Audit records and retry information.
+
+Do not store permanent message bodies or attachment binaries in Laravel.
+
+Do not repurpose or drop existing legacy tables.
+
+## 3. Make a final Chatify feasibility assessment
+
+This is the most important task in Phase B.
+
+Investigate Chatify's actual source code and architecture.
+
+Determine whether Chatify can be used purely as a headless UI-independent service while Discord remains the authoritative message store.
+
+Inspect:
+- Chatify models and relationships.
+- Message creation and persistence logic.
+- Conversation and participant handling.
+- Message retrieval and pagination.
+- Attachment upload and storage.
+- Message deletion and editing.
+- Authentication and middleware.
+- Events and broadcasting.
+- Database migrations and queries.
+- Internal assumptions about its own database tables.
+
+Answer these questions with evidence from the actual package source:
+
+1. Can Chatify send a message directly to Discord without first saving its content in Laravel?
+2. Can its message retrieval functionality retrieve messages from Discord?
+3. Can its attachment handling store files exclusively in Discord?
+4. Can it support Discord message IDs as external references?
+5. Can its existing services be extended without maintaining a second permanent message store?
+6. Would using Chatify introduce unnecessary database persistence or synchronization complexity?
+7. Can its functionality be safely reused without adopting its default UI?
+
+**Do not install Chatify or run its migrations during this assessment.**
+
+Provide a clear recommendation:
+
+A. Use Chatify headlessly with custom Discord storage integration.
+
+B. Skip Chatify and build a custom Laravel Discord-backed messenger service.
+
+C. Reuse selected Chatify components only, with a custom messaging and storage layer.
+
+Choose the option that best satisfies the Discord-only content-storage requirement. Do not recommend Chatify simply because it is available.
+
+## 4. Validate the Discord architecture
+
+Design and validate the following architecture:
+
+### Discord infrastructure
+
+Use an official Discord bot with the supported Discord APIs.
+
+Evaluate:
+- Discord REST API.
+- Discord Gateway events.
+- Private threads.
+- Parent channel organization.
+- Thread membership and access.
+- Bot permissions.
+- Archived thread handling.
+- Discord rate limits.
+- Message length limits.
+- Attachment size limits.
+- Message Content Intent requirements.
+- Discord CDN attachment URL expiration.
+- Discord API outage and recovery handling.
+- Discord server and channel scaling limitations.
+
+Determine whether a single Discord guild is sufficient initially and identify the scaling limits that could require multiple guilds.
+
+Do not assume private threads have unlimited capacity or permanent availability.
+
+### Proposed conversation organization
+
+Evaluate this initial structure:
+
+- Direct Messages
+- Group Conversations
+- Saved Messages
+- Support Tickets
+
+Each application conversation should have a corresponding Discord storage location, preferably a private thread where appropriate.
+
+Recommend the correct mapping strategy and explain how conversations should be created, archived, restored and deleted.
+
+Do not create Discord channels or threads during Phase B.
+
+## 5. Define the Laravel metadata architecture
+
+Design the required metadata-only database schema.
+
+Evaluate tables such as:
+
+- messenger_conversations
+- messenger_participants
+- messenger_messages
+- messenger_attachments
+- messenger_read_states
+- messenger_user_preferences
+- messenger_sync_jobs
+- messenger_discord_mappings
+- messenger_audit_logs
+
+These are proposed names, not mandatory table names.
+
+For each table, specify:
+- Purpose.
+- Columns.
+- Primary and foreign keys.
+- Indexes.
+- Unique constraints.
+- Relationships.
+- Required status fields.
+- Discord reference fields.
+- Data retention requirements.
+
+Important:
+
+`messenger_messages` must contain message references and synchronization metadata only, not permanent message content.
+
+Define how Laravel will support:
+- Conversation lists.
+- Unread counts.
+- Read receipts.
+- Participant permissions.
+- Message pagination.
+- Search.
+- Notifications.
+- Reporting.
+- Synchronization and retries.
+
+Explain which features can be supported using metadata alone and which require querying Discord.
+
+Do not create migrations.
+
+## 6. Define reliable message synchronization
+
+Design the complete message lifecycle.
+
+Outgoing messages:
+
+1. Vue sends the message to Laravel.
+2. Laravel authenticates the user.
+3. Laravel checks application permissions and conversation membership.
+4. Laravel validates the message and attachments.
+5. Laravel creates a durable synchronization operation.
+6. The Discord bot posts the message.
+7. Discord confirms the message.
+8. Laravel records the Discord message ID and synchronization status.
+9. Laravel broadcasts the confirmed message through Reverb.
+
+Define:
+- Pending.
+- Sending.
+- Sent.
+- Failed.
+- Retrying.
+
+Never report a message as successfully delivered before Discord confirms it.
+
+Design idempotency, duplicate prevention, retry handling, rate-limit handling and recovery from partial failures.
+
+Incoming messages:
+
+- Discord Gateway events must be processed safely.
+- Prevent events generated by the application's own bot from creating duplicate messages.
+- Handle edits and deletions.
+- Handle messages posted or modified externally where permitted.
+- Keep Laravel metadata synchronized.
+
+Explain what happens when Discord is unavailable.
+
+## 7. Validate realtime architecture
+
+Evaluate Laravel Reverb + Laravel Echo for:
+
+- New message notifications.
+- Typing indicators.
+- Read receipts.
+- Online/offline presence.
+- Conversation updates.
+- Attachment completion.
+- Delivery status.
+
+Distinguish persistent metadata from temporary realtime state.
+
+Do not introduce Pusher or another hosted realtime provider unless there is a documented technical reason.
+
+Redis must not become a mandatory dependency without a separate justification and approval.
+
+## 8. Validate attachment handling
+
+All attachment binaries must be stored in Discord.
+
+Evaluate:
+- Images.
+- PDFs.
+- Office documents.
+- Audio.
+- Video.
+- Multiple attachments.
+- Attachment size limits.
+- MIME validation.
+- File extension validation.
+- Discord CDN URL expiration.
+- Secure retrieval and authorization.
+- Malware scanning considerations.
+- Attachment deletion and retention.
+
+Do not assume a Discord attachment URL is a permanent URL.
+
+Explain how the application can retrieve attachments reliably after the original CDN URL expires.
+
+## 9. Security, privacy and retention
+
+Document:
+- Bot token protection.
+- Environment configuration.
+- Least-privilege bot permissions.
+- Application-level access control.
+- Discord access control.
+- Webhook and Gateway security.
+- Rate limiting.
+- Audit logging.
+- Data retention.
+- Deletion behavior.
+- Backup and recovery.
+- Privacy implications of storing business conversations in Discord.
+
+Do not use a personal Discord user token.
+
+Do not claim end-to-end encryption. Explain clearly that ordinary Discord bot messages are accessible to Discord.
+
+If encryption is proposed, document the additional architecture and feasibility requirements separately. Do not implement encryption in this phase.
+
+## 10. Frontend integration plan
+
+The application must continue to use Vue 3 + Vuetify 3.
+
+Prepare the frontend architecture for:
+- WhatsApp-style conversation list.
+- Direct messages.
+- Group conversations.
+- Saved messages.
+- Support ticket conversations.
+- Message composer.
+- Attachment previews.
+- Reply functionality.
+- Search.
+- Typing indicators.
+- Read receipts.
+- Online presence.
+- Responsive mobile layout.
+
+The application users must not need individual Discord accounts.
+
+The messenger should look and behave like a native part of the existing application. Discord must remain an invisible backend storage provider.
+
+Do not build or modify frontend components during Phase B.
+
+## 11. Preserve existing functionality and data
+
+Strictly preserve:
+- Existing authentication.
+- Existing ACL and PermissionService.
+- Existing AI chat and AI services.
+- Existing application modules.
+- Existing database tables and records.
+- Existing legacy WhatsApp-related tables.
+- Existing frontend architecture.
+
+Do not:
+- Drop or rename tables.
+- Modify production database data.
+- Run migrations.
+- Install Chatify.
+- Install Sanctum solely for this task.
+- Install Reverb or Echo yet.
+- Install Discord libraries or packages yet.
+- Change composer.json, package.json or lockfiles.
+- Commit or push changes.
+
+## 12. Required Phase B deliverables
+
+Update the documentation under `docs/messenger/`.
+
+Produce:
+
+1. `phase-b-chatify-assessment.md`
+   - Actual Chatify source-code investigation.
+   - Persistence compatibility.
+   - Feasibility findings.
+   - Final recommendation: A, B or C.
+
+2. `phase-b-discord-architecture.md`
+   - Complete architecture.
+   - Discord resource mapping.
+   - Laravel metadata architecture.
+   - Message lifecycle.
+   - Attachment lifecycle.
+   - Realtime architecture.
+   - Security and retention.
+
+3. `phase-b-database-design.md`
+   - Proposed metadata tables.
+   - Columns, relationships and indexes.
+   - No migrations.
+
+4. `phase-b-implementation-plan.md`
+   - Implementation phases.
+   - Dependencies and installation order.
+   - Discord bot configuration requirements.
+   - Backend and frontend implementation sequence.
+   - Testing strategy.
+   - Rollback plan.
+   - Known limitations and risks.
+
+5. `phase-b-decision-summary.md`
+   - Recommended architecture.
+   - Chatify decision.
+   - Required dependencies.
+   - Risks requiring approval.
+   - Exact actions needed from me before implementation.
+
+## 13. Final instructions
+
+This is a read-only architecture and planning phase.
+
+Inspect the actual source code, installed dependencies, current configuration and existing documentation. Do not rely on assumptions or outdated audit reports.
+
+If something cannot be verified, explicitly identify it as unverified.
+
+Do not start Phase C.
+
+Do not install packages, create migrations, modify application code or configure Discord infrastructure.
+
+When finished, provide a concise report explaining:
+
+- Whether Chatify should be used or skipped.
+- Whether Discord can reliably support the intended messaging architecture.
+- The recommended database design.
+- The recommended Reverb/Echo integration.
+- Required Discord setup and permissions.
+- Any architectural risks.
+- What decisions or information are still required from me.
+
+**Stop after Phase B and wait for my explicit approval before making any implementation changes.**

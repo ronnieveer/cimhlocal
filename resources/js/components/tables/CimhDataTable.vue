@@ -1,5 +1,6 @@
 <script setup>
 import { menuInfo } from '@/utils/menuInfo'
+import { formatTableCellText } from '@/utils/textCase'
 
 const props = defineProps({
   table: { type: Object, required: true },
@@ -11,9 +12,11 @@ const props = defineProps({
   cardClass: { type: String, default: '' },
   pagination: { type: Boolean, default: true },
   config: { type: Object, default: () => ({}) },
+  rowClass: { type: Function, default: null },
 })
 
 const table = props.table
+const wrap = ref(null)
 
 // Per-page config with shared defaults. Options: searchable, filterable,
 // sortable, columnVisibility, pagination, selectable, exportable, statusFilter,
@@ -29,28 +32,28 @@ const config = computed(() => ({
   exportable: true,
   statusFilter: true,
   pageSizeSelector: true,
+  filterTriggerInHeader: true,
   ...props.config,
 }))
 
 const selectable = computed(() => config.value.selectable && table.showSelectColumn.value)
+const filterKeys = computed(() => (table.filters?.config ?? []).map(filter => filter.key))
+const activeFilterKeys = computed(() => table.filters?.activeKeys?.value ?? [])
 
-const capitalFirstName = name => {
-  if (!name)
-    return '—'
-
-  return name.charAt(0).toUpperCase() + name.slice(1)
+const addColumnFilter = key => {
+  table.filters?.addFilter?.(key)
 }
 
 const cellText = (row, column) => {
   if (column.value)
-    return column.value(row)
+    return formatTableCellText(column.value(row))
 
   if (column.key === 'modifiedBy')
-    return capitalFirstName(row.modified_by?.user_name)
+    return formatTableCellText(row.modified_by?.user_name) || '—'
 
   const value = row[column.key]
 
-  return value === null || value === undefined || value === '' ? '—' : value
+  return value === null || value === undefined || value === '' ? '—' : formatTableCellText(value)
 }
 
 const isStatus = column => column.key === 'status'
@@ -93,6 +96,7 @@ const cellStyle = column => {
           v-if="config.pageSizeSelector"
           v-model="table.itemsPerPage.value"
           :items="[5, 10, 25, 50, 100, { title: 'All', value: -1 }]"
+          :sort="false"
           hide-details
           density="compact"
           style="inline-size: 5.5rem;"
@@ -138,6 +142,7 @@ const cellStyle = column => {
       :table="table"
       :show-filters="config.filterable && showFilters"
       :show-column-manager="config.columnVisibility"
+      :show-add-filter-button="!config.filterTriggerInHeader"
     />
 
     <VDivider />
@@ -159,10 +164,15 @@ const cellStyle = column => {
             :select-all-indeterminate="table.someSelected.value && !table.allSelected.value"
             :sortable="config.sortable"
             header-menu
+            :show-column-filter="config.filterTriggerInHeader && config.filterable && showFilters"
+            :filter-keys="filterKeys"
+            :active-filter-keys="activeFilterKeys"
+            :max-filters-per-column="table.filters?.maxFiltersPerColumn ?? 4"
             @update:sort="table.setSort"
             @update:select-all="table.toggleSelectAll"
             @hide-column="table.hideColumn"
             @fix-column="table.toggleFixedColumn"
+            @add-filter="addColumnFilter"
           />
 
           <CimhTableEarlier
@@ -209,7 +219,7 @@ const cellStyle = column => {
               :overscan="12"
             >
               <template #default="{ row }">
-                <tr>
+                <tr :class="props.rowClass ? props.rowClass(row) : undefined">
                   <td
                     v-show="selectable"
                     class="cimh-table__select-cell"

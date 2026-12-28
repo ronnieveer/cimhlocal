@@ -1,20 +1,20 @@
 .v-timeline-item {
   .app-timeline-title {
     color: rgba(var(--v-theme-on-surface), var(--v-high-emphasis-opacity));
-    font-size: 15px;
+    font-size: 0.9375rem;
     font-weight: 500;
     line-height: 1.3125rem;
   }
 
   .app-timeline-meta {
     color: rgba(var(--v-theme-on-surface), var(--v-disabled-opacity));
-    font-size: 11px;
+    font-size: 0.6875rem;
     line-height: 0.875rem;
   }
 
   .app-timeline-text {
     color: rgba(var(--v-theme-on-surface), var(--v-medium-emphasis-opacity));
-    font-size: 13px;
+    font-size: 0.8125rem;
     line-height: 1.25rem;
   }
 }

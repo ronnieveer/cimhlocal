@@ -7,9 +7,16 @@ const props = defineProps({
   selectAllIndeterminate: { type: Boolean, default: false },
   headerMenu: { type: Boolean, default: false },
   sortable: { type: Boolean, default: true },
+  showColumnFilter: { type: Boolean, default: false },
+  filterKeys: { type: Array, default: () => [] },
+  activeFilterKeys: { type: Array, default: () => [] },
+  maxFiltersPerColumn: { type: Number, default: 4 },
 })
 
-const emit = defineEmits(['update:sort', 'update:select-all', 'hideColumn', 'fixColumn'])
+const emit = defineEmits(['update:sort', 'update:select-all', 'hideColumn', 'fixColumn', 'addFilter'])
+
+const activeCountFor = key => props.activeFilterKeys.filter(id => id === key || String(id).startsWith(`${key}__`)).length
+const canAddFilterFor = key => activeCountFor(key) < props.maxFiltersPerColumn
 
 const toggleSort = column => {
   if (!props.sortable || column.sortable === false || props.headerMenu)
@@ -163,6 +170,30 @@ const barColspan = computed(() => Math.max(1, props.columns.length + (props.sele
                   />
                 </template>
                 <VListItemTitle>Clear Sort</VListItemTitle>
+              </VListItem>
+
+              <VDivider v-if="showColumnFilter && filterKeys.includes(column.key)" />
+
+              <VListItem
+                v-if="showColumnFilter && filterKeys.includes(column.key)"
+                :disabled="!canAddFilterFor(column.key)"
+                @click.stop="emit('addFilter', column.key)"
+              >
+                <template #prepend>
+                  <VIcon
+                    icon="tabler-filter"
+                    size="18"
+                  />
+                </template>
+                <VListItemTitle>
+                  {{ canAddFilterFor(column.key) ? 'Add Filter' : 'Max Filters Added' }}
+                  <span
+                    v-if="activeCountFor(column.key)"
+                    class="text-medium-emphasis"
+                  >
+                    ({{ activeCountFor(column.key) }}/{{ maxFiltersPerColumn }})
+                  </span>
+                </VListItemTitle>
               </VListItem>
 
               <VDivider />

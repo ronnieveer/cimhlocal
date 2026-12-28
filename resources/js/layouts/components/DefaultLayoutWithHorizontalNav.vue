@@ -10,6 +10,10 @@ import Footer from '@/layouts/components/Footer.vue'
 import { HorizontalNavLayout } from '@layouts'
 import { VNodeRenderer } from '@layouts/components/VNodeRenderer'
 
+defineOptions({
+  inheritAttrs: false,
+})
+
 const authStore = useAuthStore()
 const route = useRoute()
 
@@ -32,6 +36,7 @@ const showFooter = computed(() => route.meta.footer !== false)
 <template>
   <HorizontalNavLayout
     :nav-items="navItems"
+    v-bind="$attrs"
     :class="{
       'layout-navbar-hidden horizontal-nav-hidden': !showNavbar,
       'layout-footer-hidden': !showFooter,

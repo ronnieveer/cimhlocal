@@ -3,11 +3,12 @@ import { PerfectScrollbar } from 'vue3-perfect-scrollbar'
 import { employeeLabel } from '@/utils/employeeLabel'
 import { menuInfo } from '@/utils/menuInfo'
 import { useToast } from '@/composables/useToast'
-import Swal from 'sweetalert2'
-import * as XLSX from 'xlsx'
-import { jsPDF } from 'jspdf'
-import autoTable from 'jspdf-autotable'
+import { useUserFilterOptions } from '@/composables/useUserFilterOptions'
+import { formatTableCellText } from '@/utils/textCase'
+import { useAuthStore } from '@/stores/auth'
 import { usePageAuthorization } from '@/composables/usePageAuthorization'
+
+const confirmAction = async options => (await import('sweetalert2')).default.fire(options)
 
 definePage({
   meta: {
@@ -22,12 +23,26 @@ definePage({
 // by the router before this point.
 const { authorized: pageAuthorized, reason: pageAuthReason } = usePageAuthorization()
 
-const statusFilter = ref('active')
 const viewMode = ref('list')
+const usersList = useUserFilterOptions()
+const authStore = useAuthStore()
+const ability = useAbility()
+const canViewSalary = computed(() => ability.can('read', 'salary-emp-salary-master'))
+const canCreateSalary = computed(() => ability.can('create', 'salary-emp-salary-master'))
+const canUpdateSalary = computed(() => ability.can('update', 'salary-emp-salary-master'))
+const canEditSalary = computed(() => (form.salary.empSalMasterID ? canUpdateSalary.value : canCreateSalary.value))
+const employeeNameDetail = computed(() => authStore.employeeNameDetail)
 
-const cimhTableWrapRef = ref(null)
+// Matches emp-salary-master: 1 = Bank, 2 = Cash, 0 = not chosen yet.
+const salaryModeOptions = [
+  { title: 'Bank', value: 1 },
+  { title: 'Cash', value: 2 },
+]
 
-const empTable = useCimhTable({
+let exportCellValueImpl = (row, key) => row[key] ?? ''
+
+const table = useDataTable({
+  tableId: 'salary-emp-details',
   endpoint: '/salary-emp-details',
   primaryKey: 'empID',
   defaultSort: { key: 'empID', order: 'desc' },
@@ -39,26 +54,38 @@ const empTable = useCimhTable({
     dateOfBirth: 'dateOfBirth',
     status: 'status',
     modifiedDateTime: 'modifiedDateTime',
+    modifiedUser: 'modifiedUser',
   },
-  serverParams: () => ({
-    status: statusFilter.value === 'all'
-      ? undefined
-      : statusFilter.value === 'active' ? 1 : 0,
-  }),
+  columns: [
+    { title: '#', key: '__select', sortable: false },
+    { title: 'ID', key: 'empID', width: '7%', class: 'cimh-table__cell-fixed' },
+    { title: 'Employee', key: 'employee', sortKey: 'empFirstName', width: 200 },
+    { title: 'Center', key: 'center', sortable: false, width: 160 },
+    { title: 'Department', key: 'department', sortable: false, width: 160 },
+    { title: 'Designation', key: 'designation', sortable: false, width: 160 },
+    { title: 'Joining Date', key: 'joiningDate', sortable: false, align: 'center', width: 130 },
+    { title: 'Status', key: 'status', align: 'center', width: 110, class: 'cimh-table__status-cell' },
+    { title: 'User', key: 'modifiedBy', sortKey: 'modifiedUser', align: 'center', width: 110, class: 'cimh-table__user-cell' },
+    { title: 'Actions', key: 'actions', sortable: false, align: 'left', width: 120, class: 'cimh-table__actions-cell' },
+  ],
+  filters: [
+    { key: 'empID', label: 'ID', type: 'text', opParam: 'empIDOp' },
+    { key: 'employee', label: 'Employee', type: 'text', opParam: 'employeeOp', accessor: row => employeeLabel(row) },
+    { key: 'center', label: 'Center', type: 'multiSelect', param: 'centerID', options: () => centerOptions.value, accessor: row => workDetailOf(row)?.centerID },
+    { key: 'department', label: 'Department', type: 'multiSelect', param: 'departmentID', options: () => departmentOptions.value, accessor: row => workDetailOf(row)?.departmentID },
+    { key: 'designation', label: 'Designation', type: 'multiSelect', param: 'designationID', options: () => designationOptions.value, accessor: row => workDetailOf(row)?.designationID },
+    { key: 'joiningDate', label: 'Joining Date', type: 'dateRange', fromParam: 'joiningDateFrom', toParam: 'joiningDateTo', accessor: row => row.joiningDate },
+    { key: 'modifiedBy', label: 'User', type: 'multiSelect', param: 'modifiedUser', options: () => usersList.value, accessor: row => row.modifiedUser },
+  ],
+  searchPlaceholder: 'Search Employee',
+  reportTitle: 'Employee Master Report',
+  selectedReportTitle: 'Selected Employees Report',
+  bulkDeleteNoun: 'employee',
+  exportCellValue: (row, key) => exportCellValueImpl(row, key),
 })
 
-const {
-  search,
-  sort,
-  setSort,
-  itemsPerPage,
-  page,
-  rows,
-  sortedLocal,
-  visibleTotal,
-  initialLoading,
-  refresh,
-} = empTable
+const { refresh } = table
+const empTable = table.table
 
 onBeforeUnmount(() => empTable.stop())
 
@@ -165,40 +192,58 @@ const onDesignationChange = () => {
   applyDesignationCLFlag()
 }
 
-onMounted(async () => {
-  try {
-    const payload = await $api('/salary-emp-details/dependencies')
+let dependenciesPromise = null
 
-    centerOptions.value = toOptions(payload.centers, 'centerName', 'centerID')
-    centerAddressById.value = new Map(
-      (Array.isArray(payload.centers) ? payload.centers : [])
-        .map(item => [Number(item.centerID), { address: item.centerAddr ?? '', pincode: item.centerPincode ?? null }]),
-    )
-    gradeOptions.value = toOptions(payload.grades, 'gradeName', 'gradeID')
-    stateOptions.value = toOptions(payload.states, 'stateName', 'stateID')
-    countryOptions.value = toOptions(payload.countries, 'countryName', 'countryID')
-    companyOptions.value = toOptions(payload.companies, 'companyShortName', 'companyID')
-    agencyOptionsRef.value = toOptions(payload.agencies, 'agencyName', 'agencyID')
-    departmentOptions.value = toOptions(payload.departments, 'departmentName', 'departmentID')
-    designationOptions.value = toOptions(payload.designations, 'designationName', 'designationID')
-    bankOptions.value = toOptions(payload.banks, 'bankName', 'bankID')
-    bloodGroupOptions.value = toOptions(payload.bloodGroups, 'bloodGroupName', 'bloodGroupID')
-    qualificationOptions.value = toOptions(payload.qualifications, 'educationTypeName', 'educationTypeID')
-    educationTypeOptions.value = toOptions(payload.educationTypes, 'educationTypeName', 'educationTypeID')
-    docTypeOptions.value = toOptions(payload.docTypes, 'docTypeName', 'docTypeID')
-    relationOptions.value = toOptions(payload.relations, 'relationName', 'relationID')
-    centerCompanyLinks.value = toLinks(payload.centers, 'centerID', 'companyMasterID')
-    designationDepartmentLinks.value = toLinks(payload.designations, 'designationID', 'departmentID')
-    designationCLFlags.value = new Map(
-      (Array.isArray(payload.designations) ? payload.designations : [])
-        .filter(item => Number(item.status) === 1)
-        .map(item => [Number(item.designationID), Number(item.addCLflag) === 1 ? 1 : 0]),
-    )
-  }
-  catch {
-    // dropdowns stay empty on failure so the list view still works
-  }
+const ensureDependenciesLoaded = async () => {
+  if (dependenciesPromise)
+    return dependenciesPromise
+
+  dependenciesPromise = (async () => {
+    try {
+      const payload = await $api('/salary-emp-details/dependencies?skip_cities=1')
+
+      centerOptions.value = toOptions(payload.centers, 'centerName', 'centerID')
+      centerAddressById.value = new Map(
+        (Array.isArray(payload.centers) ? payload.centers : [])
+          .map(item => [Number(item.centerID), { address: item.centerAddr ?? '', pincode: item.centerPincode ?? null }]),
+      )
+      gradeOptions.value = toOptions(payload.grades, 'gradeName', 'gradeID')
+      stateOptions.value = toOptions(payload.states, 'stateName', 'stateID')
+      countryOptions.value = toOptions(payload.countries, 'countryName', 'countryID')
+      companyOptions.value = toOptions(payload.companies, 'companyShortName', 'companyID')
+      agencyOptionsRef.value = toOptions(payload.agencies, 'agencyName', 'agencyID')
+      departmentOptions.value = toOptions(payload.departments, 'departmentName', 'departmentID')
+      designationOptions.value = toOptions(payload.designations, 'designationName', 'designationID')
+      bankOptions.value = toOptions(payload.banks, 'bankName', 'bankID')
+      bloodGroupOptions.value = toOptions(payload.bloodGroups, 'bloodGroupName', 'bloodGroupID')
+      qualificationOptions.value = toOptions(payload.qualifications, 'educationTypeName', 'educationTypeID')
+      educationTypeOptions.value = toOptions(payload.educationTypes, 'educationTypeName', 'educationTypeID')
+      docTypeOptions.value = toOptions(payload.docTypes, 'docTypeName', 'docTypeID')
+      relationOptions.value = toOptions(payload.relations, 'relationName', 'relationID')
+      centerCompanyLinks.value = toLinks(payload.centers, 'centerID', 'companyMasterID')
+      designationDepartmentLinks.value = toLinks(payload.designations, 'designationID', 'departmentID')
+      designationCLFlags.value = new Map(
+        (Array.isArray(payload.designations) ? payload.designations : [])
+          .filter(item => Number(item.status) === 1)
+          .map(item => [Number(item.designationID), Number(item.addCLflag) === 1 ? 1 : 0]),
+      )
+    }
+    catch {
+      dependenciesPromise = null
+
+      // dropdowns stay empty on failure so the list view still works
+    }
+  })()
+
+  return dependenciesPromise
+}
+
+onMounted(() => {
+  // Prefetch after the initial list render so the first Add/Edit open is instant.
+  setTimeout(() => { void ensureDependenciesLoaded() }, 1200)
 })
+
+
 
 // 👉 Form model + tab helpers
 const newContact = () => ({ mobNo1: null, mobNo2: null, residenceNo1: null, emailID1: '', countryID: null, stateID: null, city: '', currentAddress: '', permanentAddress: '', currentPincode: null, permanentPincode: null })
@@ -218,6 +263,13 @@ const newDocKey = () => crypto.randomUUID?.()
 
 const newDoc = () => ({ docKey: newDocKey(), docTypeID: null, docName: '' })
 const newFamily = () => ({ personFullName: '', relationID: null, address: '', mobileNo: null })
+
+const newSalary = () => ({
+  empSalMasterID: null, empID: null, gradeID: null,
+  basicSalAmt: '', DA: '', CONV: '',
+  PF: 0, PT: 0, ESI: 0, cut25: 0, LWF: 0,
+  totalSalAmt: 0, salaryMode: null, effectiveFrom: '', status: 1, version: null,
+})
 
 // The two "same as" helpers copy once, like the legacy form: checking fills the
 // destination and unchecking clears it, rather than keeping the fields in sync.
@@ -254,7 +306,7 @@ const form = reactive({
   gender: 1, marritalStatus: 1, dateOfBirth: '', dateOfMarriage: '', spouseName: '',
   bloodGroup: null, adharNo: '', panNo: '', qualification: null, drivingLicenseNo: '',
   residentType: 1, agencyemp: 0, status: 1,
-  contact: newContact(), bank: newBank(), work: newWork(), pf: newPf(),
+  contact: newContact(), bank: newBank(), work: newWork(), pf: newPf(), salary: newSalary(),
   contracts: [], education: [], docs: [], family: [],
 })
 
@@ -268,10 +320,12 @@ const isSaving = ref(false)
 const recordBeingEdited = ref(null)
 const submitKey = ref('')
 const originalJson = ref('')
+const salaryJson = ref('')
 
 const tabDetailLabels = {
   personal: 'Personal Details',
   work: 'Work Details',
+  salary: 'Salary Details',
   contact: 'Contact Details',
   family: 'Family Details',
   bank: 'Bank Details',
@@ -279,6 +333,58 @@ const tabDetailLabels = {
   education: 'Education Details',
   docs: 'Documents',
 }
+
+// Only these fields are editable in the Salary tab, matching the readonly
+// Employee/Grade/Effective From row of the Employee Salary Master form.
+const salaryEditableFields = ['basicSalAmt', 'DA', 'CONV', 'PF', 'PT', 'ESI', 'cut25', 'LWF', 'salaryMode']
+const salaryCompareFields = ['empID', 'gradeID', ...salaryEditableFields, 'effectiveFrom', 'status', 'empSalMasterID', 'version']
+
+const salaryTotal = computed(() => (
+  Number(form.salary.basicSalAmt || 0)
+  + Number(form.salary.DA || 0)
+  + Number(form.salary.CONV || 0)
+).toFixed(2))
+
+const normalizeForCompare = value => (value === null || value === undefined || value === '' ? null : value)
+
+const salarySnapshot = () => {
+  const out = {}
+
+  salaryCompareFields.forEach(key => { out[key] = normalizeForCompare(form.salary[key]) })
+
+  return out
+}
+
+const loadSalaryIntoForm = row => {
+  form.salary = row ? { ...newSalary(), ...row } : newSalary()
+  salaryJson.value = JSON.stringify(salarySnapshot())
+}
+
+const editableSalaryValues = () => {
+  const out = {}
+
+  salaryEditableFields.forEach(key => { out[key] = normalizeForCompare(form.salary[key]) })
+
+  return out
+}
+
+const isSalaryDirty = computed(() => salaryJson.value !== ''
+  && salaryJson.value !== JSON.stringify(salarySnapshot()))
+
+const salaryBasicRules = computed(() => (
+  canEditSalary.value && (form.salary.empSalMasterID || isSalaryDirty.value)
+    ? [requiredValidator]
+    : []
+))
+
+const salaryEmployeeTitle = computed(() => {
+  if (recordBeingEdited.value)
+    return `${employeeLabel(recordBeingEdited.value)}${form.empCode ? ` (${form.empCode})` : ''}`
+
+  const name = `${form.empFirstName ?? ''} ${form.empLastName ?? ''}`.trim()
+
+  return name || 'Save employee first'
+})
 
 const saveButtonLabel = computed(() => {
   const action = recordBeingEdited.value ? 'Update' : 'Save'
@@ -400,7 +506,8 @@ const formSnapshotObj = () => ({
   family: form.family.filter(hasSignificant).map(cleanRow),
 })
 
-const isDirty = computed(() => originalJson.value !== '' && originalJson.value !== JSON.stringify(formSnapshotObj()))
+const hasEmployeeChanges = computed(() => originalJson.value !== '' && originalJson.value !== JSON.stringify(formSnapshotObj()))
+const isDirty = computed(() => hasEmployeeChanges.value || isSalaryDirty.value)
 
 const pick = (source, fallback, keys) => {
   const out = {}
@@ -468,6 +575,7 @@ const loadIntoForm = payload => {
     return grouped
   }, {})
   form.family = (payload.family || []).map(row => ({ ...newFamily(), ...pick(row, newFamily(), Object.keys(newFamily())) }))
+  loadSalaryIntoForm(payload.salary)
 }
 
 const resetForm = () => {
@@ -497,12 +605,14 @@ const resetForm = () => {
   form.bank = newBank()
   form.work = newWork()
   form.pf = newPf()
+  form.salary = newSalary()
   form.contracts = [createContractRow()]
   form.education = []
   form.docs = []
   form.family = []
   recordBeingEdited.value = null
   originalJson.value = ''
+  salaryJson.value = ''
   activeTab.value = 'personal'
 }
 
@@ -528,15 +638,20 @@ const openAddView = () => {
   resetForm()
   submitKey.value = crypto.randomUUID?.() ?? `f-${Date.now()}-${Math.random()}`
   originalJson.value = JSON.stringify(formSnapshotObj())
+  salaryJson.value = JSON.stringify(salarySnapshot())
   viewMode.value = 'form'
+  void ensureDependenciesLoaded()
 }
 
 const openEditView = async record => {
   try {
-    const { employee } = await $api(`/salary-emp-details/${record.empID}`)
+    const [payload] = await Promise.all([
+      $api(`/salary-emp-details/${record.empID}`),
+      ensureDependenciesLoaded(),
+    ])
 
-    loadIntoForm(employee)
-    recordBeingEdited.value = employee
+    loadIntoForm(payload.employee)
+    recordBeingEdited.value = payload.employee
   }
   catch {
     fireErrorAlert('Unable to load the employee. Please try again.')
@@ -555,7 +670,7 @@ const openEditView = async record => {
 
 const goBackToList = async () => {
   if (isDirty.value) {
-    const { isConfirmed } = await Swal.fire({
+    const { isConfirmed } = await confirmAction({
       zIndex: 100000,
       icon: 'warning',
       title: 'Unsaved changes',
@@ -575,7 +690,7 @@ const goBackToList = async () => {
 }
 
 const handleConflict = async () => {
-  const { isConfirmed } = await Swal.fire({
+  const { isConfirmed } = await confirmAction({
     zIndex: 100000,
     icon: 'warning',
     title: 'Record modified by another user',
@@ -590,8 +705,10 @@ const handleConflict = async () => {
   if (isConfirmed && recordBeingEdited.value) {
     try {
       const { employee } = await $api(`/salary-emp-details/${recordBeingEdited.value.empID}`)
+      const pendingSalary = isSalaryDirty.value ? editableSalaryValues() : null
 
       loadIntoForm(employee)
+      if (pendingSalary) Object.assign(form.salary, pendingSalary)
       recordBeingEdited.value = employee
       originalJson.value = JSON.stringify(formSnapshotObj())
       submitKey.value = crypto.randomUUID?.() ?? `f-${Date.now()}-${Math.random()}`
@@ -603,6 +720,46 @@ const handleConflict = async () => {
   }
 }
 
+// Salary is persisted through its own master endpoints so their validation,
+// optimistic locking, activity logging and can:create/update gates apply.
+// loadIntoForm() is called first with the employee response so a just-provisioned
+// or grade-synced salary row (and its current version) is never overwritten.
+const persistSalary = async edits => {
+  const current = form.salary
+
+  if (!current.empID) {
+    throw new Error('Save the employee before saving salary details.')
+  }
+
+  if (current.empSalMasterID) {
+    const { empSalary } = await $api(`/salary-emp-salaries/${current.empSalMasterID}`, {
+      method: 'PUT',
+      body: { ...current, ...edits, version: current.version },
+    })
+
+    loadSalaryIntoForm(empSalary)
+
+    return
+  }
+
+  if (!current.gradeID) {
+    throw new Error('Select a grade in Work Details before saving salary details.')
+  }
+
+  const { empSalary } = await $api('/salary-emp-salaries', {
+    method: 'POST',
+    body: {
+      empID: current.empID,
+      gradeID: current.gradeID,
+      effectiveFrom: cleanValue(current.effectiveFrom),
+      status: current.status ?? 1,
+      ...edits,
+    },
+  })
+
+  loadSalaryIntoForm(empSalary)
+}
+
 const save = async () => {
   if (isSaving.value) return
 
@@ -612,7 +769,15 @@ const save = async () => {
     return
   }
 
-  if (recordBeingEdited.value && !isDirty.value) {
+  if (isSalaryDirty.value && !canEditSalary.value) {
+    toastError('You do not have permission to update salary details.')
+
+    return
+  }
+
+  const pendingSalary = isSalaryDirty.value && canEditSalary.value ? editableSalaryValues() : null
+
+  if (recordBeingEdited.value && !hasEmployeeChanges.value && !pendingSalary) {
     toastInfo('No changes to save.')
     
     return
@@ -664,16 +829,21 @@ const save = async () => {
     family: form.family.filter(hasSignificant).map(cleanRow),
   }
 
+  const wasCreated = !recordBeingEdited.value
+  const savedEmployee = hasEmployeeChanges.value || wasCreated
+
   isSaving.value = true
   try {
     const headers = { 'Idempotency-Key': submitKey.value }
 
-    if (recordBeingEdited.value) {
-      const { employee } = await $api(`/salary-emp-details/${recordBeingEdited.value.empID}`, {
-        method: 'PUT',
-        body: { ...body, version: form.version },
-        headers,
-      })
+    if (savedEmployee) {
+      const { employee } = recordBeingEdited.value
+        ? await $api(`/salary-emp-details/${recordBeingEdited.value.empID}`, {
+          method: 'PUT',
+          body: { ...body, version: form.version },
+          headers,
+        })
+        : await $api('/salary-emp-details', { method: 'POST', body, headers })
 
       // Reload from the response so the optimistic-lock version and anything the
       // server generated come back, but stay on the form: saving an edit no longer
@@ -683,20 +853,36 @@ const save = async () => {
       loadIntoForm(employee)
       recordBeingEdited.value = employee
       originalJson.value = JSON.stringify(formSnapshotObj())
-      fireSuccessAlert('Employee updated successfully.')
-
-      // A fresh key for the next save. Reusing this one would let replay
-      // protection swallow a second save of the same form.
-      submitKey.value = ''
     }
-    else {
-      await $api('/salary-emp-details', { method: 'POST', body, headers })
-      fireSuccessAlert('New employee added successfully.')
 
+    if (pendingSalary) {
+      Object.assign(form.salary, pendingSalary)
+
+      try {
+        await persistSalary(pendingSalary)
+      }
+      catch (err) {
+        Object.assign(form.salary, pendingSalary)
+        throw err
+      }
+    }
+
+    fireSuccessAlert(wasCreated && !pendingSalary
+      ? 'New employee added successfully.'
+      : savedEmployee && pendingSalary
+        ? `${wasCreated ? 'New employee' : 'Employee'} and salary details ${wasCreated ? 'added' : 'updated'} successfully.`
+        : pendingSalary
+          ? 'Salary details updated successfully.'
+          : 'Employee updated successfully.')
+
+    // A fresh key for the next save. Reusing this one would let replay
+    // protection swallow a second save of the same form.
+    submitKey.value = ''
+
+    if (wasCreated) {
       // A newly added employee has no id in the form yet, so go back to the list,
-      // where it now appears.
-      viewMode.value = 'list'
-      submitKey.value = ''
+      // where it now appears - unless salary edits need a moment on the form.
+      if (!pendingSalary) viewMode.value = 'list'
       await refresh()
     }
   }
@@ -709,7 +895,7 @@ const save = async () => {
       return
     }
 
-    fireErrorAlert(firstError(responseData?.errors, responseData?.message))
+    fireErrorAlert(firstError(responseData?.errors, responseData?.message || err?.message))
   }
   finally {
     isSaving.value = false
@@ -717,7 +903,7 @@ const save = async () => {
 }
 
 const deleteRecord = async record => {
-  const { isConfirmed } = await Swal.fire({
+  const { isConfirmed } = await confirmAction({
     zIndex: 100000,
     title: 'Are you sure?',
     text: `Delete employee "${employeeLabel(record)}"?`,
@@ -740,92 +926,7 @@ const deleteRecord = async record => {
   }
 }
 
-// 👉 Row selection (header select-all + per-row checkboxes)
-const selectedIds = ref(new Set())
-const selectAllActive = ref(false)
-const allSelected = computed(() => rows.value.length > 0 && rows.value.every(r => selectedIds.value.has(r.empID)))
-const someSelected = computed(() => rows.value.some(r => selectedIds.value.has(r.empID)))
 
-const toggleRowSelect = row => {
-  const next = new Set(selectedIds.value)
-  if (next.has(row.empID)) next.delete(row.empID)
-  else next.add(row.empID)
-  selectedIds.value = next
-}
-
-const toggleSelectAll = checked => {
-  selectAllActive.value = checked
-
-  const next = new Set(selectedIds.value)
-
-  rows.value.forEach(r => { if (checked) next.add(r.empID); else next.delete(r.empID) })
-  selectedIds.value = next
-}
-
-let previousRowIds = new Set()
-
-watch(() => rows.value, newRows => {
-  if (selectAllActive.value && empTable.isScrollMode.value) {
-    const next = new Set(selectedIds.value)
-
-    newRows.forEach(r => { if (!previousRowIds.has(r.empID)) next.add(r.empID) })
-    selectedIds.value = next
-  }
-  previousRowIds = new Set(newRows.map(r => r.empID))
-})
-
-const allHeaders = [
-  { title: '#', key: '__select', sortable: false },
-  { title: 'ID', key: 'empID', width: '7%', class: 'cimh-table__cell-fixed' },
-  { title: 'Employee', key: 'employee', sortKey: 'empFirstName', width: 200 },
-  { title: 'Center', key: 'center', sortable: false, width: 160 },
-  { title: 'Department', key: 'department', sortable: false, width: 160 },
-  { title: 'Designation', key: 'designation', sortable: false, width: 160 },
-  { title: 'Joining Date', key: 'joiningDate', sortable: false, align: 'center', width: 130 },
-  { title: 'Status', key: 'status', align: 'center', width: 110, class: 'cimh-table__status-cell' },
-  { title: 'User', key: 'modifiedBy', sortKey: 'modifiedUser', align: 'center', width: 110 },
-  { title: 'Actions', key: 'actions', sortable: false, align: 'left', width: 120, class: 'cimh-table__actions-cell' },
-]
-
-const hiddenColumns = ref(['__select'])
-
-const visibleHeaders = computed(() => allHeaders.filter(h => h.key !== '__select' && !hiddenColumns.value.includes(h.key)))
-const showSelectColumn = computed(() => !hiddenColumns.value.includes('__select'))
-
-const nativeColumns = computed(() => visibleHeaders.value.map(h => ({
-  key: h.key,
-  title: h.title,
-  sortable: h.sortable !== false,
-  ...(h.sortKey ? { sortKey: h.sortKey } : {}),
-  ...(h.align ? { align: h.align } : {}),
-  ...(h.width ? { width: h.width } : {}),
-  ...(h.class ? { class: h.class } : {}),
-})))
-
-const toggleColumn = key => {
-  hiddenColumns.value = hiddenColumns.value.includes(key)
-    ? hiddenColumns.value.filter(k => k !== key)
-    : [...hiddenColumns.value, key]
-}
-
-watch(showSelectColumn, visible => {
-  if (!visible) {
-    selectedIds.value = new Set()
-    selectAllActive.value = false
-    previousRowIds = new Set(rows.value.map(r => r.empID))
-  }
-})
-
-const colspanCount = computed(() => visibleHeaders.value.length + (showSelectColumn.value ? 1 : 0))
-
-const errorText = computed(() => {
-  const e = empTable.errorMessage.value
-  if (!e) return ''
-  
-  return e?.response?._data?.message || e?.message || String(e || '')
-})
-
-// 👉 Export (Excel / PDF) - exports the currently visible columns
 const formatMoney = value => Number(value || 0).toFixed(2)
 
 const ddmmyyyy = value => {
@@ -841,85 +942,56 @@ const capitalFirstName = name => name ? name.charAt(0).toUpperCase() + name.slic
 // stays correct if the API's JSON casing is normalised later.
 const workDetailOf = row => row.work_details?.[0] ?? row.workDetails?.[0] ?? null
 
-const exportCellValue = (row, key) => {
-  if (key === 'empID') return row.empID
-  if (key === 'employee') return employeeLabel(row)
-  if (key === 'joiningDate') return ddmmyyyy(row.joiningDate)
-  if (key === 'center') return centerTitleById(workDetailOf(row)?.centerID) ?? ''
-  if (key === 'department') return departmentTitleById(workDetailOf(row)?.departmentID) ?? ''
-  if (key === 'designation') return designationTitleById(workDetailOf(row)?.designationID) ?? ''
-  if (key === 'status') return Number(row.status) === 1 ? 'Active' : 'Inactive'
-  if (key === 'modifiedBy') return row.modified_by?.user_name ?? ''
-  
-  return row[key] ?? ''
-}
+const hasWorkDetails = row => {
+  const work = workDetailOf(row)
 
-const putExportShape = rows => rows.map(row => {
-  const shape = {}
-
-  visibleHeaders.value.forEach(header => {
-    if (header.key === 'actions') return
-    shape[header.title] = exportCellValue(row, header.key)
+  return !!work && hasSignificant({
+    centerID: work.centerID,
+    departmentID: work.departmentID,
+    designationID: work.designationID,
+    joiningDate: work.joiningDate,
   })
-  
-  return shape
-})
-
-const exportRows = computed(() => putExportShape(sortedLocal.value))
-const selectedExportRows = computed(() => putExportShape(sortedLocal.value.filter(r => selectedIds.value.has(r.empID))))
-
-const exportTimestamp = () => {
-  const now = new Date()
-  const pad = n => String(n).padStart(2, '0')
-  
-  return `${now.getFullYear()}${pad(now.getMonth() + 1)}${pad(now.getDate())}_${pad(now.getHours())}${pad(now.getMinutes())}${pad(now.getSeconds())}`
 }
 
-const exportToExcel = (rows = exportRows.value) => {
-  const worksheet = XLSX.utils.json_to_sheet(rows)
-  const workbook = XLSX.utils.book_new()
+const contactDetailOf = row => row.contact_details?.[0] ?? row.contactDetails?.[0] ?? null
+const employeeName = row => formatTableCellText(`${row.empFirstName ?? ''} ${row.empLastName ?? ''}`.trim())
 
-  XLSX.utils.book_append_sheet(workbook, worksheet, 'Employees')
-  XLSX.writeFile(workbook, `emp_master_${exportTimestamp()}.xlsx`)
+const employeeSubLines = row => {
+  const contact = contactDetailOf(row)
+  const selected = employeeNameDetail.value
+
+  if (selected === 'none')
+    return []
+
+  if (selected === 'email') {
+    const email = formatTableCellText(contact?.emailID1 ?? '')
+
+    return email ? [email] : []
+  }
+
+  if (selected === 'mobile') {
+    const mobile = contact?.mobNo1
+
+    return mobile ? [String(mobile)] : []
+  }
+
+  return [String(row.empCode || row.empID)]
 }
 
-const exportToPdf = (rows = exportRows.value) => {
-  const doc = new jsPDF({ orientation: 'landscape' })
-  const head = rows.length ? [Object.keys(rows[0])] : []
-  const body = rows.map(row => Object.values(row))
+exportCellValueImpl = (row, key) => {
+  let value
 
-  autoTable(doc, { head, body })
-  doc.save(`emp_master_${exportTimestamp()}.pdf`)
-}
+  if (key === 'empID') value = row.empID
+  else if (key === 'employee') value = employeeLabel(row)
+  else if (key === 'joiningDate') value = ddmmyyyy(row.joiningDate)
+  else if (key === 'center') value = centerTitleById(workDetailOf(row)?.centerID) ?? ''
+  else if (key === 'department') value = departmentTitleById(workDetailOf(row)?.departmentID) ?? ''
+  else if (key === 'designation') value = designationTitleById(workDetailOf(row)?.designationID) ?? ''
+  else if (key === 'status') value = Number(row.status) === 1 ? 'Active' : 'Inactive'
+  else if (key === 'modifiedBy') value = row.modified_by?.user_name ?? ''
+  else value = row[key] ?? ''
 
-const deleteSelected = async () => {
-  const ids = [...selectedIds.value]
-  if (!ids.length) return
-
-  const { isConfirmed } = await Swal.fire({
-    zIndex: 100000,
-    title: 'Are you sure?',
-    text: `Delete ${ids.length} selected employee(s)?`,
-    icon: 'warning',
-    showCancelButton: true,
-    confirmButtonColor: '#ffffff',
-    cancelButtonColor: '#ffffff',
-    confirmButtonText: 'Yes, delete them!',
-  })
-
-  if (!isConfirmed) return
-
-  const results = await Promise.allSettled(ids.map(id => $api(`/salary-emp-details/${id}`, { method: 'DELETE' })))
-  const failed = results.filter(r => r.status === 'rejected').length
-  const deleted = results.length - failed
-
-  selectedIds.value = new Set()
-  selectAllActive.value = false
-
-  if (failed) fireErrorAlert(`Deleted ${deleted} employee(s). ${failed} failed.`)
-  else fireSuccessAlert(`Deleted ${deleted} employee(s) successfully.`)
-
-  await refresh()
+  return typeof value === 'string' ? formatTableCellText(value) : value
 }
 
 const createContractRow = () => {
@@ -934,7 +1006,10 @@ const createContractRow = () => {
 // already floats an undated row to the top of the grid, so inserting at 0 keeps the
 // array in the same newest-first order the user sees, and it is that array order the
 // save payload is built from.
-const addContract = () => form.contracts.unshift(createContractRow())
+const addContract = () => {
+  unlockedContracts.clear()
+  form.contracts.unshift(createContractRow())
+}
 
 // The Work tab always shows one contract row, so removing the last one puts a
 // fresh empty row back rather than leaving the grid empty. It is still marked as
@@ -961,14 +1036,29 @@ const contractDeleteBlockedReason = contract => {
   return ''
 }
 
-const removeContract = index => {
-  const blockedReason = contractDeleteBlockedReason(form.contracts[index])
+const removeContract = async index => {
+  const contract = form.contracts[index]
+  const blockedReason = contractDeleteBlockedReason(contract)
 
   if (blockedReason) {
     fireErrorAlert(blockedReason)
 
     return
   }
+
+  const { isConfirmed } = await confirmAction({
+    zIndex: 100000,
+    title: 'Delete contract?',
+    text: 'This contract entry will be removed from the employee record when you save.',
+    icon: 'warning',
+    showCancelButton: true,
+    confirmButtonColor: '#ffffff',
+    cancelButtonColor: '#ffffff',
+    confirmButtonText: 'Yes, delete it!',
+  })
+
+  if (!isConfirmed)
+    return
 
   form.contracts.splice(index, 1)
 
@@ -980,8 +1070,8 @@ const removeContract = index => {
 //    the three dependent dates. Those dates stay editable afterwards so a user
 //    can override any of them without touching the dropdown again.
 const contractYearOptions = [
-  { title: '1', value: 1 },
-  { title: '2', value: 2 },
+  { title: '1 Yr', value: 1 },
+  { title: '2 Yrs', value: 2 },
 ]
 
 // The dropdown is not clearable, so a row must always carry a real value. Legacy
@@ -1048,7 +1138,7 @@ const shiftDays = (value, days) => {
 const NEW_CONTRACT_FLAG = 'isNewContract'
 
 // Saved contracts the user has explicitly re-enabled for editing through the
-// row's Edit pencil while a new contract is pending. See isContractLocked.
+// row's Edit pencil. See isContractLocked.
 //
 // Held in a reactive Set rather than as a non-enumerable property on the row.
 // Object.defineProperty() on a reactive proxy never reaches Vue's `set` trap -
@@ -1078,6 +1168,19 @@ const applyContractDates = contract => {
   contract.contractEndDate = shiftDays(anniversary, -1)
   contract.contractRenewalDate = anniversary
   contract.incrementDate = addYearsToDate(contract.contractStartDate, 1)
+
+  // 1-year contracts have no increment; 2-year contracts can opt into a 2nd-year increment.
+  if (contractType === 1) {
+    contract.isIncrement = 0
+  }
+}
+
+const onContractTypeChange = contract => {
+  applyContractDates(contract)
+
+  if (normaliseContractType(contract?.contractType) === 1 && contract?.[NEW_CONTRACT_FLAG]) {
+    contract.isIncrement = 0
+  }
 }
 
 // The legacy grid copied the End Date into the Renewal Date whenever the user
@@ -1131,28 +1234,17 @@ const contractsByRecency = computed(() => {
 // number at the top of the grid.
 const contractRank = row => form.contracts.length - row
 
-// Adding a next contract locks the contracts that were already saved, so a
-// renewal cannot be filed alongside edits to the contract it supersedes.
+// Saved contract rows are read-only until the user clicks the row's Edit pencil.
+// Only rows created through Add Contract (or the blank placeholder) carry
+// NEW_CONTRACT_FLAG: `loadIntoForm` rebuilds every saved row as a plain object.
+// Those new rows are editable straight away; saved rows are unlocked one at a
+// time through `unlockedContracts`, and clicking the pencil again re-locks them.
 //
-// The lock is driven entirely by NEW_CONTRACT_FLAG: `loadIntoForm` rebuilds every
-// saved row as a plain object, so only rows created through Add Contract (or the
-// blank placeholder) carry the flag. A saved row is therefore locked exactly when
-// at least one unsaved row exists alongside it - removing that row, or reloading
-// the record without saving, unlocks everything again.
-//
-// The pencil is the user's escape hatch: it marks one row as deliberately
-// editable even while a new contract is pending, and clears the mark again so
-// the row can be re-locked. Like NEW_CONTRACT_FLAG the mark is kept off the row
-// itself, so it is never posted to the API as contract data by cleanRow's
-// Object.entries copy.
-//
+// Like NEW_CONTRACT_FLAG the unlock mark is kept off the row itself, so it is
+// never posted to the API as contract data by cleanRow's Object.entries copy.
 // Disabled is used rather than readonly so the whole row behaves the same way,
 // which a readonly switch and select cannot do.
-const hasUnsavedContract = computed(() => form.contracts.some(contract => contract[NEW_CONTRACT_FLAG]))
-
-const isContractLocked = contract => hasUnsavedContract.value
-  && !contract[NEW_CONTRACT_FLAG]
-  && !isContractUnlocked(contract)
+const isContractLocked = contract => !contract?.[NEW_CONTRACT_FLAG] && !isContractUnlocked(contract)
 
 // A row created by Add Contract is already editable, so the pencil has nothing to
 // switch on there.
@@ -1362,357 +1454,140 @@ const removeFamily = index => form.family.splice(index, 1)
   <VRow>
     <VCol cols="12">
       <!-- ======================= LIST VIEW ======================= -->
-      <VCard v-if="viewMode === 'list'">
-        <VCardText class="d-flex align-center flex-wrap gap-4">
-          <div class="d-flex align-center flex-wrap gap-4">
-            <VMenu :close-on-content-click="false">
-              <template #activator="{ props: menuProps }">
+      <template v-if="viewMode === 'list'">
+        <VRow>
+          <VCol cols="12">
+            <CimhDataTable
+              :table="table"
+              title="Employee Details"
+              subject="salary-emp-details"
+              search-placeholder="Search Employee"
+              :row-class="row => Number(row.agencyemp) === 1 ? 'agency-row' : undefined"
+            >
+              <template #toolbar-actions>
                 <VTooltip
+                  v-if="$can('create', 'salary-emp-details')"
                   location="top"
                   open-delay="0"
                 >
                   <template #activator="{ props: tooltipProps }">
-                    <IconBtn v-bind="{ ...menuProps, ...tooltipProps }">
-                      <VIcon
-                        size="22"
-                        icon="tabler-filter"
-                      />
-                    </IconBtn>
+                    <VBtn
+                      v-bind="tooltipProps"
+                      prepend-icon="tabler-plus"
+                      color="primary"
+                      @click="openAddView"
+                    >
+                      Add Employee
+                    </VBtn>
                   </template>
-                  <span>Show / hide columns</span>
+                  <span>Add Employee</span>
                 </VTooltip>
               </template>
 
-              <PerfectScrollbar
-                :options="{ wheelPropagation: false }"
-                style="max-block-size: 12.5rem;"
-              >
-                <VList class="py-1">
-                  <VListItem
-                    v-for="header in allHeaders"
-                    :key="header.key"
-                    :title="header.title"
-                    :class="{ 'text-disabled': hiddenColumns.includes(header.key) }"
-                  >
-                    <template #prepend>
-                      <VCheckboxBtn
-                        :model-value="!hiddenColumns.includes(header.key)"
-                        @click.stop
-                        @update:model-value="toggleColumn(header.key)"
-                      />
-                    </template>
-                  </VListItem>
-                </VList>
-              </PerfectScrollbar>
-            </VMenu>
-
-            <PageTitle
-              no-margin
-              title="Employee Details"
-              :info="menuInfo('salary-emp-details')"
-            />
-          </div>
-
-          <VSpacer />
-
-          <div class="d-flex align-center flex-wrap gap-4 ms-auto">
-            <AppSelect
-              v-model="itemsPerPage"
-              :items="[5, 10, 25, 50, 100, { title: 'All', value: -1 }]"
-              hide-details
-              density="compact"
-              style="inline-size: 5.5rem;"
-            />
-
-            <AppSelect
-              v-model="statusFilter"
-              :items="[{ title: 'Active', value: 'active' }, { title: 'Inactive', value: 'inactive' }, { title: 'All', value: 'all' }]"
-              hide-details
-              density="compact"
-              style="inline-size: 7rem;"
-            />
-
-            <div
-              class="search-field"
-              style="inline-size: 17rem;"
-            >
-              <AppTextField
-                v-model="search"
-                density="compact"
-                prepend-inner-icon="tabler-search"
-                placeholder="Search Employee"
-                :color="search.length >= 3 ? 'success' : 'primary'"
-              />
-            </div>
-
-            <div class="d-flex align-center gap-2">
-              <VTooltip
-                v-if="$can('create', 'salary-emp-details')"
-                location="top"
-                open-delay="0"
-              >
-                <template #activator="{ props: tooltipProps }">
-                  <VBtn
-                    v-bind="tooltipProps"
-                    prepend-icon="tabler-plus"
+              <template #cell-employee="{ row }">
+                <div class="d-flex align-center gap-x-3">
+                  <VAvatar
+                    size="34"
                     color="primary"
-                    @click="openAddView"
+                    variant="tonal"
                   >
-                    Add Employee
-                  </VBtn>
-                </template>
-                <span>Add Employee</span>
-              </VTooltip>
-            </div>
-          </div>
-        </VCardText>
-
-        <VDivider />
-
-        <div
-          ref="cimhTableWrapRef"
-          class="cimh-table-wrap"
-        >
-          <table class="cimh-table">
-            <CimhTableHeader
-              :columns="nativeColumns"
-              :sort="sort"
-              :selectable="showSelectColumn"
-              :select-all-model="allSelected"
-              :select-all-indeterminate="someSelected && !allSelected"
-              @update:sort="setSort"
-              @update:select-all="toggleSelectAll"
-            />
-
-            <CimhTableEarlier
-              v-if="empTable.isScrollMode.value"
-              :loading="empTable.loadingEarlier.value"
-              :error="empTable.loadEarlierError.value"
-              :has-earlier="empTable.hasEarlier.value"
-              :prefix-count="empTable.droppedPrefix.value"
-              :colspan="colspanCount"
-              @load-earlier="empTable.loadEarlier()"
-            />
-
-            <CimhTableBody
-              :empty="!rows.length && !initialLoading"
-              :error="errorText"
-              :colspan="colspanCount"
-              :columns="visibleHeaders"
-              :select-column="showSelectColumn"
-              @retry="refresh"
-            >
-              <CimhTableVirtualRows
-                :rows="rows"
-                :virtual="empTable.isScrollMode.value"
-                :prefix-rows="empTable.droppedPrefix.value"
-                :container="cimhTableWrapRef"
-                :colspan="colspanCount"
-                row-key="empID"
-                :overscan="12"
-              >
-                <template #default="{ row }">
-                  <tr :class="{ 'agency-row': Number(row.agencyemp) === 1 }">
-                    <td
-                      v-show="showSelectColumn"
-                      class="cimh-table__select-cell"
-                    >
-                      <VCheckboxBtn
-                        :model-value="selectedIds.has(row.empID)"
-                        title="Select Row"
-                        @update:model-value="toggleRowSelect(row)"
-                      />
-                    </td>
-
-                    <template
-                      v-for="column in visibleHeaders"
-                      :key="column.key"
-                    >
-                      <td
-                        v-if="column.key === 'empID'"
-                        class="cimh-table__cell-fixed"
+                    <span class="text-sm">{{ avatarText(employeeName(row)) }}</span>
+                  </VAvatar>
+                  <div class="d-flex flex-column">
+                    <div class="d-flex align-center gap-x-1">
+                      <span class="text-body-2 font-weight-medium employee-name-cell">{{ employeeName(row) }}</span>
+                      <VTooltip
+                        v-if="!hasWorkDetails(row)"
+                        location="top"
+                        open-delay="0"
                       >
-                        {{ row.empID }}
-                      </td>
-
-                      <td v-else-if="column.key === 'employee'">
-                        {{ employeeLabel(row) }}
-                      </td>
-
-                      <td
-                        v-else-if="column.key === 'joiningDate'"
-                        align="center"
-                      >
-                        {{ ddmmyyyy(row.joiningDate) }}
-                      </td>
-
-                      <td v-else-if="column.key === 'center'">
-                        {{ centerTitleById(workDetailOf(row)?.centerID) || '—' }}
-                      </td>
-
-                      <td v-else-if="column.key === 'department'">
-                        {{ departmentTitleById(workDetailOf(row)?.departmentID) || '—' }}
-                      </td>
-
-                      <td v-else-if="column.key === 'designation'">
-                        {{ designationTitleById(workDetailOf(row)?.designationID) || '—' }}
-                      </td>
-
-                      <td
-                        v-else-if="column.key === 'status'"
-                        class="cimh-table__status-cell"
-                      >
-                        <VChip
-                          :color="Number(row.status) === 1 ? 'success' : 'error'"
-                          size="small"
-                        >
-                          {{ Number(row.status) === 1 ? 'Active' : 'Inactive' }}
-                        </VChip>
-                      </td>
-
-                      <td
-                        v-else-if="column.key === 'modifiedBy'"
-                        class="cimh-table__user-cell"
-                      >
-                        <div class="text-truncate">
-                          {{ capitalFirstName(row.modified_by?.user_name) }}
-                        </div>
-                      </td>
-
-                      <td
-                        v-else-if="column.key === 'actions'"
-                        class="cimh-table__actions-cell"
-                      >
-                        <div class="d-flex align-center gap-x-1">
-                          <IconBtn
-                            v-if="$can('read', 'salary-emp-details')"
-                            title="Edit Row"
-                            color="#00BAD1"
-                            @click="openEditView(row)"
-                          >
-                            <VIcon
-                              size="22"
-                              icon="tabler-pencil"
-                            />
-                          </IconBtn>
-                          <IconBtn
-                            v-if="$can('delete', 'salary-emp-details')"
-                            title="Delete Row"
-                            color="#FF4C51"
-                            @click="deleteRecord(row)"
-                          >
-                            <VIcon
-                              size="22"
-                              icon="tabler-trash"
-                            />
-                          </IconBtn>
-                        </div>
-                      </td>
-                    </template>
-                  </tr>
-                </template>
-              </CimhTableVirtualRows>
-            </CimhTableBody>
-
-            <tbody v-if="empTable.isScrollMode.value">
-              <tr>
-                <td :colspan="colspanCount">
-                  <CimhTableInfiniteLoader
-                    :loading="empTable.loadingMore.value"
-                    :has-more="empTable.hasMore.value"
-                    :error="empTable.loadMoreError.value"
-                    :scroll-container="cimhTableWrapRef"
-                    :trigger-fraction="0.65"
-                    root-margin="400px 0px"
-                    @load-more="empTable.loadMore()"
-                  />
-                </td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-
-        <div class="position-relative">
-          <TablePagination
-            v-if="!empTable.isScrollMode.value"
-            v-model:page="page"
-            compact
-            :items-per-page="itemsPerPage"
-            :total-items="visibleTotal"
-          />
-
-          <div
-            v-if="showSelectColumn && selectedIds.size"
-            class="position-absolute top-0 bottom-0 left-0 right-0 d-flex align-center justify-center flex-wrap gap-x-4 gap-y-2 px-4 pointer-events-none"
-          >
-            <VIcon
-              icon="tabler-checkbox-checked"
-              color="#545CD8"
-              size="20"
-            />
-            <span class="text-body-2 font-weight-medium">{{ selectedIds.size }} selected</span>
-            <VMenu
-              location="top"
-              :close-on-content-click="false"
-            >
-              <template #activator="{ props: menuProps }">
-                <VBtn
-                  v-bind="menuProps"
-                  color="#545CD8"
-                  style="pointer-events: auto"
-                  prepend-icon="tabler-list-details"
-                  append-icon="tabler-chevron-down"
-                >
-                  Actions
-                </VBtn>
+                        <template #activator="{ props: tooltipProps }">
+                          <VIcon
+                            v-bind="tooltipProps"
+                            icon="tabler-info-triangle-inverted"
+                            color="#F5B400"
+                            size="18"
+                            class="work-details-warning"
+                            aria-label="Work details not added, salary cannot be generated"
+                          />
+                        </template>
+                        <span>Work details not added, salary cannot be generated.</span>
+                      </VTooltip>
+                    </div>
+                    <span
+                      v-for="(line, index) in employeeSubLines(row)"
+                      :key="index"
+                      class="text-caption text-medium-emphasis"
+                    >{{ line }}</span>
+                  </div>
+                </div>
               </template>
-              <VList class="py-1">
-                <VMenu
-                  v-if="$can('export', 'salary-emp-details')"
-                  location="right"
-                  open-on-hover
+
+              <template #cell-center="{ row }">
+                {{ formatTableCellText(centerTitleById(workDetailOf(row)?.centerID)) || '—' }}
+              </template>
+
+              <template #cell-department="{ row }">
+                {{ formatTableCellText(departmentTitleById(workDetailOf(row)?.departmentID)) || '—' }}
+              </template>
+
+              <template #cell-designation="{ row }">
+                {{ formatTableCellText(designationTitleById(workDetailOf(row)?.designationID)) || '—' }}
+              </template>
+
+              <template #cell-joiningDate="{ row }">
+                {{ ddmmyyyy(workDetailOf(row)?.joiningDate) || '—' }}
+              </template>
+
+              <template #cell-status="{ row }">
+                <VChip
+                  v-if="Number(row.status) === 1"
+                  label
+                  size="small"
+                  color="success"
                 >
-                  <template #activator="{ props: subMenuProps }">
-                    <VListItem
-                      v-bind="subMenuProps"
-                      prepend-icon="tabler-file-export"
-                      title="Export"
-                    >
-                      <template #append>
-                        <VIcon
-                          icon="tabler-chevron-right"
-                          size="18"
-                        />
-                      </template>
-                    </VListItem>
-                  </template>
-                  <VList class="py-1">
-                    <VListItem
-                      prepend-icon="tabler-file-spreadsheet"
-                      title="Excel"
-                      @click="exportToExcel(selectedExportRows.value)"
-                    />
-                    <VListItem
-                      prepend-icon="tabler-file-type-pdf"
-                      title="PDF"
-                      @click="exportToPdf(selectedExportRows.value)"
-                    />
-                  </VList>
-                </VMenu>
-                <VListItem @click="deleteSelected">
-                  <template #prepend>
+                  Active
+                </VChip>
+                <VChip
+                  v-else
+                  label
+                  size="small"
+                  color="error"
+                >
+                  Inactive
+                </VChip>
+              </template>
+
+              <template #cell-actions="{ row }">
+                <div class="d-flex align-center gap-x-1">
+                  <IconBtn
+                    v-if="$can('update', 'salary-emp-details')"
+                    title="Edit Row"
+                    color="#00BAD1"
+                    @click="openEditView(row)"
+                  >
                     <VIcon
-                      icon="tabler-trash"
-                      color="#FF4C51"
+                      size="22"
+                      icon="tabler-pencil"
                     />
-                  </template>
-                  Delete
-                </VListItem>
-              </VList>
-            </VMenu>
-          </div>
-        </div>
-      </VCard>
+                  </IconBtn>
+                  <IconBtn
+                    v-if="$can('delete', 'salary-emp-details')"
+                    title="Delete Row"
+                    color="#FF4C51"
+                    @click="deleteRecord(row)"
+                  >
+                    <VIcon
+                      size="22"
+                      icon="tabler-trash"
+                    />
+                  </IconBtn>
+                </div>
+              </template>
+            </CimhDataTable>
+          </VCol>
+        </VRow>
+      </template>
 
       <!-- ======================= FORM VIEW ======================= -->
       <VCard v-else>
@@ -1754,63 +1629,86 @@ const removeFamily = index => form.family.splice(index, 1)
             ref="formRef"
             @submit.prevent="save"
           >
-            <VTabs
-              v-model="activeTab"
-              color="primary"
-            >
-              <VTab
-                value="personal"
-                prepend-icon="tabler-user"
+            <div class="emp-tabs-shell">
+              <VTabs
+                v-model="activeTab"
+                class="emp-tabs-glass"
+                density="comfortable"
+                height="44"
+                slider-color="transparent"
               >
-                Personal
-              </VTab>
-              <VTab
-                value="work"
-                prepend-icon="tabler-briefcase"
-              >
-                Work
-              </VTab>
-              <VTab
-                value="contact"
-                prepend-icon="tabler-phone"
-              >
-                Contact
-              </VTab>
-              <VTab
-                value="family"
-                prepend-icon="tabler-users"
-              >
-                Family
-              </VTab>
-              <VTab
-                value="bank"
-                prepend-icon="tabler-building-bank"
-              >
-                Bank
-              </VTab>
-              <VTab
-                value="pf"
-                prepend-icon="tabler-shield-lock"
-              >
-                PF
-              </VTab>
-              <VTab
-                value="education"
-                prepend-icon="tabler-school"
-              >
-                Education
-              </VTab>
-              <VTab
-                value="docs"
-                prepend-icon="tabler-file"
-              >
-                Documents
-              </VTab>
-            </VTabs>
+                <VTab
+                  value="personal"
+                  class="emp-tab"
+                  prepend-icon="tabler-user"
+                >
+                  Personal
+                </VTab>
+                <VTab
+                  value="work"
+                  class="emp-tab"
+                  prepend-icon="tabler-briefcase"
+                >
+                  Work
+                </VTab>
+                <VTab
+                  v-if="canViewSalary"
+                  value="salary"
+                  class="emp-tab"
+                  prepend-icon="tabler-report-money"
+                >
+                  Salary
+                </VTab>
+                <VTab
+                  value="contact"
+                  class="emp-tab"
+                  prepend-icon="tabler-phone"
+                >
+                  Contact
+                </VTab>
+                <VTab
+                  value="family"
+                  class="emp-tab"
+                  prepend-icon="tabler-users"
+                >
+                  Family
+                </VTab>
+                <VTab
+                  value="bank"
+                  class="emp-tab"
+                  prepend-icon="tabler-building-bank"
+                >
+                  Bank
+                </VTab>
+                <VTab
+                  value="pf"
+                  class="emp-tab"
+                  prepend-icon="tabler-shield-lock"
+                >
+                  PF
+                </VTab>
+                <VTab
+                  value="education"
+                  class="emp-tab"
+                  prepend-icon="tabler-school"
+                >
+                  Education
+                </VTab>
+                <VTab
+                  value="docs"
+                  class="emp-tab"
+                  prepend-icon="tabler-file"
+                >
+                  Documents
+                </VTab>
+              </VTabs>
+            </div>
 
             <VWindow
               v-model="activeTab"
-              class="mt-4"
+              class="emp-form-window mt-4"
+              crossfade
+              :transition-duration="180"
             >
               <!-- Personal -->
               <VWindowItem value="personal">
@@ -1926,27 +1824,26 @@ const removeFamily = index => form.family.splice(index, 1)
                     sm="6"
                     lg="3"
                   >
-                    <AppTextField
-                      v-model="form.dateOfBirth"
-                      label="Date of Birth"
-                      type="date"
-                      density="comfortable"
-                      :rules="[requiredValidator]"
-                    />
-                  </VCol>
-                  <VCol
-                    cols="12"
-                    sm="6"
-                    lg="3"
-                  >
-                    <AppSelect
-                      v-model="form.bloodGroup"
-                      :items="bloodGroupOptions"
-                      label="Blood Group"
-                      placeholder="Select blood group"
-                      :rules="[requiredValidator]"
-                      density="comfortable"
-                    />
+                    <div class="d-flex flex-wrap gap-3">
+                      <AppTextField
+                        v-model="form.dateOfBirth"
+                        label="Date of Birth"
+                        type="date"
+                        density="comfortable"
+                        :rules="[requiredValidator]"
+                        class="flex-grow-1"
+                        style="min-inline-size: 10rem;"
+                      />
+                      <AppSelect
+                        v-model="form.bloodGroup"
+                        :items="bloodGroupOptions"
+                        label="Blood Group"
+                        placeholder="Select"
+                        :rules="[requiredValidator]"
+                        density="comfortable"
+                        style="max-inline-size: 9rem;"
+                      />
+                    </div>
                   </VCol>
                 </VRow>
                 <VRow>
@@ -2192,30 +2089,41 @@ const removeFamily = index => form.family.splice(index, 1)
                   </VCol>
                 </VRow>
 
-                <div class="d-flex justify-end gap-2">
-                  <AppRulesBtn
-                    page-key="salary-emp-details"
-                    tab-key="work"
-                  />
+                <div class="d-flex align-center justify-space-between flex-wrap gap-3 mt-4">
+                  <div>
+                    <div class="text-h6">
+                      Employee Contracts
+                    </div>
+                    <div class="text-body-2 text-medium-emphasis">
+                      Add and manage contract periods, increments, and contract dates.
+                    </div>
+                  </div>
 
-                  <VTooltip
-                    location="bottom end"
-                    open-delay="0"
-                  >
-                    <template #activator="{ props: tooltipProps }">
-                      <VBtn
-                        v-bind="tooltipProps"
-                        prepend-icon="tabler-plus"
-                        color="primary"
-                        variant="tonal"
-                        size="small"
-                        @click="addContract"
-                      >
-                        Add Contract
-                      </VBtn>
-                    </template>
-                    <span>Earlier contracts are locked while a new contract is being added. Remove the new row to edit them again.</span>
-                  </VTooltip>
+                  <div class="d-flex justify-end gap-2">
+                    <AppRulesBtn
+                      page-key="salary-emp-details"
+                      tab-key="work"
+                    />
+
+                    <VTooltip
+                      location="bottom end"
+                      open-delay="0"
+                    >
+                      <template #activator="{ props: tooltipProps }">
+                        <VBtn
+                          v-bind="tooltipProps"
+                          prepend-icon="tabler-plus"
+                          color="primary"
+                          variant="tonal"
+                          size="small"
+                          @click="addContract"
+                        >
+                          Add New Contract
+                        </VBtn>
+                      </template>
+                      <span>Saved contracts are read-only until you click the pencil on a row to edit it.</span>
+                    </VTooltip>
+                  </div>
                 </div>
 
                 <div class="cimh-table-wrap mt-4">
@@ -2232,28 +2140,28 @@ const removeFamily = index => form.family.splice(index, 1)
                           #
                         </th>
                         <th scope="col">
-                          Contract Date
+                          CNT DT
                         </th>
                         <th scope="col">
-                          Start Date
+                          Start DT
                         </th>
                         <th scope="col">
-                          Year
+                          Period
                         </th>
                         <th scope="col">
-                          End Date
+                          Incr DT
                         </th>
-                        <th scope="col">
+                        <th
+                          scope="col"
+                          class="contract-switch-cell contract-increment-cell"
+                        >
                           Is Incr
                         </th>
                         <th scope="col">
-                          Increment Date
+                          CNT End DT
                         </th>
                         <th scope="col">
-                          Renewal Date
-                        </th>
-                        <th scope="col">
-                          Last Working Date
+                          Last Work Day
                         </th>
                         <th
                           scope="col"
@@ -2261,13 +2169,12 @@ const removeFamily = index => form.family.splice(index, 1)
                         >
                           Remark
                         </th>
-                        <th scope="col">
-                          Is Cnt
+                        <th
+                          scope="col"
+                          class="contract-iscnt-cell"
+                        >
+                          IS CON
                         </th>
-                        <!--
-                          Stays right-aligned: the header has to line up with the
-                          right-aligned action buttons sitting under it.
-                        -->
                         <th
                           scope="col"
                           class="cimh-table__actions-cell contract-actions-cell"
@@ -2315,36 +2222,13 @@ const removeFamily = index => form.family.splice(index, 1)
                           <AppSelect
                             v-model="contract.contractType"
                             :items="contractYearOptions"
-                            placeholder="Year"
+                            placeholder="Period"
                             density="comfortable"
                             hide-details="auto"
                             class="contract-year-field"
                             :rules="contractRules(contract)"
                             :disabled="isContractLocked(contract)"
-                            @update:model-value="applyContractDates(contract)"
-                          />
-                        </td>
-                        <td>
-                          <AppTextField
-                            v-model="contract.contractEndDate"
-                            class="contract-date-field"
-                            type="date"
-                            density="comfortable"
-                            hide-details="auto"
-                            :rules="contractRules(contract)"
-                            :disabled="isContractLocked(contract)"
-                            @update:model-value="onContractEndDateChange(contract)"
-                          />
-                        </td>
-
-                        <td class="contract-switch-cell">
-                          <VSwitch
-                            v-model="contract.isIncrement"
-                            :true-value="1"
-                            :false-value="0"
-                            :disabled="isContractLocked(contract)"
-                            color="success"
-                            density="compact"
+                            @update:model-value="onContractTypeChange(contract)"
                           />
                         </td>
 
@@ -2359,17 +2243,40 @@ const removeFamily = index => form.family.splice(index, 1)
                             :disabled="isContractLocked(contract)"
                           />
                         </td>
+
+                        <td class="contract-switch-cell contract-increment-cell">
+                          <VCheckbox
+                            v-if="normaliseContractType(contract.contractType) === 2"
+                            v-model="contract.isIncrement"
+                            :true-value="1"
+                            :false-value="0"
+                            :disabled="isContractLocked(contract)"
+                            color="success"
+                            density="compact"
+                            hide-details
+                            title="Second year increment"
+                          />
+                          <span
+                            v-else
+                            class="text-medium-emphasis text-caption"
+                          >
+                            N/A
+                          </span>
+                        </td>
+
                         <td>
                           <AppTextField
-                            v-model="contract.contractRenewalDate"
+                            v-model="contract.contractEndDate"
                             class="contract-date-field"
                             type="date"
                             density="comfortable"
                             hide-details="auto"
                             :rules="contractRules(contract)"
                             :disabled="isContractLocked(contract)"
+                            @update:model-value="onContractEndDateChange(contract)"
                           />
                         </td>
+
                         <td>
                           <AppTextField
                             v-model="contract.lastWorkingDate"
@@ -2381,7 +2288,10 @@ const removeFamily = index => form.family.splice(index, 1)
                           />
                         </td>
 
-                        <td class="contract-remark-cell">
+                        <td
+                          class="contract-remark-cell"
+                          @click="openRemarkPopup(contract)"
+                        >
                           <AppTextField
                             v-model="contract.remark"
                             class="contract-remark-field"
@@ -2390,11 +2300,10 @@ const removeFamily = index => form.family.splice(index, 1)
                             hide-details="auto"
                             readonly
                             :disabled="isContractLocked(contract)"
-                            @click="openRemarkPopup(contract)"
                           />
                         </td>
 
-                        <td class="contract-switch-cell">
+                        <td class="contract-switch-cell contract-iscnt-cell">
                           <VSwitch
                             v-model="contract.isContinueContract"
                             :true-value="1"
@@ -2402,6 +2311,7 @@ const removeFamily = index => form.family.splice(index, 1)
                             :disabled="isContractLocked(contract) || isFirstContract(contract)"
                             color="success"
                             density="compact"
+                            hide-details
                           />
                         </td>
 
@@ -2456,7 +2366,7 @@ const removeFamily = index => form.family.splice(index, 1)
                           rounded
                         >
                           <VIcon
-                            icon="tabler-message-text"
+                            icon="tabler-file-pencil"
                             size="24"
                           />
                         </VAvatar>
@@ -2494,6 +2404,234 @@ const removeFamily = index => form.family.splice(index, 1)
                     </VCardText>
                   </VCard>
                 </VDialog>
+              </VWindowItem>
+
+              <!-- Salary -->
+              <VWindowItem
+                v-if="canViewSalary"
+                value="salary"
+              >
+                <VAlert
+                  v-if="!recordBeingEdited"
+                  type="info"
+                  variant="tonal"
+                  class="mb-4"
+                >
+                  Save the employee first. Salary details will be saved for this employee after the employee record exists.
+                </VAlert>
+
+                <VAlert
+                  v-else-if="!form.salary.empSalMasterID"
+                  type="warning"
+                  variant="tonal"
+                  class="mb-4"
+                >
+                  No salary record found for this employee. Fill the details below and click Save to create it.
+                </VAlert>
+
+                <!-- Row 1: employee, grade and effective date, read-only like Salary Master. -->
+                <div class="d-flex flex-wrap gap-4">
+                  <AppSelect
+                    :model-value="form.salary.empID ?? recordBeingEdited?.empID ?? null"
+                    :items="recordBeingEdited ? [{ title: salaryEmployeeTitle, value: recordBeingEdited.empID }] : []"
+                    label="Employee"
+                    placeholder="Employee"
+                    readonly
+                    density="comfortable"
+                    class="flex-1-1-0"
+                  />
+
+                  <AppSelect
+                    :model-value="form.salary.gradeID ?? form.work.gradeID ?? null"
+                    :items="gradeOptions"
+                    label="Grade"
+                    placeholder="Select a Grade"
+                    readonly
+                    density="comfortable"
+                    class="flex-1-1-0"
+                  />
+
+                  <AppTextField
+                    :model-value="form.salary.effectiveFrom || form.work.joiningDate || ''"
+                    label="Effective From"
+                    type="date"
+                    readonly
+                    density="comfortable"
+                    class="flex-1-1-0"
+                  />
+                </div>
+
+                <!-- Three labelled columns: Basic 25%, Allowances 25%, Deductions 33.3333%. -->
+                <div class="d-flex flex-wrap ga-6 mt-6">
+                  <div style="flex: 0 0 25%;">
+                    <div class="cimh-form-column-title mb-3">
+                      Basic
+                    </div>
+
+                    <VTextField
+                      v-model.number="form.salary.basicSalAmt"
+                      label="Basic Salary Amount"
+                      class="cimh-number-field"
+                      type="number"
+                      min="0"
+                      step="0.01"
+                      placeholder="e.g. 6000"
+                      density="comfortable"
+                      :rules="salaryBasicRules"
+                      :readonly="!canEditSalary"
+                    />
+                  </div>
+
+                  <div style="flex: 0 0 25%;">
+                    <div class="cimh-form-column-title mb-3">
+                      Allowances
+                    </div>
+
+                    <VTextField
+                      v-model.number="form.salary.DA"
+                      label="DA"
+                      class="cimh-number-field"
+                      type="number"
+                      min="0"
+                      step="0.01"
+                      placeholder="e.g. 2000"
+                      density="comfortable"
+                      :readonly="!canEditSalary"
+                    />
+
+                    <VTextField
+                      v-model.number="form.salary.CONV"
+                      label="CONV"
+                      class="cimh-number-field mt-3"
+                      type="number"
+                      min="0"
+                      step="0.01"
+                      placeholder="e.g. 0"
+                      density="comfortable"
+                      :readonly="!canEditSalary"
+                    />
+                  </div>
+
+                  <div style="flex: 0 0 33.3333%;">
+                    <div class="cimh-form-column-title mb-3">
+                      Deductions
+                    </div>
+
+                    <div class="d-flex flex-wrap ga-4">
+                      <div class="flex-1-1-0">
+                        <div class="d-flex align-center justify-start ga-3">
+                          <div class="text-sm font-weight-medium">
+                            PF
+                          </div>
+                          <VSwitch
+                            v-model="form.salary.PF"
+                            :true-value="1"
+                            :false-value="0"
+                            density="compact"
+                            color="success"
+                            :readonly="!canEditSalary"
+                          />
+                        </div>
+
+                        <div class="d-flex align-center justify-start ga-3 mt-3">
+                          <div class="text-sm font-weight-medium">
+                            PT
+                          </div>
+                          <VSwitch
+                            v-model="form.salary.PT"
+                            :true-value="1"
+                            :false-value="0"
+                            density="compact"
+                            color="success"
+                            :readonly="!canEditSalary"
+                          />
+                        </div>
+                      </div>
+
+                      <div class="flex-1-1-0">
+                        <div class="d-flex align-center justify-start ga-3">
+                          <div class="text-sm font-weight-medium">
+                            ESI
+                          </div>
+                          <VSwitch
+                            v-model="form.salary.ESI"
+                            :true-value="1"
+                            :false-value="0"
+                            density="compact"
+                            color="success"
+                            :readonly="!canEditSalary"
+                          />
+                        </div>
+
+                        <div class="d-flex align-center justify-start ga-3 mt-3">
+                          <div class="text-sm font-weight-medium">
+                            LWF
+                          </div>
+                          <VSwitch
+                            v-model="form.salary.LWF"
+                            :true-value="1"
+                            :false-value="0"
+                            density="compact"
+                            color="success"
+                            :readonly="!canEditSalary"
+                          />
+                        </div>
+                      </div>
+
+                      <div class="flex-1-1-0">
+                        <div class="d-flex align-center justify-start ga-3">
+                          <div class="text-sm font-weight-medium">
+                            Cut 25%
+                          </div>
+                          <VSwitch
+                            v-model="form.salary.cut25"
+                            :true-value="1"
+                            :false-value="0"
+                            density="compact"
+                            color="success"
+                            :readonly="!canEditSalary"
+                          />
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <VDivider class="mt-6" />
+
+                <div class="d-flex flex-wrap gap-4 mt-6">
+                  <div
+                    style="flex: 0 0 33.3333%;"
+                    aria-hidden="true"
+                  />
+
+                  <div style="flex: 0 0 25%;">
+                    <div class="text-sm font-weight-medium text-disabled mb-2">
+                      Gross Salary
+                    </div>
+
+                    <div class="d-flex align-center justify-space-between pa-3 rounded-lg bg-surface">
+                      <div class="text-h6 font-weight-medium">
+                        {{ salaryTotal }}
+                      </div>
+                    </div>
+                  </div>
+
+                  <div style="flex: 0 0 33.3333%;">
+                    <div class="text-sm font-weight-medium text-disabled mb-2">
+                      Salary Mode
+                    </div>
+
+                    <AppSelect
+                      v-model="form.salary.salaryMode"
+                      :items="salaryModeOptions"
+                      placeholder="Select Bank or Cash"
+                      clearable
+                      density="comfortable"
+                      :readonly="!canEditSalary"
+                    />
+                  </div>
+                </div>
               </VWindowItem>
 
               <!-- Contact -->
@@ -3169,6 +3307,120 @@ const removeFamily = index => form.family.splice(index, 1)
 </template>
 
 <style scoped>
+.emp-tabs-shell {
+  display: inline-flex;
+  align-items: center;
+  max-width: 100%;
+  margin: 0 0 8px;
+  padding: 6px;
+  border: 1px solid rgba(var(--v-theme-on-surface), 0.08);
+  border-radius: 9999px;
+  background: rgba(var(--v-theme-on-surface), 0.045);
+  -webkit-backdrop-filter: blur(14px) saturate(120%);
+  backdrop-filter: blur(14px) saturate(120%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6);
+}
+
+:deep(.emp-tabs-glass) {
+  min-height: 44px;
+  border-bottom: 0 !important;
+  background: transparent;
+}
+
+:deep(.emp-tabs-glass .v-slide-group__container) {
+  border-bottom: 0 !important;
+}
+
+:deep(.emp-tabs-glass .v-slide-group__content) {
+  gap: 14px;
+}
+
+:deep(.emp-tab) {
+  min-block-size: 38px;
+  min-inline-size: 0;
+  margin: 2px;
+  padding-inline: 24px !important;
+  border-radius: 9999px !important;
+  color: rgba(var(--v-theme-on-surface), 0.7);
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  text-transform: none;
+  transition: background-color 0.2s cubic-bezier(0.4, 0, 0.2, 1), color 0.2s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.2s cubic-bezier(0.4, 0, 0.2, 1), transform 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+:deep(.emp-form-window .v-window__container) {
+  transition: height 0.18s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+:deep(.emp-form-window .v-window-crossfade-transition-enter-active),
+:deep(.emp-form-window .v-window-crossfade-transition-leave-active) {
+  transition-duration: 180ms;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :deep(.emp-tab),
+  :deep(.emp-form-window .v-window__container),
+  :deep(.emp-form-window .v-window-crossfade-transition-enter-active),
+  :deep(.emp-form-window .v-window-crossfade-transition-leave-active) {
+    transition-duration: 0s;
+  }
+}
+
+:deep(.emp-tab:hover:not(.v-tab--selected)) {
+  background: rgba(var(--v-theme-primary), 0.08);
+  color: rgb(var(--v-theme-on-surface));
+}
+
+:deep(.emp-tab.v-tab--selected) {
+  background: rgb(var(--v-theme-primary)) !important;
+  box-shadow: 0 2px 6px rgba(var(--v-theme-primary), 0.28);
+  color: rgb(var(--v-theme-on-primary)) !important;
+  font-weight: 600;
+}
+
+:deep(.emp-tab .v-tab__slider),
+:deep(.emp-tab:hover .v-tab__slider),
+:deep(.emp-tab:focus-visible .v-tab__slider),
+:deep(.emp-tab--selected .v-tab__slider) {
+  display: none !important;
+  block-size: 0 !important;
+  opacity: 0 !important;
+}
+
+:deep(.emp-tab .v-btn__overlay),
+:deep(.emp-tab .v-btn__underlay) {
+  border-radius: 9999px;
+}
+
+.v-theme--dark .emp-tabs-shell {
+  border-color: rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.07);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+.v-theme--dark .emp-tab {
+  color: rgba(var(--v-theme-on-surface), 0.78);
+}
+
+.v-theme--dark .emp-tab:hover:not(.v-tab--selected) {
+  background: rgba(var(--v-theme-primary), 0.16);
+  color: rgb(var(--v-theme-on-surface));
+}
+
+.v-theme--dark .emp-tab.v-tab--selected {
+  background: rgb(var(--v-theme-primary)) !important;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.24);
+  color: rgb(var(--v-theme-on-primary)) !important;
+}
+
+@media (max-width: 960px) {
+  .emp-tabs-shell {
+    display: flex;
+    inline-size: 100%;
+  }
+}
+
 .search-field :deep(.v-input__details) {
   min-height: 18px;
   padding-top: 0;
@@ -3192,5 +3444,13 @@ const removeFamily = index => form.family.splice(index, 1)
 /* Legacy parity: agency employees are called out in red in the employee list. */
 .agency-row > td {
   color: rgb(var(--v-theme-error));
+}
+
+.employee-name-cell {
+  color: rgb(var(--v-theme-on-background));
+}
+
+.agency-row .employee-name-cell {
+  color: inherit;
 }
 </style>

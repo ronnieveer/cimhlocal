@@ -44,7 +44,7 @@ const headers = [
 const {
   data: invoiceData,
   execute: fetchInvoices,
-} = await useApi(createUrl('/apps/invoice', {
+} = useApi(createUrl('/apps/invoice', {
   query: {
     q: searchQuery,
     status: selectedStatus,
@@ -152,7 +152,7 @@ const deleteInvoice = async id => {
             <VBtn
               append-icon="tabler-upload"
               variant="tonal"
-              color="secondary"
+              color="success"
             >
               Export
             </VBtn>

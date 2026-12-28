@@ -40,6 +40,7 @@ use App\Http\Controllers\Api\MedicineCategoryMasterController;
 use App\Http\Controllers\Api\MedicineMasterController;
 use App\Http\Controllers\Api\MedicineTypeMasterController;
 use App\Http\Controllers\Api\MenuController;
+use App\Http\Controllers\Api\MessengerController;
 use App\Http\Controllers\Api\MonthlySalaryController;
 use App\Http\Controllers\Api\MonthwiseHolidayMasterController;
 use App\Http\Controllers\Api\PatientAdmissionController;
@@ -67,11 +68,14 @@ use App\Http\Controllers\Api\SalarySeperationController;
 use App\Http\Controllers\Api\ShortcutController;
 use App\Http\Controllers\Api\StateMasterController;
 use App\Http\Controllers\Api\SupplierMasterController;
+use App\Http\Controllers\Api\SystemNotificationController;
+use App\Http\Controllers\Api\SystemSetupController;
 use App\Http\Controllers\Api\TitlePrefixMasterController;
 use App\Http\Controllers\Api\UserController;
 use App\Http\Controllers\Api\VehicleMasterController;
 use App\Http\Controllers\Api\VoucherParticularMasterController;
 use App\Http\Controllers\Api\VoucherTypeMasterController;
+use Illuminate\Broadcasting\BroadcastController;
 use Illuminate\Foundation\Http\Middleware\HandlePrecognitiveRequests;
 use Illuminate\Support\Facades\Route;
 
@@ -91,11 +95,21 @@ use Illuminate\Support\Facades\Route;
 */
 
 Route::middleware('web')->group(function () {
+    // Laravel's channel routing registers broadcasting/auth without the /api
+    // prefix, but the browser Echo client posts to /api/broadcasting/auth.
+    Route::post('broadcasting/auth', [BroadcastController::class, 'authenticate']);
+
     Route::post('auth/login', [AuthController::class, 'login'])->middleware(['throttle:login', HandlePrecognitiveRequests::class]);
+    Route::post('auth/forgot-password', [AuthController::class, 'forgotPassword'])->middleware('throttle:5,1');
+    Route::post('auth/reset-password', [AuthController::class, 'resetPassword'])->middleware('throttle:5,1');
     Route::post('auth/logout', [AuthController::class, 'logout'])->middleware(['auth', 'auth.active']);
     Route::post('auth/impersonate/{user}', [AuthController::class, 'impersonate'])->middleware(['auth', 'auth.active']);
     Route::get('auth/me', [AuthController::class, 'me'])->middleware(['auth', 'auth.active']);
+    Route::post('auth/avatar', [AuthController::class, 'uploadAvatar'])->middleware(['auth', 'auth.active']);
+    Route::delete('auth/avatar', [AuthController::class, 'deleteAvatar'])->middleware(['auth', 'auth.active']);
+    Route::get('users/{user}/avatar', [AuthController::class, 'userAvatar'])->middleware(['auth', 'auth.active'])->name('api.users.avatar');
     Route::put('auth/ui-settings', [AuthController::class, 'updateUiSettings'])->middleware(['auth', 'auth.active']);
+    Route::put('auth/password', [AuthController::class, 'changePassword'])->middleware(['auth', 'auth.active']);
     Route::post('auth/center/{center}', [AuthController::class, 'switchCenter'])->middleware(['auth', 'auth.active']);
 });
 
@@ -252,6 +266,7 @@ Route::middleware(['web', 'auth', 'auth.active', 'idempotency'])->group(function
     // Center master
     Route::get('centers', [CenterMasterController::class, 'index'])->middleware('can:read,masters-center');
     Route::post('centers', [CenterMasterController::class, 'store'])->middleware('can:create,masters-center');
+    Route::get('centers/list', [UserController::class, 'centers'])->middleware('can:read,acl-users');
     Route::get('centers/{center}', [CenterMasterController::class, 'show'])->middleware('can:read,masters-center');
     Route::put('centers/{center}', [CenterMasterController::class, 'update'])->middleware('can:update,masters-center');
     Route::delete('centers/{center}', [CenterMasterController::class, 'destroy'])->middleware('can:delete,masters-center');
@@ -401,9 +416,6 @@ Route::middleware(['web', 'auth', 'auth.active', 'idempotency'])->group(function
     Route::put('jv-types/{type}', [JvTypeMasterController::class, 'update'])->middleware('can:update,masters-jvtype');
     Route::delete('jv-types/{type}', [JvTypeMasterController::class, 'destroy'])->middleware('can:delete,masters-jvtype');
 
-    // Center list for the user dialogs (simple dropdown shape - fetch via /centers-master for CRUD)
-    Route::get('centers/list', [UserController::class, 'centers'])->middleware('can:read,acl-users');
-
     // Patient master
     Route::get('patients', [PatientMasterController::class, 'index'])->middleware('can:read,patients-master');
     Route::get('patients/dependencies', [PatientMasterController::class, 'dependencies'])->middleware('can:read,patients-master');
@@ -471,6 +483,12 @@ Route::middleware(['web', 'auth', 'auth.active', 'idempotency'])->group(function
     Route::get('application-settings', [ApplicationSettingController::class, 'show'])->middleware('can:read,application-settings');
     Route::put('application-settings', [ApplicationSettingController::class, 'update'])->middleware('can:update,application-settings');
 
+    // System setup (admin-only): migrations + base/demo seeders.
+    Route::get('system-setup/status', [SystemSetupController::class, 'status'])->middleware('can:read,application-settings');
+    Route::post('system-setup/migrate', [SystemSetupController::class, 'migrate'])->middleware('can:update,application-settings');
+    Route::post('system-setup/seed-base', [SystemSetupController::class, 'seedBase'])->middleware('can:update,application-settings');
+    Route::post('system-setup/seed-demo', [SystemSetupController::class, 'seedDemo'])->middleware('can:update,application-settings');
+
     Route::get('report-layout', [ReportLayoutController::class, 'show'])->middleware('can:read,report-layout');
     Route::put('report-layout', [ReportLayoutController::class, 'update'])->middleware('can:update,report-layout');
     // Application rules - display-only help text shown by the reusable "Rules"
@@ -491,6 +509,7 @@ Route::middleware(['web', 'auth', 'auth.active', 'idempotency'])->group(function
     Route::delete('application-rules/{rule}', [ApplicationRuleController::class, 'destroy'])->middleware('can:delete,application-rules');
 
     // Salary module - Employee Details (Employee Master)
+    Route::get('employees', [SalaryEmployeeController::class, 'options']);
     Route::get('salary-emp-details/dependencies', [SalaryEmployeeController::class, 'dependencies'])->middleware('can:read,salary-emp-details');
     Route::get('salary-emp-details', [SalaryEmployeeController::class, 'index'])->middleware('can:read,salary-emp-details');
     Route::post('salary-emp-details', [SalaryEmployeeController::class, 'store'])->middleware('can:create,salary-emp-details');
@@ -655,8 +674,80 @@ Route::middleware(['web', 'auth', 'auth.active', 'idempotency'])->group(function
 
     // Advance Scheduling
     Route::get('adv-schedulings', [AdvSchedulingController::class, 'index'])->middleware('can:read,adv-scheduling');
+    Route::get('adv-schedulings/employee/{employee}/history', [AdvSchedulingController::class, 'history'])->middleware('can:read,adv-scheduling');
     Route::get('adv-schedulings/{schedule}', [AdvSchedulingController::class, 'show'])->middleware('can:read,adv-scheduling');
     Route::post('adv-schedulings', [AdvSchedulingController::class, 'store'])->middleware('can:create,adv-scheduling');
     Route::put('adv-schedulings/{schedule}', [AdvSchedulingController::class, 'update'])->middleware('can:update,adv-scheduling');
     Route::delete('adv-schedulings/{schedule}', [AdvSchedulingController::class, 'destroy'])->middleware('can:delete,adv-scheduling');
+
+    // System notifications (task assignment/completion, reminders, scheduled
+    // activity and maintenance messages). Scoped to the authenticated user.
+    Route::get('notifications', [SystemNotificationController::class, 'index']);
+    Route::post('notifications/read-all', [SystemNotificationController::class, 'readAll']);
+    Route::post('notifications/{notification}/read', [SystemNotificationController::class, 'read']);
+    Route::post('notifications/{notification}/unread', [SystemNotificationController::class, 'unread']);
+
+    // Messenger (native CIMH messenger)
+    Route::prefix('messenger')->group(function (): void {
+        Route::get('config', [MessengerController::class, 'config'])->middleware('can:read,messenger');
+        Route::get('users', [MessengerController::class, 'indexUsers'])->middleware('can:read,messenger');
+
+        Route::get('conversations', [MessengerController::class, 'conversations'])->middleware('can:read,messenger');
+        Route::post('conversations/dm', [MessengerController::class, 'createDm'])->middleware('can:create,messenger');
+        Route::post('conversations/groups', [MessengerController::class, 'createGroup'])->middleware('can:create,messenger');
+        Route::post('conversations/saved', [MessengerController::class, 'createSaved'])->middleware('can:create,messenger');
+        Route::post('conversations/tickets', [MessengerController::class, 'createTicketConversation'])->middleware('can:create,messenger');
+        Route::get('conversations/{conversation}', [MessengerController::class, 'showConversation'])->middleware('can:read,messenger');
+        Route::patch('conversations/{conversation}', [MessengerController::class, 'updateConversation'])->middleware('can:update,messenger');
+        Route::get('conversations/{conversation}/avatar', [MessengerController::class, 'conversationAvatar'])
+            ->middleware('can:read,messenger')
+            ->name('messenger.conversations.avatar');
+        Route::post('conversations/{conversation}/avatar', [MessengerController::class, 'uploadConversationAvatar'])
+            ->middleware('can:update,messenger')
+            ->name('messenger.conversations.avatar.upload');
+        Route::post('conversations/{conversation}/archive', [MessengerController::class, 'archiveConversation'])->middleware('can:update,messenger');
+        Route::post('conversations/{conversation}/restore', [MessengerController::class, 'restoreConversation'])->middleware('can:update,messenger');
+        Route::delete('conversations/{conversation}', [MessengerController::class, 'destroyConversation'])->middleware('can:delete,messenger');
+
+        Route::post('conversations/{conversation}/participants', [MessengerController::class, 'addParticipants'])->middleware('can:create,messenger');
+        Route::patch('conversations/{conversation}/participants/{participant}', [MessengerController::class, 'updateParticipant'])->middleware('can:update,messenger');
+        Route::delete('conversations/{conversation}/participants/{participant}', [MessengerController::class, 'removeParticipant'])->middleware('can:delete,messenger');
+        Route::post('conversations/{conversation}/leave', [MessengerController::class, 'leaveConversation'])->middleware('can:update,messenger');
+
+        Route::get('conversations/{conversation}/messages', [MessengerController::class, 'messages'])->middleware('can:read,messenger');
+        Route::post('conversations/{conversation}/messages', [MessengerController::class, 'sendMessage'])->middleware('can:create,messenger');
+        Route::put('messages/{message}', [MessengerController::class, 'editMessage'])->middleware('can:update,messenger');
+        Route::delete('messages/{message}', [MessengerController::class, 'destroyMessage'])->middleware('can:delete,messenger');
+        Route::post('messages/{message}/forward', [MessengerController::class, 'forwardMessage'])->middleware('can:create,messenger');
+        Route::post('messages/{message}/reactions', [MessengerController::class, 'toggleReaction'])->middleware('can:create,messenger');
+
+        Route::post('conversations/{conversation}/pins', [MessengerController::class, 'pinMessage'])->middleware('can:create,messenger');
+        Route::delete('conversations/{conversation}/pins/{message}', [MessengerController::class, 'unpinMessage'])->middleware('can:delete,messenger');
+
+        Route::get('conversations/{conversation}/read', [MessengerController::class, 'readConversation'])->middleware('can:read,messenger');
+        Route::post('conversations/{conversation}/read', [MessengerController::class, 'markRead'])->middleware('can:update,messenger');
+        Route::post('conversations/{conversation}/typing', [MessengerController::class, 'typing'])->middleware('can:update,messenger');
+
+        Route::post('attachments', [MessengerController::class, 'uploadAttachment'])->middleware('can:create,messenger');
+        Route::get('attachments/{attachment}/download', [MessengerController::class, 'downloadAttachment'])->middleware('can:read,messenger');
+        Route::delete('attachments/{attachment}', [MessengerController::class, 'deleteAttachment'])->middleware('can:delete,messenger');
+
+        Route::get('search/messages', [MessengerController::class, 'searchMessages'])->middleware('can:read,messenger');
+        Route::get('search/attachments', [MessengerController::class, 'searchAttachments'])->middleware('can:read,messenger');
+
+        Route::get('notifications', [MessengerController::class, 'notifications'])->middleware('can:read,messenger');
+        Route::post('notifications/{notification}/read', [MessengerController::class, 'readNotification'])->middleware('can:update,messenger');
+        Route::post('notifications/read-all', [MessengerController::class, 'readAllNotifications'])->middleware('can:update,messenger');
+
+        Route::get('presence', [MessengerController::class, 'presence'])->middleware('can:read,messenger');
+        Route::post('presence/ping', [MessengerController::class, 'pingPresence'])->middleware('can:update,messenger');
+
+        Route::get('preferences', [MessengerController::class, 'preferences'])->middleware('can:read,messenger');
+        Route::put('preferences', [MessengerController::class, 'updatePreferences'])->middleware('can:update,messenger');
+
+        Route::get('retention-policies', [MessengerController::class, 'retentionPolicies'])->middleware('can:read,messenger-retention');
+        Route::post('retention-policies', [MessengerController::class, 'saveRetentionPolicy'])->middleware('can:create,messenger-retention');
+        Route::put('retention-policies/{policy}', [MessengerController::class, 'saveRetentionPolicy'])->middleware('can:update,messenger-retention');
+        Route::delete('retention-policies/{policy}', [MessengerController::class, 'deleteRetentionPolicy'])->middleware('can:delete,messenger-retention');
+    });
 });

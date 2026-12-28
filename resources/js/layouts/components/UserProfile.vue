@@ -7,6 +7,7 @@ const ability = useAbility()
 const authStore = useAuthStore()
 
 const userData = computed(() => authStore.user)
+const userAvatar = computed(() => userData.value?.avatar_url || userData.value?.avatar || null)
 
 const logout = () => {
   // Clear local state + fire backend logout (non-blocking), then redirect
@@ -60,12 +61,12 @@ const userProfileList = [
     <VAvatar
       size="38"
       class="cursor-pointer"
-      :color="!(userData && userData.avatar) ? 'primary' : undefined"
-      :variant="!(userData && userData.avatar) ? 'tonal' : undefined"
+      :color="!userAvatar ? 'primary' : undefined"
+      :variant="!userAvatar ? 'tonal' : undefined"
     >
       <VImg
-        v-if="userData && userData.avatar"
-        :src="userData.avatar"
+        v-if="userAvatar"
+        :src="userAvatar"
       />
       <VIcon
         v-else
@@ -101,12 +102,12 @@ const userProfileList = [
                   bordered
                 >
                   <VAvatar
-                    :color="!(userData && userData.avatar) ? 'primary' : undefined"
-                    :variant="!(userData && userData.avatar) ? 'tonal' : undefined"
+                    :color="!userAvatar ? 'primary' : undefined"
+                    :variant="!userAvatar ? 'tonal' : undefined"
                   >
                     <VImg
-                      v-if="userData && userData.avatar"
-                      :src="userData.avatar"
+                      v-if="userAvatar"
+                      :src="userAvatar"
                     />
                     <VIcon
                       v-else

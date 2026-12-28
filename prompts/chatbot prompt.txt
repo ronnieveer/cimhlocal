@@ -1,0 +1,1437 @@
+# MASTER DEVELOPMENT PROMPT
+# Unified Messenger Integration — Laravel + Vue 3 + Inertia + Chatify v2 + AI + Discord
+
+## PROJECT OBJECTIVE
+
+Integrate `munafio/chatify` (Version 2) into the existing Laravel + Vue application and build a unified, production-ready messaging platform.
+
+The application must provide a single messenger interface combining:
+
+1. Private one-to-one conversations.
+2. Group conversations.
+3. Existing AI assistant conversations.
+4. Client support conversations with ticket management.
+5. Two-way Discord thread synchronization for selected client support conversations.
+
+The final experience should resemble a modern professional messaging application, with a familiar inbox, conversation list, message window, attachments, real-time updates, conversation filters, and contextual support-ticket controls.
+
+**IMPORTANT:** This is an integration into an existing application, NOT a new application development project.
+
+Preserve the existing application architecture, authentication, database, business logic, AI implementation, routes, models, naming conventions, and frontend design wherever possible.
+
+Do not unnecessarily rewrite working code.
+
+---
+
+# PHASE 1 — PROJECT DISCOVERY AND ARCHITECTURE AUDIT
+
+Before changing any code, perform a comprehensive read-only inspection of the existing project.
+
+Do not start installing packages or creating migrations before completing this phase.
+
+## 1.1 Backend inspection
+
+Identify and document:
+
+- Exact Laravel version.
+- PHP version and platform requirements.
+- Existing application directory structure.
+- Existing MVC implementation.
+- Authentication mechanism.
+- Authorization mechanism and existing policies.
+- Existing middleware.
+- Existing API routes and web routes.
+- Existing database connection and database engine.
+- Existing Eloquent models and relationships.
+- Existing service classes and repository patterns.
+- Existing event/listener architecture.
+- Existing queue configuration.
+- Existing scheduler configuration.
+- Existing broadcasting configuration.
+- Existing Laravel Reverb, Pusher, or other broadcasting implementation.
+- Existing file and image storage configuration.
+- Existing logging and exception-handling conventions.
+
+Do not assume any particular Laravel version or architecture.
+
+## 1.2 Frontend inspection
+
+Inspect:
+
+- Vue version.
+- Inertia.js version and integration.
+- Pinia installation and existing stores.
+- Tailwind CSS version.
+- Existing UI component library.
+- Existing layouts and navigation.
+- Existing authentication layouts.
+- Existing shared components.
+- Existing reusable modals, dropdowns, notifications, and toast components.
+- Existing Axios or HTTP client configuration.
+- Existing frontend routing conventions.
+- Existing real-time event listeners.
+- Existing responsive design conventions.
+- Existing CSS conventions.
+
+Use the application's existing Vue 3 + Inertia architecture.
+
+Do not create a separate React, Nuxt, or standalone Vue application.
+
+Do not introduce duplicate authentication or session management.
+
+## 1.3 Existing AI chat inspection
+
+This is a critical requirement.
+
+Locate and thoroughly inspect the existing AI chat implementation.
+
+Identify:
+
+- AI chat database tables.
+- Conversation models.
+- Message models.
+- Controllers.
+- Routes.
+- Service classes.
+- AI provider integrations.
+- API clients.
+- Model configuration.
+- System prompts.
+- Conversation context management.
+- Message history.
+- Token tracking, if available.
+- Streaming implementation, if available.
+- File/image handling.
+- Existing AI frontend components.
+- Existing Pinia stores.
+- AI conversation ownership and permissions.
+- Existing AI response queueing or background execution.
+
+Document the complete request/response flow.
+
+Determine how the existing application sends a message to the AI and receives its response.
+
+### AI preservation rules
+
+1. Do not replace the existing AI implementation with Chatify.
+2. Do not change existing AI prompts unless explicitly necessary and approved.
+3. Do not remove or rename existing AI routes.
+4. Do not change existing AI model/provider configurations.
+5. Do not discard existing AI conversation history.
+6. Do not duplicate AI conversations into a new table unnecessarily.
+7. Reuse existing AI models and services through an adapter/service layer.
+8. Preserve existing AI functionality even when the new messenger interface is unavailable.
+9. Ensure existing AI conversations appear under the new AI filter.
+10. Preserve existing conversation ownership and user-specific context.
+
+Create an integration adapter that allows the unified messenger to communicate with the existing AI backend.
+
+The adapter must translate between the unified messenger's interface and the existing AI implementation without rewriting the underlying AI functionality.
+
+## 1.4 Chatify v2 compatibility verification
+
+Before installation, verify the actual `munafio/chatify` v2 package.
+
+Inspect:
+
+- Official repository.
+- Exact v2 release or branch.
+- Composer package requirements.
+- PHP compatibility.
+- Laravel compatibility.
+- Vue 3 compatibility.
+- Pinia compatibility.
+- Tailwind CSS compatibility.
+- Database migrations.
+- Published configuration.
+- Routes.
+- Models.
+- Events.
+- Broadcasting requirements.
+- File upload implementation.
+- Available extension points.
+
+Do not assume that documentation for another Chatify version applies to v2.
+
+If the requested v2 package is unavailable, incompatible, or does not provide the stated Vue 3 + Pinia + Tailwind architecture, STOP and report the exact incompatibility before installing an alternative.
+
+Do not silently install an older version or a different package.
+
+## 1.5 Architecture report
+
+Create:
+
+`docs/messenger/architecture-audit.md`
+
+Include:
+
+- Existing architecture.
+- Existing AI implementation.
+- Authentication and authorization.
+- Broadcasting and queue infrastructure.
+- Database structure.
+- Chatify compatibility findings.
+- Integration strategy.
+- Potential conflicts.
+- Files likely to be modified.
+- Proposed database changes.
+- Security considerations.
+
+Also create:
+
+`docs/messenger/implementation-plan.md`
+
+Break implementation into small, verifiable tasks.
+
+Do not proceed with destructive changes.
+
+---
+
+# PHASE 2 — CHATIFY INSTALLATION AND INTEGRATION
+
+After completing the audit, integrate the verified Chatify v2 package.
+
+## 2.1 Installation
+
+- Install the compatible package through Composer.
+- Install or configure required frontend dependencies.
+- Publish configuration files and assets only where required.
+- Publish migrations where appropriate.
+- Configure package routes.
+- Configure storage.
+- Configure broadcasting.
+- Configure required events and listeners.
+- Configure permissions and middleware.
+- Run migrations only after reviewing them.
+
+Avoid modifying vendor files.
+
+Do not directly modify package source code inside `vendor`.
+
+Use supported extension points, custom services, events, listeners, or adapters.
+
+## 2.2 Existing application compatibility
+
+The Chatify integration must:
+
+- Reuse existing authentication.
+- Reuse the existing user model.
+- Reuse existing session management.
+- Respect existing authorization.
+- Follow the existing Laravel directory structure.
+- Follow existing naming conventions.
+- Use existing shared frontend layouts where possible.
+- Reuse existing UI components.
+- Avoid duplicate notification systems.
+- Avoid duplicate broadcasting connections.
+
+If Chatify requires modifications to the user model or other existing models, implement them carefully without breaking existing relationships.
+
+Do not overwrite existing model methods or relationships.
+
+## 2.3 Database integration
+
+Review all Chatify migrations before running them.
+
+Check for:
+
+- Table-name collisions.
+- Column-name collisions.
+- Existing message tables.
+- Existing conversation tables.
+- Existing user relationships.
+- Existing indexes.
+- Foreign-key compatibility.
+
+Do not drop or recreate existing application tables.
+
+Where an existing structure already provides equivalent functionality, reuse it rather than creating duplicate structures.
+
+---
+
+# PHASE 3 — UNIFIED CONVERSATION ARCHITECTURE
+
+Build a unified conversation layer that brings together private chats, group chats, support conversations, and AI conversations.
+
+The unified interface must not require all message types to use the same underlying database tables.
+
+Use adapters and relationships to integrate existing structures.
+
+## 3.1 Conversation categories
+
+Support these conversation types:
+
+- `private`
+- `group`
+- `ai`
+
+A private conversation may additionally be classified as a support conversation through support-ticket metadata.
+
+Do not classify every private conversation as a support ticket.
+
+## 3.2 Conversation identification
+
+Every conversation displayed in the inbox should provide the information needed by the frontend:
+
+- Conversation ID.
+- Conversation type.
+- Conversation title.
+- Participant information.
+- Last message.
+- Last message timestamp.
+- Unread message count.
+- Last activity timestamp.
+- Online status, where supported.
+- Group information, where applicable.
+- AI indicator, where applicable.
+- Support-ticket indicator, where applicable.
+- Ticket number, where applicable.
+- Ticket status, where applicable.
+- Discord synchronization status, where applicable.
+
+Use a consistent response structure for the unified inbox.
+
+Do not force existing AI models to adopt Chatify's database structure.
+
+## 3.3 Unified backend architecture
+
+Implement a clean integration layer.
+
+Suggested structure (adapt to existing project conventions):
+
+`app/Services/Messenger/`
+
+- ConversationService.php
+- ConversationResolver.php
+- ConversationPermissionService.php
+- AiConversationAdapter.php
+- ChatifyConversationAdapter.php
+- SupportTicketService.php
+- DiscordSyncService.php
+
+Suggested event structure:
+
+`app/Events/Messenger/`
+
+- MessageSent.php
+- MessageReceived.php
+- ConversationUpdated.php
+- TicketUpdated.php
+- AiHandoffUpdated.php
+
+Suggested jobs:
+
+`app/Jobs/Messenger/`
+
+- SendDiscordMessage.php
+- ProcessDiscordIncomingMessage.php
+- SyncDiscordAttachment.php
+
+These names are suggestions, not mandatory requirements. Follow the actual application architecture.
+
+Controllers must remain thin.
+
+Keep business logic in appropriate services.
+
+Use transactions when multiple related database operations must succeed or fail together.
+
+Do not introduce unnecessary repository abstractions.
+
+---
+
+# PHASE 4 — UNIFIED MESSENGER UI
+
+Create a modern, professional, responsive messenger interface using the existing Vue 3 + Inertia + Tailwind setup.
+
+Use Chatify v2 components where appropriate.
+
+Do not blindly copy the package's default interface if it conflicts with the existing application's design.
+
+## 4.1 Main interface layout
+
+The messenger should contain:
+
+1. Left conversation sidebar.
+2. Conversation search.
+3. Four filter tabs.
+4. Conversation list.
+5. Main message window.
+6. Message composer.
+7. Attachment upload.
+8. Conversation details panel or contextual sidebar.
+9. Support-ticket controls where applicable.
+
+On desktop, use a familiar two-column messenger layout with an optional details panel.
+
+On mobile, provide a responsive single-conversation view with navigation back to the inbox.
+
+Use existing design tokens, colors, typography, spacing, and components wherever possible.
+
+## 4.2 Four filter tabs
+
+Display these exact tabs at the top of the conversation list:
+
+### ALL
+
+Display:
+
+- Private conversations.
+- Group conversations.
+- AI conversations.
+
+Sort by latest activity, newest first.
+
+Show a clear conversation-type indicator:
+
+- Private
+- Group
+- AI
+
+Support conversations must additionally display their ticket status.
+
+### Private
+
+Display only one-to-one conversations.
+
+Include client support conversations.
+
+Do not display AI conversations or group conversations.
+
+### Groups
+
+Display only group conversations.
+
+Support:
+
+- Group creation.
+- Group title.
+- Group description, if supported.
+- Group avatar.
+- Adding participants.
+- Removing participants.
+- Participant roles.
+- Group administration.
+- Group-specific permissions.
+
+Only authorized group administrators should be able to manage group settings and participants.
+
+### AI
+
+Display only AI conversations.
+
+Connect this tab to the existing AI chat backend through the integration adapter.
+
+Preserve:
+
+- Existing AI conversation history.
+- Existing prompts.
+- Existing AI providers.
+- Existing model selection.
+- Existing conversation context.
+- Existing attachments and supported AI features.
+- Existing streaming behavior, if implemented.
+
+Do not create an unnecessary second AI chat system.
+
+## 4.3 Conversation list design
+
+Each conversation item should display:
+
+- Avatar or group image.
+- Conversation name.
+- Latest message preview.
+- Last activity time.
+- Unread count.
+- Conversation type.
+- Relevant status badges.
+- Optional online indicator.
+
+For support conversations, show a compact ticket status indicator.
+
+For AI conversations, show an AI indicator.
+
+For groups, show the group indicator.
+
+Do not clutter ordinary private chats with ticket controls.
+
+## 4.4 Search and filtering
+
+Implement:
+
+- Search by conversation name.
+- Search by participant.
+- Search by ticket number.
+- Search by message content where supported.
+- Filter by conversation type.
+- Filter by ticket status where appropriate.
+
+Search must respect the authenticated user's permissions.
+
+Use backend pagination or cursor-based loading.
+
+Do not load the entire message history of every conversation when opening the inbox.
+
+## 4.5 Message interface
+
+Support:
+
+- Text messages.
+- Image attachments.
+- File attachments where supported.
+- Message timestamps.
+- Message sender information.
+- Read/delivered status where supported.
+- Unread message indicators.
+- Message history pagination.
+- Real-time incoming messages.
+- Appropriate loading and error states.
+
+Preserve existing message behavior provided by Chatify.
+
+Do not duplicate message rendering logic unnecessarily.
+
+---
+
+# PHASE 5 — SUPPORT TICKET METADATA
+
+Add support-ticket functionality without breaking ordinary private conversations.
+
+A private conversation may optionally be associated with a support ticket.
+
+A group or AI conversation must not automatically become a support ticket.
+
+## 5.1 Database design
+
+First inspect the existing database and Chatify models.
+
+Prefer separate support-ticket and synchronization tables rather than adding unrelated columns directly to package-managed tables.
+
+A suggested structure:
+
+### support_tickets
+
+Fields:
+
+- id
+- conversation_id or appropriate conversation reference
+- ticket_number
+- ticket_status
+- bill_amount
+- payment_status
+- ai_paused
+- created_by
+- assigned_to, nullable
+- resolved_at, nullable
+- created_at
+- updated_at
+
+Suggested ticket statuses:
+
+- `open`
+- `in_progress`
+- `awaiting_payment`
+- `resolved`
+- `ai_paused`
+
+Suggested payment statuses:
+
+- `unpaid`
+- `partially_paid`
+- `paid`
+- `refunded`
+- `not_applicable`
+
+Use the application's existing monetary conventions.
+
+Use decimal columns for financial amounts, never floating-point columns.
+
+Do not store money as arbitrary formatted strings.
+
+Ticket numbers must be unique and generated safely.
+
+Use transactions and appropriate locking or unique constraints to avoid duplicate ticket numbers.
+
+### Discord synchronization mapping
+
+Create an appropriate mapping table or relationship containing:
+
+- support_ticket_id
+- conversation reference, if needed
+- discord_guild_id
+- discord_channel_id
+- discord_thread_id
+- synchronization_enabled
+- last_synced_at
+- created_at
+- updated_at
+
+Use the actual existing conversation architecture when choosing foreign keys.
+
+Avoid polymorphic relationships unless they provide a genuine architectural benefit.
+
+Add appropriate indexes and foreign keys.
+
+## 5.2 Ticket functionality
+
+Implement:
+
+- Create support ticket from an eligible private conversation.
+- Generate unique ticket number.
+- View ticket details.
+- Update ticket status.
+- Assign ticket to an authorized staff member.
+- Record bill amount.
+- Update payment status.
+- Pause AI.
+- Resume AI.
+- Resolve ticket.
+- Reopen ticket if permitted.
+- Display ticket history or status changes.
+
+Ticket operations must be authorized.
+
+Maintain an audit trail for important status, assignment, payment, and AI-handoff changes.
+
+Do not allow ordinary clients to modify internal billing or staff-only fields.
+
+## 5.3 AI handoff controls
+
+The support interface must allow authorized staff to:
+
+- Pause AI responses.
+- Resume AI responses.
+- Check whether AI is currently active.
+- Transfer handling to a human.
+- Return handling to AI.
+
+When AI is paused:
+
+- New client messages must still be stored.
+- Messages must still be visible to staff.
+- Discord synchronization must continue if enabled.
+- AI must not automatically respond.
+- Existing conversation history must remain intact.
+
+When AI is resumed:
+
+- Continue using the existing AI backend.
+- Preserve conversation context.
+- Avoid sending duplicate responses.
+- Do not replay historical messages as new messages.
+
+Use a reliable server-side check before every AI response.
+
+The frontend toggle alone must never determine whether AI is active.
+
+---
+
+# PHASE 6 — TWO-WAY DISCORD THREAD SYNCHRONIZATION
+
+Implement two-way synchronization between selected client support conversations and Discord threads.
+
+Discord synchronization must be optional and enabled only for conversations or tickets explicitly configured for it.
+
+Do not synchronize every private conversation automatically.
+
+Do not synchronize ordinary AI self-chat unless an explicit configuration enables it.
+
+## 6.1 Discord configuration
+
+Add configuration through:
+
+`config/services.php`
+
+Use environment variables documented in:
+
+`.env.example`
+
+Suggested configuration:
+
+DISCORD_BOT_TOKEN=
+DISCORD_WEBHOOK_URL=
+DISCORD_GUILD_ID=
+DISCORD_CHANNEL_ID=
+DISCORD_SYNC_SECRET=
+DISCORD_SYNC_ENABLED=false
+DISCORD_SYNC_AI_ENABLED=false
+
+Use the minimum configuration required by the actual implementation.
+
+Keep secrets out of source control.
+
+Never expose the Discord bot token or webhook secret to Vue or browser responses.
+
+Validate the configuration at startup or before performing synchronization.
+
+Support separate configurations for development and production.
+
+## 6.2 Outbound synchronization: Laravel to Discord
+
+When a client sends a message in a synchronized support conversation:
+
+1. Persist the message in Laravel.
+2. Commit the database transaction.
+3. Dispatch an outbound Discord synchronization job.
+4. Resolve the associated support ticket.
+5. Resolve its mapped Discord thread.
+6. Send the message to the correct Discord thread.
+7. Include the message content.
+8. Include relevant ticket identification.
+9. Forward image attachments.
+10. Record the Discord message ID and synchronization result.
+
+Do not block the client-facing HTTP request while waiting for Discord.
+
+Use Laravel queues.
+
+### Discord image uploads
+
+When a client uploads an image:
+
+- Store the original image using the application's existing storage conventions.
+- Validate MIME type and file size.
+- Generate a safe storage path.
+- Send the image to Discord using the appropriate multipart/form-data request.
+- Include `payload_json` and file attachments as required by the Discord API.
+- Include the Discord thread identifier using the supported API mechanism.
+- Preserve the relationship between the Laravel attachment and Discord message.
+
+Do not assume that a webhook and a bot endpoint support identical functionality.
+
+Verify the actual Discord API requirements for the chosen integration.
+
+For larger files, respect Discord upload limits and implement a suitable failure strategy.
+
+Do not silently lose messages or attachments when Discord is unavailable.
+
+### Thread creation and linking
+
+If a support ticket does not yet have a Discord thread:
+
+- Create a thread using the configured Discord bot/webhook mechanism.
+- Include the ticket number in the thread name.
+- Include the client/conversation reference where appropriate.
+- Store the returned Discord thread ID.
+- Associate it with the support ticket.
+- Prevent multiple threads from being created concurrently for the same ticket.
+
+If thread creation fails, preserve the ticket and message in Laravel and record the synchronization failure.
+
+Do not create duplicate threads during retries.
+
+## 6.3 Inbound synchronization: Discord to Laravel
+
+Provide a secured endpoint:
+
+`POST /api/chat/discord-sync`
+
+The endpoint must accept messages pushed by an authorized Discord bot or listener.
+
+Suggested payload:
+
+- discord_guild_id
+- discord_channel_id
+- discord_thread_id
+- discord_message_id
+- discord_author_id
+- discord_author_name
+- discord_author_type
+- message_content
+- attachments
+- message_timestamp
+- referenced_message_id, where available
+
+Validate the payload thoroughly.
+
+Authenticate the request using a shared secret or a stronger request-signing mechanism.
+
+Requirements:
+
+- Use a dedicated middleware.
+- Verify the authentication header.
+- Validate request signatures where implemented.
+- Support timestamp validation.
+- Prevent replay attacks.
+- Apply request-size limits.
+- Rate-limit the endpoint.
+- Validate all identifiers.
+- Reject unknown or unmapped threads.
+- Reject malformed payloads.
+- Log failures without exposing secrets.
+
+Do not rely solely on an unverified Discord username or client-supplied ticket number to determine the destination conversation.
+
+Resolve the ticket using the trusted Discord thread mapping.
+
+## 6.4 Inbound message persistence
+
+When an authorized Discord message arrives:
+
+1. Authenticate the request.
+2. Validate the Discord message.
+3. Find the mapped support ticket.
+4. Find the corresponding Laravel conversation.
+5. Check idempotency.
+6. Persist the message.
+7. Persist attachment metadata.
+8. Associate the message with the appropriate sender identity.
+9. Broadcast the new message to authorized conversation participants.
+10. Update unread counts and conversation activity.
+11. Record synchronization metadata.
+
+Messages sent by Discord staff should be clearly distinguishable from messages sent by clients.
+
+Do not create duplicate Laravel user accounts for every Discord participant.
+
+Use an appropriate external identity mapping or system sender representation.
+
+## 6.5 Discord attachment handling
+
+Support incoming Discord image attachments.
+
+For each attachment:
+
+- Validate URL and metadata.
+- Validate file type.
+- Validate file size.
+- Prevent SSRF attacks.
+- Use safe HTTP download behavior.
+- Avoid downloading arbitrary local or private-network URLs.
+- Store files using Laravel storage.
+- Preserve original filename metadata safely.
+- Associate the attachment with the correct message.
+- Make the attachment available through authorized Laravel routes.
+
+Do not rely permanently on temporary Discord CDN URLs if the file needs to remain available.
+
+Handle expired, missing, or inaccessible attachments gracefully.
+
+## 6.6 Echo prevention and idempotency
+
+Prevent infinite synchronization loops.
+
+Example:
+
+Client -> Laravel -> Discord -> Laravel -> Discord
+
+The second outbound synchronization must not occur for messages that originated from Discord.
+
+Maintain origin metadata, such as:
+
+- `laravel`
+- `discord`
+- `ai`
+- `system`
+
+Store Discord message IDs.
+
+Enforce uniqueness for incoming Discord message IDs using an appropriate database constraint.
+
+Use idempotent job processing.
+
+Ensure retries do not create duplicate messages or duplicate attachments.
+
+Avoid broadcasting a message as a new outbound Discord message when it was imported from Discord.
+
+## 6.7 Discord synchronization status
+
+Track:
+
+- Pending.
+- Processing.
+- Synced.
+- Failed.
+
+Record:
+
+- Last attempt.
+- Attempt count.
+- Error details.
+- Discord message ID.
+- Discord thread ID.
+
+Provide an appropriate retry mechanism.
+
+Do not expose internal tokens or sensitive error details to ordinary clients.
+
+---
+
+# PHASE 7 — REAL-TIME COMMUNICATION
+
+Use the application's existing broadcasting infrastructure.
+
+Inspect whether Laravel Reverb, Pusher, or another driver is already configured.
+
+Do not introduce a second broadcasting platform unnecessarily.
+
+Implement real-time updates for:
+
+- New private messages.
+- New group messages.
+- New AI responses where applicable.
+- Incoming Discord messages.
+- Message status changes.
+- Ticket status changes.
+- AI pause/resume changes.
+- Conversation activity.
+- Unread count updates.
+
+Use private or presence channels where appropriate.
+
+Every broadcast channel must have authorization callbacks.
+
+A user must never be able to subscribe to conversations they cannot access.
+
+Avoid broadcasting sensitive ticket or billing information to unrelated participants.
+
+Use queued broadcasting where appropriate.
+
+Avoid unnecessary broadcasting of large attachment contents.
+
+---
+
+# PHASE 8 — SECURITY AND ACCESS CONTROL
+
+Security is mandatory, not optional.
+
+Implement authorization at the Laravel backend level.
+
+## 8.1 Conversation access
+
+Ensure users can only access conversations they are authorized to view.
+
+Private conversations:
+
+- Only authorized participants.
+- No access by guessing conversation IDs.
+
+Group conversations:
+
+- Only group members.
+- Role-based group administration.
+
+AI conversations:
+
+- Only the owner and explicitly authorized administrators/services.
+
+Support tickets:
+
+- Only the client, assigned staff, and authorized administrators.
+- Internal notes and financial information must be staff-restricted.
+
+## 8.2 Backend validation
+
+Use:
+
+- Form Requests.
+- Policies.
+- Gates where appropriate.
+- Authentication middleware.
+- Authorization middleware.
+- Database constraints.
+- Rate limiting.
+- Transaction handling.
+
+Validate:
+
+- Message content.
+- Attachment type.
+- Attachment size.
+- Conversation membership.
+- Ticket ownership.
+- Ticket status transitions.
+- Payment amount.
+- Discord webhook payloads.
+- Discord attachment metadata.
+
+Do not trust frontend-provided user IDs, roles, conversation types, ticket ownership, or payment statuses.
+
+Always derive the authenticated user from Laravel authentication.
+
+## 8.3 File security
+
+Prevent:
+
+- Arbitrary file uploads.
+- Executable uploads.
+- Path traversal.
+- Unsafe filenames.
+- Unauthorized attachment access.
+- SSRF through Discord attachment URLs.
+- Exposure of private storage paths.
+
+Use Laravel storage and authorized file delivery.
+
+## 8.4 Privacy
+
+Do not expose:
+
+- AI API keys.
+- Discord bot tokens.
+- Webhook secrets.
+- Internal ticket notes.
+- Private billing information.
+- Unauthorized participant information.
+
+Do not log full secrets or sensitive authentication headers.
+
+---
+
+# PHASE 9 — FRONTEND COMPONENT ARCHITECTURE
+
+Use Vue 3 Composition API.
+
+Use Pinia for shared state where appropriate.
+
+Follow the existing frontend architecture rather than forcing a new component structure.
+
+Suggested organization:
+
+`resources/js/Components/Messenger/`
+
+- MessengerLayout.vue
+- ConversationSidebar.vue
+- ConversationFilters.vue
+- ConversationSearch.vue
+- ConversationList.vue
+- ConversationItem.vue
+- MessageWindow.vue
+- MessageList.vue
+- MessageItem.vue
+- MessageComposer.vue
+- AttachmentPreview.vue
+- ConversationDetails.vue
+- GroupSettings.vue
+- SupportTicketPanel.vue
+- TicketStatusBadge.vue
+- TicketPaymentPanel.vue
+- AiHandoffControl.vue
+- DiscordSyncStatus.vue
+
+Suggested stores:
+
+`resources/js/stores/`
+
+- messengerStore.js
+- conversationStore.js
+- messageStore.js
+- supportTicketStore.js
+
+Use the actual project's naming conventions and existing stores.
+
+## Frontend implementation rules
+
+1. Avoid giant Vue components.
+2. Keep components reusable.
+3. Keep API communication separate from presentation.
+4. Avoid duplicate state between components.
+5. Use Pinia only for genuinely shared state.
+6. Avoid unnecessary watchers.
+7. Clean up event listeners when components unmount.
+8. Prevent duplicate real-time event subscriptions.
+9. Use optimistic UI updates only when rollback is implemented.
+10. Show proper loading, empty, and error states.
+11. Handle failed message uploads.
+12. Prevent accidental duplicate message submission.
+13. Implement pagination or incremental history loading.
+14. Ensure responsive desktop and mobile layouts.
+15. Maintain accessibility and keyboard usability.
+
+---
+
+# PHASE 10 — PERFORMANCE AND SCALABILITY
+
+The application must remain efficient when multiple users are using the messenger simultaneously.
+
+Consider:
+
+- Database indexing.
+- Eager loading.
+- Avoiding N+1 queries.
+- Message pagination.
+- Efficient unread counts.
+- Efficient conversation sorting.
+- Queue-based Discord synchronization.
+- Queue-based attachment processing.
+- Efficient broadcasting.
+- Frontend component reuse.
+- Debounced search.
+- Avoiding unnecessary AI requests.
+- Avoiding repeated conversation-history retrieval.
+- Appropriate API response sizes.
+
+Do not load every message for every conversation.
+
+Use indexes for frequently queried fields, including:
+
+- conversation identifiers.
+- participant identifiers.
+- ticket numbers.
+- ticket statuses.
+- Discord thread IDs.
+- Discord message IDs.
+- message timestamps.
+
+Inspect query execution where performance is important.
+
+Use caching only where it provides a measurable benefit.
+
+Do not introduce Redis as a mandatory dependency if the existing project does not use it.
+
+Use the currently configured queue/cache infrastructure unless a documented requirement justifies a change.
+
+---
+
+# PHASE 11 — TESTING AND VERIFICATION
+
+Do not consider the integration complete merely because the code has been written.
+
+Run actual checks.
+
+## 11.1 Backend checks
+
+Verify:
+
+- Composer dependency compatibility.
+- Laravel application boot.
+- Route registration.
+- Configuration loading.
+- Migration status.
+- Eloquent relationships.
+- Model behavior.
+- Form Request validation.
+- Policy authorization.
+- Queue job execution.
+- Event dispatching.
+- Broadcasting authorization.
+- Discord API integration.
+- AI adapter behavior.
+
+## 11.2 Database tests
+
+Verify:
+
+- Ticket creation.
+- Unique ticket number generation.
+- Ticket status updates.
+- Payment status updates.
+- Discord thread mapping.
+- Message origin tracking.
+- Duplicate Discord message prevention.
+- Foreign-key integrity.
+- Existing AI history preservation.
+
+Never use a production database for automated testing.
+
+Do not execute destructive commands such as:
+
+- `migrate:fresh`
+- `db:wipe`
+- `schema:drop`
+
+Do not delete existing data.
+
+## 11.3 Functional tests
+
+Test the following scenarios:
+
+1. User sends a private message.
+2. User receives a private message.
+3. User creates a group.
+4. Group participant sends a message.
+5. User views AI conversations.
+6. User sends a message to the existing AI backend.
+7. AI responds using the existing implementation.
+8. Staff creates a support ticket from a private conversation.
+9. Staff updates ticket status.
+10. Staff updates bill amount.
+11. Staff updates payment status.
+12. Staff pauses AI.
+13. AI does not respond while paused.
+14. Staff resumes AI.
+15. Client sends an image.
+16. Image is forwarded to Discord.
+17. Discord thread reply arrives in Laravel.
+18. Discord image attachment arrives in Laravel.
+19. Duplicate Discord webhook is rejected or safely ignored.
+20. Discord-originated messages do not trigger outbound echo.
+21. Unauthorized users cannot access another user's conversation.
+22. Unauthorized users cannot modify tickets.
+23. Non-members cannot access group conversations.
+24. Existing AI conversation history remains available.
+
+## 11.4 Frontend verification
+
+Run available commands, based on the actual project:
+
+- `npm run build`
+- `npm run lint`
+- Type checks, if configured.
+- Existing frontend tests.
+- Existing browser tests.
+
+Use Playwright if available to test the actual messenger interface.
+
+Check:
+
+- Desktop layout.
+- Mobile layout.
+- Four filter tabs.
+- Conversation switching.
+- Message sending.
+- Attachment uploads.
+- Group controls.
+- Ticket controls.
+- Real-time message updates.
+- AI pause/resume behavior.
+
+Fix errors introduced by this integration.
+
+Do not silently ignore existing failures. Distinguish pre-existing failures from newly introduced failures.
+
+---
+
+# PHASE 12 — DOCUMENTATION AND FINAL DELIVERABLES
+
+Create:
+
+`docs/messenger/implementation-report.md`
+
+The report must contain:
+
+## 1. Implementation summary
+
+Explain what was integrated and how the unified messenger works.
+
+## 2. Files created
+
+List all newly created files and their purpose.
+
+## 3. Files modified
+
+List all modified files and explain why they were modified.
+
+## 4. Database changes
+
+Document:
+
+- New migrations.
+- New tables.
+- New columns.
+- Foreign keys.
+- Indexes.
+- Relationships.
+
+## 5. Environment configuration
+
+Provide all newly required `.env` variables.
+
+Explain which ones are mandatory and which are optional.
+
+Do not include actual secrets.
+
+## 6. Local development commands
+
+Provide exact commands for:
+
+- Composer dependencies.
+- Frontend dependencies.
+- Migrations.
+- Queue workers.
+- Laravel Reverb, if applicable.
+- Frontend development server.
+- Production frontend build.
+
+Use Windows PowerShell-compatible commands where applicable.
+
+## 7. Discord setup
+
+Document:
+
+- Creating/configuring the Discord bot.
+- Required bot permissions.
+- Required gateway intents, if applicable.
+- Discord channel configuration.
+- Thread creation requirements.
+- Inbound webhook/listener requirements.
+- Shared secret configuration.
+- How to map Discord threads to support tickets.
+- How to test synchronization.
+
+Clearly distinguish functionality implemented in Laravel from functionality requiring an external Discord bot/listener.
+
+## 8. AI integration
+
+Explain:
+
+- Which existing AI services were reused.
+- How AI conversations are displayed in the new messenger.
+- How the adapter works.
+- How AI pause/resume works.
+- Which existing files were preserved.
+
+## 9. Testing results
+
+List the commands actually executed and their results.
+
+Do not claim a test passed unless it was actually executed successfully.
+
+## 10. Remaining manual steps
+
+List only tasks that genuinely require user intervention, such as supplying Discord credentials or enabling the required external bot permissions.
+
+---
+
+# STRICT DEVELOPMENT RULES
+
+These rules apply throughout the entire implementation.
+
+### Rule 1 — Inspect before modifying
+
+Never modify files before understanding their purpose and dependencies.
+
+### Rule 2 — Preserve existing functionality
+
+Do not break existing AI chat, authentication, user management, database relationships, or existing application modules.
+
+### Rule 3 — No unnecessary rewrites
+
+Reuse existing code and extend it through clean integration layers.
+
+### Rule 4 — No vendor modifications
+
+Do not directly modify Composer vendor packages.
+
+### Rule 5 — No blind migrations
+
+Inspect migration conflicts and existing database structures before creating or executing migrations.
+
+### Rule 6 — No destructive database commands
+
+Never execute destructive database operations without explicit permission.
+
+### Rule 7 — No invented architecture
+
+Use the architecture discovered during Phase 1.
+
+Suggested filenames and classes are not mandatory if equivalent existing structures already exist.
+
+### Rule 8 — No fake functionality
+
+Do not create placeholder implementations that appear functional but do not actually communicate with the backend.
+
+### Rule 9 — Real authorization
+
+All security checks must be enforced server-side.
+
+### Rule 10 — Proper error handling
+
+Handle network failures, queue failures, Discord API errors, upload errors, and AI provider errors gracefully.
+
+### Rule 11 — Avoid unnecessary dependencies
+
+Do not install packages unless they are required and compatible.
+
+### Rule 12 — Keep code maintainable
+
+Use clear class names, method names, relationships, validation rules, and meaningful comments.
+
+### Rule 13 — Follow existing naming conventions
+
+Database columns, model attributes, API parameters, Vue component properties, and input IDs/names must be consistent and meaningful.
+
+### Rule 14 — Work incrementally
+
+Complete and verify each phase before moving to the next.
+
+### Rule 15 — Report blockers honestly
+
+If a package feature, API, or existing architecture prevents implementation, explain the issue and propose the smallest safe alternative. Do not silently change requirements.
+
+---
+
+# REQUIRED EXECUTION WORKFLOW
+
+Follow this exact workflow:
+
+**STEP 1 — AUDIT**
+
+Inspect the entire relevant application and existing AI chat implementation.
+
+Do not modify code.
+
+**STEP 2 — REPORT**
+
+Create the architecture audit and implementation plan.
+
+Identify compatibility issues and potential database conflicts.
+
+**STEP 3 — INSTALLATION**
+
+Integrate the verified Chatify v2 package without breaking existing functionality.
+
+**STEP 4 — DATABASE**
+
+Implement the required conversation integration, ticket metadata, and Discord mapping migrations.
+
+**STEP 5 — BACKEND**
+
+Implement services, adapters, controllers, policies, events, listeners, jobs, and endpoints.
+
+**STEP 6 — FRONTEND**
+
+Build the unified messenger interface with ALL, Private, Groups, and AI tabs.
+
+**STEP 7 — SUPPORT**
+
+Implement ticket management and AI handoff controls.
+
+**STEP 8 — DISCORD**
+
+Implement secure, asynchronous, two-way Discord thread synchronization.
+
+**STEP 9 — TESTING**
+
+Execute backend, database, security, frontend, and integration tests.
+
+**STEP 10 — DOCUMENTATION**
+
+Generate the final implementation report with all required commands and configuration.
+
+At the end of every phase:
+
+- Summarize completed work.
+- List files created or modified.
+- List tests performed.
+- Report failures or blockers.
+- Confirm whether the next phase can safely proceed.
+
+Do not mark a phase complete when its essential requirements remain unimplemented.
+
+# FINAL ACCEPTANCE CRITERIA
+
+The project is considered complete only when:
+
+- Chatify v2 is correctly integrated and compatible.
+- Existing authentication remains functional.
+- Existing AI chat continues working without losing history or prompts.
+- ALL displays private, group, and AI conversations together.
+- Private displays only direct conversations.
+- Groups displays only group conversations.
+- AI displays existing AI conversations.
+- Support tickets can be created and managed.
+- Ticket metadata is displayed appropriately.
+- AI can be paused and resumed for support tickets.
+- Client messages can synchronize to Discord threads.
+- Client images can synchronize to Discord.
+- Discord replies can return to Laravel.
+- Discord image attachments can return to Laravel.
+- Duplicate synchronization is prevented.
+- Unauthorized access is blocked.
+- Real-time updates work through the existing broadcasting infrastructure.
+- Database migrations preserve existing data.
+- Frontend production build succeeds.
+- Backend checks and relevant tests pass.
+- Documentation contains all required setup instructions.
+
+**Start with STEP 1 — AUDIT. Do not immediately start coding.**

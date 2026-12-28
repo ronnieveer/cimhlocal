@@ -5,8 +5,10 @@ import InvoiceSendInvoiceDrawer from '@/views/apps/invoice/InvoiceSendInvoiceDra
 
 const invoiceData = ref()
 const route = useRoute('apps-invoice-edit-id')
-const { data: invoiceDetails } = await useApi(`/apps/invoice/${ route.params.id }`)
-if (invoiceDetails.value) {
+const { data: invoiceDetails } = useApi(`/apps/invoice/${ route.params.id }`)
+
+watchEffect(() => {
+  if (!invoiceDetails.value) return
   invoiceData.value = {
     invoice: invoiceDetails.value.invoice,
     paymentDetails: invoiceDetails.value.paymentDetails,
@@ -21,7 +23,7 @@ if (invoiceDetails.value) {
     salesperson: 'Tom Cook',
     thanksNote: 'Thanks for your business',
   }
-}
+})
 
 const addProduct = value => {
   invoiceData.value?.purchasedProducts.push(value)

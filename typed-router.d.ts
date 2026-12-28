@@ -205,6 +205,7 @@ declare module 'vue-router/auto-routes' {
     'reports': RouteRecordInfo<'reports', '/reports', Record<never, never>, Record<never, never>>,
     'reports-empcontractreport': RouteRecordInfo<'reports-empcontractreport', '/reports/empcontractreport', Record<never, never>, Record<never, never>>,
     'reports-empsalaryincrementreport': RouteRecordInfo<'reports-empsalaryincrementreport', '/reports/empsalaryincrementreport', Record<never, never>, Record<never, never>>,
+    'reset-password': RouteRecordInfo<'reset-password', '/reset-password', Record<never, never>, Record<never, never>>,
     'salary-advscheduling': RouteRecordInfo<'salary-advscheduling', '/salary/advscheduling', Record<never, never>, Record<never, never>>,
     'salary-emp-attendance': RouteRecordInfo<'salary-emp-attendance', '/salary/emp-attendance', Record<never, never>, Record<never, never>>,
     'salary-emp-details': RouteRecordInfo<'salary-emp-details', '/salary/emp-details', Record<never, never>, Record<never, never>>,

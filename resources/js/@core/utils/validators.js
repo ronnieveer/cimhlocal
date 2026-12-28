@@ -109,3 +109,63 @@ export const alphaDashValidator = value => {
   
   return /^[\w-]*$/.test(valueAsString) || 'All Character are not valid'
 }
+
+// dY`% Phone Validator (allows digits, spaces, +, -, parentheses)
+export const phoneValidator = value => {
+  if (isEmpty(value))
+    return true
+
+  const valueAsString = String(value).trim()
+
+  return /^[0-9+\-\s()]{7,20}$/.test(valueAsString) || 'Enter a valid phone number'
+}
+
+// dY`% Indian Pincode Validator (6 digits)
+export const pincodeValidator = value => {
+  if (isEmpty(value))
+    return true
+
+  return /^\d{6}$/.test(String(value).trim()) || 'Enter a valid 6-digit pincode'
+}
+
+// dY`% PAN Validator (ABCDE1234F)
+export const panValidator = value => {
+  if (isEmpty(value))
+    return true
+
+  return /^[A-Z]{5}[0-9]{4}[A-Z]$/i.test(String(value).trim()) || 'Enter a valid PAN number'
+}
+
+// dY`% Aadhaar Validator (12 digits)
+export const aadhaarValidator = value => {
+  if (isEmpty(value))
+    return true
+
+  const digits = String(value).replace(/\s+/g, '')
+
+  return /^\d{12}$/.test(digits) || 'Enter a valid 12-digit Aadhaar number'
+}
+
+// dY`% IFSC Validator (e.g. SBIN0001234)
+export const ifscValidator = value => {
+  if (isEmpty(value))
+    return true
+
+  return /^[A-Z]{4}0[A-Z0-9]{6}$/i.test(String(value).trim()) || 'Enter a valid IFSC code'
+}
+
+// dY`% Bank Account Number Validator (digits, 9-18 chars)
+export const bankAccountValidator = value => {
+  if (isEmpty(value))
+    return true
+
+  return /^\d{9,18}$/.test(String(value).trim()) || 'Enter a valid bank account number'
+}
+
+// dY`% Name with punctuation Validator (letters, spaces, &, ., ', -)
+export const nameWithPunctuationValidator = value => {
+  if (isEmpty(value))
+    return true
+
+  return /^[A-Za-z\s&.'-]+$/.test(String(value).trim()) || "Only letters, spaces, &, ., ' and - are allowed"
+}

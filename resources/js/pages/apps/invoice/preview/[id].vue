@@ -9,13 +9,15 @@ import InvoiceSendInvoiceDrawer from '@/views/apps/invoice/InvoiceSendInvoiceDra
 const route = useRoute('apps-invoice-preview-id')
 const isAddPaymentSidebarVisible = ref(false)
 const isSendPaymentSidebarVisible = ref(false)
-const { data: invoiceData } = await useApi(`/apps/invoice/${ Number(route.params.id) }`)
+const { data: invoiceData } = useApi(`/apps/invoice/${ Number(route.params.id) }`)
 const invoice = ref()
 const paymentDetails = ref()
-if (invoiceData.value) {
+
+watchEffect(() => {
+  if (!invoiceData.value) return
   invoice.value = invoiceData.value.invoice
   paymentDetails.value = invoiceData.value.paymentDetails
-}
+})
 
 // 👉 Invoice Description
 

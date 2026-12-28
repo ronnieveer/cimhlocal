@@ -16,6 +16,7 @@ const run = (exporter, rows, title) => exporter(rows, title)
     <template #activator="{ props: menuProps }">
       <VBtn
         v-bind="menuProps"
+        color="success"
         variant="tonal"
         prepend-icon="tabler-file-export"
       >
@@ -63,6 +64,7 @@ const run = (exporter, rows, title) => exporter(rows, title)
         v-bind="menuProps"
         prepend-icon="tabler-file-export"
         title="Export"
+        base-color="success"
       >
         <template #append>
           <VIcon

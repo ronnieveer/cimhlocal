@@ -30,7 +30,7 @@ const page = ref(1)
 const sortBy = ref()
 const orderBy = ref()
 
-const { data: projectsData } = await useApi(createUrl('/dashboard/analytics/projects', {
+const { data: projectsData } = useApi(createUrl('/dashboard/analytics/projects', {
   query: {
     q: search,
     itemsPerPage,

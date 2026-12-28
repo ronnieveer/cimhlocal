@@ -83,6 +83,7 @@ const router = createRouter({
     { path: '/', name: 'index', component: LoginPage, meta: { unauthenticatedOnly: true } },
     { path: '/login', name: 'login', component: LoginPage, meta: { unauthenticatedOnly: true } },
     { path: '/forgot-password', name: 'forgot-password', component: () => import('@/pages/forgot-password.vue'), meta: { unauthenticatedOnly: true } },
+    { path: '/reset-password', name: 'reset-password', component: () => import('@/pages/reset-password.vue'), meta: { unauthenticatedOnly: true } },
     { path: '/:pathMatch(.*)*', redirect: '/login' },
   ],
 })

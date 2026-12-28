@@ -1,5 +1,6 @@
 <?php
 
+use App\Logging\LazyRedisFileHandler;
 use Monolog\Handler\NullHandler;
 use Monolog\Handler\StreamHandler;
 use Monolog\Handler\SyslogUdpHandler;
@@ -71,6 +72,16 @@ return [
             'level' => env('LOG_LEVEL', 'debug'),
             'days' => env('LOG_DAILY_DAYS', 14),
             'replace_placeholders' => true,
+        ],
+
+        // Dedicated Redis errors. Lazy file creation: redis-YYYY-MM-DD.log is created only when a record is written.
+        'redis' => [
+            'driver' => 'custom',
+            'via' => LazyRedisFileHandler::class,
+            'directory' => storage_path('logs/redis'),
+            'file_pattern' => 'redis-{date}.log',
+            'level' => env('REDIS_LOG_LEVEL', 'debug'),
+            'bubble' => true,
         ],
 
         'slack' => [

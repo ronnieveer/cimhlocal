@@ -10,6 +10,10 @@ import Footer from '@/layouts/components/Footer.vue'
 // @layouts plugin
 import { VerticalNavLayout } from '@layouts'
 
+defineOptions({
+  inheritAttrs: false,
+})
+
 const authStore = useAuthStore()
 const route = useRoute()
 
@@ -34,6 +38,7 @@ const showFooter = computed(() => route.meta.footer !== false)
 <template>
   <VerticalNavLayout
     :nav-items="navItems"
+    v-bind="$attrs"
     :class="{
       'layout-navbar-hidden': !showNavbar,
       'layout-footer-hidden': !showFooter,

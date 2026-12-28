@@ -39,7 +39,7 @@ const updateOptions = options => {
   orderBy.value = options.sortBy[0]?.order
 }
 
-const { data: customerData } = await useApi(createUrl('/apps/ecommerce/customers', {
+const { data: customerData } = useApi(createUrl('/apps/ecommerce/customers', {
   query: {
     q: searchQuery,
     itemsPerPage,
@@ -49,8 +49,8 @@ const { data: customerData } = await useApi(createUrl('/apps/ecommerce/customers
   },
 }))
 
-const customers = computed(() => customerData.value.customers)
-const totalCustomers = computed(() => customerData.value.total)
+const customers = computed(() => customerData.value?.customers ?? [])
+const totalCustomers = computed(() => customerData.value?.total ?? 0)
 </script>
 
 <template>
@@ -72,7 +72,7 @@ const totalCustomers = computed(() => customerData.value.total)
             <VBtn
               prepend-icon="tabler-upload"
               variant="tonal"
-              color="secondary"
+              color="success"
             >
               Export
             </VBtn>

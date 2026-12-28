@@ -15,7 +15,7 @@ const orderBy = ref()
 const hideCompleted = ref(true)
 const label = ref('All Courses')
 
-const { data: coursesData } = await useApi(createUrl('/apps/academy/courses', {
+const { data: coursesData, isFetching: isCoursesLoading } = useApi(createUrl('/apps/academy/courses', {
   query: {
     q: () => props.searchQuery,
     hideCompleted,
@@ -27,8 +27,8 @@ const { data: coursesData } = await useApi(createUrl('/apps/academy/courses', {
   },
 }))
 
-const courses = computed(() => coursesData.value.courses)
-const totalCourse = computed(() => coursesData.value.total)
+const courses = computed(() => coursesData.value?.courses ?? [])
+const totalCourse = computed(() => coursesData.value?.total ?? 0)
 
 watch([
   hideCompleted,
@@ -88,7 +88,17 @@ const resolveChipColor = tags => {
 
       <!-- 👉 Course List -->
       <div
-        v-if="courses.length"
+        v-if="isCoursesLoading && !courses.length"
+        class="d-flex justify-center py-10 mb-6"
+      >
+        <VProgressCircular
+          indeterminate
+          color="primary"
+        />
+      </div>
+
+      <div
+        v-else-if="courses.length"
         class="mb-6"
       >
         <VRow>
@@ -109,6 +119,9 @@ const resolveChipColor = tags => {
                   <VImg
                     :src="course.tutorImg"
                     class="cursor-pointer"
+                    loading="lazy"
+                    height="200"
+                    cover
                     @click="() => $router.push({ name: 'apps-academy-course-details' })"
                   />
                 </div>

@@ -9,7 +9,7 @@ const updateOptions = options => {
   orderBy.value = options.sortBy[0]?.order
 }
 
-const { data: vehiclesData } = await useApi(createUrl('/apps/logistics/vehicles', {
+const { data: vehiclesData } = useApi(createUrl('/apps/logistics/vehicles', {
   query: {
     page,
     itemsPerPage,
@@ -18,8 +18,8 @@ const { data: vehiclesData } = await useApi(createUrl('/apps/logistics/vehicles'
   },
 }))
 
-const vehicles = computed(() => vehiclesData.value.vehicles)
-const totalVehicles = computed(() => vehiclesData.value.totalVehicles)
+const vehicles = computed(() => vehiclesData.value?.vehicles ?? [])
+const totalVehicles = computed(() => vehiclesData.value?.totalVehicles ?? 0)
 
 const headers = [
   {

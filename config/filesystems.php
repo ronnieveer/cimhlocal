@@ -60,6 +60,14 @@ return [
             'report' => false,
         ],
 
+        'messenger' => [
+            'driver' => 'local',
+            'root' => storage_path('app/private/messenger'),
+            'serve' => false,
+            'throw' => false,
+            'report' => false,
+        ],
+
     ],
 
     /*

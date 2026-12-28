@@ -5,9 +5,11 @@ namespace App\Http\Controllers\Api;
 use App\Http\Controllers\Controller;
 use App\Models\AdvSchedulingDetail;
 use App\Models\AdvSchedulingMaster;
+use App\Models\EmpMaster;
 use App\Services\ActivityLogger;
 use App\Services\CimhTableFilterFactory;
 use App\Services\CimhTableList;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 
@@ -17,9 +19,14 @@ class AdvSchedulingController extends Controller
     {
         $builder = AdvSchedulingMaster::query()
             ->where('status', '!=', AdvSchedulingMaster::STATUS_DELETED)
-            ->with(['employee' => fn ($q) => $q->select('empID', 'empFirstName', 'empLastName'), 'modifiedBy' => fn ($q) => $q->select('id', 'user_name')])
-            ->withCount('details')
-            ->withSum('details', 'returningAmt');
+            ->withAdvanceTotals()
+            ->with([
+                'employee' => fn ($q) => $q->select('empID', 'empFirstName', 'empLastName'),
+                'employee.activeWorkDetail' => fn ($q) => $q->select('empID', 'empWorkDetailID', 'centerID'),
+                'employee.activeWorkDetail.center' => fn ($q) => $q->select('centerID', 'centerName'),
+                'modifiedBy' => fn ($q) => $q->select('id', 'user_name'),
+            ])
+            ->withCount('details');
 
         $payload = CimhTableList::make($builder, [
             'primaryKey' => 'advSchedulingMasterID',
@@ -27,8 +34,8 @@ class AdvSchedulingController extends Controller
                 'advSchedulingMasterID' => 'advSchedulingMasterID',
                 'empID' => 'empID',
                 'advAmtTaken' => 'advAmtTaken',
-                'fromDate' => 'fromDate',
                 'returnAmtPerMonth' => 'returnAmtPerMonth',
+                'fromDate' => 'fromDate',
                 'status' => 'status',
                 'createdDateTime' => 'createdDateTime',
                 'modifiedDateTime' => 'modifiedDateTime',
@@ -53,18 +60,51 @@ class AdvSchedulingController extends Controller
                 'modifiedDateTime',
             ],
             'searchable' => ['remark'],
-            'filters' => CimhTableFilterFactory::make([
+            'filters' => array_merge(CimhTableFilterFactory::make([
                 'status' => ['type' => 'exact', 'column' => 'status'],
+                'empID' => ['type' => 'exact', 'column' => 'empID'],
                 'advSchedulingMasterID' => ['type' => 'text', 'column' => 'advSchedulingMasterID'],
                 'modifiedUser' => ['type' => 'in', 'column' => 'modifiedUser'],
+            ]), [
+                'advanceStatus' => fn (Builder $q, mixed $value) => $this->applyAdvanceStatusFilter($q, (string) $value),
             ]),
         ])->respond($request);
+
+        foreach ($payload['data'] as $row) {
+            $row->employeeName = $this->employeeName($row->employee);
+            $row->centerName = $row->employee?->activeWorkDetail?->center?->centerName ?? '—';
+        }
 
         return response()->json($payload);
     }
 
+    public function history(EmpMaster $employee): JsonResponse
+    {
+        $history = AdvSchedulingMaster::query()
+            ->withAdvanceTotals()
+            ->where('empID', $employee->empID)
+            ->where('status', '!=', AdvSchedulingMaster::STATUS_DELETED)
+            ->orderByDesc('fromDate')
+            ->orderByDesc('advSchedulingMasterID')
+            ->get([
+                'advSchedulingMasterID',
+                'empID',
+                'advAmtTaken',
+                'advAmtTakenDate',
+                'returnAmtPerMonth',
+                'fromDate',
+                'status',
+                'remark',
+            ]);
+
+        return response()->json(['history' => $history]);
+    }
+
     public function show(AdvSchedulingMaster $schedule): JsonResponse
     {
+        $schedule = AdvSchedulingMaster::query()
+            ->withAdvanceTotals()
+            ->findOrFail($schedule->advSchedulingMasterID);
         $schedule->load(['details', 'employee', 'modifiedBy']);
 
         return response()->json(['schedule' => $schedule]);
@@ -94,7 +134,9 @@ class AdvSchedulingController extends Controller
 
         ActivityLogger::record('CREATE', 'ADV_SCHEDULING', $request->user()->id, 'advScheduling', $schedule->advSchedulingMasterID, 'Advance scheduling created.');
 
-        $schedule->refresh();
+        $schedule = AdvSchedulingMaster::query()
+            ->withAdvanceTotals()
+            ->findOrFail($schedule->advSchedulingMasterID);
         $schedule->load(['details', 'employee', 'modifiedBy']);
 
         return response()->json(['schedule' => $schedule], 201);
@@ -122,7 +164,12 @@ class AdvSchedulingController extends Controller
 
         ActivityLogger::record('UPDATE', 'ADV_SCHEDULING', $request->user()->id, 'advScheduling', $schedule->advSchedulingMasterID, 'Advance scheduling updated.');
 
-        return response()->json(['schedule' => $schedule->fresh(['details', 'employee', 'modifiedBy'])]);
+        $schedule = AdvSchedulingMaster::query()
+            ->withAdvanceTotals()
+            ->findOrFail($schedule->advSchedulingMasterID);
+        $schedule->load(['details', 'employee', 'modifiedBy']);
+
+        return response()->json(['schedule' => $schedule]);
     }
 
     public function destroy(AdvSchedulingMaster $schedule): JsonResponse
@@ -140,5 +187,48 @@ class AdvSchedulingController extends Controller
         ]);
 
         return response()->json(['message' => 'Advance scheduling deleted.']);
+    }
+
+    private function employeeName(?EmpMaster $employee): string
+    {
+        if ($employee === null) {
+            return '—';
+        }
+
+        return trim(($employee->empFirstName ?? '').' '.($employee->empLastName ?? '')) ?: "Emp #{$employee->empID}";
+    }
+
+    /**
+     * Outstanding = advance taken minus active salary deductions and active
+     * return vouchers. The expression uses only fixed column names so it can
+     * be applied as a whitelisted CimhTableList filter without user SQL.
+     */
+    private function returnedAmountExpression(): string
+    {
+        return '(
+            (SELECT COALESCE(SUM(d.returningAmt), 0)
+               FROM adv_scheduling_details d
+              WHERE d.advSchedulingMasterID = adv_scheduling_master.advSchedulingMasterID
+                AND d.status = 1)
+            + (SELECT COALESCE(SUM(v.voucherAmount), 0)
+                 FROM emp_adv_return_voucher v
+                WHERE v.empID = adv_scheduling_master.empID
+                  AND v.status = 1)
+        )';
+    }
+
+    private function applyAdvanceStatusFilter(Builder $query, string $value): void
+    {
+        $expression = $this->returnedAmountExpression();
+
+        if ($value === 'completed') {
+            $query->whereRaw("advAmtTaken <= {$expression}");
+
+            return;
+        }
+
+        if ($value === 'pending') {
+            $query->whereRaw("advAmtTaken > {$expression}");
+        }
     }
 }

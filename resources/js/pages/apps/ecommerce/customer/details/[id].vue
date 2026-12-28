@@ -29,9 +29,12 @@ const tabs = [
   },
 ]
 
-const { data } = await useApi(`/apps/ecommerce/customers/${ route.params.id }`)
-if (data.value)
+const { data } = useApi(`/apps/ecommerce/customers/${ route.params.id }`)
+
+watchEffect(() => {
   customerData.value = data.value
+})
+
 const isAddCustomerDrawerOpen = ref(false)
 </script>
 

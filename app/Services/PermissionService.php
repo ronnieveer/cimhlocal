@@ -37,7 +37,7 @@ class PermissionService
      */
     public function forUser(User $user): array
     {
-        if ($user->role !== null && $user->role->isDefault()) {
+        if ($this->isAdmin($user)) {
             return $this->forDefaultRole();
         }
 
@@ -54,8 +54,9 @@ class PermissionService
             ->where('a.status', 1)
             ->where('b.status', 1)
             ->where('c.status', 1)
-            ->orderBy('c.parentMenuID')
+            ->orderByRaw('COALESCE(c.parentMenuID, 0)')
             ->orderBy('c.indexNo')
+            ->orderBy('c.menuID')
             ->get([
                 'c.menuID',
                 'c.menuName',
@@ -100,7 +101,12 @@ class PermissionService
 
     public function isAdmin(User $user): bool
     {
-        return $user->role !== null && $user->role->isDefault();
+        if ($user->role === null) {
+            return false;
+        }
+
+        return $user->role->isDefault()
+            || strcasecmp((string) $user->role->userRoleName, 'Admin') === 0;
     }
 
     /**
@@ -125,8 +131,9 @@ class PermissionService
     {
         $menus = Menu::query()
             ->where('status', 1)
-            ->orderBy('parentMenuID')
+            ->orderByRaw('COALESCE(parentMenuID, 0)')
             ->orderBy('indexNo')
+            ->orderBy('menuID')
             ->get();
 
         $visible = $this->resolveVisibleMenus($menus->pluck('menuID')->all());

@@ -46,6 +46,7 @@ class ApplicationSettingController extends Controller
             ],
             ...$this->settings->backupFolderRules(),
             'wrapTableText' => ['sometimes', 'boolean'],
+            'empNameDetail' => ['sometimes', 'string', 'in:'.implode(',', AppSettings::EMP_NAME_DETAIL_OPTIONS)],
             'version' => ['required', 'integer', 'min:1'],
         ]);
 
@@ -62,6 +63,11 @@ class ApplicationSettingController extends Controller
         if (array_key_exists('wrapTableText', $data)) {
             $values['wrapTableText'] = (bool) $data['wrapTableText'];
             $fields[] = 'wrapTableText';
+        }
+
+        if (array_key_exists('empNameDetail', $data)) {
+            $values['empNameDetail'] = $data['empNameDetail'];
+            $fields[] = 'empNameDetail';
         }
 
         $result = app(OptimisticRecordUpdater::class)->update(

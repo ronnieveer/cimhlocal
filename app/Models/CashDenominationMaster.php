@@ -4,6 +4,7 @@ namespace App\Models;
 
 use App\Traits\Auditable;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class CashDenominationMaster extends Model
 {
@@ -56,5 +57,10 @@ class CashDenominationMaster extends Model
             'createdDateTime' => 'datetime',
             'modifiedDateTime' => 'datetime',
         ];
+    }
+
+    public function modifiedBy(): BelongsTo
+    {
+        return $this->belongsTo(User::class, 'modifiedUser', 'id');
     }
 }

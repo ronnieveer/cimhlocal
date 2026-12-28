@@ -11,10 +11,6 @@
 //     itemsPerPage,         // ref for PDF pagination
 //     toastError,           // error toast fn
 //   })
-import { jsPDF } from 'jspdf'
-import autoTable from 'jspdf-autotable'
-import * as XLSX from 'xlsx-js-style'
-
 export function useReportExport(options) {
   const {
     visibleHeaders,
@@ -55,12 +51,15 @@ export function useReportExport(options) {
     return `${now.getFullYear()}${pad(now.getMonth() + 1)}${pad(now.getDate())}_${pad(now.getHours())}${pad(now.getMinutes())}${pad(now.getSeconds())}`
   }
 
-  const exportToExcel = (rows, title = reportTitle) => {
+  const exportToExcel = async (rows, title = reportTitle) => {
     if (!rows || !rows.length) {
       toastError('No records to export.')
       
       return
     }
+
+    const XLSX = await import('xlsx-js-style')
+
     const headers = Object.keys(rows[0])
     const dataRows = rows.map(row => headers.map(header => row[header]))
     const status = exportFilterText()
@@ -84,7 +83,17 @@ export function useReportExport(options) {
       { s: { r: 1, c: 0 }, e: { r: 1, c: headers.length - 1 } },
     ]
 
+    const isFixedNarrowColumn = (headerTitle, ci) => {
+      const key = (options.visibleHeaders?.value ?? []).find(header => header.title === headerTitle && header.key !== 'actions')?.key
+      const t = String(headerTitle || '').trim().toLowerCase()
+
+      return key === 'status' || key === 'modifiedBy' || t === 'status' || t === 'user'
+    }
+
     const excelColWidths = headers.map((header, ci) => {
+      if (isFixedNarrowColumn(header, ci))
+        return { wch: 10 }
+
       let maxLen = header.length
       dataRows.forEach(row => {
         const val = row[ci]
@@ -106,7 +115,7 @@ export function useReportExport(options) {
 
     const titleCell = XLSX.utils.encode_cell({ r: 0, c: 0 })
     if (worksheet[titleCell]) {
-      worksheet[titleCell].s = { font: titleFont, fill: titleFill, alignment: { horizontal: 'left', vertical: 'center' } }
+      worksheet[titleCell].s = { font: titleFont, fill: titleFill, alignment: { horizontal: 'center', vertical: 'center' } }
     }
     const metaCell = XLSX.utils.encode_cell({ r: 1, c: 0 })
     if (worksheet[metaCell]) {
@@ -125,12 +134,18 @@ export function useReportExport(options) {
     XLSX.writeFile(workbook, `${title.replace(/\s+/g, '_')}_${exportTimestamp()}.xlsx`)
   }
 
-  const exportToPdf = (rows, title = reportTitle) => {
+  const exportToPdf = async (rows, title = reportTitle) => {
     if (!rows || !rows.length) {
       toastError('No records to export.')
       
       return
     }
+
+    const [{ jsPDF }, { default: autoTable }] = await Promise.all([
+      import('jspdf'),
+      import('jspdf-autotable'),
+    ])
+
     const doc = new jsPDF({ orientation: 'landscape', unit: 'mm', format: 'a4' })
     const headers = [Object.keys(rows[0])]
     const body = rows.map(row => Object.values(row))
@@ -151,6 +166,13 @@ export function useReportExport(options) {
       return values.length > 0 && values.every(value => /^-?\d+(?:\.\d+)?$/.test(String(value).trim().replace(/,/g, '')))
     }
 
+    const isFixedNarrowColumn = (headerTitle, ci) => {
+      const key = exportHeaders.find(header => header.title === headerTitle)?.key
+      const t = String(headerTitle || '').trim().toLowerCase()
+
+      return key === 'status' || key === 'modifiedBy' || t === 'status' || t === 'user'
+    }
+
     const headerAlignments = headers[0].map((headerTitle, ci) => {
       const key = exportHeaders.find(header => header.title === headerTitle)?.key
 
@@ -162,7 +184,14 @@ export function useReportExport(options) {
 
     doc.setFontSize(8)
 
+    const char10Width = doc.getTextWidth('0000000000') + 4
+
     const colWidths = headers[0].map((h, ci) => {
+      const headerWidth = doc.getTextWidth(String(h)) + 4
+
+      if (isFixedNarrowColumn(h, ci))
+        return Math.min(Math.max(headerWidth, 12), char10Width)
+
       let maxW = doc.getTextWidth(String(h))
       body.forEach(row => {
         const w = doc.getTextWidth(String(row[ci] ?? ''))
@@ -172,14 +201,25 @@ export function useReportExport(options) {
       return Math.min(Math.max(maxW + 4, 12), 60)
     })
 
-    // Stretch or shrink the columns proportionally so the table always spans
-    // the full printable width instead of hugging its content.
+    // Stretch or shrink columns proportionally so the table fills printable width.
+    // Status/User columns stay fixed (max 10 characters) as requested.
     const printableWidth = pageWidth - 20
-    const totalWidth = colWidths.reduce((sum, w) => sum + w, 0)
-    const columnsScale = totalWidth > 0 ? printableWidth / totalWidth : 1
+    const fixed = new Set()
+
+    colWidths.forEach((w, i) => { if (isFixedNarrowColumn(headers[0][i], i)) fixed.add(i) })
+
+    const fixedTotal = [...fixed].reduce((sum, i) => sum + colWidths[i], 0)
+    const flexTotal = colWidths.reduce((sum, w, i) => sum + (fixed.has(i) ? 0 : w), 0)
+    const remainingWidth = printableWidth - fixedTotal
+    const flexScale = flexTotal > 0 && remainingWidth > 0 ? remainingWidth / flexTotal : 1
     const columnStyles = {}
 
-    colWidths.forEach((w, i) => { columnStyles[i] = { cellWidth: w * columnsScale, halign: headerAlignments[i] } })
+    colWidths.forEach((w, i) => {
+      columnStyles[i] = {
+        cellWidth: fixed.has(i) ? w : w * flexScale,
+        halign: headerAlignments[i],
+      }
+    })
 
     const ipp = itemsPerPage && itemsPerPage.value > 0 ? itemsPerPage.value : 25
     const chunks = []
@@ -189,7 +229,7 @@ export function useReportExport(options) {
     const drawPageHeader = () => {
       doc.setFontSize(14)
       doc.setFont('helvetica', 'bold')
-      doc.text(title, 14, 12)
+      doc.text(title, pageWidth / 2, 12, { align: 'center' })
       doc.setFontSize(9)
       doc.setFont('helvetica', 'normal')
       doc.text(`Total Records: ${rows.length}   |   Filters: ${status}`, 14, 18)

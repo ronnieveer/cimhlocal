@@ -2,6 +2,7 @@
 
 namespace App\Providers;
 
+use Illuminate\Auth\Notifications\ResetPassword;
 use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -44,6 +45,15 @@ class AppServiceProvider extends ServiceProvider
             }
 
             return Limit::perMinute(5)->by('login:'.$request->ip());
+        });
+
+        ResetPassword::createUrlUsing(function (object $notifiable, string $token): string {
+            $query = http_build_query([
+                'token' => $token,
+                'email' => $notifiable->getEmailForPasswordReset(),
+            ]);
+
+            return url('/myapp/reset-password?'.$query);
         });
     }
 }

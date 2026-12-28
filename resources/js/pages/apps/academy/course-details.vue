@@ -14,12 +14,17 @@
 import InstructorPoster from '@images/pages/instructor-poster.png'
 
 const courseDetails = ref()
-const { data, error } = await useApi('/apps/academy/course-details')
-if (error.value)
-  console.log(error.value)
-else if (data.value)
-  courseDetails.value = data.value
 const panelStatus = ref(0)
+const isVideoStarted = ref(false)
+
+const { data, error } = useApi('/apps/academy/course-details')
+
+watchEffect(() => {
+  if (error.value)
+    console.log(error.value)
+  else if (data.value)
+    courseDetails.value = data.value
+})
 </script>
 
 <template>
@@ -66,15 +71,44 @@ const panelStatus = ref(0)
             border
           >
             <div class="px-2 pt-2">
-              <VVideo
-                :image="InstructorPoster"
-                src="/videos/view-from-a-blue-moon-trailer-576p.mp4"
-                pills
-                density="compact"
-                :height="$vuetify.display.mdAndUp ? 440 : 250"
-                elevation="0"
-                rounded
-              />
+              <div
+                class="position-relative overflow-hidden rounded cursor-pointer"
+                :style="{ blockSize: $vuetify.display.mdAndUp ? '440px' : '250px' }"
+                @click="isVideoStarted = true"
+              >
+                <video
+                  v-if="isVideoStarted"
+                  src="/videos/view-from-a-blue-moon-trailer-576p.mp4"
+                  :poster="InstructorPoster"
+                  class="w-100 h-100 d-block rounded"
+                  style="object-fit: cover; background: #000;"
+                  controls
+                  autoplay
+                  preload="metadata"
+                  playsinline
+                />
+                <template v-else>
+                  <VImg
+                    :src="InstructorPoster"
+                    :height="$vuetify.display.mdAndUp ? 440 : 250"
+                    cover
+                    class="rounded"
+                    loading="lazy"
+                  />
+                  <div class="video-play-overlay d-flex align-center justify-center">
+                    <VAvatar
+                      color="rgba(0,0,0,0.55)"
+                      size="64"
+                    >
+                      <VIcon
+                        icon="tabler-player-play-filled"
+                        color="white"
+                        size="34"
+                      />
+                    </VAvatar>
+                  </div>
+                </template>
+              </div>
             </div>
             <VCardText>
               <h5 class="text-h5 mb-4">

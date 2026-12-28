@@ -21,6 +21,8 @@ const API_AUTH_MAP = {
   'POST /auth/logout': { action: 'update', subject: 'auth-session' },
   'GET /auth/me': { action: 'read', subject: 'auth-session' },
   'PUT /auth/ui-settings': { action: 'update', subject: 'auth-session' },
+  'POST /auth/avatar': { action: 'update', subject: 'auth-session' },
+  'DELETE /auth/avatar': { action: 'update', subject: 'auth-session' },
   'POST /auth/impersonate/*': { action: 'update', subject: 'auth-session' },
   'POST /auth/center/*': { action: 'update', subject: 'auth-session' },
 
@@ -93,13 +95,13 @@ const resolveApiPermission = (method, url) => {
 
 export const useApi = createFetch({
   baseUrl: import.meta.env.VITE_API_BASE_URL || '/api',
-  fetch: prodFetch,
   fetchOptions: {
     headers: {
       Accept: 'application/json',
     },
   },
   options: {
+    fetch: prodFetch,
     refetch: true,
     async beforeFetch({ options, url }) {
       const authStore = useAuthStore()
@@ -127,11 +129,9 @@ export const useApi = createFetch({
       //    Unmapped endpoints: authentication is required; granular
       //    authorization is enforced by the Laravel backend middleware.
       // -----------------------------------------------------------
-      if (perm) {
-        if (!ability.can(perm.action, perm.subject)) {
-          toastError(`You are not authorized to ${perm.action} ${perm.subject}.`)
-          throw new Error(`Forbidden: ${perm.action} ${perm.subject}`)
-        }
+      if (perm && !ability.can(perm.action, perm.subject)) {
+        toastError(`You are not authorized to ${perm.action} ${perm.subject}.`)
+        throw new Error(`Forbidden: ${perm.action} ${perm.subject}`)
       }
 
       // -----------------------------------------------------------

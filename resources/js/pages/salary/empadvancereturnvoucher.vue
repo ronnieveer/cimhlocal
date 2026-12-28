@@ -19,10 +19,11 @@ const { confirmLeave } = useUnsavedChangesGuard()
 
 const columns = [
   { title: 'ID', key: 'advReturnVoucherID', width: '7%', class: 'cimh-table__cell-fixed' },
-  { title: 'Employee', key: 'employeeName', width: 180 },
+  { title: 'Employee', key: 'employeeName', width: 150 },
+  { title: 'Center', key: 'centerName', width: 130 },
   { title: 'Voucher Date', key: 'voucherDate', width: 120 },
-  { title: 'Payment Type', key: 'paymentType', width: 120 },
-  { title: 'Amount', key: 'voucherAmount', align: 'end', width: 110 },
+  { title: 'Payment Type', key: 'paymentTypeLabel', width: 120 },
+  { title: 'Amount', key: 'voucherAmount', align: 'end', width: 110, value: row => formatMoney(row.voucherAmount) },
   { title: 'Status', key: 'status', align: 'center', width: 90, class: 'cimh-table__status-cell' },
   { title: 'Actions', key: 'actions', sortable: false, align: 'left', width: 110, class: 'cimh-table__actions-cell' },
 ]
@@ -39,6 +40,28 @@ const table = useDataTable({
     status: 'status',
   },
   columns,
+  filters: [
+    {
+      key: 'empID',
+      label: 'Employee',
+      type: 'select',
+      param: 'empID',
+      options: () => empOptions.value,
+      accessor: row => row.empID,
+    },
+    {
+      key: 'paymentType',
+      label: 'Payment Type',
+      type: 'select',
+      param: 'paymentType',
+      options: [
+        { title: 'Cash', value: 1 },
+        { title: 'Cheque', value: 2 },
+        { title: 'Bank Transfer', value: 3 },
+      ],
+      accessor: row => Number(row.paymentType),
+    },
+  ],
   searchPlaceholder: 'Search Advance Voucher',
   reportTitle: 'Employee Advance Return Voucher Report',
   bulkDeleteNoun: 'advance voucher',
@@ -64,6 +87,29 @@ const loadOptions = async () => {
 
 onMounted(loadOptions)
 
+const employeePendingAdvance = ref(0)
+
+const loadEmployeePending = async () => {
+  const empID = formModel.value?.empID
+
+  if (!empID) {
+    employeePendingAdvance.value = 0
+
+    return
+  }
+
+  try {
+    const response = await $api(`/adv-schedulings/employee/${empID}/history`)
+
+    employeePendingAdvance.value = (response?.history || []).reduce(
+      (sum, row) => sum + Number(row.pendingAdvance || 0),
+      0,
+    )
+  } catch {
+    employeePendingAdvance.value = 0
+  }
+}
+
 const formModel = ref({
   empID: null,
   voucherDate: new Date().toISOString().slice(0, 10),
@@ -75,6 +121,16 @@ const formModel = ref({
   remarks: '',
   status: 1,
 })
+
+watch(() => formModel.value.empID, loadEmployeePending)
+
+const paymentTypeOptions = [
+  { title: 'Cash', value: 1 },
+  { title: 'Cheque', value: 2 },
+  { title: 'Bank Transfer', value: 3 },
+]
+
+const showBankFields = computed(() => Number(formModel.value.paymentType) !== 1)
 
 const {
   errors: precogErrors,
@@ -140,6 +196,7 @@ const openEdit = async row => {
     }
     original.value = JSON.parse(JSON.stringify(formModel.value))
     version.value = voucher.version
+    await loadEmployeePending()
   } catch {
     fireErrorAlert('Unable to load the record. Please try again.')
     
@@ -318,6 +375,15 @@ const statusLabel = v => (v === 1 ? 'Active' : v === 0 ? 'Inactive' : 'Deleted')
                 @blur="validatePrecog('empID', { immediate: true })"
               />
               <AppTextField
+                :model-value="formatMoney(employeePendingAdvance)"
+                label="Employee Pending Advance"
+                readonly
+                density="comfortable"
+                class="mt-2"
+                persistent-hint
+                hint="Read-only total from active advance schedules"
+              />
+              <AppTextField
                 v-model="formModel.voucherDate"
                 :error-messages="precogErrors.voucherDate"
                 label="Voucher Date"
@@ -332,13 +398,14 @@ const statusLabel = v => (v === 1 ? 'Active' : v === 0 ? 'Inactive' : 'Deleted')
                 v-model="formModel.paymentType"
                 :error-messages="precogErrors.paymentType"
                 label="Payment Type"
-                :items="[{title:'Cash',value:1},{title:'Cheque',value:2}]"
+                :items="paymentTypeOptions"
                 density="comfortable"
                 class="mt-4"
                 @update:model-value="validatePrecog('paymentType')"
                 @blur="validatePrecog('paymentType', { immediate: true })"
               />
               <AppTextField
+                v-if="showBankFields"
                 v-model="formModel.bankName"
                 :error-messages="precogErrors.bankName"
                 label="Bank Name"
@@ -348,15 +415,17 @@ const statusLabel = v => (v === 1 ? 'Active' : v === 0 ? 'Inactive' : 'Deleted')
                 @blur="validatePrecog('bankName', { immediate: true })"
               />
               <AppTextField
+                v-if="showBankFields"
                 v-model="formModel.chequeNo"
                 :error-messages="precogErrors.chequeNo"
-                label="Cheque No"
+                :label="Number(formModel.paymentType) === 3 ? 'Bank Reference / UTR No' : 'Cheque No'"
                 density="comfortable"
                 class="mt-4"
                 @update:model-value="validatePrecog('chequeNo')"
                 @blur="validatePrecog('chequeNo', { immediate: true })"
               />
               <AppTextField
+                v-if="Number(formModel.paymentType) === 2"
                 v-model="formModel.chequeDate"
                 :error-messages="precogErrors.chequeDate"
                 label="Cheque Date"

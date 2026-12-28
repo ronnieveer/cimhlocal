@@ -7,12 +7,56 @@ const isConfirmPasswordVisible = ref(false)
 const currentPassword = ref('')
 const newPassword = ref('')
 const confirmPassword = ref('')
+const isChangingPassword = ref(false)
+const passwordError = ref('')
+const passwordSuccess = ref('')
 
 const passwordRequirements = [
   'Minimum 8 characters long - the more, the better',
   'At least one lowercase character',
   'At least one number, symbol, or whitespace character',
 ]
+
+const resetPasswordForm = () => {
+  currentPassword.value = ''
+  newPassword.value = ''
+  confirmPassword.value = ''
+  passwordError.value = ''
+  passwordSuccess.value = ''
+}
+
+const changePassword = async () => {
+  passwordError.value = ''
+  passwordSuccess.value = ''
+  isChangingPassword.value = true
+
+  try {
+    /* eslint-disable camelcase */
+    const res = await $api('/auth/password', {
+      method: 'PUT',
+      body: {
+        current_password: currentPassword.value,
+        password: newPassword.value,
+        password_confirmation: confirmPassword.value,
+      },
+    })
+    /* eslint-enable camelcase */
+
+    passwordSuccess.value = res?.message || 'Password changed successfully.'
+    currentPassword.value = ''
+    newPassword.value = ''
+    confirmPassword.value = ''
+  }
+  catch (err) {
+    passwordError.value = err?.data?.message
+      || err?.data?.errors?.current_password?.[0]
+      || err?.data?.errors?.password?.[0]
+      || 'Unable to change password.'
+  }
+  finally {
+    isChangingPassword.value = false
+  }
+}
 
 const serverKeys = [
   {
@@ -125,41 +169,55 @@ const isOneTimePasswordDialogVisible = ref(false)
     <!-- SECTION: Change Password -->
     <VCol cols="12">
       <VCard title="Change Password">
-        <VForm>
+        <VForm @submit.prevent="changePassword">
           <VCardText class="pt-0">
-            <!-- 👉 Current Password -->
+            <VAlert
+              v-if="passwordSuccess"
+              type="success"
+              variant="tonal"
+              class="mb-4"
+            >
+              {{ passwordSuccess }}
+            </VAlert>
+
+            <VAlert
+              v-if="passwordError"
+              type="error"
+              variant="tonal"
+              class="mb-4"
+            >
+              {{ passwordError }}
+            </VAlert>
+
             <VRow>
               <VCol
                 cols="12"
                 md="6"
               >
-                <!-- 👉 current password -->
                 <AppTextField
                   v-model="currentPassword"
                   :type="isCurrentPasswordVisible ? 'text' : 'password'"
                   :append-inner-icon="isCurrentPasswordVisible ? 'tabler-eye-off' : 'tabler-eye'"
                   label="Current Password"
-                  autocomplete="on"
-                  placeholder="············"
+                  autocomplete="current-password"
+                  placeholder="????????????"
                   @click:append-inner="isCurrentPasswordVisible = !isCurrentPasswordVisible"
                 />
               </VCol>
             </VRow>
 
-            <!-- 👉 New Password -->
             <VRow>
               <VCol
                 cols="12"
                 md="6"
               >
-                <!-- 👉 new password -->
                 <AppTextField
                   v-model="newPassword"
                   :type="isNewPasswordVisible ? 'text' : 'password'"
                   :append-inner-icon="isNewPasswordVisible ? 'tabler-eye-off' : 'tabler-eye'"
                   label="New Password"
-                  autocomplete="on"
-                  placeholder="············"
+                  autocomplete="new-password"
+                  placeholder="????????????"
                   @click:append-inner="isNewPasswordVisible = !isNewPasswordVisible"
                 />
               </VCol>
@@ -168,21 +226,19 @@ const isOneTimePasswordDialogVisible = ref(false)
                 cols="12"
                 md="6"
               >
-                <!-- 👉 confirm password -->
                 <AppTextField
                   v-model="confirmPassword"
                   :type="isConfirmPasswordVisible ? 'text' : 'password'"
                   :append-inner-icon="isConfirmPasswordVisible ? 'tabler-eye-off' : 'tabler-eye'"
                   label="Confirm New Password"
-                  autocomplete="on"
-                  placeholder="············"
+                  autocomplete="new-password"
+                  placeholder="????????????"
                   @click:append-inner="isConfirmPasswordVisible = !isConfirmPasswordVisible"
                 />
               </VCol>
             </VRow>
           </VCardText>
 
-          <!-- 👉 Password Requirements -->
           <VCardText>
             <h6 class="text-h6 text-medium-emphasis mb-4">
               Password Requirements:
@@ -205,14 +261,19 @@ const isOneTimePasswordDialogVisible = ref(false)
             </VList>
           </VCardText>
 
-          <!-- 👉 Action Buttons -->
           <VCardText class="d-flex flex-wrap gap-4">
-            <VBtn>Save changes</VBtn>
+            <VBtn
+              type="submit"
+              :loading="isChangingPassword"
+            >
+              Save changes
+            </VBtn>
 
             <VBtn
-              type="reset"
+              type="button"
               color="secondary"
               variant="tonal"
+              @click="resetPasswordForm"
             >
               Reset
             </VBtn>
