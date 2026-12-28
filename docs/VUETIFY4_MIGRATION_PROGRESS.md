@@ -70,5 +70,21 @@ Migrate v3 component API usage to v4 safely (no blind mass rewrite).
 ### Git commit
 - Pending (this checkpoint).
 
+## Phase 4 — Vuexy Core and Layout Compatibility (completed)
+
+### Objective
+Inspect Vuexy core/layouts/theme for v4 incompatibilities.
+
+### Findings
+- No vuetify/labs imports, no VRow dense, no multi-line prop, no VForm slot .value usage, no data-table/date-picker usage in core/layouts.
+- Offset matches were VMenu/VTooltip offsets (valid) or SVG gradient offsets (false positives), not VCol grid offsets.
+- Shared elevation/Sass shadow issues already fixed in Phase 2.
+
+### Files modified / tests
+- Docs only; no code changes. Build was PASS at Phase 3 checkpoint.
+
+### Remaining risks
+- Runtime layout/drawer/app-bar/menu behavior needs browser regression (Phase 9).
+
 ## Next phases (remaining)
 Phase 4 Vuexy core/layout compatibility, Phase 5 theme/typography/SCSS migration, Phase 6 custom CIMH table migration, Phase 7 module regression, Phase 8 global functionality regression, Phase 9 responsive/visual regression, Phase 10 build/security/production verification, Phase 11 final review/merge prep.
