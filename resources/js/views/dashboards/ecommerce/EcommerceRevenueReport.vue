@@ -357,7 +357,7 @@ const chartOptions = computed(() => {
 
 <template>
   <VCard class="revenue-report">
-    <VRow no-gutters>
+    <VRow :gap="0">
       <VCol
         cols="12"
         sm="8"

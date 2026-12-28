@@ -263,7 +263,7 @@ const isCardDetailsVisible = ref(false)
       cols="12"
     >
       <VCard>
-        <VRow no-gutters>
+        <VRow :gap="0">
           <VCol
             cols="12"
             sm="8"

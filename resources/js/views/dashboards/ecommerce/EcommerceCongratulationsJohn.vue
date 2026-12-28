@@ -4,7 +4,7 @@ import congoImg from '@images/illustrations/congo-illustration.png'
 
 <template>
   <VCard>
-    <VRow no-gutters>
+    <VRow :gap="0">
       <VCol cols="8">
         <VCardText>
           <h5 class="text-h5 text-no-wrap">

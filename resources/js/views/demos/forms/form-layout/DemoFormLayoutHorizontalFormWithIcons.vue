@@ -11,7 +11,7 @@ const checkbox = ref(false)
     <VRow>
       <!-- 👉 First Name -->
       <VCol cols="12">
-        <VRow no-gutters>
+        <VRow :gap="0">
           <VCol
             cols="12"
             md="3"
@@ -40,7 +40,7 @@ const checkbox = ref(false)
 
       <!-- 👉 Email -->
       <VCol cols="12">
-        <VRow no-gutters>
+        <VRow :gap="0">
           <VCol
             cols="12"
             md="3"
@@ -69,7 +69,7 @@ const checkbox = ref(false)
 
       <!-- 👉 Mobile -->
       <VCol cols="12">
-        <VRow no-gutters>
+        <VRow :gap="0">
           <VCol
             cols="12"
             md="3"
@@ -99,7 +99,7 @@ const checkbox = ref(false)
 
       <!-- 👉 Password -->
       <VCol cols="12">
-        <VRow no-gutters>
+        <VRow :gap="0">
           <VCol
             cols="12"
             md="3"
@@ -130,7 +130,7 @@ const checkbox = ref(false)
 
       <!-- 👉 Checkbox -->
       <VCol cols="12">
-        <VRow no-gutters>
+        <VRow :gap="0">
           <VCol
             cols="12"
             md="3"
@@ -149,7 +149,7 @@ const checkbox = ref(false)
 
       <!-- 👉 submit and reset button -->
       <VCol cols="12">
-        <VRow no-gutters>
+        <VRow :gap="0">
           <VCol
             cols="12"
             md="3"

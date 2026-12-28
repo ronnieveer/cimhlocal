@@ -15,7 +15,7 @@
     </VCardText>
 
     <VCardText>
-      <VRow no-gutters>
+      <VRow :gap="0">
         <VCol cols="5">
           <div class="d-flex align-center mb-3">
             <VAvatar

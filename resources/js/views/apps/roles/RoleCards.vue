@@ -291,7 +291,7 @@ const editPermission = value => {
         :ripple="false"
       >
         <VRow
-          no-gutters
+          :gap="0"
           class="h-100"
         >
           <VCol

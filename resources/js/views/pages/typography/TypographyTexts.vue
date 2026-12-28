@@ -1,7 +1,7 @@
 <template>
   <VCard title="Texts">
     <VCardText>
-      <VRow no-gutters>
+      <VRow :gap="0">
         <VCol
           cols="12"
           md="2"

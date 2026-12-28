@@ -310,7 +310,7 @@ const isOneTimePasswordDialogVisible = ref(false)
     <VCol cols="12">
       <!-- SECTION: Create an API key -->
       <VCard title="Create an API key">
-        <VRow no-gutters>
+        <VRow :gap="0">
           <!-- 👉 Choose API Key -->
           <VCol
             cols="12"

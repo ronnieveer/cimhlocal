@@ -39,7 +39,7 @@ const authThemeMask = useGenerateImageVariant(authV2MaskLight, authV2MaskDark)
   </RouterLink>
 
   <VRow
-    no-gutters
+    :gap="0"
     class="auth-wrapper bg-surface"
   >
     <VCol

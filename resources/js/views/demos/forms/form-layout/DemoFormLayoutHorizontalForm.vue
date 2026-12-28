@@ -10,7 +10,7 @@ const checkbox = ref(false)
   <VForm @submit.prevent="() => {}">
     <VRow>
       <VCol cols="12">
-        <VRow no-gutters>
+        <VRow :gap="0">
           <!-- 👉 First Name -->
           <VCol
             cols="12"
@@ -38,7 +38,7 @@ const checkbox = ref(false)
       </VCol>
 
       <VCol cols="12">
-        <VRow no-gutters>
+        <VRow :gap="0">
           <!-- 👉 Email -->
           <VCol
             cols="12"
@@ -66,7 +66,7 @@ const checkbox = ref(false)
       </VCol>
 
       <VCol cols="12">
-        <VRow no-gutters>
+        <VRow :gap="0">
           <!-- 👉 Mobile -->
           <VCol
             cols="12"
@@ -95,7 +95,7 @@ const checkbox = ref(false)
       </VCol>
 
       <VCol cols="12">
-        <VRow no-gutters>
+        <VRow :gap="0">
           <!-- 👉 Password -->
           <VCol
             cols="12"
@@ -126,7 +126,7 @@ const checkbox = ref(false)
 
       <!-- 👉 Remember me -->
       <VCol cols="12">
-        <VRow no-gutters>
+        <VRow :gap="0">
           <VCol
             cols="12"
             md="3"
@@ -145,7 +145,7 @@ const checkbox = ref(false)
 
       <!-- 👉 submit and reset button -->
       <VCol cols="12">
-        <VRow no-gutters>
+        <VRow :gap="0">
           <VCol
             cols="12"
             md="3"

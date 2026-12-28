@@ -130,7 +130,7 @@ const onSubmit = () => {
   </RouterLink>
 
   <VRow
-    no-gutters
+    :gap="0"
     class="auth-wrapper bg-surface"
   >
     <VCol

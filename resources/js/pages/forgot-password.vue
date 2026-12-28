@@ -85,7 +85,7 @@ const submit = async () => {
 
   <VRow
     class="auth-wrapper bg-surface"
-    no-gutters
+    :gap="0"
   >
     <VCol
       md="8"

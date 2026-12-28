@@ -67,7 +67,7 @@ const onSubmit = () => {
 
 <template>
   <VCard>
-    <VRow no-gutters>
+    <VRow :gap="0">
       <VCol
         cols="12"
         md="4"
