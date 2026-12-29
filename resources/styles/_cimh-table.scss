@@ -539,3 +539,8 @@ html.cimh-table-no-cell-borders table.cimh-table:not(.cimh-table--borderless) {
     border-inline-end-width: 0;
   }
 }
+/* Table toolbar: compact, consistent spacing (Vuetify 4). */
+.cimh-table-toolbar.v-card-text {
+  padding: 14px 16px !important;
+  min-height: 56px;
+}

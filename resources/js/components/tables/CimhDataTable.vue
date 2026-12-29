@@ -77,8 +77,8 @@ const cellStyle = column => {
 
 <template>
   <VCard :class="cardClass">
-    <VCardText class="d-flex align-center flex-wrap gap-4">
-      <div class="d-flex align-center flex-wrap gap-4">
+    <VCardText class="cimh-table-toolbar d-flex align-center flex-wrap gap-3">
+      <div class="d-flex align-center flex-wrap gap-3">
         <slot name="title">
           <PageTitle
             v-if="title"
@@ -91,7 +91,7 @@ const cellStyle = column => {
 
       <VSpacer />
 
-      <div class="d-flex align-center flex-wrap gap-4 ms-auto">
+      <div class="d-flex align-center flex-wrap gap-3 ms-auto">
         <AppSelect
           v-if="config.pageSizeSelector"
           v-model="table.itemsPerPage.value"
