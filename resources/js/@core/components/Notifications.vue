@@ -54,8 +54,14 @@ const emptyMessage = computed(() => (
   activeTab.value === 'chat' ? 'No chat notifications yet.' : 'No system notifications yet.'
 ))
 
+const activeUnseenLabel = computed(() => (
+  activeUnseen.value === 1 ? '1 New' : `${activeUnseen.value} New`
+))
+
 const showMarkAll = computed(() => (
-  activeTab.value === 'chat' ? hasUnreadInActiveTab.value : activeNotifications.value.length > 0
+  activeTab.value === 'chat'
+    ? hasUnreadInActiveTab.value
+    : activeNotifications.value.length > 0
 ))
 
 const markAllTooltip = computed(() => (
@@ -142,18 +148,20 @@ const onNotificationClick = notification => {
 
           <template #append>
             <VChip
-              v-show="totalUnseenNotifications"
               size="small"
               color="primary"
               variant="tonal"
-              class="me-2"
+              class="me-2 notification-count-chip"
+              :class="{ 'notification-action--hidden': !activeUnseen }"
             >
-              {{ totalUnseenNotifications }} New
+              {{ activeUnseenLabel }}
             </VChip>
             <IconBtn
-              v-show="showMarkAll"
               size="34"
-              @click="markAllReadOrUnread"
+              :class="{ 'notification-action--hidden': !showMarkAll }"
+              :aria-hidden="!showMarkAll"
+              :tabindex="showMarkAll ? 0 : -1"
+              @click="showMarkAll && markAllReadOrUnread()"
             >
               <VIcon
                 size="20"
@@ -162,6 +170,7 @@ const onNotificationClick = notification => {
               />
 
               <VTooltip
+                v-if="showMarkAll"
                 activator="parent"
                 location="start"
               >
@@ -370,6 +379,11 @@ const onNotificationClick = notification => {
   color: rgba(var(--v-theme-on-surface), 0.55);
   font-size: 0.75rem;
   line-height: 1.3;
+}
+
+.notification-action--hidden {
+  opacity: 0;
+  pointer-events: none;
 }
 
 .notification-empty {
