@@ -235,7 +235,7 @@ const onNotificationClick = notification => {
         <!-- 👉 Notifications list -->
         <PerfectScrollbar
           :options="{ wheelPropagation: false }"
-          style="max-block-size: 23.75rem;"
+          style="min-block-size: 8rem; max-block-size: 23.75rem;"
         >
           <VList class="notification-list rounded-0 py-0">
             <template
