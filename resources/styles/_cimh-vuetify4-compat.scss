@@ -25,8 +25,17 @@
 .v-chip.v-chip--variant-tonal.text-primary { color: rgb(var(--v-theme-primary)) !important; background-color: rgb(var(--v-theme-primary), var(--v-activated-opacity)) !important; }
 .v-chip.v-chip--variant-tonal.text-secondary { color: rgb(var(--v-theme-secondary)) !important; background-color: rgb(var(--v-theme-secondary), var(--v-activated-opacity)) !important; }
 
-/* Vuetify 4 browser-reset fallback: vertical nav list should not inherit ul default indent. */
-.layout-vertical-nav .nav-items {
+/* Vuetify 4 browser-reset fallback: vertical nav lists should not inherit ul default indent. */
+.layout-vertical-nav .nav-items,
+.layout-vertical-nav .nav-group-children {
   padding-inline-start: 0;
   margin-block: 0;
+  list-style: none;
+}
+
+/* Vuetify 4 CSS-layer fallback: keep vertical-nav close icon mobile-only. */
+@media (min-width: 1280px) {
+  .layout-vertical-nav .nav-header .header-action > .d-lg-none {
+    display: none !important;
+  }
 }
