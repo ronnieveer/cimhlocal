@@ -41,7 +41,9 @@ const updatePage = value => {
 
       <VPagination
         :model-value="page"
+        color="primary"
         active-color="primary"
+        variant="tonal"
         :length="pageCount"
         :size="compact ? 'small' : undefined"
         :compact="compact"

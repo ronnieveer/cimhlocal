@@ -136,7 +136,7 @@ const onNotificationClick = notification => {
       <VCard class="d-flex flex-column">
         <!-- 👉 Header -->
         <VCardItem class="notification-section">
-          <VCardTitle class="text-h6">
+          <VCardTitle class="notification-title">
             Notifications
           </VCardTitle>
 
@@ -145,6 +145,7 @@ const onNotificationClick = notification => {
               v-show="totalUnseenNotifications"
               size="small"
               color="primary"
+              variant="tonal"
               class="me-2"
             >
               {{ totalUnseenNotifications }} New
@@ -170,50 +171,57 @@ const onNotificationClick = notification => {
           </template>
         </VCardItem>
 
-        <!-- 👉 Notification types -->
-        <VTabs
-          v-model="activeTab"
-          density="compact"
-          grow
-          show-arrows="false"
-          class="notification-tabs"
-        >
-          <VTab value="system">
-            <VIcon
-              icon="tabler-bell"
-              size="18"
-              class="me-1"
-            />
-            System
-            <VChip
-              v-if="systemUnseen"
-              size="x-small"
-              color="primary"
-              variant="flat"
-              class="ms-2"
+        <!-- 👉 Notification type switcher -->
+        <div class="notification-switcher px-4 pb-3">
+          <VBtnToggle
+            v-model="activeTab"
+            density="compact"
+            mandatory
+            variant="outlined"
+            divided
+            color="primary"
+            class="notification-toggle"
+          >
+            <VBtn
+              value="system"
+              size="small"
+              class="notification-toggle-btn"
             >
-              {{ systemUnseen }}
-            </VChip>
-          </VTab>
-
-          <VTab value="chat">
-            <VIcon
-              icon="tabler-message-circle"
-              size="18"
-              class="me-1"
-            />
-            Chat
-            <VChip
-              v-if="chatUnseen"
-              size="x-small"
-              color="primary"
-              variant="flat"
-              class="ms-2"
+              <VIcon
+                icon="tabler-bell"
+                size="16"
+                class="me-1"
+              />
+              <span>System</span>
+              <VBadge
+                v-if="systemUnseen"
+                :content="systemUnseen"
+                color="primary"
+                inline
+                class="ms-1"
+              />
+            </VBtn>
+            <VBtn
+              value="chat"
+              size="small"
+              class="notification-toggle-btn"
             >
-              {{ chatUnseen }}
-            </VChip>
-          </VTab>
-        </VTabs>
+              <VIcon
+                icon="tabler-message-circle"
+                size="16"
+                class="me-1"
+              />
+              <span>Chat</span>
+              <VBadge
+                v-if="chatUnseen"
+                :content="chatUnseen"
+                color="primary"
+                inline
+                class="ms-1"
+              />
+            </VBtn>
+          </VBtnToggle>
+        </div>
 
         <VProgressLinear
           v-if="props.loading"
@@ -260,21 +268,17 @@ const onNotificationClick = notification => {
                     />
                   </VAvatar>
 
-                  <div>
-                    <p class="text-sm font-weight-medium mb-1">
+                  <div class="notification-content">
+                    <p class="notification-item-title mb-1">
                       {{ notification.title }}
                     </p>
                     <p
                       v-if="notification.subtitle"
-                      class="text-body-2 mb-2"
-                      style=" letter-spacing: 0.4px !important; line-height: 18px;"
+                      class="notification-item-subtitle mb-1"
                     >
                       {{ notification.subtitle }}
                     </p>
-                    <p
-                      class="text-sm text-disabled mb-0"
-                      style=" letter-spacing: 0.4px !important; line-height: 18px;"
-                    >
+                    <p class="notification-item-time mb-0">
                       {{ notification.time }}
                     </p>
                   </div>
@@ -322,12 +326,48 @@ const onNotificationClick = notification => {
   padding-inline: 1rem;
 }
 
-.notification-tabs {
-  border-block-end: 1px solid rgba(var(--v-border-color), var(--v-border-opacity));
+.notification-title {
+  font-size: 1.0625rem;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: normal;
+}
 
-  .v-chip {
-    font-size: 0.6875rem;
+.notification-switcher {
+  .notification-toggle {
+    width: 100%;
   }
+
+  .notification-toggle-btn {
+    flex: 1 1 0;
+    font-size: 0.8125rem;
+    font-weight: 500;
+    letter-spacing: normal;
+    text-transform: none;
+  }
+}
+
+.notification-content {
+  min-width: 0;
+}
+
+.notification-item-title {
+  color: rgba(var(--v-theme-on-surface), var(--v-high-emphasis-opacity));
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.35;
+}
+
+.notification-item-subtitle {
+  color: rgba(var(--v-theme-on-surface), var(--v-medium-emphasis-opacity));
+  font-size: 0.8125rem;
+  line-height: 1.4;
+}
+
+.notification-item-time {
+  color: rgba(var(--v-theme-on-surface), 0.55);
+  font-size: 0.75rem;
+  line-height: 1.3;
 }
 
 .notification-empty {

@@ -39,3 +39,28 @@
     display: none !important;
   }
 }
+
+/* Vuetify 4 CSS-layer fallback: restore tonal v-btn colors/backgrounds. */
+.v-btn.v-btn--variant-tonal.text-primary { color: rgb(var(--v-theme-primary)) !important; background-color: rgba(var(--v-theme-primary), var(--v-activated-opacity)) !important; }
+.v-btn.v-btn--variant-tonal.text-secondary { color: rgb(var(--v-theme-secondary)) !important; background-color: rgba(var(--v-theme-secondary), var(--v-activated-opacity)) !important; }
+.v-btn.v-btn--variant-tonal.text-success { color: rgb(var(--v-theme-success)) !important; background-color: rgba(var(--v-theme-success), var(--v-activated-opacity)) !important; }
+.v-btn.v-btn--variant-tonal.text-error { color: rgb(var(--v-theme-error)) !important; background-color: rgba(var(--v-theme-error), var(--v-activated-opacity)) !important; }
+.v-btn.v-btn--variant-tonal.text-warning { color: rgb(var(--v-theme-warning)) !important; background-color: rgba(var(--v-theme-warning), var(--v-activated-opacity)) !important; }
+.v-btn.v-btn--variant-tonal.text-info { color: rgb(var(--v-theme-info)) !important; background-color: rgba(var(--v-theme-info), var(--v-activated-opacity)) !important; }
+
+/* Pagination: use theme color (not black/white) for light and dark modes. */
+.v-pagination .v-btn.v-btn--variant-tonal {
+  color: rgb(var(--v-theme-primary)) !important;
+  background-color: rgba(var(--v-theme-primary), var(--v-activated-opacity)) !important;
+}
+.v-pagination .v-btn.v-btn--variant-tonal:hover {
+  background-color: rgba(var(--v-theme-primary), calc(var(--v-activated-opacity) + 0.08)) !important;
+}
+.v-pagination .v-btn.v-btn--variant-tonal.v-btn--active,
+.v-pagination .v-btn.v-btn--variant-tonal[aria-current="true"] {
+  color: rgb(var(--v-theme-on-primary)) !important;
+  background-color: rgb(var(--v-theme-primary)) !important;
+}
+.v-pagination .v-btn.v-btn--variant-tonal.v-btn--disabled {
+  opacity: 0.45;
+}
