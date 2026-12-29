@@ -105,3 +105,32 @@ Working tree at audit start: untracked `toArray()` only (preserved). No reset/cl
 
 ## Final status
 **Phase A: COMPLETE (safe read-only scope). Production readiness: NOT CONFIRMED.** Further Phase B testing requires explicit per-action approval and any needed test accounts/data.
+## Phase B — Controlled Functional QA (blocked by safeguards)
+
+Date: 2026-04-29
+Approval given: limited Phase B (exports, patient/employee forms on dedicated test records only, uploads on dedicated test records, messenger 2-session with dedicated test accounts). No salary/advance/payment/voucher/inventory/office transaction mutations, no approval/rejection workflows, no admission/discharge mutations, no destructive ops.
+
+### Safeguard check (read-only)
+- APP_ENV=local
+- APP_URL=https://cimhlocal.test
+- DB_CONNECTION=mysql
+- DB_HOST=127.0.0.1
+- DB_DATABASE=cimhdb1
+
+**Safeguard result: BLOCKED for mutating tests.** Local URL/env confirmed, but database name (cimhdb1) does not prove test-only data. No dedicated test records identified, no table/record impact map confirmed, no cleanup strategy approved. Per instructions, no DB-mutating actions were performed.
+
+### Phase B results
+
+| Item | Status | Evidence / note |
+|---|---|---|
+| Excel/PDF exports (existing records) | NOT TESTED (inconclusive) | Employee Details export menu opened (Excel/PDF options visible). Excel click attempted; no browser download event captured within 15s. No records modified. Needs manual/targeted export verification. |
+| Patient registration/edit/validation/reset/cancel (dedicated test records) | NOT TESTED — SAFEGUARD BLOCKED | Would create/update records; DB test-only status and cleanup not confirmed. |
+| Employee creation/edit/validation/date pickers/reset/cancel (dedicated test records) | NOT TESTED — SAFEGUARD BLOCKED | Would create/update records; safeguards not confirmed. |
+| File uploads (dedicated test records) | NOT TESTED — SAFEGUARD BLOCKED | Would create persistent attachments; safeguards not confirmed. |
+| Messenger two-session (send/receive/read/typing/presence/reconnect/attachments) | NOT TESTED — ACCOUNT REQUIRED | No second dedicated test account credentials provided. |
+| Salary/advance/payment/voucher submissions | NOT TESTED — APPROVAL REQUIRED | Not approved. |
+| Inventory/office transaction mutations | NOT TESTED — APPROVAL REQUIRED | Not approved. |
+| Approval/rejection/separation/admission/discharge mutations | NOT TESTED — APPROVAL REQUIRED | Not approved. |
+
+### Stop condition
+Stopped before any unapproved or safeguard-unconfirmed operation. No records were created/edited/deleted.
