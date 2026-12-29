@@ -56,6 +56,7 @@
 .v-pagination .v-btn.v-btn--variant-tonal:hover {
   background-color: rgba(var(--v-theme-primary), calc(var(--v-activated-opacity) + 0.08)) !important;
 }
+.v-pagination .v-pagination__item--is-active .v-btn.v-btn--variant-tonal,
 .v-pagination .v-btn.v-btn--variant-tonal.v-btn--active,
 .v-pagination .v-btn.v-btn--variant-tonal[aria-current="true"] {
   color: rgb(var(--v-theme-on-primary)) !important;
