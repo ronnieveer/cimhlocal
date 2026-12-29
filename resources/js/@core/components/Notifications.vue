@@ -336,10 +336,12 @@ const onNotificationClick = notification => {
 .notification-switcher {
   .notification-toggle {
     width: 100%;
+    border-radius: 999px !important;
   }
 
   .notification-toggle-btn {
     flex: 1 1 0;
+    border-radius: 999px !important;
     font-size: 0.8125rem;
     font-weight: 500;
     letter-spacing: normal;
